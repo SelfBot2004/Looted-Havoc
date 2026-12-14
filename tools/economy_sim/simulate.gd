@@ -1,7 +1,7 @@
 extends SceneTree
 ## I4 only. Example: godot --headless --script tools/economy_sim/simulate.gd -- 1000000 10
 ## Sampling only: analytic rare tier odds come from the recorded integer config.
-const Engine = preload("res://src/domain/slots/slot_engine.gd")
+const SlotEngine = preload("res://src/domain/slots/slot_engine.gd")
 const Economy = preload("res://src/domain/economy/slot_commands.gd")
 
 func _initialize() -> void:
@@ -11,7 +11,7 @@ func _run() -> void:
 	var args := OS.get_cmdline_user_args()
 	var spins := clampi(int(args[0]) if args.size() > 0 else 1000000, 1, 10000000)
 	var seeds := clampi(int(args[1]) if args.size() > 1 else 10, 1, 1000)
-	var cfg := Engine.read_config()
+	var cfg := SlotEngine.read_config()
 	if cfg.is_empty():
 		push_error("Machine config is not available")
 		quit(2)
