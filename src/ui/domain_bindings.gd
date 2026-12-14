@@ -4,10 +4,10 @@ const PATHS := {
 	"world": "res://src/domain/world/world_progression.gd",
 	"rivals": "res://src/domain/combat/rival_combat.gd",
 	"content": "res://src/domain/collection/content_commands.gd",
-	"slots": "res://src/domain/slots/slot_commands.gd"}
-static var modules: Dictionary = {}
+	"slots": "res://src/domain/economy/slot_commands.gd"}
+var modules: Dictionary = {}
 
-static func install(store_node: Node) -> void:
+func install(store_node: Node) -> void:
 	for key: String in PATHS:
 		if not ResourceLoader.exists(PATHS[key]):
 			continue
@@ -21,7 +21,7 @@ static func install(store_node: Node) -> void:
 		elif service.has_method("register"):
 			service.call("register", store_node)
 
-static func render(ui: Control, page: String, state: Dictionary) -> bool:
+func render(ui: Control, page: String, state: Dictionary) -> bool:
 	match page:
 		"Home": return _slots(ui, state)
 		"World", "Map", "Research": return _world(ui, page, state)
@@ -30,19 +30,21 @@ static func render(ui: Control, page: String, state: Dictionary) -> bool:
 		"Settings", "Profile", "Diagnostics": return _app(ui, page, state)
 	return false
 
-static func _action(ui: Control, card: VBoxContainer, title: String, command: String,
+func _action(ui: Control, card: VBoxContainer, title: String, command: String,
 		payload: Dictionary = {}, enabled: bool = true) -> void:
 	var callback := Callable(ui, "_submit").bind(command, payload) if enabled else Callable()
 	card.add_child(ui.call("_button", title, callback))
 
-static func _box(ui: Control, title: String, caption: String = "") -> VBoxContainer:
+func _box(ui: Control, title: String, caption: String = "") -> VBoxContainer:
 	return ui.call("_card", title, caption)
 
-static func _slots(ui: Control, state: Dictionary) -> bool:
+func _slots(ui: Control, state: Dictionary) -> bool:
 	if not modules.has("slots"):
 		return false
-	var machine := str(state.get("selected_machine", "machine_classic"))
-	var multiplier := int(state.get("selected_stake", 1))
+	var machines: Dictionary = state.get("machines", {})
+	var selection: Dictionary = machines.get("_selection", {})
+	var machine := str(selection.get("machine_id", "machine_classic"))
+	var multiplier := int(selection.get("stake_multiplier", 1))
 	var config: Variant = JSON.parse_string(FileAccess.get_file_as_string("res://data/machines/machines_v1.json"))
 	var spin := _box(ui, "Machine", "%s  •  virtual stake ×%d" % [machine, multiplier])
 	var result: Dictionary = ui.get("last_result")
@@ -62,7 +64,7 @@ static func _slots(ui: Control, state: Dictionary) -> bool:
 	_action(ui, spin, "Upgrade machine", "UpgradeMachine", {"machine_id": machine})
 	for multiplier_option: int in [1, 2, 5, 10]:
 		_action(ui, spin, "Virtual stake ×%d" % multiplier_option, "SelectStake", {"multiplier": multiplier_option})
-	var tickets: Variant = state.get("jackpot_tickets", [])
+	var tickets: Variant = machines.get("_jackpot_tickets", [])
 	if tickets is Array:
 		for t: Variant in tickets:
 			if t is Dictionary and t.has("id"):
@@ -78,7 +80,7 @@ static func _slots(ui: Control, state: Dictionary) -> bool:
 				odds.add_child(ui.call("_label", "Fixed jackpot weights: %s" % str(item.get("jackpot", item.get("jackpot_config", "Not present in this machine record"))), 16, Color("#fff5df")))
 	return true
 
-static func _world(ui: Control, page: String, state: Dictionary) -> bool:
+func _world(ui: Control, page: String, state: Dictionary) -> bool:
 	var domain: Object = modules.get("world")
 	if domain == null or not domain.has_method("world_view"):
 		return false
@@ -116,11 +118,11 @@ static func _world(ui: Control, page: String, state: Dictionary) -> bool:
 				_action(ui, card, "Repair · %s gold" % building.get("repair_gold", 0), "RepairBuilding", payload)
 	return true
 
-static func _inspect_world(ui: Control, id: String) -> void:
+func _inspect_world(ui: Control, id: String) -> void:
 	ui.set_meta("world_id", id)
 	ui.call("_go", "World")
 
-static func _rivals(ui: Control, page: String, state: Dictionary) -> bool:
+func _rivals(ui: Control, page: String, state: Dictionary) -> bool:
 	if not modules.has("rivals"):
 		return false
 	var rivals: Dictionary = state.get("bot_world", {})
@@ -154,11 +156,11 @@ static func _rivals(ui: Control, page: String, state: Dictionary) -> bool:
 		_action(ui, card, "Offer alliance", "AcceptAlliance", {"bot_id": str(id)})
 	return true
 
-static func _rival_page(ui: Control, offset: int) -> void:
+func _rival_page(ui: Control, offset: int) -> void:
 	ui.set_meta("rival_offset", offset)
 	ui.call("_draw")
 
-static func _content(ui: Control, page: String, state: Dictionary) -> bool:
+func _content(ui: Control, page: String, state: Dictionary) -> bool:
 	var module: Object = modules.get("content")
 	if module == null:
 		return false
@@ -180,7 +182,7 @@ static func _content(ui: Control, page: String, state: Dictionary) -> bool:
 				_action(ui, item, "Buy · %s virtual" % str(row["price"]), "BuyVirtualItem", {"item_id": row.get("id")})
 	return true
 
-static func _app(ui: Control, page: String, state: Dictionary) -> bool:
+func _app(ui: Control, page: String, state: Dictionary) -> bool:
 	var card := _box(ui, page, "Local only. No accounts or telemetry.")
 	if page == "Profile":
 		var profile: Dictionary = state.get("profile", {})
