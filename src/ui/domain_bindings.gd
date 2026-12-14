@@ -231,7 +231,6 @@ func _rivals(ui: Control, page: String, state: Dictionary) -> bool:
 	if not modules.has("rivals"):
 		return false
 	var rivals: Dictionary = state.get("bot_world", {})
-	var profiles: Dictionary = rivals.get("profiles", {})
 	if page == "Boss":
 		var id: String = ui.get_meta("world_id", str((state.get("progression", {}) as Dictionary).get("world_id", "world_01")))
 		var definitions: Dictionary = scripts["rivals"].call("encounters")
@@ -253,10 +252,10 @@ func _rivals(ui: Control, page: String, state: Dictionary) -> bool:
 				_action(ui, card, move.capitalize(), "ResolveBossPhase", {"world_id": id, "move": move})
 		return true
 	if page == "Clans":
-		for row: Variant in rivals.get("clans", []):
+		for row: Variant in _rival_factions(state).get("clans", []):
 			if row is Dictionary:
 				var id := str(row.get("id", ""))
-				_action(ui, _box(ui, str(row.get("name", id)), "Simulated clan"), "Join", "JoinClan", {"clan_id": id})
+				_action(ui, _box(ui, str(row.get("name", id)), "%d AI members" % row.get("member_count", 0)), "Joined" if row.get("joined", false) else "Join", "JoinClan", {"clan_id": id}, not bool(row.get("joined", false)))
 		return true
 	if page == "Faction map":
 		var map_header := _box(ui, "Faction territory", "Simulated territory is listed by current member worlds.")
@@ -267,15 +266,12 @@ func _rivals(ui: Control, page: String, state: Dictionary) -> bool:
 			var map: Control = map_script.new()
 			map_header.add_child(map)
 			map.call("configure", factions.get("territory_by_world", {}))
-		for faction: Variant in factions.get("factions", rivals.get("factions", [])):
+		for faction: Variant in factions.get("factions", []):
 			if not faction is Dictionary:
 				continue
 			var id := str(faction.get("id", ""))
 			var membership: Dictionary = faction.get("world_members", {}).duplicate()
-			for bot: Dictionary in profiles.values() if membership.is_empty() else []:
-				if str(bot.get("faction_id", "")) == id:
-					var world_id := str(bot.get("world_id", "world_01"))
-					membership[world_id] = int(membership.get(world_id, 0)) + 1
+
 			var title := str(faction.get("name", id))
 			var card := _box(ui, title, "Worlds with members: %d" % membership.size())
 			var worlds := membership.keys()
@@ -299,16 +295,15 @@ func _rivals(ui: Control, page: String, state: Dictionary) -> bool:
 	var filter: Dictionary = ui.get_meta("rival_filter", {})
 	var filter_key := str(filter.get("key", ""))
 	var can_query := _has_static(scripts["rivals"], "rival_profiles")
+	if not can_query:
+		return false
 	var source_rows: Array = []
 	if can_query:
 		var query := {"current_world_id": world}
 		if not filter_key.is_empty():
 			query[filter_key] = filter.get("value", "")
 		source_rows = scripts["rivals"].call("rival_profiles", state, query)
-	else:
-		for row: Dictionary in profiles.values():
-			if filter_key.is_empty() or str(row.get(filter_key, "")) == str(filter.get("value", "")):
-				source_rows.append(row)
+
 	var filters := _box(ui, "Rival filters", "Players in this list are always AI.")
 	filters.add_child(ui.call("_button", "All rivals", _filter_rivals.bind(ui, "", "")))
 	filters.add_child(ui.call("_button", "Current world", _filter_rivals.bind(ui, "world_id", world)))
@@ -357,7 +352,7 @@ func _rivals(ui: Control, page: String, state: Dictionary) -> bool:
 					var target: Dictionary = payload.duplicate()
 					target["building_id"] = str(building.get("id", "")) if building is Dictionary else str(building)
 					_action(ui, card, "Prank %s" % target["building_id"], "Attack", target)
-					if (rivals.get("revenge", {}) as Dictionary).has(id):
+					if bool(row.get("revenge_available", false)):
 						_action(ui, card, "Revenge · %s" % target["building_id"], "Revenge", target)
 					var chain: Dictionary = rivals.get("chain", {})
 					if chain.get("bot_id", "") == id and int(chain.get("count", 3)) < 3:
@@ -607,7 +602,7 @@ func _rival_history(ui: Control, rival: Dictionary) -> void:
 	var lines: Array[String] = []
 	for row: Variant in history.slice(0, 5):
 		if row is Dictionary:
-			lines.append(str(row.get("type", row.get("action", "Local AI action"))).capitalize())
+			lines.append(str(row.get("kind", "Local AI action")).replace("_", " ").capitalize())
 	var info := "\n".join(PackedStringArray(lines)) if not lines.is_empty() else "No recent actions."
 	ui.call("_confirm", "%s · AI activity" % rival.get("name", "Rival"), info, func() -> void: pass)
 
