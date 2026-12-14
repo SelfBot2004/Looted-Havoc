@@ -1,0 +1,9 @@
+# Android first install and updates
+
+The playtest build and the long-term app deliberately use different application IDs. Never release the long-term app with an isolated test key. In-place updater acceptance requires the same Android application ID, the same signing certificate and an increased version code.
+
+Create the long-term PKCS12 once on a trusted device with `bash tools/android/setup-signing.sh`. It prompts locally and writes outside the repository with owner-only permissions. Re-running it will not replace an existing key. Keep a verified encrypted backup before first release. Never place the keystore or password in Git, an APK, or a chat. Cloud automation may only use a deliberately provisioned secure signing secret. No production key has been generated, uploaded, used, or published by this patch.
+
+More → Help → Check for updates makes an explicit, bounded, unauthenticated HTTPS check to this project's GitHub Releases endpoint. There are no automatic network checks or background downloads. It only recognizes a published stable `android-N` tag and the official repository's `Looted-Havoc-arm64.apk` asset with digest metadata. Set `ANDROID_BUILD_CODE` and `version/code` together; the release tag suffix must equal the built APK's version code. The app routes the user to the official releases page and the Android installer performs the actual update signature check. It does not claim to verify a downloaded APK itself or bypass system installation. If a release is private, no repository token belongs in the app; use an authenticated browser or private delivery instead.
+
+Before offering an update, verify the package ID, signer fingerprint and version on both APKs, and test upgrade/save retention on an isolated Android device. No public release is authorized by this change.

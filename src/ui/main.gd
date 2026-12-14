@@ -2,6 +2,9 @@ extends Control
 const Typefaces = preload("res://src/presentation/typeface_catalog.gd")
 const Kit = preload("res://src/presentation/illustrated_ui_kit.gd")
 const ArtQA = preload("res://src/presentation/qa_calibration.gd")
+const GitHubUpdate = preload("res://src/presentation/github_update.gd")
+const ANDROID_BUILD_CODE := 1 # Keep this equal to version/code in the Android export preset.
+var update_request: HTTPRequest
 # Presentation only: the UI never changes wallet or game state directly.
 
 const PAGES := ["Home", "World", "Rivals", "Collection", "Missions"]
@@ -579,7 +582,40 @@ func _help() -> void:
 	_card("The village loop", "Use a virtual stake, inspect the published odds, then use the resources or optional actions in your village. Shields and repairs protect progress.")
 	_card("Spin results", "Gross is the amount returned. Net is gross minus stake. Quick spin and animation settings do not change outcomes.")
 	_card("Local saves", "Completed actions are saved locally. Make a backup from Save and recovery before replacing a save.")
+	_card("Game updates", "Checking connects to GitHub only when you ask. Download from the official release page, then confirm the update in Android.")
+	body.add_child(_button("Check for updates", _check_game_update))
+	body.add_child(_button("Open official releases", _open_official_releases))
 	body.add_child(_button("Back to Home", _go.bind("Home")))
+
+func _check_game_update() -> void:
+	if is_instance_valid(update_request):
+		return
+	update_request = HTTPRequest.new()
+	update_request.timeout = 10.0
+	update_request.max_redirects = 0
+	update_request.body_size_limit = GitHubUpdate.MAX_RESPONSE
+	add_child(update_request)
+	update_request.request_completed.connect(_game_update_checked, CONNECT_ONE_SHOT)
+	_status("Checking GitHub…")
+	var error := update_request.request(GitHubUpdate.LATEST, ["Accept: application/vnd.github+json"])
+	if error != OK:
+		_game_update_checked(-1, 0, PackedStringArray(), PackedByteArray())
+
+func _game_update_checked(result: int, code: int, _headers: PackedStringArray, bytes: PackedByteArray) -> void:
+	if is_instance_valid(update_request):
+		update_request.queue_free()
+	update_request = null
+	if page != "Help":
+		return
+	if result != HTTPRequest.RESULT_SUCCESS:
+		_status("Could not connect to GitHub. Try again later.")
+		return
+	var outcome: Dictionary = GitHubUpdate.classify(code, bytes, ANDROID_BUILD_CODE)
+	_status(str(outcome.get("message", "No verified update could be checked.")))
+
+func _open_official_releases() -> void:
+	if OS.shell_open(GitHubUpdate.RELEASE_PAGE) != OK:
+		_status("Could not open GitHub in a browser.")
 
 func _recovery() -> void:
 	var title := "Progress is stored on this device" if ready_to_play else "Could not load progress"
