@@ -67,7 +67,8 @@ func _slots(ui: Control, state: Dictionary) -> bool:
 	spin.add_child(ui.call("_button", "Stop auto-spin" if spinning else "Auto-spin (up to 10 turns)", Callable(ui, "_player_stop") if spinning else Callable(ui, "_auto_spin") if bonus.is_empty() else Callable()))
 	if not bonus.is_empty():
 		_action(ui, spin, "Continue free spins", "AdvanceBonus")
-	_action(ui, spin, "Recovery task", "RedeemRecovery")
+	_action(ui, spin, "Recover gold", "RedeemRecovery")
+	_action(ui, spin, "Recover materials", "RedeemRecovery", {"resource": "materials"})
 	_action(ui, spin, "Upgrade machine", "UpgradeMachine", {"machine_id": machine})
 	for multiplier_option: int in [1, 2, 5, 10]:
 		_action(ui, spin, "Virtual stake ×%d" % multiplier_option, "SelectStake", {"multiplier": multiplier_option}, not spinning and bonus.is_empty())
@@ -237,7 +238,7 @@ func _rivals(ui: Control, page: String, state: Dictionary) -> bool:
 			return true
 		var spec: Dictionary = matches[0]
 		var phases: Array = spec.get("phases", [])
-		var phase := int(status.get("phase_index", 0))
+		var phase := clampi(int(status.get("phase_index", 0)), 0, phases.size())
 		var eligible := bool(world.get("completed_once", false)) and not bool(status.get("cleared", false)) and phase < phases.size()
 		var caption := "Cleared" if bool(status.get("cleared", false)) else "Complete all buildings to unlock" if not eligible else "Phase %d · %s remaining" % [phase + 1, status.get("remaining", phases[phase].get("health", 0))]
 		var card := _box(ui, str(spec.get("name", "Chapter boss")), caption)
