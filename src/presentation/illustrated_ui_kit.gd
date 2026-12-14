@@ -59,3 +59,18 @@ static func framed_card(parent: Control, asset: TextureRect, rarity: String) -> 
 	overlay.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	plate.add_child(overlay)
 	overlay.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+
+## Decorative texture only. Live status text remains the accessible source.
+static func marker(file: String, logical_size: float, role: String = "") -> TextureRect:
+	var t := texture(file)
+	if t == null:
+		return null
+	var icon := TextureRect.new()
+	icon.texture = t
+	icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	icon.custom_minimum_size = Vector2(logical_size, logical_size)
+	icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	if not role.is_empty():
+		icon.set_meta("ui_illustration", role)
+	return icon

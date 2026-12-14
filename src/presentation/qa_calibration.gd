@@ -81,6 +81,9 @@ static func tile(rel: String, px: float, label: String) -> TextureRect:
 	t.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	return t
 
+static func art_tile(id: String, px: float, label: String) -> TextureRect:
+	return tile(_path(id), px, label)
+
 static func reel(symbol: String) -> TextureRect:
 	if symbol not in ROLES:
 		return null

@@ -492,7 +492,10 @@ func _help() -> void:
 func _recovery() -> void:
 	var title := "Progress is stored on this device" if ready_to_play else "Could not load progress"
 	var subtitle := "Backup, inspect or restore an existing save." if ready_to_play else "A damaged save is not overwritten automatically."
-	_card(title, subtitle)
+	var intro := _card(title, subtitle)
+	var illustration := Kit.marker("recovery-details/backup_shield" if ready_to_play else "recovery-details/recover_save_scroll", 80.0, "save-recovery")
+	if illustration != null:
+		intro.add_child(illustration)
 	if store_node == null:
 		return
 	var picker_path := "res://src/core/document_picker.gd"
@@ -586,9 +589,25 @@ func _confirm(title: String, message: String, action: Callable) -> void:
 	for connection: Dictionary in review_dialog.confirmed.get_connections():
 		review_dialog.confirmed.disconnect(connection["callable"])
 	review_dialog.title = title
+	review_dialog.dialog_autowrap = true
 	review_dialog.dialog_text = message
+	var backdrop := Kit.skin("panels/collector_indigo", Vector2(26,27), Vector2(21,17))
+	if backdrop != null:
+		review_dialog.add_theme_stylebox_override("panel", backdrop)
+	var message_label := review_dialog.get_label()
+	message_label.add_theme_color_override("font_color", CREAM)
+	message_label.add_theme_font_size_override("font_size", roundi(29.0 * _font_scale()))
+	var ok := review_dialog.get_ok_button()
+	var cancel := review_dialog.get_cancel_button()
+	ok.text = "Start new game" if title == "Start new game" else "Continue"
+	for control: Button in [ok, cancel]:
+		control.custom_minimum_size = Vector2(220.0 if control == ok else 148.0, 96.0)
+		control.add_theme_font_size_override("font_size", roundi(28.0 * minf(_font_scale(), 1.35)))
+		Kit.button(control, "red" if control == ok and title == "Start new game" else "indigo")
 	review_dialog.confirmed.connect(action, CONNECT_ONE_SHOT)
-	review_dialog.popup_centered()
+	var dialog_width := clampi(roundi(get_viewport_rect().size.x) - 62, 460, 605)
+	review_dialog.popup_centered(Vector2i(dialog_width, 242))
+	cancel.grab_focus()
 
 func _domain_page(state: Dictionary) -> void:
 	if domain_bindings != null and domain_bindings.call("render", self, page, state):

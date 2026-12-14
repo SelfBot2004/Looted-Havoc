@@ -1,6 +1,6 @@
 {
-  "count": 102,
-  "bytes": 92429,
+  "count": 130,
+  "bytes": 119349,
   "assets": [
     {
       "path": "assets/ui/buttons/focus-ring.svg",
@@ -213,6 +213,36 @@
       "viewBox": "0 0 62 13"
     },
     {
+      "path": "assets/ui/help-details/empty_inventory_vignette.svg",
+      "bytes": 1508,
+      "sha256": "894a209af35ffacc6b1740b6cfc9cacd1815fac02cfa719d4b4de5ea23769948",
+      "viewBox": "0 0 184 146"
+    },
+    {
+      "path": "assets/ui/help-details/guide_bubble.svg",
+      "bytes": 649,
+      "sha256": "65593c19b53923f787f5e6f6d1c002ace579ec9edc707fa25d631c5c9629f21b",
+      "viewBox": "0 0 90 64"
+    },
+    {
+      "path": "assets/ui/help-details/guide_tail.svg",
+      "bytes": 351,
+      "sha256": "54541e90f3a4681850d7a507fd6ce69ff43b0e6bb9a227772a90bbf2fff5f25b",
+      "viewBox": "0 0 28 23"
+    },
+    {
+      "path": "assets/ui/help-details/inline_help_tab.svg",
+      "bytes": 557,
+      "sha256": "d903729637629a75a5d2d0bf3f5cba90c05637eb11c70062e5264d68eeceda29",
+      "viewBox": "0 0 66 44"
+    },
+    {
+      "path": "assets/ui/help-details/keyboard_focus_pill.svg",
+      "bytes": 463,
+      "sha256": "c181f28ec4040ba3e3361e81ebf1138003280fc62887dc55822ed79272941005",
+      "viewBox": "0 0 76 40"
+    },
+    {
       "path": "assets/ui/hud/chip_plate.svg",
       "bytes": 600,
       "sha256": "c03701860bd5430f474fcc3575de0740f1601774bf565cd973a0c6efb8ed9501",
@@ -283,6 +313,60 @@
       "bytes": 968,
       "sha256": "1ad8dac52625ae0efab3d07160c3aebc7707232a1c1cfd312aa45dd57bedad8c",
       "viewBox": "0 0 112 76"
+    },
+    {
+      "path": "assets/ui/map-details/map_chapter_divider.svg",
+      "bytes": 1069,
+      "sha256": "9ddecef391ec617b10bef3bcf73da28245c41609c38d951ee5f33bc57f519a6a",
+      "viewBox": "0 0 96 24"
+    },
+    {
+      "path": "assets/ui/map-details/map_current_focus_plaque.svg",
+      "bytes": 1216,
+      "sha256": "2f553d68196a1e2572d9be57792e22fad082b8f5017d63270f66cef1d99a0eb2",
+      "viewBox": "0 0 96 48"
+    },
+    {
+      "path": "assets/ui/map-details/map_info_marker_backing.svg",
+      "bytes": 1009,
+      "sha256": "424209c1ac700c39380dbf0f7c0c1ad6f34736b648e0e26e21dfbbe9795cd908",
+      "viewBox": "0 0 32 32"
+    },
+    {
+      "path": "assets/ui/map-details/map_route_branch.svg",
+      "bytes": 917,
+      "sha256": "007cd1c8f9c4955a0c9f162f369878542868a2647d17d2386a1b0925b87fa7b4",
+      "viewBox": "0 0 24 24"
+    },
+    {
+      "path": "assets/ui/map-details/map_route_end_cap.svg",
+      "bytes": 1020,
+      "sha256": "de298bfb7cc70de24f6aea84327f84f59bef02a9a1e9c77cc635ef929bbab8a2",
+      "viewBox": "0 0 24 24"
+    },
+    {
+      "path": "assets/ui/mission-cues/banked_reward_cue.svg",
+      "bytes": 718,
+      "sha256": "885d2ae8233905164f424a3bc339def7ee9965a0225c48e46ab7457fe8d376ba",
+      "viewBox": "0 0 32 32"
+    },
+    {
+      "path": "assets/ui/mission-cues/local_leaderboard_medallion.svg",
+      "bytes": 757,
+      "sha256": "78fc19a32c84bbd5396fb02289f65c3af79d5cfe603bf4be0b17424df045195b",
+      "viewBox": "0 0 32 32"
+    },
+    {
+      "path": "assets/ui/mission-cues/task_medallion.svg",
+      "bytes": 669,
+      "sha256": "687788c3a1ef6839e0919674e197d349d35b0738d550978de1334bac3e1d86a9",
+      "viewBox": "0 0 32 32"
+    },
+    {
+      "path": "assets/ui/mission-cues/treasure_hunt_pin.svg",
+      "bytes": 679,
+      "sha256": "5f7c298c231ad0ae9da192c9abe1bdb167423e19482720148dafd74cfaff224c",
+      "viewBox": "0 0 32 32"
     },
     {
       "path": "assets/ui/modal-extras/corner_left.svg",
@@ -391,6 +475,60 @@
       "bytes": 1464,
       "sha256": "63d43b20fb95d9d1b8f6377fa1a9d1cb1c32f2144c336fd1d285796d2a82a041",
       "viewBox": "0 0 96 96"
+    },
+    {
+      "path": "assets/ui/recovery-details/backup_shield.svg",
+      "bytes": 1752,
+      "sha256": "7c92122cea4573b90404a23ecab7e5ad2cf0acdd52a4c3ba1f86cb56ed54f4ce",
+      "viewBox": "0 0 56 56"
+    },
+    {
+      "path": "assets/ui/recovery-details/empty_chest.svg",
+      "bytes": 2368,
+      "sha256": "54dbc14dd38761727126ec3d793cd007c80a17a1d1e692611a24d4669169928a",
+      "viewBox": "0 0 56 56"
+    },
+    {
+      "path": "assets/ui/recovery-details/recover_save_scroll.svg",
+      "bytes": 1914,
+      "sha256": "5dbdf5bc6896355a5a72a23ffefbbb1c1fd3f93f7c9cb955e2eb8c6f8f2587e7",
+      "viewBox": "0 0 56 56"
+    },
+    {
+      "path": "assets/ui/selectors/dropdown_chevron.svg",
+      "bytes": 1030,
+      "sha256": "2feaf5d011a94c05776089d04df9f4bf657a1e58e7dfc3881295ef12bfccf2b3",
+      "viewBox": "0 0 48 48"
+    },
+    {
+      "path": "assets/ui/selectors/option_selected.svg",
+      "bytes": 1112,
+      "sha256": "25794114d03412db4af6425756f8795ad8e274e8cb18db44da006cb727c2f208",
+      "viewBox": "0 0 160 68"
+    },
+    {
+      "path": "assets/ui/selectors/option_unselected.svg",
+      "bytes": 981,
+      "sha256": "57d8f4a1683a3e7070fb216112b5b6b1d392d304aa26057c62ccb4e0c19aa881",
+      "viewBox": "0 0 160 68"
+    },
+    {
+      "path": "assets/ui/selectors/radio_off.svg",
+      "bytes": 922,
+      "sha256": "26ec914799ae1510dd7fea247f0432ca11794c03b467c99900be7111f8aab1de",
+      "viewBox": "0 0 48 48"
+    },
+    {
+      "path": "assets/ui/selectors/radio_on.svg",
+      "bytes": 1021,
+      "sha256": "dc11fc40213a73c12d7635aed4cf773a3cef3c60229120d5832d59cbd09dd79c",
+      "viewBox": "0 0 48 48"
+    },
+    {
+      "path": "assets/ui/selectors/slider_value_badge.svg",
+      "bytes": 1028,
+      "sha256": "c689e0b5998be1bf146f0352a62aa99e7712185f6cbb14a9f185088022a80917",
+      "viewBox": "0 0 112 58"
     },
     {
       "path": "assets/ui/settings/checkbox_focus.svg",
@@ -523,6 +661,36 @@
       "bytes": 556,
       "sha256": "e5ac4b0c2a792b1762f27057e66c8bb2fbf47bf5515229bdba8bb73c73e6d8ab",
       "viewBox": "0 0 104 44"
+    },
+    {
+      "path": "assets/ui/stat-cues/gross-payout.svg",
+      "bytes": 660,
+      "sha256": "53d7410821ba7e78ea2df786249cee4f8388a4792d5de2396f45bbd300796f82",
+      "viewBox": "0 0 24 24"
+    },
+    {
+      "path": "assets/ui/stat-cues/net-down.svg",
+      "bytes": 636,
+      "sha256": "cf5ac01e657dd09a517cd8df16cef32516c4ee7df4233dba4ba6d5a0b6d8617f",
+      "viewBox": "0 0 24 24"
+    },
+    {
+      "path": "assets/ui/stat-cues/net-neutral.svg",
+      "bytes": 602,
+      "sha256": "3cba9d52086c9a6b9b4401eb66cc5440c6b5754e4ce5d729adf82d287ba401a6",
+      "viewBox": "0 0 24 24"
+    },
+    {
+      "path": "assets/ui/stat-cues/net-up.svg",
+      "bytes": 634,
+      "sha256": "6158db2d9fbd618a740dc40502046850f5308fd897afa4faf69f5c3bdd5a0581",
+      "viewBox": "0 0 24 24"
+    },
+    {
+      "path": "assets/ui/stat-cues/stake.svg",
+      "bytes": 678,
+      "sha256": "78914ec89944373a1bb6c32906bf51d91908c4993012392801b03d2599093004",
+      "viewBox": "0 0 24 24"
     },
     {
       "path": "assets/ui/status/export.svg",

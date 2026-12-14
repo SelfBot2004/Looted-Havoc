@@ -214,8 +214,26 @@ func _world(ui: Control, page: String, state: Dictionary) -> bool:
 		for row: Variant in destinations:
 			if row is Dictionary:
 				var id := str(row.get("world_id", row.get("id", "")))
-				var card := _box(ui, str(row.get("name", id)), "Unlocked" if row.get("unlocked", false) else str(row.get("unlock_reason", "Locked")))
-				ArtQA.add_id(card, id + "/map", 62.0, str(row.get("name", id)))
+				var unlocked := bool(row.get("unlocked", false))
+				var done := bool(row.get("completed", false))
+				var current := id == world_id
+				var state_label := "Current world · Complete" if current and done else "Current world" if current else "Complete" if done else "Unlocked" if unlocked else str(row.get("unlock_reason", "Locked"))
+				var card := _box(ui, str(row.get("name", id)), state_label)
+				var icon_name := "map_pin_current" if current else "map_world_complete" if done else "map_pin_unselected" if unlocked else "map_pin_locked"
+				var pictures := HBoxContainer.new()
+				pictures.alignment = BoxContainer.ALIGNMENT_CENTER
+				pictures.add_theme_constant_override("separation", 12)
+				card.add_child(pictures)
+				var thumb := ArtQA.art_tile(id + "/map", 62.0, str(row.get("name", id)))
+				if thumb != null:
+					thumb.custom_minimum_size.x = 62.0
+					pictures.add_child(thumb)
+				var state_pin := Kit.marker("world-map/" + icon_name, 52.0, icon_name)
+				if state_pin != null:
+					pictures.add_child(state_pin)
+				if pictures.get_child_count() == 0:
+					card.remove_child(pictures)
+					pictures.free()
 				card.add_child(ui.call("_button", "Inspect", _inspect_world.bind(ui, id)))
 				if bool(row.get("can_visit", false)):
 					_action(ui, card, "Open seasonal world", "UnlockWorld", {"world_id": id})
@@ -681,12 +699,12 @@ func _app(ui: Control, page: String, state: Dictionary) -> bool:
 		for row: Array in [["quick_spin", "Quick spin"], ["haptics", "Vibration"]]:
 			var item: String = row[0]
 			var before := bool(settings.get(item, false))
-			_action(ui, card, "%s: %s" % [row[1], "On" if before else "Off"], "UpdateSettings", {item: not before})
+			_setting_toggle(ui, card, str(row[1]), before, {item: not before})
 		for item: String in ["sound", "music"]:
 			var enabled := bool(audio.get(item, true))
-			_action(ui, card, "%s: %s" % [item.capitalize(), "On" if enabled else "Off"], "UpdateSettings", {"audio": {item: not enabled}})
+			_setting_toggle(ui, card, item.capitalize(), enabled, {"audio": {item: not enabled}})
 		var reduced := bool(motion.get("reduced", false))
-		_action(ui, card, "Reduced motion: %s" % ("On" if reduced else "Off"), "UpdateSettings", {"motion": {"reduced": not reduced}})
+		_setting_toggle(ui, card, "Reduced motion", reduced, {"motion": {"reduced": not reduced}})
 		var fps := int(settings.get("fps", 60))
 		_action(ui, card, "Frame cap: %d FPS" % fps, "UpdateSettings", {"fps": 30 if fps == 60 else 60})
 		var font := float(access.get("font_scale", 1.0))
@@ -695,6 +713,13 @@ func _app(ui: Control, page: String, state: Dictionary) -> bool:
 		_action(ui, card, "Auto-spin limit: %d" % batch, "UpdateSettings", {"auto_spin_batch": 1 if batch >= 10 else 5 if batch < 5 else 10})
 		card.add_child(ui.call("_button", "Replay tutorial", Callable(ui, "_open_tutorial")))
 	return true
+
+func _setting_toggle(ui: Control, card: VBoxContainer, label: String, active: bool, change: Dictionary) -> void:
+	var control: Button = ui.call("_button", "%s: %s" % [label, "On" if active else "Off"], Callable(ui, "_submit").bind("UpdateSettings", change))
+	control.icon = Kit.texture("settings/toggle_on" if active else "settings/toggle_off")
+	control.add_theme_constant_override("icon_max_width", 57)
+	control.accessibility_name = control.text
+	card.add_child(control)
 
 func _automation_controls(ui: Control, settings: Dictionary) -> void:
 	var panel := _box(ui, "Settlement automation", "Enabled actions run one at a time after a committed turn. Set reserves before enabling.")
