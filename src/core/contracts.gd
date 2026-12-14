@@ -21,10 +21,10 @@ static func fresh(now: int) -> Dictionary:
 		"wallet": {"gold":10000, "gems":20, "materials":50, "craft_credit":0, "prestige_points":0},
 		"progression": {"xp": 0, "world_id": "world_01"}, "worlds": {}, "machines": {},
 		"bonus_queue": [], "action_queue": [], "jackpot_pools": {},
-		"bot_world": {}, "inventory": {}, "collections": {}, "companions": {},
+		"bot_world": {}, "inventory": {"pet_capybara":1}, "collections": {}, "companions": {"active_pet":"pet_capybara","levels":{"pet_capybara":1}},
 		"research": {}, "missions": {}, "event_archive": {}, "history": [],
 		"clock_watermarks": {"last_tick": now, "pending_from": 0, "pending_to": 0},
-		"rng_streams": streams, "claim_ledger": {}, "receipt_queue": [],
+		"rng_streams": streams, "claim_ledger": {"starter:capybara":true}, "receipt_queue": [],
 	}
 
 static func valid_amount(value: Variant) -> bool:
