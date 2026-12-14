@@ -89,7 +89,7 @@ func _world(ui: Control, page: String, state: Dictionary) -> bool:
 	if domain == null or not domain.has_method("world_view"):
 		return false
 	var progression: Dictionary = domain.call("progression_view", state)
-	var world_id := str(state.get("active_world_id", "world_01"))
+	var world_id := str(progression.get("world_id", "world_01"))
 	var selection: String = ui.get_meta("world_id", world_id)
 	if page == "Map":
 		var destinations: Array = (progression.get("map", []) as Array).duplicate()
@@ -103,12 +103,20 @@ func _world(ui: Control, page: String, state: Dictionary) -> bool:
 					_action(ui, card, "Open seasonal world", "UnlockWorld", {"world_id": id})
 		return true
 	if page == "Research":
-		for row: Variant in progression.get("research", []):
-			if row is Dictionary:
+		var research: Dictionary = progression.get("research", {})
+		var automation: Dictionary = progression.get("automation", {})
+		_automation_controls(ui, automation)
+		for research_branch: Dictionary in research.get("branches", []):
+			_box(ui, str(research_branch.get("name", research_branch.get("id", ""))))
+			for row: Dictionary in research_branch.get("nodes", []):
 				var id := str(row.get("id", ""))
-				var card := _box(ui, str(row.get("name", id)), str(row.get("description", row)))
-				_action(ui, card, "Select", "SelectResearch", {"node_id": id})
-				_action(ui, card, "Complete", "CompleteResearch", {"node_id": id})
+				var caption := "%s gold · %s materials" % [row.get("gold", 0), row.get("materials", 0)]
+				var card := _box(ui, str(row.get("name", id)), caption)
+				if bool(row.get("completed", false)):
+					card.add_child(ui.call("_label", "Completed", 16, Color("#fff5df")))
+				else:
+					_action(ui, card, "Queue priority", "SelectResearch", {"node_id": id})
+					_action(ui, card, "Buy research", "CompleteResearch", {"node_id": id}, bool(row.get("unlocked", false)))
 		return true
 	var view: Dictionary = domain.call("world_view", state, selection)
 	var world := _box(ui, str(view.get("name", selection)), "Level %s · XP %s" % [progression.get("level", 1), progression.get("xp", 0)])
@@ -136,7 +144,7 @@ func _rivals(ui: Control, page: String, state: Dictionary) -> bool:
 	var rivals: Dictionary = state.get("bot_world", {})
 	var profiles: Dictionary = rivals.get("profiles", {})
 	if page == "Boss":
-		var id: String = ui.get_meta("world_id", str(state.get("active_world_id", "world_01")))
+		var id: String = ui.get_meta("world_id", str((state.get("progression", {}) as Dictionary).get("world_id", "world_01")))
 		var card := _box(ui, "Boss encounters", "Choose a move after preparing. Chapter prerequisites still apply.")
 		_action(ui, card, "Prepare for boss", "PrepareBoss", {"world_id": id})
 		for move: String in ["strike", "breach", "distract"]:
@@ -153,7 +161,7 @@ func _rivals(ui: Control, page: String, state: Dictionary) -> bool:
 		for row: Variant in (scripts["rivals"].call("leaderboard", state) as Array).slice(0, 30):
 			card.add_child(ui.call("_label", "%s · AI · Level %s" % [row.get("name", "Rival"), row.get("level", 0)], 17, Color("#fff5df")))
 		return true
-	var world: String = ui.get_meta("world_id", str(state.get("active_world_id", "world_01")))
+	var world: String = ui.get_meta("world_id", str((state.get("progression", {}) as Dictionary).get("world_id", "world_01")))
 	var vault: Dictionary = scripts["rivals"].call("vault_view", state)
 	if bool(vault.get("active", not vault.is_empty())):
 		var vault_card := _box(ui, "Raid vault", "Remaining digs: %s. No additional stake." % vault.get("remaining", vault.get("remaining_digs", "—")))
@@ -320,3 +328,45 @@ func _app(ui: Control, page: String, state: Dictionary) -> bool:
 		_action(ui, card, "Auto-spin limit: %d" % batch, "UpdateSettings", {"auto_spin_batch": 1 if batch >= 10 else 5 if batch < 5 else 10})
 		card.add_child(ui.call("_button", "Replay help", Callable(ui, "_go").bind("Help")))
 	return true
+
+func _automation_controls(ui: Control, settings: Dictionary) -> void:
+	var panel := _box(ui, "Settlement automation", "Enabled actions run one at a time after a committed turn. Set reserves before enabling.")
+	var choices: Dictionary = {}
+	for entry: String in ["repairs", "research", "collection"]:
+		var checkbox := CheckBox.new()
+		checkbox.text = entry.capitalize()
+		checkbox.custom_minimum_size.y = 96
+		checkbox.add_theme_font_size_override("font_size", 34)
+		checkbox.button_pressed = bool(settings.get(entry, false))
+		panel.add_child(checkbox)
+		choices[entry] = checkbox
+	for entry: String in ["gold_floor", "materials_floor"]:
+		panel.add_child(ui.call("_label", entry.capitalize(), 16, Color("#fff5df")))
+		var floor_input := SpinBox.new()
+		floor_input.min_value = 0
+		floor_input.max_value = 1_000_000_000
+		floor_input.value = float(settings.get(entry, 0))
+		floor_input.custom_minimum_size.y = 96
+		panel.add_child(floor_input)
+		choices[entry] = floor_input
+	panel.add_child(ui.call("_button", "Save automation settings", _save_automation.bind(ui, choices)))
+
+func _save_automation(ui: Control, choices: Dictionary) -> void:
+	var payload: Dictionary = {}
+	for key: Variant in choices:
+		var control: Control = choices[key]
+		payload[key] = (control as CheckBox).button_pressed if control is CheckBox else int((control as SpinBox).value)
+	ui.call("_submit", "ConfigureAutomation", payload)
+
+func automation_candidate(state: Dictionary) -> Dictionary:
+	var world: Object = modules.get("world")
+	if world == null or not world.has_method("next_automation_command"):
+		return {}
+	var collection: Dictionary = {}
+	var content_script: Script = scripts.get("content")
+	if content_script != null:
+		for method: Dictionary in content_script.get_script_method_list():
+			if method.get("name") == "next_collection_claim":
+				collection = content_script.call("next_collection_claim", state)
+				break
+	return world.call("next_automation_command", state, collection)
