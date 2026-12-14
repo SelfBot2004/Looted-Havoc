@@ -19,7 +19,7 @@ func _run() -> void:
 	for machine_id in cfg.machines:
 		var machine: Dictionary = cfg.machines[machine_id]
 		var world := "world_%02d" % int(machine.unlock_world)
-		var totals := {"spins":0,"gross":0,"stake":0,"bonus_payout":0,"bonus_rounds":0,"positive_net":0,"zero_gross":0,"below_stake":0,"break_even":0,"max_single_paid_payout":0,"jackpots":{}}
+		var totals := {"spins":0,"gross":0,"stake":0,"bonus_payout":0,"bonus_rounds":0,"positive_net":0,"zero_gross":0,"below_stake":0,"break_even":0,"max_single_paid_payout":0,"jackpots":{},"jackpot_payout":0,"jackpot_trials":0,"paid_net_histogram":{},"max_single_round_liability":0}
 		for run_seed in range(seeds):
 			var rng := RandomNumberGenerator.new()
 			rng.seed = run_seed + 31337
@@ -35,6 +35,10 @@ func _run() -> void:
 				draft = paid.state
 				var summary: Dictionary = paid.display_summary
 				totals.spins += 1
+				totals.jackpot_trials += 1
+				var round_award := int(summary.gross)
+				var net_bucket := str(int(summary.net))
+				totals.paid_net_histogram[net_bucket] = int(totals.paid_net_histogram.get(net_bucket, 0)) + 1
 				totals.gross += int(summary.gross)
 				totals.stake += int(summary.stake)
 				totals.max_single_paid_payout = maxi(int(totals.max_single_paid_payout), int(summary.gross))
@@ -51,6 +55,8 @@ func _run() -> void:
 					for j in range(20):
 						if draft.bonus_queue.is_empty():
 							break
+						if str(draft.bonus_queue[0].modifier) == "jackpot_hunt":
+							totals.jackpot_trials += 1
 						var bonus := Economy.dispatch(draft, {"id":cid + "_b%d" % j,"type":"AdvanceBonus","payload":{}}, rng)
 						if not bonus.ok:
 							push_error("Bonus reducer failed: " + str(bonus))
@@ -58,6 +64,7 @@ func _run() -> void:
 							return
 						draft = bonus.state
 						totals.bonus_payout += int(bonus.display_summary.gross)
+						round_award += int(bonus.display_summary.gross)
 				var initial_tickets: Array = draft.machines._jackpot_tickets.duplicate()
 				for ticket in initial_tickets:
 					var settled := Economy.dispatch(draft, {"id":str(ticket.id) + "_claim","type":"ResolveJackpot","payload":{"ticket_id":ticket.id}}, rng)
@@ -66,8 +73,28 @@ func _run() -> void:
 						quit(5)
 						return
 					draft = settled.state
+					totals.jackpot_payout += int(ticket.reward)
+					round_award += int(ticket.reward)
 					totals.jackpots[ticket.tier] = int(totals.jackpots.get(ticket.tier, 0)) + 1
+				totals.max_single_round_liability = maxi(int(totals.max_single_round_liability), round_award)
 				# Ignore combat and inventory outside this isolated economy simulation.
 				draft.action_queue.clear()
-		print(JSON.stringify({"machine_id":machine_id,"seed_count":seeds,"totals":totals,"jackpot_fixed_table":cfg.jackpots,"jackpot_denominator":cfg.jackpot_denominator}))
+		var intervals: Dictionary = {}
+		for tier in cfg.jackpots:
+			var hits := int(totals.jackpots.get(tier.tier, 0))
+			var trials := int(totals.jackpot_trials)
+			intervals[tier.tier] = {"hits":hits,"eligible_trials":trials,"analytic_rate":float(tier.weight) / float(cfg.jackpot_denominator),"wilson_95":_interval(hits, trials)}
+		var return_gold := int(totals.gross) + int(totals.bonus_payout) + int(totals.jackpot_payout)
+		print(JSON.stringify({"machine_id":machine_id,"config_version":cfg.version,"seed_count":seeds,"totals":totals,"jackpot_intervals":intervals,"return_per_gold_staked":float(return_gold) / float(totals.stake),"net_gold_emission":return_gold - int(totals.stake),"positive_paid_spin_rate":float(totals.positive_net) / float(spins),"bonus_frequency":float(totals.bonus_rounds) / float(spins),"campaign_progression":"separate campaign harness required"}))
 	quit()
+
+static func _interval(hits: int, trials: int) -> Array:
+	if trials <= 0:
+		return [0.0, 1.0]
+	var n := float(trials)
+	var p := hits / n
+	var z := 1.95996398454
+	var denom := 1.0 + z * z / n
+	var mid := (p + z * z / (2.0 * n)) / denom
+	var width := z * sqrt(p * (1.0 - p) / n + z * z / (4.0 * n * n)) / denom
+	return [maxf(0.0, mid - width), minf(1.0, mid + width)]
