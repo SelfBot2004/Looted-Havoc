@@ -1,5 +1,5 @@
 {
-  "revision": "world-01-b03",
+  "revision": "world-02-grids",
   "base": "c26b748939bc7f5e575a8db40daaf15675dac238",
   "date": "2026-12-14",
   "source": "Original OpenAI image generation for Looted Havoc under applicable service terms. No external assets. Crops and alpha normalization derived from masters.",
@@ -2552,7 +2552,1603 @@
         "bytes": 446045,
         "sha256": "112759020728d6330ae97165c74accd54c978ccf5897bc90c98432fd2e5081ca"
       }
+    },
+    {
+      "id": "b_02_01/stage_1",
+      "type": "building",
+      "path": "world_02/b_02_01/s01.png",
+      "status": "REVIEWED",
+      "key": "placeholder/b_02_01/stage_1",
+      "stage": 1,
+      "pivot": [
+        0.5,
+        1
+      ],
+      "pixels": [
+        384,
+        384
+      ],
+      "master": "masters/pyramid.png",
+      "source_box": [
+        76,
+        178,
+        437,
+        416
+      ],
+      "reference": [
+        "huts"
+      ],
+      "prompt_id": "pyramid",
+      "prompt_path": "review/world02/prompts.json",
+      "attempts": 1,
+      "alpha": true,
+      "score": [
+        5,
+        5,
+        4,
+        5,
+        4
+      ],
+      "evidence": "review/world02/phone.png",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 69526,
+        "sha256": "817f9d414a76bd3780c08b22cebb295353000a14da973b464ceee96c770ae69e"
+      },
+      "1080p": {
+        "px": [
+          512,
+          512
+        ],
+        "bytes": 146837,
+        "sha256": "72ab156e2f230a9cbd8796fc2b0733afd9630dc90ed3c291c752e99649bec13c"
+      }
+    },
+    {
+      "id": "b_02_01/stage_2",
+      "type": "building",
+      "path": "world_02/b_02_01/s02.png",
+      "status": "REVIEWED",
+      "key": "placeholder/b_02_01/stage_2",
+      "stage": 2,
+      "pivot": [
+        0.5,
+        1
+      ],
+      "pixels": [
+        384,
+        384
+      ],
+      "master": "masters/pyramid.png",
+      "source_box": [
+        532,
+        51,
+        989,
+        454
+      ],
+      "reference": [
+        "huts"
+      ],
+      "prompt_id": "pyramid",
+      "prompt_path": "review/world02/prompts.json",
+      "attempts": 1,
+      "alpha": true,
+      "score": [
+        5,
+        5,
+        4,
+        5,
+        4
+      ],
+      "evidence": "review/world02/phone.png",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 138528,
+        "sha256": "af9e1cdf6008c0af3f1e5fb13edddb915cbda9b59cf83af50480e988ce914d7e"
+      },
+      "1080p": {
+        "px": [
+          512,
+          512
+        ],
+        "bytes": 302454,
+        "sha256": "c7380b7776a35ecd20629430cd4bc6271d28363375e5360013c003dfad5ee314"
+      }
+    },
+    {
+      "id": "b_02_01/stage_3",
+      "type": "building",
+      "path": "world_02/b_02_01/s03.png",
+      "status": "REVIEWED",
+      "key": "placeholder/b_02_01/stage_3",
+      "stage": 3,
+      "pivot": [
+        0.5,
+        1
+      ],
+      "pixels": [
+        384,
+        384
+      ],
+      "master": "masters/pyramid.png",
+      "source_box": [
+        1038,
+        55,
+        1502,
+        468
+      ],
+      "reference": [
+        "huts"
+      ],
+      "prompt_id": "pyramid",
+      "prompt_path": "review/world02/prompts.json",
+      "attempts": 1,
+      "alpha": true,
+      "score": [
+        5,
+        5,
+        4,
+        5,
+        4
+      ],
+      "evidence": "review/world02/phone.png",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 125789,
+        "sha256": "8d35b9cf0ecd1b055469c2a63db10bf3c7c1ee560db5171244508342ae9490fd"
+      },
+      "1080p": {
+        "px": [
+          512,
+          512
+        ],
+        "bytes": 284622,
+        "sha256": "4bde3aa6992918f88ea75372ce7ca43b65118b3e0f533e8ff2f0ef29aaab4904"
+      }
+    },
+    {
+      "id": "b_02_01/stage_4",
+      "type": "building",
+      "path": "world_02/b_02_01/s04.png",
+      "status": "REVIEWED",
+      "key": "placeholder/b_02_01/stage_4",
+      "stage": 4,
+      "pivot": [
+        0.5,
+        1
+      ],
+      "pixels": [
+        384,
+        384
+      ],
+      "master": "masters/pyramid.png",
+      "source_box": [
+        28,
+        539,
+        509,
+        974
+      ],
+      "reference": [
+        "huts"
+      ],
+      "prompt_id": "pyramid",
+      "prompt_path": "review/world02/prompts.json",
+      "attempts": 1,
+      "alpha": true,
+      "score": [
+        5,
+        5,
+        4,
+        5,
+        4
+      ],
+      "evidence": "review/world02/phone.png",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 152651,
+        "sha256": "aba79cba47da7d26066f2b97e875789decd28ae826a9b3f4467fda03375868a2"
+      },
+      "1080p": {
+        "px": [
+          512,
+          512
+        ],
+        "bytes": 326704,
+        "sha256": "620c50dc41b00b0178f61a2d1151dedf29b71531660fa3638dc7fdb9e24063d9"
+      }
+    },
+    {
+      "id": "b_02_01/stage_5",
+      "type": "building",
+      "path": "world_02/b_02_01/s05.png",
+      "status": "REVIEWED",
+      "key": "placeholder/b_02_01/stage_5",
+      "stage": 5,
+      "pivot": [
+        0.5,
+        1
+      ],
+      "pixels": [
+        384,
+        384
+      ],
+      "master": "masters/pyramid.png",
+      "source_box": [
+        523,
+        525,
+        1016,
+        981
+      ],
+      "reference": [
+        "huts"
+      ],
+      "prompt_id": "pyramid",
+      "prompt_path": "review/world02/prompts.json",
+      "attempts": 1,
+      "alpha": true,
+      "score": [
+        5,
+        5,
+        4,
+        5,
+        4
+      ],
+      "evidence": "review/world02/phone.png",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 186877,
+        "sha256": "68a76f61697abaa5d910efc3277bfa553a2057d1eae5d3bd0f01a1588cc3ecfa"
+      },
+      "1080p": {
+        "px": [
+          512,
+          512
+        ],
+        "bytes": 390459,
+        "sha256": "1a598b97c2c2dfcecada555e30725b43a19d889a36d0b52e94f5233b7c7084b2"
+      }
+    },
+    {
+      "id": "symbol_02_scarab",
+      "type": "themed_symbol",
+      "path": "world_02/symbol_02_scarab.png",
+      "status": "REVIEWED",
+      "usage": "decorative skin; functional role mapping reviewed separately",
+      "master": "masters/pyramid.png",
+      "source_box": [
+        1103,
+        570,
+        1443,
+        949
+      ],
+      "reference": [
+        "huts"
+      ],
+      "prompt_id": "pyramid",
+      "prompt_path": "review/world02/prompts.json",
+      "attempts": 1,
+      "alpha": true,
+      "score": [
+        5,
+        5,
+        4,
+        5,
+        4
+      ],
+      "evidence": "review/world02/phone.png",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "runtime": {
+        "px": [
+          128,
+          128
+        ],
+        "bytes": 19540,
+        "sha256": "658f519311dad3dcc86f661c0131aa04f1b46f6cd4678d4b4bd960e58ecea3f9"
+      },
+      "1080p": {
+        "px": [
+          192,
+          192
+        ],
+        "bytes": 39433,
+        "sha256": "5d0682daecafe428751a35b0c53c911cc282a22e28ca7d5ca953231d6e7a6d4c"
+      }
+    },
+    {
+      "id": "b_02_02/stage_1",
+      "type": "building",
+      "path": "world_02/b_02_02/s01.png",
+      "status": "REVIEWED",
+      "key": "placeholder/b_02_02/stage_1",
+      "stage": 1,
+      "pivot": [
+        0.5,
+        1
+      ],
+      "pixels": [
+        384,
+        384
+      ],
+      "master": "masters/sphinx.png",
+      "source_box": [
+        31,
+        95,
+        473,
+        445
+      ],
+      "reference": [
+        "pyramid"
+      ],
+      "prompt_id": "sphinx",
+      "prompt_path": "review/world02/prompts.json",
+      "attempts": 1,
+      "alpha": true,
+      "score": [
+        5,
+        5,
+        4,
+        5,
+        4
+      ],
+      "evidence": "review/world02/phone.png",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 118443,
+        "sha256": "686c29fd6d5a30a02f2262ab651c978b910f4ded254179864cf976388616f0ba"
+      },
+      "1080p": {
+        "px": [
+          512,
+          512
+        ],
+        "bytes": 254209,
+        "sha256": "d5fab5a90ffcf194258f868016fda2e2fe25f48fef8420e909a1819f2b086f58"
+      }
+    },
+    {
+      "id": "b_02_02/stage_2",
+      "type": "building",
+      "path": "world_02/b_02_02/s02.png",
+      "status": "REVIEWED",
+      "key": "placeholder/b_02_02/stage_2",
+      "stage": 2,
+      "pivot": [
+        0.5,
+        1
+      ],
+      "pixels": [
+        384,
+        384
+      ],
+      "master": "masters/sphinx.png",
+      "source_box": [
+        540,
+        79,
+        987,
+        444
+      ],
+      "reference": [
+        "pyramid"
+      ],
+      "prompt_id": "sphinx",
+      "prompt_path": "review/world02/prompts.json",
+      "attempts": 1,
+      "alpha": true,
+      "score": [
+        5,
+        5,
+        4,
+        5,
+        4
+      ],
+      "evidence": "review/world02/phone.png",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 123587,
+        "sha256": "e49466de2d1bc771ec7c6adfc166dabfbde3824e83dcb030985602861f858d3e"
+      },
+      "1080p": {
+        "px": [
+          512,
+          512
+        ],
+        "bytes": 267673,
+        "sha256": "15e6cad523b6320bf252d66ac8229a4cfd74a2067cf6345f77016b2ec7f32bd0"
+      }
+    },
+    {
+      "id": "b_02_02/stage_3",
+      "type": "building",
+      "path": "world_02/b_02_02/s03.png",
+      "status": "REVIEWED",
+      "key": "placeholder/b_02_02/stage_3",
+      "stage": 3,
+      "pivot": [
+        0.5,
+        1
+      ],
+      "pixels": [
+        384,
+        384
+      ],
+      "master": "masters/sphinx.png",
+      "source_box": [
+        1055,
+        60,
+        1504,
+        445
+      ],
+      "reference": [
+        "pyramid"
+      ],
+      "prompt_id": "sphinx",
+      "prompt_path": "review/world02/prompts.json",
+      "attempts": 1,
+      "alpha": true,
+      "score": [
+        5,
+        5,
+        4,
+        5,
+        4
+      ],
+      "evidence": "review/world02/phone.png",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 132837,
+        "sha256": "6df92721d5453ae7f8f1d70b97eced2b90e4e83eeaeae580abfca2446d3071d7"
+      },
+      "1080p": {
+        "px": [
+          512,
+          512
+        ],
+        "bytes": 287956,
+        "sha256": "92a8754ed2a4e927a87347b4a9f857c4561ce1ca8195d2ae7d642dea7d6ff06f"
+      }
+    },
+    {
+      "id": "b_02_02/stage_4",
+      "type": "building",
+      "path": "world_02/b_02_02/s04.png",
+      "status": "REVIEWED",
+      "key": "placeholder/b_02_02/stage_4",
+      "stage": 4,
+      "pivot": [
+        0.5,
+        1
+      ],
+      "pixels": [
+        384,
+        384
+      ],
+      "master": "masters/sphinx.png",
+      "source_box": [
+        32,
+        533,
+        482,
+        947
+      ],
+      "reference": [
+        "pyramid"
+      ],
+      "prompt_id": "sphinx",
+      "prompt_path": "review/world02/prompts.json",
+      "attempts": 1,
+      "alpha": true,
+      "score": [
+        5,
+        5,
+        4,
+        5,
+        4
+      ],
+      "evidence": "review/world02/phone.png",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 148074,
+        "sha256": "1478c96ce2a1f124079cdee0efc58deca538f97fe9a7c9485baa972f76023ca8"
+      },
+      "1080p": {
+        "px": [
+          512,
+          512
+        ],
+        "bytes": 316308,
+        "sha256": "b2d7a738c4f3a49b4e240b73ff07d6fd09d500aa37c9e08375fe7913d3a01219"
+      }
+    },
+    {
+      "id": "b_02_02/stage_5",
+      "type": "building",
+      "path": "world_02/b_02_02/s05.png",
+      "status": "REVIEWED",
+      "key": "placeholder/b_02_02/stage_5",
+      "stage": 5,
+      "pivot": [
+        0.5,
+        1
+      ],
+      "pixels": [
+        384,
+        384
+      ],
+      "master": "masters/sphinx.png",
+      "source_box": [
+        509,
+        501,
+        1029,
+        982
+      ],
+      "reference": [
+        "pyramid"
+      ],
+      "prompt_id": "sphinx",
+      "prompt_path": "review/world02/prompts.json",
+      "attempts": 1,
+      "alpha": true,
+      "score": [
+        5,
+        5,
+        4,
+        5,
+        4
+      ],
+      "evidence": "review/world02/phone.png",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 197572,
+        "sha256": "1e60442027f8e00f1ee6eb11ef250fc019a72b852b6b0dea8c25d64545b31f72"
+      },
+      "1080p": {
+        "px": [
+          512,
+          512
+        ],
+        "bytes": 326403,
+        "sha256": "fb345ac9feb9c94c96f241849e4c175bb1af1336ba2c9eef350f6be95cfd399d"
+      }
+    },
+    {
+      "id": "symbol_02_lotus",
+      "type": "themed_symbol",
+      "path": "world_02/symbol_02_lotus.png",
+      "status": "REVIEWED",
+      "usage": "decorative skin; functional role mapping reviewed separately",
+      "master": "masters/sphinx.png",
+      "source_box": [
+        1071,
+        556,
+        1493,
+        942
+      ],
+      "reference": [
+        "pyramid"
+      ],
+      "prompt_id": "sphinx",
+      "prompt_path": "review/world02/prompts.json",
+      "attempts": 1,
+      "alpha": true,
+      "score": [
+        5,
+        5,
+        4,
+        5,
+        4
+      ],
+      "evidence": "review/world02/phone.png",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "runtime": {
+        "px": [
+          128,
+          128
+        ],
+        "bytes": 21878,
+        "sha256": "6374c04b66d4b5e813c74e9a4eda1cd7c44f9631088c623a2bd7a37bc88f5186"
+      },
+      "1080p": {
+        "px": [
+          192,
+          192
+        ],
+        "bytes": 43930,
+        "sha256": "0121a8f9bd43141f75fd0f7c84860a29972c04b1d3b46ae4c2b07d9c8e8b697e"
+      }
+    },
+    {
+      "id": "b_02_03/stage_1",
+      "type": "building",
+      "path": "world_02/b_02_03/s01.png",
+      "status": "REVIEWED",
+      "key": "placeholder/b_02_03/stage_1",
+      "stage": 1,
+      "pivot": [
+        0.5,
+        1
+      ],
+      "pixels": [
+        384,
+        384
+      ],
+      "master": "masters/palace.png",
+      "source_box": [
+        45,
+        173,
+        467,
+        463
+      ],
+      "reference": [
+        "pyramid"
+      ],
+      "prompt_id": "palace",
+      "prompt_path": "review/world02/prompts.json",
+      "attempts": 1,
+      "alpha": true,
+      "score": [
+        5,
+        5,
+        4,
+        5,
+        4
+      ],
+      "evidence": "review/world02/phone.png",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 109507,
+        "sha256": "58c07f7708904b9d2006aac05c6b46a650006e1a36fa790c88eb2b83c23f131b"
+      },
+      "1080p": {
+        "px": [
+          512,
+          512
+        ],
+        "bytes": 213055,
+        "sha256": "02299dac5439e56acdabad99b4e5fad8bef89290d7afe7d33c5864dd89561b2c"
+      }
+    },
+    {
+      "id": "b_02_03/stage_2",
+      "type": "building",
+      "path": "world_02/b_02_03/s02.png",
+      "status": "REVIEWED",
+      "key": "placeholder/b_02_03/stage_2",
+      "stage": 2,
+      "pivot": [
+        0.5,
+        1
+      ],
+      "pixels": [
+        384,
+        384
+      ],
+      "master": "masters/palace.png",
+      "source_box": [
+        523,
+        94,
+        985,
+        468
+      ],
+      "reference": [
+        "pyramid"
+      ],
+      "prompt_id": "palace",
+      "prompt_path": "review/world02/prompts.json",
+      "attempts": 1,
+      "alpha": true,
+      "score": [
+        5,
+        5,
+        4,
+        5,
+        4
+      ],
+      "evidence": "review/world02/phone.png",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 153086,
+        "sha256": "32da33eb90f410f48bd1fd7f2de3ff036835eec71cf20918c8d37ceb4e6e32ed"
+      },
+      "1080p": {
+        "px": [
+          512,
+          512
+        ],
+        "bytes": 300354,
+        "sha256": "a0e82ec8d790ed6fe8e07f675533d2d432ea655b7eb0940b3bef112b2c638342"
+      }
+    },
+    {
+      "id": "b_02_03/stage_3",
+      "type": "building",
+      "path": "world_02/b_02_03/s03.png",
+      "status": "REVIEWED",
+      "key": "placeholder/b_02_03/stage_3",
+      "stage": 3,
+      "pivot": [
+        0.5,
+        1
+      ],
+      "pixels": [
+        384,
+        384
+      ],
+      "master": "masters/palace.png",
+      "source_box": [
+        1036,
+        28,
+        1499,
+        468
+      ],
+      "reference": [
+        "pyramid"
+      ],
+      "prompt_id": "palace",
+      "prompt_path": "review/world02/prompts.json",
+      "attempts": 1,
+      "alpha": true,
+      "score": [
+        5,
+        5,
+        4,
+        5,
+        4
+      ],
+      "evidence": "review/world02/phone.png",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 195489,
+        "sha256": "562b5828598a925bd55e72fbb70d7503f127d51c7e2f01f960c416d204c44fe3"
+      },
+      "1080p": {
+        "px": [
+          512,
+          512
+        ],
+        "bytes": 372099,
+        "sha256": "16c58c431e9d33a09e354a12ab5e687b4059b56f8bc7494e780de9bfec13c4bf"
+      }
+    },
+    {
+      "id": "b_02_03/stage_4",
+      "type": "building",
+      "path": "world_02/b_02_03/s04.png",
+      "status": "REVIEWED",
+      "key": "placeholder/b_02_03/stage_4",
+      "stage": 4,
+      "pivot": [
+        0.5,
+        1
+      ],
+      "pixels": [
+        384,
+        384
+      ],
+      "master": "masters/palace.png",
+      "source_box": [
+        12,
+        541,
+        485,
+        994
+      ],
+      "reference": [
+        "pyramid"
+      ],
+      "prompt_id": "palace",
+      "prompt_path": "review/world02/prompts.json",
+      "attempts": 1,
+      "alpha": true,
+      "score": [
+        5,
+        5,
+        4,
+        5,
+        4
+      ],
+      "evidence": "review/world02/phone.png",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 210709,
+        "sha256": "59ece17c2bb1d79e1fd84524e420738e03d840d23cd0f6f998d3c906ca56a372"
+      },
+      "1080p": {
+        "px": [
+          512,
+          512
+        ],
+        "bytes": 400760,
+        "sha256": "c2f2afe66ebcd38e34831d5025bdda51af38f99d50dfaeea7a66e41a23433757"
+      }
+    },
+    {
+      "id": "b_02_03/stage_5",
+      "type": "building",
+      "path": "world_02/b_02_03/s05.png",
+      "status": "REVIEWED",
+      "key": "placeholder/b_02_03/stage_5",
+      "stage": 5,
+      "pivot": [
+        0.5,
+        1
+      ],
+      "pixels": [
+        384,
+        384
+      ],
+      "master": "masters/palace.png",
+      "source_box": [
+        510,
+        534,
+        1018,
+        997
+      ],
+      "reference": [
+        "pyramid"
+      ],
+      "prompt_id": "palace",
+      "prompt_path": "review/world02/prompts.json",
+      "attempts": 1,
+      "alpha": true,
+      "score": [
+        5,
+        5,
+        4,
+        5,
+        4
+      ],
+      "evidence": "review/world02/phone.png",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 241651,
+        "sha256": "701cad1fe5ffed09cd3b16e6a3feed5b72932aa0105dfb926751ada90cab0de4"
+      },
+      "1080p": {
+        "px": [
+          512,
+          512
+        ],
+        "bytes": 396870,
+        "sha256": "2a926ca2818517b8ff6dc5403abe870b9fd1cab3259d82b9478c5e60067be313"
+      }
+    },
+    {
+      "id": "symbol_02_sun",
+      "type": "themed_symbol",
+      "path": "world_02/symbol_02_sun.png",
+      "status": "REVIEWED",
+      "usage": "decorative skin; functional role mapping reviewed separately",
+      "master": "masters/palace.png",
+      "source_box": [
+        1076,
+        568,
+        1483,
+        961
+      ],
+      "reference": [
+        "pyramid"
+      ],
+      "prompt_id": "palace",
+      "prompt_path": "review/world02/prompts.json",
+      "attempts": 1,
+      "alpha": true,
+      "score": [
+        5,
+        5,
+        4,
+        5,
+        4
+      ],
+      "evidence": "review/world02/phone.png",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "runtime": {
+        "px": [
+          128,
+          128
+        ],
+        "bytes": 17444,
+        "sha256": "65b0b7633c4048bd239e20a517a5a97bf61cf428f3ae6312089aaac2b80e7f80"
+      },
+      "1080p": {
+        "px": [
+          192,
+          192
+        ],
+        "bytes": 34723,
+        "sha256": "0116dbcb4e791c54de3e996dc87d54da448ebae50f4241b944cc69fedb3eb1c6"
+      }
+    },
+    {
+      "id": "b_02_04/stage_1",
+      "type": "building",
+      "path": "world_02/b_02_04/s01.png",
+      "status": "REVIEWED",
+      "key": "placeholder/b_02_04/stage_1",
+      "stage": 1,
+      "pivot": [
+        0.5,
+        1
+      ],
+      "pixels": [
+        384,
+        384
+      ],
+      "master": "masters/temple.png",
+      "source_box": [
+        96,
+        131,
+        443,
+        427
+      ],
+      "reference": [
+        "pyramid"
+      ],
+      "prompt_id": "temple",
+      "prompt_path": "review/world02/prompts.json",
+      "attempts": 2,
+      "alpha": true,
+      "score": [
+        5,
+        5,
+        4,
+        5,
+        4
+      ],
+      "evidence": "review/world02/phone.png",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 93908,
+        "sha256": "c78f91e13a7c7144fbe828f0cad4ed55b527b224c3f48de6b142bf8878517f7e"
+      },
+      "1080p": {
+        "px": [
+          512,
+          512
+        ],
+        "bytes": 188044,
+        "sha256": "3defcbb879f7d6a2a9376b9c8da30ce61fa054a40a6cf81b90083949a52385e2"
+      }
+    },
+    {
+      "id": "b_02_04/stage_2",
+      "type": "building",
+      "path": "world_02/b_02_04/s02.png",
+      "status": "REVIEWED",
+      "key": "placeholder/b_02_04/stage_2",
+      "stage": 2,
+      "pivot": [
+        0.5,
+        1
+      ],
+      "pixels": [
+        384,
+        384
+      ],
+      "master": "masters/temple.png",
+      "source_box": [
+        521,
+        49,
+        978,
+        440
+      ],
+      "reference": [
+        "pyramid"
+      ],
+      "prompt_id": "temple",
+      "prompt_path": "review/world02/prompts.json",
+      "attempts": 2,
+      "alpha": true,
+      "score": [
+        5,
+        5,
+        4,
+        5,
+        4
+      ],
+      "evidence": "review/world02/phone.png",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 153280,
+        "sha256": "32398e1a9456618a86de968a98b885d7c3ef73be75a297434df4d3b7ab24382b"
+      },
+      "1080p": {
+        "px": [
+          512,
+          512
+        ],
+        "bytes": 309661,
+        "sha256": "a1862301af2161729628149bc22177004a1f120b0ce920471e08ccf5e5abc13a"
+      }
+    },
+    {
+      "id": "b_02_04/stage_3",
+      "type": "building",
+      "path": "world_02/b_02_04/s03.png",
+      "status": "REVIEWED",
+      "key": "placeholder/b_02_04/stage_3",
+      "stage": 3,
+      "pivot": [
+        0.5,
+        1
+      ],
+      "pixels": [
+        384,
+        384
+      ],
+      "master": "masters/temple.png",
+      "source_box": [
+        1005,
+        53,
+        1521,
+        441
+      ],
+      "reference": [
+        "pyramid"
+      ],
+      "prompt_id": "temple",
+      "prompt_path": "review/world02/prompts.json",
+      "attempts": 2,
+      "alpha": true,
+      "score": [
+        5,
+        5,
+        4,
+        5,
+        4
+      ],
+      "evidence": "review/world02/phone.png",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 173994,
+        "sha256": "b743a7762d7a0e9cda29292b58182b31a432ca9d5f2302e7f7e152a78506f0ac"
+      },
+      "1080p": {
+        "px": [
+          512,
+          512
+        ],
+        "bytes": 287171,
+        "sha256": "54fea9d98f4b8841ebc3b473069a5c2d4dd1e7f0b160c88e8e00d28d550085b6"
+      }
+    },
+    {
+      "id": "b_02_04/stage_4",
+      "type": "building",
+      "path": "world_02/b_02_04/s04.png",
+      "status": "REVIEWED",
+      "key": "placeholder/b_02_04/stage_4",
+      "stage": 4,
+      "pivot": [
+        0.5,
+        1
+      ],
+      "pixels": [
+        384,
+        384
+      ],
+      "master": "masters/temple.png",
+      "source_box": [
+        19,
+        549,
+        498,
+        949
+      ],
+      "reference": [
+        "pyramid"
+      ],
+      "prompt_id": "temple",
+      "prompt_path": "review/world02/prompts.json",
+      "attempts": 2,
+      "alpha": true,
+      "score": [
+        5,
+        5,
+        4,
+        5,
+        4
+      ],
+      "evidence": "review/world02/phone.png",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 172836,
+        "sha256": "885871d5449314eae076784936031652884baf565a2c5d4557eda62df10b5383"
+      },
+      "1080p": {
+        "px": [
+          512,
+          512
+        ],
+        "bytes": 341989,
+        "sha256": "62c7d524c4a51877ec6094951f69a4f6567d28178c708a35aefdf572cedd4911"
+      }
+    },
+    {
+      "id": "b_02_04/stage_5",
+      "type": "building",
+      "path": "world_02/b_02_04/s05.png",
+      "status": "REVIEWED",
+      "key": "placeholder/b_02_04/stage_5",
+      "stage": 5,
+      "pivot": [
+        0.5,
+        1
+      ],
+      "pixels": [
+        384,
+        384
+      ],
+      "master": "masters/temple.png",
+      "source_box": [
+        508,
+        535,
+        1028,
+        952
+      ],
+      "reference": [
+        "pyramid"
+      ],
+      "prompt_id": "temple",
+      "prompt_path": "review/world02/prompts.json",
+      "attempts": 2,
+      "alpha": true,
+      "score": [
+        5,
+        5,
+        4,
+        5,
+        4
+      ],
+      "evidence": "review/world02/phone.png",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 196749,
+        "sha256": "80e9408db4dc2153adac3c3b1cc6e9191a1f4a6b83d3d974d7c78f10ef0741e0"
+      },
+      "1080p": {
+        "px": [
+          512,
+          512
+        ],
+        "bytes": 325166,
+        "sha256": "34c1137ad81e78f97ed94f8f1ca9fcf00e914c5c76b045de58d829059d0a84ca"
+      }
+    },
+    {
+      "id": "enemy_02_desert_guardians",
+      "type": "enemy",
+      "path": "world_02/enemy.png",
+      "status": "REVIEWED",
+      "aliases": [
+        "enemy_02"
+      ],
+      "master": "masters/temple.png",
+      "source_box": [
+        1050,
+        529,
+        1474,
+        994
+      ],
+      "reference": [
+        "pyramid"
+      ],
+      "prompt_id": "temple",
+      "prompt_path": "review/world02/prompts.json",
+      "attempts": 2,
+      "alpha": true,
+      "score": [
+        5,
+        5,
+        4,
+        5,
+        4
+      ],
+      "evidence": "review/world02/phone.png",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "runtime": {
+        "px": [
+          320,
+          320
+        ],
+        "bytes": 131544,
+        "sha256": "a963a3f1e60a79b8b6a4ade2ef0deec364a10df5cbac77480ecbaf1fc7eee417"
+      },
+      "1080p": {
+        "px": [
+          480,
+          480
+        ],
+        "bytes": 270540,
+        "sha256": "e4649b744c28e0e6c33107cf7c76e2da356ac5fd9daa7fd25e312ef77456f651"
+      }
+    },
+    {
+      "id": "b_02_05/stage_1",
+      "type": "building",
+      "path": "world_02/b_02_05/s01.png",
+      "status": "REVIEWED",
+      "key": "placeholder/b_02_05/stage_1",
+      "stage": 1,
+      "pivot": [
+        0.5,
+        1
+      ],
+      "pixels": [
+        384,
+        384
+      ],
+      "master": "masters/harbour.png",
+      "source_box": [
+        81,
+        189,
+        442,
+        420
+      ],
+      "reference": [
+        "pyramid"
+      ],
+      "prompt_id": "harbour",
+      "prompt_path": "review/world02/prompts.json",
+      "attempts": 1,
+      "alpha": true,
+      "score": [
+        5,
+        5,
+        4,
+        5,
+        4
+      ],
+      "evidence": "review/world02/phone.png",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 69008,
+        "sha256": "07cea6cd2a7dccdef9132c9917446f8ef2116db71bbdb68f6bf8454eb7639f8f"
+      },
+      "1080p": {
+        "px": [
+          512,
+          512
+        ],
+        "bytes": 150876,
+        "sha256": "8d4c29c4ef790610d78908d53d3d1f52dac19e6cd3a4f3fa0a147332f3184572"
+      }
+    },
+    {
+      "id": "b_02_05/stage_2",
+      "type": "building",
+      "path": "world_02/b_02_05/s02.png",
+      "status": "REVIEWED",
+      "key": "placeholder/b_02_05/stage_2",
+      "stage": 2,
+      "pivot": [
+        0.5,
+        1
+      ],
+      "pixels": [
+        384,
+        384
+      ],
+      "master": "masters/harbour.png",
+      "source_box": [
+        562,
+        161,
+        964,
+        422
+      ],
+      "reference": [
+        "pyramid"
+      ],
+      "prompt_id": "harbour",
+      "prompt_path": "review/world02/prompts.json",
+      "attempts": 1,
+      "alpha": true,
+      "score": [
+        5,
+        5,
+        4,
+        5,
+        4
+      ],
+      "evidence": "review/world02/phone.png",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 83657,
+        "sha256": "00a8f4b0afec30b987bbf777689938c95203ebe4f6ea04e5c483427aee7328f7"
+      },
+      "1080p": {
+        "px": [
+          512,
+          512
+        ],
+        "bytes": 179244,
+        "sha256": "12fcbe78497f2b0242f0c94312a89d690e7526ea739a3aaf1c233c2e65c60738"
+      }
+    },
+    {
+      "id": "b_02_05/stage_3",
+      "type": "building",
+      "path": "world_02/b_02_05/s03.png",
+      "status": "REVIEWED",
+      "key": "placeholder/b_02_05/stage_3",
+      "stage": 3,
+      "pivot": [
+        0.5,
+        1
+      ],
+      "pixels": [
+        384,
+        384
+      ],
+      "master": "masters/harbour.png",
+      "source_box": [
+        1066,
+        74,
+        1477,
+        434
+      ],
+      "reference": [
+        "pyramid"
+      ],
+      "prompt_id": "harbour",
+      "prompt_path": "review/world02/prompts.json",
+      "attempts": 1,
+      "alpha": true,
+      "score": [
+        5,
+        5,
+        4,
+        5,
+        4
+      ],
+      "evidence": "review/world02/phone.png",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 115258,
+        "sha256": "44404a50b33ead6a376d56feaa08bd6a9bd510f69bfe76a066164001e5ce6aa5"
+      },
+      "1080p": {
+        "px": [
+          512,
+          512
+        ],
+        "bytes": 248733,
+        "sha256": "4a489d48ed73e9cecd1bf46afa66ef73cdc5137b1b474d923e5de28973f0ecc4"
+      }
+    },
+    {
+      "id": "b_02_05/stage_4",
+      "type": "building",
+      "path": "world_02/b_02_05/s04.png",
+      "status": "REVIEWED",
+      "key": "placeholder/b_02_05/stage_4",
+      "stage": 4,
+      "pivot": [
+        0.5,
+        1
+      ],
+      "pixels": [
+        384,
+        384
+      ],
+      "master": "masters/harbour.png",
+      "source_box": [
+        44,
+        536,
+        468,
+        974
+      ],
+      "reference": [
+        "pyramid"
+      ],
+      "prompt_id": "harbour",
+      "prompt_path": "review/world02/prompts.json",
+      "attempts": 1,
+      "alpha": true,
+      "score": [
+        5,
+        5,
+        4,
+        5,
+        4
+      ],
+      "evidence": "review/world02/phone.png",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 168182,
+        "sha256": "e02c32bf2181e3bf1527262a7e5c8f9700e1cc3d5d76c9587ed7433de3b85302"
+      },
+      "1080p": {
+        "px": [
+          512,
+          512
+        ],
+        "bytes": 340514,
+        "sha256": "db9a5cd9944e840731b891f46b930cf50b18e37fa1aa128575df726bf0c3ad39"
+      }
+    },
+    {
+      "id": "b_02_05/stage_5",
+      "type": "building",
+      "path": "world_02/b_02_05/s05.png",
+      "status": "REVIEWED",
+      "key": "placeholder/b_02_05/stage_5",
+      "stage": 5,
+      "pivot": [
+        0.5,
+        1
+      ],
+      "pixels": [
+        384,
+        384
+      ],
+      "master": "masters/harbour.png",
+      "source_box": [
+        524,
+        513,
+        1011,
+        960
+      ],
+      "reference": [
+        "pyramid"
+      ],
+      "prompt_id": "harbour",
+      "prompt_path": "review/world02/prompts.json",
+      "attempts": 1,
+      "alpha": true,
+      "score": [
+        5,
+        5,
+        4,
+        5,
+        4
+      ],
+      "evidence": "review/world02/phone.png",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 206546,
+        "sha256": "8dc25ac30b63a1a7fc4d8d09394f31465090af29d7349726d2ca43f0985efcdf"
+      },
+      "1080p": {
+        "px": [
+          512,
+          512
+        ],
+        "bytes": 403306,
+        "sha256": "b4f52e88043638af1ebba4dd889035c29b8459b32d264e7314c9bb08dd32e785"
+      }
+    },
+    {
+      "id": "world_02/map",
+      "type": "map",
+      "path": "world_02/map.png",
+      "status": "REVIEWED",
+      "master": "masters/harbour.png",
+      "source_box": [
+        1072,
+        541,
+        1475,
+        955
+      ],
+      "reference": [
+        "pyramid"
+      ],
+      "prompt_id": "harbour",
+      "prompt_path": "review/world02/prompts.json",
+      "attempts": 1,
+      "alpha": true,
+      "score": [
+        5,
+        5,
+        4,
+        5,
+        4
+      ],
+      "evidence": "review/world02/phone.png",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "runtime": {
+        "px": [
+          128,
+          128
+        ],
+        "bytes": 23205,
+        "sha256": "adadbb9e116d22cb9ba6b51fb9a43afe20207d7e3cc1f1fd8216cffa493545f6"
+      },
+      "1080p": {
+        "px": [
+          192,
+          192
+        ],
+        "bytes": 46914,
+        "sha256": "2ae825bdea334a11e8f7466f4c0cd0c90502648d3cee0550dce3fef5aea78d03"
+      }
     }
   ],
-  "latest_review": "review/world01/QA.md"
+  "latest_review": "review/world02/QA.md"
 }
