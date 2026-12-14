@@ -57,12 +57,19 @@ static func _inbox_preview(state: Dictionary, inbox: Dictionary, ledger: Diction
 	keys.sort()
 	var ids: Array[String] = []
 	var total: Dictionary = {}
+	var blocked: Array[String] = []
 	for key in keys:
 		var entry: Dictionary = inbox.get(key, {})
 		if entry.is_empty() or entry.get("claimed", false) or ledger.has("inbox:" + str(key)): continue
-		_reward_add(total, entry["reward"])
+		var candidate: Dictionary = total.duplicate(true)
+		_reward_add(candidate, entry["reward"])
+		var fitted: Dictionary = _limited_reward(state, candidate)
+		if fitted.get("items", {}) != candidate.get("items", {}):
+			blocked.append(str(key))
+			continue
+		total = candidate
 		ids.append(str(key))
-	return {"ids": ids, "count": ids.size(), "claimable": not ids.is_empty(), "reward": _limited_reward(state, total)}
+	return {"ids": ids, "count": ids.size(), "claimable": not ids.is_empty(), "reward": total, "blocked_ids": blocked}
 
 static func _record_grant(archive: Dictionary, id: String, label: String, reward: Dictionary, kind: String = "reward") -> void:
 	var inbox: Dictionary = _ensure(archive, "inbox")
@@ -203,7 +210,8 @@ static func execute(type: String, state: Dictionary, payload: Dictionary, ctx: D
 			var preview: Dictionary = _inbox_preview(state, inbox, ledger, requested if not payload.get("all", false) else "")
 			var claimed: Array = preview["ids"]
 			if claimed.is_empty() or (requested.is_empty() and not payload.get("all", false)):
-				return Collections.fail("DUPLICATE_CLAIM")
+				var error: String = "LOCKED_CONTENT" if not preview["blocked_ids"].is_empty() else "DUPLICATE_CLAIM"
+				return Collections.fail(error)
 			for id in claimed:
 				ledger["inbox:" + str(id)] = true
 				inbox[id]["claimed"] = true
@@ -360,8 +368,12 @@ static func view(state: Dictionary, supplied_tick: int) -> Dictionary:
 		var row: Dictionary = entry.duplicate(true)
 		row["name"] = row["label"]
 		row["claimed"] = row.get("claimed", false) or ledger.has("inbox:" + str(row["id"]))
-		row["claimable"] = not row["claimed"]
-		row["reward"] = _limited_reward(state, row["reward"])
+		var original: Dictionary = row["reward"]
+		var fitted: Dictionary = _limited_reward(state, original)
+		var has_room: bool = fitted.get("items", {}) == original.get("items", {})
+		row["claimable"] = not row["claimed"] and has_room
+		if not row["claimed"] and not has_room:
+			row["blocked_reason"] = "Make room in your inventory. This reward will stay here."
 		inbox_rows.append(row)
 	var hunts: Array[Dictionary] = []
 	for cycle in archive.get("treasure_runs", {}):
