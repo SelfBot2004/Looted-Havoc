@@ -22,7 +22,7 @@ func render(ui: Control, page: String, state: Dictionary) -> bool:
 	match page:
 		"Home": return _slots(ui, state)
 		"World", "Map", "Research": return _world(ui, page, state)
-		"Rivals", "Boss", "Clans", "Leaderboards": return _rivals(ui, page, state)
+		"Rivals", "Boss", "Clans", "Leaderboards", "Faction map": return _rivals(ui, page, state)
 		"Collection", "Missions", "Market": return _content(ui, page, state)
 		"Settings", "Profile", "Diagnostics": return _app(ui, page, state)
 	return false
@@ -247,10 +247,29 @@ func _rivals(ui: Control, page: String, state: Dictionary) -> bool:
 				_action(ui, card, move.capitalize(), "ResolveBossPhase", {"world_id": id, "move": move})
 		return true
 	if page == "Clans":
-		for row: Variant in (rivals.get("clans", {}) as Dictionary).values():
+		for row: Variant in rivals.get("clans", []):
 			if row is Dictionary:
 				var id := str(row.get("id", ""))
 				_action(ui, _box(ui, str(row.get("name", id)), "Simulated clan"), "Join", "JoinClan", {"clan_id": id})
+		return true
+	if page == "Faction map":
+		_box(ui, "Faction territory", "Simulated territory is listed by current member worlds.")
+		for faction: Variant in rivals.get("factions", []):
+			if not faction is Dictionary:
+				continue
+			var id := str(faction.get("id", ""))
+			var membership: Dictionary = {}
+			for bot: Dictionary in profiles.values():
+				if str(bot.get("faction_id", "")) == id:
+					var world_id := str(bot.get("world_id", "world_01"))
+					membership[world_id] = int(membership.get(world_id, 0)) + 1
+			var title := str(faction.get("name", id))
+			var card := _box(ui, title, "Worlds with members: %d" % membership.size())
+			var worlds := membership.keys()
+			worlds.sort()
+			for world_id: Variant in worlds:
+				card.add_child(ui.call("_label", "%s · %d AI rivals" % [str(world_id).replace("_", " ").capitalize(), membership[world_id]], 14, Color("#fff5df")))
+			card.add_child(ui.call("_button", "View faction rivals", _filter_rivals.bind(ui, "faction_id", id)))
 		return true
 	if page == "Leaderboards":
 		var card := _box(ui, "Local leaderboard", "All rivals are simulated AI.")
@@ -265,6 +284,14 @@ func _rivals(ui: Control, page: String, state: Dictionary) -> bool:
 			_action(ui, vault_card, "Dig spot %d" % (spot + 1), "RaidDig", {"spot": spot}, int(vault.get("remaining", 0)) > 0 and not (vault.get("picked", []) as Array).has(spot))
 	var offset := int(ui.get_meta("rival_offset", 0))
 	var ids := profiles.keys()
+	var filter: Dictionary = ui.get_meta("rival_filter", {})
+	var filter_key := str(filter.get("key", ""))
+	if not filter_key.is_empty():
+		ids = ids.filter(func(id: Variant) -> bool: return str(profiles[id].get(filter_key, "")) == str(filter.get("value", "")))
+	var filters := _box(ui, "Rival filters", "Players in this list are always AI.")
+	filters.add_child(ui.call("_button", "All rivals", _filter_rivals.bind(ui, "", "")))
+	filters.add_child(ui.call("_button", "Current world", _filter_rivals.bind(ui, "world_id", world)))
+	filters.add_child(ui.call("_button", "Faction map", Callable(ui, "_go").bind("Faction map")))
 	if ids.is_empty():
 		_box(ui, "No rivals yet", "Rivals are locally simulated AI.")
 		return true
@@ -274,6 +301,8 @@ func _rivals(ui: Control, page: String, state: Dictionary) -> bool:
 	for id: Variant in ids.slice(offset, offset+12):
 		var row: Dictionary = profiles[id]
 		var card := _box(ui, "%s · AI" % row.get("name", id), "%s · Level %s · Shields %s" % [row.get("settlement", ""), row.get("level", 0), row.get("shields", 0)])
+		card.add_child(ui.call("_label", "Level %s · %s · Faction %s" % [row.get("level", 1), str(row.get("personality", "")).capitalize(), row.get("faction_id", "None")], 14, Color("#fff5df")))
+		card.add_child(ui.call("_button", "View recent activity", _rival_history.bind(ui, row)))
 		_action(ui, card, "Offer alliance", "AcceptAlliance", {"bot_id": str(id)})
 		for token: Variant in state.get("action_queue", []):
 			if not token is Dictionary or bool(token.get("claimed", false)):
@@ -505,3 +534,20 @@ func automation_candidate(state: Dictionary) -> Dictionary:
 
 func _save_profile(ui: Control, field: LineEdit, avatar: String) -> void:
 	ui.call("_submit", "CreateProfile", {"display_name": field.text.strip_edges(), "avatar_id": avatar})
+
+func _filter_rivals(ui: Control, key: String, value: String) -> void:
+	ui.set_meta("rival_filter", {"key": key, "value": value})
+	ui.set_meta("rival_offset", 0)
+	if str(ui.get("page")) == "Rivals":
+		ui.call("_draw")
+	else:
+		ui.call("_go", "Rivals")
+
+func _rival_history(ui: Control, rival: Dictionary) -> void:
+	var history: Array = rival.get("history", [])
+	var lines: Array[String] = []
+	for row: Variant in history.slice(maxi(0, history.size()-5)):
+		if row is Dictionary:
+			lines.append(str(row.get("type", row.get("action", "Local AI action"))).capitalize())
+	var info := "\n".join(PackedStringArray(lines)) if not lines.is_empty() else "No recent actions."
+	ui.call("_confirm", "%s · AI activity" % rival.get("name", "Rival"), info, func() -> void: pass)
