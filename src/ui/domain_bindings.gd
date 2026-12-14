@@ -52,7 +52,7 @@ func _slots(ui: Control, state: Dictionary) -> bool:
 				item.get("gross", "—"), item.get("net", "—")], 18, Color("#fff5df")))
 			var grid: Variant = item.get("grid", [])
 			if grid is Array and not grid.is_empty():
-				spin.add_child(ui.call("_label", str(grid), 18, Color("#fff5df")))
+				_reels(ui, spin, grid, str(event.get("id", "")))
 	var bonus: Array = state.get("bonus_queue", [])
 	var spinning := int(ui.get("auto_remaining")) > 0
 	_action(ui, spin, "Spin", "Spin", {}, bonus.is_empty() and not spinning)
@@ -75,14 +75,54 @@ func _slots(ui: Control, state: Dictionary) -> bool:
 		for topic: String in ["multipliers", "paylines", "strip_order", "bonus_trigger", "bonus_table", "bonus_weight_total", "jackpot_table", "jackpots_eligible"]:
 			odds_card.add_child(ui.call("_label", "%s: %s" % [topic.capitalize(), str(disclosure.get(topic, ""))], 16, Color("#fff5df")))
 	var details := _box(ui, "Machines", "The result is committed independently of its presentation.")
-	var list: Array = options.values() if options is Dictionary else options if options is Array else []
-	for item: Variant in list:
-		if item is Dictionary and item.has("id"):
-			_action(ui, details, str(item.get("name", item["id"])), "SelectMachine", {"machine_id": str(item["id"])}, not spinning and bonus.is_empty())
-			if str(item["id"]) == machine:
-				var odds := _box(ui, "Paytable", JSON.stringify(item.get("paytable", config.get("paytable", {}) if config is Dictionary else {}), " "))
-				odds.add_child(ui.call("_label", "Fixed jackpot weights: %s" % str(item.get("jackpot", item.get("jackpot_config", "Not present in this machine record"))), 16, Color("#fff5df")))
+	if options is Dictionary:
+		var world_id := str((state.get("progression", {}) as Dictionary).get("world_id", "world_01"))
+		var world_num := maxi(1, int(world_id.get_slice("_", 1)))
+		for id: String in options:
+			var item: Dictionary = options[id]
+			var gate := int(item.get("unlock_world", 1))
+			var label := id.trim_prefix("machine_").capitalize()
+			if gate > world_num:
+				label += " · unlocks in world %d" % gate
+			_action(ui, details, label, "SelectMachine", {"machine_id": id}, not spinning and bonus.is_empty() and gate <= world_num)
 	return true
+
+func _reels(ui: Control, card: VBoxContainer, columns: Array, event_id: String) -> void:
+	var grid := GridContainer.new()
+	grid.columns = clampi(columns.size(), 1, 5)
+	grid.add_theme_constant_override("h_separation", 5)
+	grid.add_theme_constant_override("v_separation", 5)
+	card.add_child(grid)
+	var spoken: Array[String] = []
+	var tints := {"wild":Color("#e6c576"), "scatter":Color("#b5b3eb"), "raid":Color("#eca79d"), "attack":Color("#eca79d"), "meter":Color("#a7e4cc")}
+	for row: int in range(3):
+		var names: Array[String] = []
+		for column: Variant in columns.slice(0, 5):
+			var symbol := str(column[row]) if column is Array and row < column.size() else "—"
+			names.append(symbol.capitalize())
+			var panel := PanelContainer.new()
+			var tile := StyleBoxFlat.new()
+			tile.bg_color = Color("#10242e")
+			tile.set_corner_radius_all(7)
+			panel.add_theme_stylebox_override("panel", tile)
+			panel.custom_minimum_size = Vector2(0, 68)
+			panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			grid.add_child(panel)
+			var label: Label = ui.call("_label", symbol.capitalize(), 13, tints.get(symbol, Color("#fff5df")))
+			label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+			label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+			panel.add_child(label)
+		spoken.append("Row %d: %s" % [row+1,", ".join(PackedStringArray(names))])
+	for caption: String in spoken:
+		card.add_child(ui.call("_label", caption, 13, Color("#fff5df")))
+	var settings: Dictionary = ui.get("store_node").call("settings_snapshot")
+	var motion: Dictionary = settings.get("motion", {})
+	if not event_id.is_empty() and ui.get_meta("shown_reels", "") != event_id:
+		ui.set_meta("shown_reels", event_id)
+		if not bool(settings.get("quick_spin", false)) and not bool(motion.get("reduced", false)):
+			grid.modulate.a = 0.42
+			grid.create_tween().tween_property(grid, "modulate:a", 1.0, 0.22)
+
 
 func _world(ui: Control, page: String, state: Dictionary) -> bool:
 	var domain: Object = modules.get("world")
