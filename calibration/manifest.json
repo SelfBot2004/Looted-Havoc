@@ -1,5 +1,5 @@
 {
-  "revision": "world-16-integrated",
+  "revision": "world-17-integrated",
   "base": "c26b748939bc7f5e575a8db40daaf15675dac238",
   "date": "2026-12-14",
   "source": "Original OpenAI image generation for Looted Havoc under applicable service terms. No external assets. Crops and alpha normalization derived from masters.",
@@ -20994,6 +20994,807 @@
         "sha256": "5c52119e7a3052f3794c10f60bef4bf2b2ec83a01a11fafde0763569710a3fbf"
       },
       "master_sha256": "3de3b45e14d45e3f35104be2338b7180a5e3bf1d41e0a5d195e1c8f88b7ebc6d"
+    },
+    {
+      "id": "b_17_01/stage_1",
+      "type": "building",
+      "path": "world_17/b_17_01/s01.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1.0
+      ],
+      "source": "Original Looted: Havoc World 17 art lane; proof-world17/README.md",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 36783,
+        "sha256": "7eabcb2ab8a07405409df048b436d982cdc598060f7d6b7414e4674db70176dc"
+      },
+      "master_sha256": "c1244f9ffeb996d7e5f67a7b230045509e080ed05fc04cac828893e6ff0a3db1"
+    },
+    {
+      "id": "b_17_01/stage_2",
+      "type": "building",
+      "path": "world_17/b_17_01/s02.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1.0
+      ],
+      "source": "Original Looted: Havoc World 17 art lane; proof-world17/README.md",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 67787,
+        "sha256": "4b76baee201b762a77b1dea642252d27683c7a9abb5e1e6c42fb1977d4b964d1"
+      },
+      "master_sha256": "c1244f9ffeb996d7e5f67a7b230045509e080ed05fc04cac828893e6ff0a3db1"
+    },
+    {
+      "id": "b_17_01/stage_3",
+      "type": "building",
+      "path": "world_17/b_17_01/s03.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1.0
+      ],
+      "source": "Original Looted: Havoc World 17 art lane; proof-world17/README.md",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 89906,
+        "sha256": "6195287288946da76cd9dc74ed86fec3808d4a8ab3d52359366c3498ed00f4a1"
+      },
+      "master_sha256": "c1244f9ffeb996d7e5f67a7b230045509e080ed05fc04cac828893e6ff0a3db1"
+    },
+    {
+      "id": "b_17_01/stage_4",
+      "type": "building",
+      "path": "world_17/b_17_01/s04.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1.0
+      ],
+      "source": "Original Looted: Havoc World 17 art lane; proof-world17/README.md",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 95446,
+        "sha256": "02118694237d69a9a7a96bc2cd356bac7208618fc71cd8d4f0982dca1f6bedbd"
+      },
+      "master_sha256": "c1244f9ffeb996d7e5f67a7b230045509e080ed05fc04cac828893e6ff0a3db1"
+    },
+    {
+      "id": "b_17_01/stage_5",
+      "type": "building",
+      "path": "world_17/b_17_01/s05.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1.0
+      ],
+      "source": "Original Looted: Havoc World 17 art lane; proof-world17/README.md",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 153422,
+        "sha256": "451535147c8031a89a82e355cb6abd1c9617b93db098000df10dfcd6b345c1b1"
+      },
+      "master_sha256": "c1244f9ffeb996d7e5f67a7b230045509e080ed05fc04cac828893e6ff0a3db1"
+    },
+    {
+      "id": "b_17_02/stage_1",
+      "type": "building",
+      "path": "world_17/b_17_02/s01.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1.0
+      ],
+      "source": "Original Looted: Havoc World 17 art lane; proof-world17/README.md",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 30797,
+        "sha256": "1f4e00afb02e8c10b79dacf973a56e614917a517f96f8f07eedfe67a55874ea8"
+      },
+      "master_sha256": "c1244f9ffeb996d7e5f67a7b230045509e080ed05fc04cac828893e6ff0a3db1"
+    },
+    {
+      "id": "b_17_02/stage_2",
+      "type": "building",
+      "path": "world_17/b_17_02/s02.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1.0
+      ],
+      "source": "Original Looted: Havoc World 17 art lane; proof-world17/README.md",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 47143,
+        "sha256": "ceca188d8b28ec10442ea6a78d9082761b35a06bda9ef2f94241c3ec7d52e2d5"
+      },
+      "master_sha256": "c1244f9ffeb996d7e5f67a7b230045509e080ed05fc04cac828893e6ff0a3db1"
+    },
+    {
+      "id": "b_17_02/stage_3",
+      "type": "building",
+      "path": "world_17/b_17_02/s03.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1.0
+      ],
+      "source": "Original Looted: Havoc World 17 art lane; proof-world17/README.md",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 87491,
+        "sha256": "5adc680fc3dbb6eb6e0d4734b4217daf10da368ef6f002f730c450e996eca842"
+      },
+      "master_sha256": "c1244f9ffeb996d7e5f67a7b230045509e080ed05fc04cac828893e6ff0a3db1"
+    },
+    {
+      "id": "b_17_02/stage_4",
+      "type": "building",
+      "path": "world_17/b_17_02/s04.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1.0
+      ],
+      "source": "Original Looted: Havoc World 17 art lane; proof-world17/README.md",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 107333,
+        "sha256": "28964348cbb37b3e13cbb02944f18dcaf817fe23564ae434f5cb78556abbe1ef"
+      },
+      "master_sha256": "c1244f9ffeb996d7e5f67a7b230045509e080ed05fc04cac828893e6ff0a3db1"
+    },
+    {
+      "id": "b_17_02/stage_5",
+      "type": "building",
+      "path": "world_17/b_17_02/s05.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1.0
+      ],
+      "source": "Original Looted: Havoc World 17 art lane; proof-world17/README.md",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 153577,
+        "sha256": "c9be9951a6c23c141e76d47f39c3f17e769e37a19ee46cffc8b4a3964267e626"
+      },
+      "master_sha256": "c1244f9ffeb996d7e5f67a7b230045509e080ed05fc04cac828893e6ff0a3db1"
+    },
+    {
+      "id": "b_17_03/stage_1",
+      "type": "building",
+      "path": "world_17/b_17_03/s01.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1.0
+      ],
+      "source": "Original Looted: Havoc World 17 art lane; proof-world17/README.md",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 46636,
+        "sha256": "c499554273641e109ceada85a90849b32757be50bbc4fbdde879c256b9dbf31f"
+      },
+      "master_sha256": "b0b1951a99b6d962fbbcd566bb3ef0e65019113a5416ce45cfdab95b86066803"
+    },
+    {
+      "id": "b_17_03/stage_2",
+      "type": "building",
+      "path": "world_17/b_17_03/s02.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1.0
+      ],
+      "source": "Original Looted: Havoc World 17 art lane; proof-world17/README.md",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 64768,
+        "sha256": "2cacf0c52d422d18cb192b6eeaced726001d0cc21815cf2f974487083c03c25b"
+      },
+      "master_sha256": "b0b1951a99b6d962fbbcd566bb3ef0e65019113a5416ce45cfdab95b86066803"
+    },
+    {
+      "id": "b_17_03/stage_3",
+      "type": "building",
+      "path": "world_17/b_17_03/s03.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1.0
+      ],
+      "source": "Original Looted: Havoc World 17 art lane; proof-world17/README.md",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 89792,
+        "sha256": "fb5bc7fe3917beb5db5e8bdb0abc46b0560ffddb52b18bd1ea0e8001083bc935"
+      },
+      "master_sha256": "b0b1951a99b6d962fbbcd566bb3ef0e65019113a5416ce45cfdab95b86066803"
+    },
+    {
+      "id": "b_17_03/stage_4",
+      "type": "building",
+      "path": "world_17/b_17_03/s04.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1.0
+      ],
+      "source": "Original Looted: Havoc World 17 art lane; proof-world17/README.md",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 111137,
+        "sha256": "9a88af83090cd28c291a1f9b69083667d2cfd48439dc1067d695f3bef3f9a548"
+      },
+      "master_sha256": "b0b1951a99b6d962fbbcd566bb3ef0e65019113a5416ce45cfdab95b86066803"
+    },
+    {
+      "id": "b_17_03/stage_5",
+      "type": "building",
+      "path": "world_17/b_17_03/s05.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1.0
+      ],
+      "source": "Original Looted: Havoc World 17 art lane; proof-world17/README.md",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 144544,
+        "sha256": "1192f615c92319dd1abfb25610308480b822e025b98052842f96e88a1321f69c"
+      },
+      "master_sha256": "b0b1951a99b6d962fbbcd566bb3ef0e65019113a5416ce45cfdab95b86066803"
+    },
+    {
+      "id": "b_17_04/stage_1",
+      "type": "building",
+      "path": "world_17/b_17_04/s01.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1.0
+      ],
+      "source": "Original Looted: Havoc World 17 art lane; proof-world17/README.md",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 76551,
+        "sha256": "c4f474d7cfb77c959607b2d506887e67d0f7eada704d5395c01f8a8041e03842"
+      },
+      "master_sha256": "b0b1951a99b6d962fbbcd566bb3ef0e65019113a5416ce45cfdab95b86066803"
+    },
+    {
+      "id": "b_17_04/stage_2",
+      "type": "building",
+      "path": "world_17/b_17_04/s02.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1.0
+      ],
+      "source": "Original Looted: Havoc World 17 art lane; proof-world17/README.md",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 90979,
+        "sha256": "9d24432be12c681da8e085de52c856d9e7f5b75a19cf9d2e3b81ec9a042ad332"
+      },
+      "master_sha256": "b0b1951a99b6d962fbbcd566bb3ef0e65019113a5416ce45cfdab95b86066803"
+    },
+    {
+      "id": "b_17_04/stage_3",
+      "type": "building",
+      "path": "world_17/b_17_04/s03.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1.0
+      ],
+      "source": "Original Looted: Havoc World 17 art lane; proof-world17/README.md",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 106502,
+        "sha256": "4dfaa4f5956e485aa4d2bb031526a5e416eb809d6a7dbead7417803f969ad2e8"
+      },
+      "master_sha256": "b0b1951a99b6d962fbbcd566bb3ef0e65019113a5416ce45cfdab95b86066803"
+    },
+    {
+      "id": "b_17_04/stage_4",
+      "type": "building",
+      "path": "world_17/b_17_04/s04.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1.0
+      ],
+      "source": "Original Looted: Havoc World 17 art lane; proof-world17/README.md",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 133785,
+        "sha256": "d535559d015b75070dedb668567c2ddd6f1c6bc84edd67b069aaf54c46ccae7e"
+      },
+      "master_sha256": "b0b1951a99b6d962fbbcd566bb3ef0e65019113a5416ce45cfdab95b86066803"
+    },
+    {
+      "id": "b_17_04/stage_5",
+      "type": "building",
+      "path": "world_17/b_17_04/s05.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1.0
+      ],
+      "source": "Original Looted: Havoc World 17 art lane; proof-world17/README.md",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 172873,
+        "sha256": "b729c4e091682905b418b47933b0d4e01650c51ffac6a2820c24464115604cf9"
+      },
+      "master_sha256": "b0b1951a99b6d962fbbcd566bb3ef0e65019113a5416ce45cfdab95b86066803"
+    },
+    {
+      "id": "b_17_05/stage_1",
+      "type": "building",
+      "path": "world_17/b_17_05/s01.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1.0
+      ],
+      "source": "Original Looted: Havoc World 17 art lane; proof-world17/README.md",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 64951,
+        "sha256": "f4d7313a7be9320fbb322e3937d2bcba2f7fb0d20d33dd6677fa53a9eac82e01"
+      },
+      "master_sha256": "51f19383a04cefb7173e98e3c50a30784511121814117460922229b30c3a7e5e"
+    },
+    {
+      "id": "b_17_05/stage_2",
+      "type": "building",
+      "path": "world_17/b_17_05/s02.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1.0
+      ],
+      "source": "Original Looted: Havoc World 17 art lane; proof-world17/README.md",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 104912,
+        "sha256": "25d1a2ebcc5b7de832f821539bdec3b1b7f8833c61b0cc9f3eaf28495beb32b0"
+      },
+      "master_sha256": "51f19383a04cefb7173e98e3c50a30784511121814117460922229b30c3a7e5e"
+    },
+    {
+      "id": "b_17_05/stage_3",
+      "type": "building",
+      "path": "world_17/b_17_05/s03.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1.0
+      ],
+      "source": "Original Looted: Havoc World 17 art lane; proof-world17/README.md",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 131886,
+        "sha256": "7e2d135e6a26816a5bbe0bba84aaff59ad7dee23f1365aee58cbbfcfff888fd6"
+      },
+      "master_sha256": "51f19383a04cefb7173e98e3c50a30784511121814117460922229b30c3a7e5e"
+    },
+    {
+      "id": "b_17_05/stage_4",
+      "type": "building",
+      "path": "world_17/b_17_05/s04.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1.0
+      ],
+      "source": "Original Looted: Havoc World 17 art lane; proof-world17/README.md",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 156836,
+        "sha256": "4e2e7587ffde577bae9908be27f4d45fe4a4b3274b9ef47f40e1ac87f2dbdf2e"
+      },
+      "master_sha256": "51f19383a04cefb7173e98e3c50a30784511121814117460922229b30c3a7e5e"
+    },
+    {
+      "id": "b_17_05/stage_5",
+      "type": "building",
+      "path": "world_17/b_17_05/s05.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1.0
+      ],
+      "source": "Original Looted: Havoc World 17 art lane; proof-world17/README.md",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 215262,
+        "sha256": "4f45c1339cb92760be8ebd04f0c7e26e2c7de3b50a5b06b162ed4d8e806f2f6e"
+      },
+      "master_sha256": "51f19383a04cefb7173e98e3c50a30784511121814117460922229b30c3a7e5e"
+    },
+    {
+      "id": "card_17_01",
+      "type": "card",
+      "path": "items/card_17_01.png",
+      "status": "REVIEWED",
+      "alpha": false,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "source": "Original Looted: Havoc World 17 art lane; proof-world17/README.md",
+      "runtime": {
+        "px": [
+          256,
+          384
+        ],
+        "bytes": 212030,
+        "sha256": "5244809b18cc5de0e78134a68a573908f29da7e4f736ff607076b1260c498a97"
+      },
+      "master_sha256": "26eaba9aee2a6f39146ee0d23f9dea88f03d48c573334458ab2dc6a6224f9d59"
+    },
+    {
+      "id": "card_17_02",
+      "type": "card",
+      "path": "items/card_17_02.png",
+      "status": "REVIEWED",
+      "alpha": false,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "source": "Original Looted: Havoc World 17 art lane; proof-world17/README.md",
+      "runtime": {
+        "px": [
+          256,
+          384
+        ],
+        "bytes": 187681,
+        "sha256": "331cce1ff765981c8897f872b64f48d40dc220dee1e10e218cd9b207c4d06f96"
+      },
+      "master_sha256": "26eaba9aee2a6f39146ee0d23f9dea88f03d48c573334458ab2dc6a6224f9d59"
+    },
+    {
+      "id": "card_17_03",
+      "type": "card",
+      "path": "items/card_17_03.png",
+      "status": "REVIEWED",
+      "alpha": false,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "source": "Original Looted: Havoc World 17 art lane; proof-world17/README.md",
+      "runtime": {
+        "px": [
+          256,
+          384
+        ],
+        "bytes": 178550,
+        "sha256": "b9bcda0c092bc92d95501717e74159080c94cae4255aed27696266772da9ddec"
+      },
+      "master_sha256": "26eaba9aee2a6f39146ee0d23f9dea88f03d48c573334458ab2dc6a6224f9d59"
+    },
+    {
+      "id": "card_17_04",
+      "type": "card",
+      "path": "items/card_17_04.png",
+      "status": "REVIEWED",
+      "alpha": false,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "source": "Original Looted: Havoc World 17 art lane; proof-world17/README.md",
+      "runtime": {
+        "px": [
+          256,
+          384
+        ],
+        "bytes": 223559,
+        "sha256": "a88a6041bb472d43254f3e63d51579328c73579d19202ddf309ac84f3bcc0d54"
+      },
+      "master_sha256": "26eaba9aee2a6f39146ee0d23f9dea88f03d48c573334458ab2dc6a6224f9d59"
+    },
+    {
+      "id": "card_17_05",
+      "type": "card",
+      "path": "items/card_17_05.png",
+      "status": "REVIEWED",
+      "alpha": false,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "source": "Original Looted: Havoc World 17 art lane; proof-world17/README.md",
+      "runtime": {
+        "px": [
+          256,
+          384
+        ],
+        "bytes": 217719,
+        "sha256": "07f48f26d07987e5e1bc87b4512288ea58d44720986ffd6741cda218b4f97a8d"
+      },
+      "master_sha256": "26eaba9aee2a6f39146ee0d23f9dea88f03d48c573334458ab2dc6a6224f9d59"
+    },
+    {
+      "id": "card_17_06",
+      "type": "card",
+      "path": "items/card_17_06.png",
+      "status": "REVIEWED",
+      "alpha": false,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "source": "Original Looted: Havoc World 17 art lane; proof-world17/README.md",
+      "runtime": {
+        "px": [
+          256,
+          384
+        ],
+        "bytes": 204286,
+        "sha256": "4bbe44a1d02b47e4177daf8d8a9de856a0dd8416d142f14d9e34bb3b5b541789"
+      },
+      "master_sha256": "26eaba9aee2a6f39146ee0d23f9dea88f03d48c573334458ab2dc6a6224f9d59"
+    },
+    {
+      "id": "world_17/background",
+      "type": "background",
+      "path": "world_17/bg.webp",
+      "status": "REVIEWED",
+      "alpha": false,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "source": "Original Looted: Havoc World 17 art lane; proof-world17/README.md",
+      "runtime": {
+        "px": [
+          720,
+          1280
+        ],
+        "bytes": 172090,
+        "sha256": "ac62deb52ce5903128e2151e3869d72031a95dc88a6619f336b3cdeaa72d7071"
+      },
+      "master_sha256": "794ed25964648f1b7d9148950f4d6cf443f25458f1761bd07a53c24803882a9a"
+    },
+    {
+      "id": "world_17/terrain",
+      "type": "terrain",
+      "path": "world_17/terrain.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "source": "Original Looted: Havoc World 17 art lane; proof-world17/README.md",
+      "runtime": {
+        "px": [
+          720,
+          388
+        ],
+        "bytes": 537453,
+        "sha256": "3dd8f8ddcde2fbd15fd59724f5629e52841fb9bd303b688bce82472cc5bcc789"
+      },
+      "master_sha256": "eb665c5111fd7236a3dac698053752ed20e9265fd27ef871cee51302f93e6196"
+    },
+    {
+      "id": "world_17/map",
+      "type": "map",
+      "path": "world_17/map.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "source": "Original Looted: Havoc World 17 art lane; proof-world17/README.md",
+      "runtime": {
+        "px": [
+          96,
+          96
+        ],
+        "bytes": 19607,
+        "sha256": "1c7ff4b3416b2acd1893032e76f7ad148a7817b06ffd53740998c8f720d469f2"
+      },
+      "master_sha256": "1c7ff4b3416b2acd1893032e76f7ad148a7817b06ffd53740998c8f720d469f2"
+    },
+    {
+      "id": "symbol_17_boulder",
+      "type": "themed_symbol",
+      "path": "world_17/symbol_17_boulder.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "source": "Original Looted: Havoc World 17 art lane; proof-world17/README.md",
+      "runtime": {
+        "px": [
+          192,
+          192
+        ],
+        "bytes": 52145,
+        "sha256": "ae4e5bf7467d4bfdfc60ce4fcffcc5911cba1e5f0bd82424e8ad12ac8ac30525"
+      },
+      "master_sha256": "da52a5d2b1a765c966676eb4b9434f5812b9ee5a5f9892fe2f160a4b924bf6c1"
+    },
+    {
+      "id": "symbol_17_boot",
+      "type": "themed_symbol",
+      "path": "world_17/symbol_17_boot.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "source": "Original Looted: Havoc World 17 art lane; proof-world17/README.md",
+      "runtime": {
+        "px": [
+          192,
+          192
+        ],
+        "bytes": 55109,
+        "sha256": "e2d434c3f85cd495a0d27071bae7e3a81e0ecace9258faf34e94fc57c38263e4"
+      },
+      "master_sha256": "da52a5d2b1a765c966676eb4b9434f5812b9ee5a5f9892fe2f160a4b924bf6c1"
+    },
+    {
+      "id": "symbol_17_hammer",
+      "type": "themed_symbol",
+      "path": "world_17/symbol_17_hammer.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "source": "Original Looted: Havoc World 17 art lane; proof-world17/README.md",
+      "runtime": {
+        "px": [
+          192,
+          192
+        ],
+        "bytes": 35872,
+        "sha256": "5aa617643032537ee98cb88d584afa2f1016da4370cacdaf2ff556a76aac36ec"
+      },
+      "master_sha256": "da52a5d2b1a765c966676eb4b9434f5812b9ee5a5f9892fe2f160a4b924bf6c1"
+    },
+    {
+      "id": "enemy_17_mountain_giants",
+      "type": "enemy",
+      "path": "world_17/enemy.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "source": "Original Looted: Havoc World 17 art lane; proof-world17/README.md",
+      "runtime": {
+        "px": [
+          256,
+          256
+        ],
+        "bytes": 83299,
+        "sha256": "aae43bb959b7300680c61bdeaae5227ddbe2696ce09d554dc6a18ca70af386be"
+      },
+      "master_sha256": "da52a5d2b1a765c966676eb4b9434f5812b9ee5a5f9892fe2f160a4b924bf6c1",
+      "aliases": [
+        "enemy_17"
+      ]
     }
   ],
   "latest_review": "review/chapter01/QA.md"
