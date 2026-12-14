@@ -11,7 +11,7 @@ const AUTOMATION_KEYS := ["repairs", "collection", "research", "gold_floor", "ma
 const COMMANDS := [
 	"UpgradeBuilding", "RepairBuilding", "UnlockWorld", "ClaimWorldCompletion",
 	"SelectResearch", "CompleteResearch", "ConfigureAutomation", "Prestige",
-	"ClaimProgressMilestone"
+	"ClaimProgressMilestone", "EquipPrestigeAppearance"
 ]
 
 var _defs: Dictionary = {}
@@ -42,6 +42,7 @@ func _initialize_state(state: Dictionary) -> void:
 	progression["world_id"] = "world_01"
 	progression["secret_world_id"] = ""
 	progression["prestige"] = 0
+	progression["prestige_appearance"] = "classic"
 	progression["achievements"] = {}
 	progression["milestone_claimed_through"] = 0
 	progression["automation"] = default_automation()
@@ -68,6 +69,8 @@ func _dispatch(state: Dictionary, payload: Dictionary, context: Dictionary, comm
 			return _prestige(state, payload, context)
 		"ClaimProgressMilestone":
 			return _claim_milestone(state, payload, context)
+		"EquipPrestigeAppearance":
+			return _equip_prestige_appearance(state, payload, context)
 	return _error("INVALID_COMMAND")
 
 static func apply_damage(world: Dictionary, building_id: String, amount: int) -> Dictionary:
@@ -156,7 +159,10 @@ func _claim_completion(state: Dictionary, payload: Dictionary, context: Dictiona
 	if world.get("completion_claimed", false):
 		return _error("DUPLICATE_CLAIM")
 	world["completion_claimed"] = true
-	return _success(context, "WorldCompletionClaimed", {"world_id": id}, _defs[id]["completion_reward"])
+	var defined: Dictionary = _defs[id]["completion_reward"]
+	var reward := {"gold":int(defined["gold"]),"gems":int(defined["gems"]),
+		"materials":int(defined["materials"]),"xp":int(defined["xp"])}
+	return _success(context, "WorldCompletionClaimed", {"world_id": id}, reward)
 
 func _select_research(state: Dictionary, payload: Dictionary, context: Dictionary) -> Dictionary:
 	var node_id: String = str(payload.get("node_id", ""))
@@ -227,7 +233,25 @@ func _prestige(state: Dictionary, payload: Dictionary, context: Dictionary) -> D
 	state["wallet"]["materials"] = 50
 	state["wallet"]["prestige_points"] = prestige_points + 1
 	state["action_queue"] = []
-	return _success(context, "PrestigeCompleted", {"prestige": count + 1, "world_id":"world_01"})
+	return _success(context, "PrestigeCompleted", {"prestige": count + 1, "world_id":"world_01", "appearances":_prestige_appearances(count + 1)})
+
+static func _prestige_appearances(rank: int) -> Array[String]:
+	var options: Array[String] = ["classic"]
+	if rank >= 1:
+		options.append("bronze_founder")
+	if rank >= 3:
+		options.append("silver_builder")
+	if rank >= 5:
+		options.append("gold_pathfinder")
+	return options
+
+func _equip_prestige_appearance(state: Dictionary, payload: Dictionary, context: Dictionary) -> Dictionary:
+	var id: String = str(payload.get("appearance_id", ""))
+	var progression: Dictionary = state["progression"]
+	if not _prestige_appearances(int(progression.get("prestige", 0))).has(id):
+		return _error("LOCKED_CONTENT")
+	progression["prestige_appearance"] = id
+	return _success(context, "PrestigeAppearanceEquipped", {"appearance_id":id})
 
 func _claim_milestone(state: Dictionary, payload: Dictionary, context: Dictionary) -> Dictionary:
 	var raw: Variant = payload.get("level", 0)
@@ -325,6 +349,7 @@ func world_view(snapshot: Dictionary, world_id: String) -> Dictionary:
 		"buildings":display, "boss_id":def["boss_id"], "boss_state":world["boss_state"].duplicate(true),
 		"completion_reward":def["completion_reward"].duplicate(true),
 		"enemy_id":def["enemy_id"], "enemy_label":def["enemy_label"],
+		"prestige_appearance":snapshot.get("progression", {}).get("prestige_appearance","classic"),
 		"themed_symbol_ids":def["themed_symbol_ids"].duplicate(),
 		"placeholder_key":def["placeholder_key"] if secret.is_empty() else "placeholder/%s/background" % secret["id"]
 	}
@@ -366,6 +391,8 @@ func progression_view(snapshot: Dictionary) -> Dictionary:
 		"automation":progression.get("automation", default_automation()).duplicate(), "skills":skills,
 		"milestone_chests":{"claimed_through":claimed, "next_level":claimed+5, "available":level>=claimed+5},
 		"prestige":{"count":int(progression.get("prestige", 0)), "available":final_world.get("completed_once", false) and final_world.get("boss_state", {}).get("cleared", false),
+			"appearances":_prestige_appearances(int(progression.get("prestige", 0))),
+			"active_appearance":progression.get("prestige_appearance", "classic"),
 			"retains":["gems","xp","research","collections","pets","heroes","cosmetics","trophies","titles","stats","achievements"],
 			"resets":["gold","materials","worlds","action_queue"]},
 		"secret_worlds":secret_worlds, "modifiers":modifiers(snapshot)

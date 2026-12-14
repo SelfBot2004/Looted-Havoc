@@ -11,6 +11,7 @@ Instantiate `res://src/domain/world/world_progression.gd` with `.new()` and call
 | SelectResearch, CompleteResearch | `{node_id}`; first sets priority; second buys instantly |
 | ConfigureAutomation | Partial `{repairs, collection, research, gold_floor, materials_floor}` |
 | Prestige | `{confirmed:true}` after the final boss |
+| EquipPrestigeAppearance | `{appearance_id}`; cosmetic-only, rank-gated keys for placeholder presentation |
 | ClaimProgressMilestone | `{level}`; first at 5 and every 5 levels thereafter, no expiry |
 
 Use `world_view(state, id)`, `progression_view(state)`, `modifiers(state)` for app/other lane reads. UI may show the completion event and the attached stage placeholder keys without art generation. The automation orchestrator calls `next_automation_command(state, collection_action)` and dispatches one suggestion with an ordinary revision-checked command ID; it must not loop during event consumption. A5 supplies a deterministic eligible ClaimCollection action if one exists. Shield and expedition modifier consumers are owned by the relevant combat/action lanes.
