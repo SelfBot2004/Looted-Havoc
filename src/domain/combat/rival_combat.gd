@@ -76,11 +76,7 @@ static func _view_for_command(game: Dictionary, payload: Dictionary, ctx: Dictio
 	var world_id := str(payload.get("world_id", ""))
 	var bot_id := str(payload.get("bot_id", ""))
 	var bot: Dictionary = data.get("profiles", {}).get(bot_id, {})
-	if bot.is_empty() or _world(game, world_id).is_empty():
-		return {}
-	if absi(BotWorld.world_number(world_id) - BotWorld.world_number(str(bot["world_id"]))) > 1:
-		return {}
-	if data["alliances"].has(bot_id) or bot["clan_id"] == data["player_clan_id"]:
+	if not _hostile_block(game, data, bot, world_id).is_empty():
 		return {}
 	return {"data":data, "world_id":world_id, "bot":bot}
 
@@ -121,7 +117,7 @@ static func _hostile(game: Dictionary, payload: Dictionary, ctx: Dictionary, kin
 	var data: Dictionary = target["data"]
 	var world_id: String = target["world_id"]
 	var bot: Dictionary = target["bot"]
-	if is_revenge and not data["revenge"].has(bot["id"]):
+	if is_revenge and str(data["revenge"].get(bot["id"], {}).get("world_id", "")) != world_id:
 		return _fail("INVALID_TARGET")
 	var chain_id := str(payload.get("chain_id", ""))
 	var existing: Dictionary = data["chain"]
@@ -299,7 +295,7 @@ static func accept_alliance(game: Dictionary, payload: Dictionary, ctx: Dictiona
 		return _fail("INVALID_TARGET")
 	if data["alliances"].has(bot_id):
 		return _fail("DUPLICATE_CLAIM")
-	if data["alliances"].size() >= 5 or bot["personality"] not in ["builder", "collector", "defensive", "casual"]:
+	if not _can_alliance(data, bot):
 		return _fail("INVALID_TARGET")
 	data["alliances"][bot_id] = {"since":int(ctx["tick"]), "faction_id":bot["faction_id"]}
 	var info := {"bot_id":bot_id, "faction_id":bot["faction_id"], "is_ai":true}
@@ -410,13 +406,18 @@ static func offline(game: Dictionary, payload: Dictionary, ctx: Dictionary) -> D
 	var return_id := int(payload.get("interval_end_tick", to_tick))
 	if return_id <= int(data.get("last_threat_interval_end_tick", -1)):
 		return _ok(summary, events)
-	var aggressor := str(ran["aggressor"])
 	var active_id := _latest_world(game)
-	var bot: Dictionary = data["profiles"].get(aggressor, {})
-	if bot.is_empty() or data["alliances"].has(aggressor) or bot["clan_id"] == data["player_clan_id"] or active_id.is_empty():
+	if active_id.is_empty():
 		return _ok(summary, events)
-	if absi(BotWorld.world_number(active_id) - BotWorld.world_number(str(bot["world_id"]))) > 1:
+	var bot: Dictionary = {}
+	for id: String in ran["aggressors"]:
+		var candidate: Dictionary = data["profiles"].get(id, {})
+		if _hostile_block(game, data, candidate, active_id).is_empty() and int(candidate.get("resources", {}).get("gold", 0)) >= 5:
+			bot = candidate
+			break
+	if bot.is_empty():
 		return _ok(summary, events)
+	var aggressor: String = bot["id"]
 	var world := _world(game, active_id)
 	var candidates: Array = []
 	for b: Dictionary in world.get("buildings", []):
@@ -494,3 +495,173 @@ static func leaderboard(game: Dictionary) -> Array:
 		return str(a["id"]) < str(b["id"])
 	)
 	return rows
+
+## Read models return only display-safe fields. No saves, RNG or state mutation.
+static func _clean_label(value: Variant, length: int = 64) -> String:
+	return str(value).replace("\n", " ").replace("\r", " ").replace("\t", " ").strip_edges().left(length)
+
+static func faction_view(game: Dictionary) -> Dictionary:
+	var data: Dictionary = game.get("bot_world", {})
+	var alliances: Dictionary = data.get("alliances", {})
+	var faction_counts: Dictionary = {}
+	var clan_counts: Dictionary = {}
+	var world_totals: Dictionary = {}
+	var world_allies: Dictionary = {}
+	for bot: Dictionary in data.get("profiles", {}).values():
+		var faction_id := str(bot.get("faction_id", ""))
+		var clan_id := str(bot.get("clan_id", ""))
+		var world_id := str(bot.get("world_id", ""))
+		var counts: Dictionary = faction_counts.get(faction_id, {"members":0, "allied":0, "worlds":{}})
+		var locations: Dictionary = counts["worlds"]
+		counts["members"] += 1
+		counts["allied"] += int(alliances.has(bot.get("id", "")))
+		if _valid_world_number(world_id):
+			locations[world_id] = int(locations.get(world_id, 0)) + 1
+			world_totals[world_id] = int(world_totals.get(world_id, 0)) + 1
+			world_allies[world_id] = int(world_allies.get(world_id, 0)) + int(alliances.has(bot.get("id", "")))
+		faction_counts[faction_id] = counts
+		clan_counts[clan_id] = int(clan_counts.get(clan_id, 0)) + 1
+	var factions: Array = []
+	var territory_by_world: Dictionary = {}
+	for source: Dictionary in data.get("factions", []):
+		var id := str(source.get("id", ""))
+		var counts: Dictionary = faction_counts.get(id, {"members":0, "allied":0, "worlds":{}})
+		var territory: Array[String] = []
+		for key: Variant in source.get("territory", []):
+			if _valid_world_number(str(key)):
+				territory.append(str(key))
+		factions.append({"id":id, "name":_clean_label(source.get("name", id)), "territory":territory, "member_count":counts["members"], "allied_count":counts["allied"], "world_members":counts["worlds"]})
+	for faction: Dictionary in factions:
+		for world_id: String in faction["territory"]:
+			var top_id := ""
+			var top_name := ""
+			var top_count := 0
+			for candidate: Dictionary in factions:
+				var count := int(candidate["world_members"].get(world_id, 0))
+				if count > top_count or count == top_count and count > 0 and str(candidate["id"]) < top_id:
+					top_id = str(candidate["id"])
+					top_name = str(candidate["name"])
+					top_count = count
+			var total := int(world_totals.get(world_id, 0))
+			var allied := int(world_allies.get(world_id, 0))
+			territory_by_world[world_id] = {
+				"faction_id":faction["id"], "faction_name":faction["name"],
+				"local_members":int(faction["world_members"].get(world_id, 0)), "all_faction_members":int(faction["member_count"]),
+				"rival_members":total - allied, "allied_members":allied, "total_members":total,
+				"leading_faction_id":top_id, "leading_faction_name":top_name, "leading_count":top_count,
+			}
+	var clans: Array = []
+	var current := str(data.get("player_clan_id", ""))
+	for source: Dictionary in data.get("clans", []):
+		var id := str(source.get("id", ""))
+		clans.append({"id":id, "name":_clean_label(source.get("name", id)), "member_count":int(clan_counts.get(id, 0)), "joined":id == current})
+	var ally_ids: Array = alliances.keys()
+	ally_ids.sort()
+	return {"factions":factions, "clans":clans, "player_clan_id":current, "alliances":ally_ids, "territory_by_world":territory_by_world}
+
+static func rival_profiles(game: Dictionary, filters: Dictionary = {}) -> Array:
+	var data: Dictionary = game.get("bot_world", {})
+	var bots: Dictionary = data.get("profiles", {})
+	var current := str(filters.get("current_world_id", _latest_world(game)))
+	var selected_id := str(filters.get("bot_id", ""))
+	var requested_faction := str(filters.get("faction_id", ""))
+	var requested_clan := str(filters.get("clan_id", ""))
+	var requested_world := str(filters.get("world_id", ""))
+	var ally_only := bool(filters.get("ally_only", false))
+	var recent_only := bool(filters.get("revenge_only", false))
+	var level_min := maxi(1, int(filters.get("min_level", 1)))
+	var level_max := maxi(level_min, int(filters.get("max_level", 1000000)))
+	var detail := not selected_id.is_empty()
+	var include_buildings := detail or bool(filters.get("include_buildings", false))
+	var offset := clampi(int(filters.get("offset", 0)), 0, BotWorld.PROFILE_LIMIT)
+	var limit := clampi(int(filters.get("limit", BotWorld.PROFILE_LIMIT)), 1, BotWorld.PROFILE_LIMIT)
+	var rows: Array = []
+	var keys: Array = [selected_id] if detail else bots.keys()
+	keys.sort()
+	var matched := 0
+	for id: String in keys:
+		var bot: Dictionary = bots.get(id, {})
+		if bot.is_empty():
+			continue
+		var level := int(bot.get("level", 1))
+		var faction_id := str(bot.get("faction_id", ""))
+		var clan_id := str(bot.get("clan_id", ""))
+		var world_id := str(bot.get("world_id", ""))
+		var allied: bool = data.get("alliances", {}).has(id)
+		var same_clan := not clan_id.is_empty() and clan_id == str(data.get("player_clan_id", ""))
+		var recent: Dictionary = data.get("revenge", {}).get(id, {})
+		if level < level_min or level > level_max or not requested_faction.is_empty() and faction_id != requested_faction or not requested_clan.is_empty() and clan_id != requested_clan or not requested_world.is_empty() and world_id != requested_world:
+			continue
+		if ally_only and not allied or recent_only and recent.is_empty():
+			continue
+		matched += 1
+		if matched <= offset:
+			continue
+		var reason := _hostile_block(game, data, bot, current)
+		var has_target := _has_attack_target(bot)
+		var row := {
+			"id":id, "name":_clean_label(bot.get("name", id)), "settlement":_clean_label(bot.get("settlement", "")),
+			"avatar_id":_clean_label(bot.get("avatar_id", ""), 80), "personality":_clean_label(bot.get("personality", ""), 24),
+			"world_id":world_id, "level":level, "progress":int(bot.get("progress", 0)), "shields":clampi(int(bot.get("shields", 0)), 0, 5),
+			"clan_id":clan_id, "faction_id":faction_id, "is_ai":true, "allied":allied, "same_clan":same_clan,
+			"attack_eligible":reason.is_empty() and has_target, "sabotage_eligible":reason.is_empty() and int(bot.get("shields", 0)) > 0,
+			"raid_eligible":reason.is_empty(), "alliance_eligible":_can_alliance(data, bot), "blocked_reason":reason,
+			"revenge_available":reason.is_empty() and has_target and str(recent.get("world_id", "")) == current,
+		}
+		if include_buildings:
+			var buildings: Array = []
+			for building: Dictionary in bot.get("buildings", []):
+				buildings.append({"id":str(building.get("id", "")), "purchased_stage":clampi(int(building.get("purchased_stage", 0)), 0, 5), "damage":clampi(int(building.get("damage", 0)), 0, 2)})
+			row["buildings"] = buildings
+		if detail:
+			row["history"] = _rival_history_view(bot)
+		rows.append(row)
+		if rows.size() >= limit:
+			break
+	return rows
+
+static func _rival_history_view(bot: Dictionary) -> Array:
+	var entries: Array = bot.get("history", [])
+	var result: Array = []
+	for i: int in range(entries.size() - 1, maxi(-1, entries.size() - 16), -1):
+		var source: Dictionary = entries[i]
+		var details: Dictionary = source.get("detail", {})
+		var visible: Dictionary = {}
+		for key: String in ["building_id", "world_id", "bot_id", "outcome", "offered", "received"]:
+			if details.has(key):
+				visible[key] = _clean_label(details[key])
+		for key: String in ["stage", "gold", "materials", "charges", "offline_damage"]:
+			if details.has(key):
+				visible[key] = int(details[key])
+		for key: String in ["shielded", "shield_absorbed"]:
+			if details.has(key):
+				visible[key] = bool(details[key])
+		result.append({"tick":int(source.get("tick", 0)), "kind":_clean_label(source.get("kind", ""), 32), "detail":visible})
+	return result
+
+static func _has_attack_target(bot: Dictionary) -> bool:
+	for building: Dictionary in bot.get("buildings", []):
+		if int(building.get("purchased_stage", 0)) > 0 and int(building.get("damage", 0)) < 2:
+			return true
+	return false
+
+static func _can_alliance(data: Dictionary, bot: Dictionary) -> bool:
+	var allies: Dictionary = data.get("alliances", {})
+	return not allies.has(bot.get("id", "")) and allies.size() < 5 and bot.get("personality", "") in ["builder", "collector", "defensive", "casual"]
+
+static func _hostile_block(game: Dictionary, data: Dictionary, bot: Dictionary, world_id: String) -> String:
+	if bot.is_empty():
+		return "INVALID_TARGET"
+	if _world(game, world_id).is_empty():
+		return "LOCKED_CONTENT"
+	if absi(BotWorld.world_number(world_id) - BotWorld.world_number(str(bot.get("world_id", "")))) > 1:
+		return "OUT_OF_RANGE"
+	if data.get("alliances", {}).has(bot.get("id", "")):
+		return "ALLIED"
+	if not str(data.get("player_clan_id", "")).is_empty() and bot.get("clan_id", "") == data["player_clan_id"]:
+		return "SAME_CLAN"
+	return ""
+
+static func _valid_world_number(id: String) -> bool:
+	var n := BotWorld.world_number(id)
+	return n >= 1 and n <= 40
