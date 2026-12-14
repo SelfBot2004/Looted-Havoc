@@ -343,7 +343,7 @@ func _content(ui: Control, page: String, state: Dictionary) -> bool:
 	if module == null:
 		return false
 	var filter: Dictionary = ui.get_meta("collection_filter", {})
-	var view: Dictionary = scripts["content"].call("mission_view", state, int(state.get("tick", 0))) if page == "Missions" else scripts["content"].call("collection_view", state, filter)
+	var view: Dictionary = scripts["content"].call("mission_view", state, int(Time.get_unix_time_from_system())) if page == "Missions" else scripts["content"].call("collection_view", state, filter)
 	var card := _box(ui, page, "Offline · virtual resources only")
 	if page == "Collection":
 		var find := LineEdit.new()
@@ -359,14 +359,15 @@ func _content(ui: Control, page: String, state: Dictionary) -> bool:
 		for type: String in ["", "card", "pet", "hero", "avatar", "decoration", "machine_skin", "title", "trophy"]:
 			card.add_child(ui.call("_button", "All categories" if type.is_empty() else type.capitalize(), _type_filter.bind(ui, type)))
 	if page == "Missions":
-		_action(ui, card, "Start treasure hunt", "StartTreasure")
+		_action(ui, card, "Start treasure hunt", "StartTreasure", {}, bool(view.get("can_start_treasure", false)))
 		var bulk: Dictionary = view.get("inbox_bulk", {})
 		if bool(bulk.get("claimable", false)):
 			var grant := _box(ui, "Banked rewards", "%s ready · total %s" % [bulk.get("count", 0), bulk.get("reward", {})])
 			_action(ui, grant, "Claim all deterministic grants", "ClaimReward", {"all": true})
 		var tournament: Dictionary = view.get("tournament_board", {})
 		if not tournament.is_empty():
-			var board := _box(ui, "Weekly local tournament", "Objective score %s · window %s" % [tournament.get("score", 0), tournament.get("cycle_id", "")])
+			var board := _box(ui, "Weekly local tournament", "Objective score %s / %s · window %s" % [tournament.get("score", 0), tournament.get("target", 0), tournament.get("cycle_id", "")])
+			_action(ui, board, "Claim tournament award", "ClaimTournament", {"cycle_id": tournament.get("cycle_id", "")}, bool(tournament.get("claimable", false)))
 			for row: Dictionary in (tournament.get("rankings", []) as Array).slice(0, 12):
 				board.add_child(ui.call("_label", "%s%s · %s" % [row.get("id", ""), " · AI" if row.get("ai", false) else "", row.get("score", 0)], 15, Color("#fff5df")))
 	if view.is_empty():
@@ -407,17 +408,19 @@ func _content(ui: Control, page: String, state: Dictionary) -> bool:
 						if row.has("cycle_id") and not bool(row.get("claimed", false)) and int(row.get("progress", 0)) >= int(row.get("target", 1)):
 							_action(ui, item, "Claim", "ClaimMission", {"id": id, "cycle_id": row["cycle_id"]})
 					"inbox":
-						_action(ui, item, "Claim reward", "ClaimReward", {"id": id}, not bool(row.get("claimed", false)))
+						item.add_child(ui.call("_label", "Reward: %s" % str(row.get("reward", {})), 15, Color("#fff5df")))
+						_action(ui, item, "Claim reward", "ClaimReward", {"id": id}, bool(row.get("claimable", false)))
 					"seasons":
 						_action(ui, item, "Begin seasonal challenge", "StartSeason", {"id": id}, bool(row.get("can_start", false)))
 					"season_attempts":
-						_action(ui, item, "Claim seasonal reward", "ClaimSeason", {"id": row.get("season_id", id), "attempt_id": row.get("attempt_id", id)})
+						item.add_child(ui.call("_label", "Progress %s / %s" % [row.get("progress", 0), row.get("target", 0)], 15, Color("#fff5df")))
+						_action(ui, item, "Claim seasonal reward", "ClaimSeason", {"id": row.get("season_id", id), "attempt_id": row.get("attempt_id", id)}, bool(row.get("claimable", false)))
 					"tournament_history":
-						_action(ui, item, "Claim tournament award", "ClaimTournament", {"cycle_id": row.get("cycle_id", "")}, not bool(row.get("claimed", false)))
+						_action(ui, item, "Claim tournament award", "ClaimTournament", {"cycle_id": row.get("cycle_id", "")}, bool(row.get("claimable", false)))
 					"treasure_hunts":
 						for spot in range(6):
 							_action(ui, item, "Dig spot %d" % (spot + 1), "DigTreasure", {"cycle_id": row.get("cycle_id", ""), "spot": spot}, int(row.get("remaining", 0)) > 0 and not (row.get("dug", []) as Array).has(spot))
-						_action(ui, item, "Claim treasure", "ClaimTreasure", {"cycle_id": row.get("cycle_id", "")}, bool(row.get("completed", false)))
+						_action(ui, item, "Claim treasure", "ClaimTreasure", {"cycle_id": row.get("cycle_id", "")}, bool(row.get("claimable", false)))
 			elif page == "Market" and row.has("cost"):
 				_action(ui, item, "Buy · %s %s" % [row["cost"], row.get("currency", "gold")], "BuyVirtualItem", {"item_id": id}, bool(row.get("affordable", false)))
 			elif page == "Collection":
@@ -436,7 +439,7 @@ func _content(ui: Control, page: String, state: Dictionary) -> bool:
 						_action(ui, item, "Claim set reward", "ClaimCollection", {"set_id": id}, not bool(row.get("claimed", false)) and int(row.get("owned", 0)) == (row.get("cards", []) as Array).size())
 					"trade_offers":
 						item.add_child(ui.call("_label", str(row.get("exchange", row.get("terms", ""))), 16, Color("#fff5df")))
-						_action(ui, item, "Accept offer", "TradeCard", {"offer_id": id})
+						item.add_child(ui.call("_button", "Review exchange", Callable(ui, "_confirm").bind("Confirm virtual trade", str(row.get("exchange", {})), Callable(ui, "_submit").bind("TradeCard", {"offer_id": id})) if bool(row.get("can_accept", false)) else Callable()))
 	return true
 
 func _set_filter(ui: Control, input: LineEdit) -> void:
