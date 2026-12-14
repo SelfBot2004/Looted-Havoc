@@ -1,0 +1,7 @@
+# Fairytale Village — World 12 illustration handoff
+
+38 reviewed runtime assets: five each of Storybook Cottage, Wishing Well, Enchanted Mill, Royal Garden and Castle; six canonical collection cards; rose, key and book decorative motifs; opaque Storybook Rogues painting, landscaped stream backdrop, five-pad terrain and reused World 12 medallion. Master scene and sprite sheets were original generation; the existing emblem was kept byte-for-byte. All building images are 384-square, common y=380 exclusive bottom at alpha 128, clean transparent outer edge, and reviewed in actual progression order. Wider card-sheet cells were centrally cropped to 2:3 without stretching. The rival portrait intentionally retains its painted ivory background; no claim of transparent alpha for it. The 720×1280 background has no baked village or decoration in the clearing.
+
+Lane artifacts: scoped final manifest and layout JSON; exact prompt list; crop pipeline; visual art and runtime proof. Source masters are staged privately, not embedded in runtime. World 12 art is self-contained and contains no changes to gameplay, randomness, or accessibility.
+
+Tests: actual Godot campaign store over worlds 1–12 with isolated fixture funds, real boss phases and durable save comparison. Separate graphical native art proof uses fixture prior-boss flags to reach the requested asset check, with actual settlement upgrades. Worlds 8–11 art not mounted in this lane, but normal progression commands still used through them. No Android, physical phone, game FPS or production claims.
