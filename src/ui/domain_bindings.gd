@@ -1,4 +1,5 @@
 extends RefCounted
+const Typefaces = preload("res://src/presentation/typeface_catalog.gd")
 const Kit = preload("res://src/presentation/illustrated_ui_kit.gd")
 const ArtQA = preload("res://src/presentation/qa_calibration.gd")
 # Presentation composition. Missing modules are explicit during parallel development.
@@ -720,6 +721,24 @@ func _app(ui: Control, page: String, state: Dictionary) -> bool:
 		var audio: Dictionary = settings.get("audio", {})
 		var motion: Dictionary = settings.get("motion", {})
 		var access: Dictionary = settings.get("accessibility", {})
+		var font := float(access.get("font_scale", 1.0))
+		_action(ui, card, "Text size: %d%%" % roundi(font * 100.0), "UpdateSettings", {"accessibility": {"font_scale": 1.0 if font >= 1.5 else 1.3 if font >= 1.0 and font < 1.3 else 1.6}})
+		card.add_child(ui.call("_label", "Typeface", 17, Color("#fff5df")))
+		var font_menu := OptionButton.new()
+		font_menu.accessibility_name = "Typeface"
+		font_menu.fit_to_longest_item = false
+		font_menu.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+		font_menu.custom_minimum_size.y = 112.0
+		font_menu.add_theme_font_size_override("font_size", roundi(31.0 * font))
+		for index: int in range(Typefaces.PACKS.size()):
+			var pack: Dictionary = Typefaces.PACKS[index]
+			font_menu.add_item(str(pack["title"]))
+			font_menu.set_item_metadata(index, pack["id"])
+			if pack["id"] == access.get("font_pack", "default"):
+				font_menu.select(index)
+		font_menu.item_selected.connect(func(index: int) -> void:
+			ui.call("_submit", "UpdateSettings", {"accessibility":{"font_pack":str(font_menu.get_item_metadata(index))}}))
+		card.add_child(font_menu)
 		for row: Array in [["quick_spin", "Quick spin"], ["haptics", "Vibration"]]:
 			var item: String = row[0]
 			var before := bool(settings.get(item, false))
@@ -731,8 +750,6 @@ func _app(ui: Control, page: String, state: Dictionary) -> bool:
 		_setting_toggle(ui, card, "Reduced motion", reduced, {"motion": {"reduced": not reduced}})
 		var fps := int(settings.get("fps", 60))
 		_action(ui, card, "Frame cap: %d FPS" % fps, "UpdateSettings", {"fps": 30 if fps == 60 else 60})
-		var font := float(access.get("font_scale", 1.0))
-		_action(ui, card, "Text size: %d%%" % roundi(font * 100.0), "UpdateSettings", {"accessibility": {"font_scale": 1.0 if font >= 1.5 else 1.3 if font >= 1.0 and font < 1.3 else 1.6}})
 		var batch := int(settings.get("auto_spin_batch", 10))
 		_action(ui, card, "Auto-spin limit: %d" % batch, "UpdateSettings", {"auto_spin_batch": 1 if batch >= 10 else 5 if batch < 5 else 10})
 		card.add_child(ui.call("_button", "Replay tutorial", Callable(ui, "_open_tutorial")))

@@ -2,7 +2,7 @@ extends RefCounted
 const DEFAULTS: Dictionary = {
 	"version":1, "language":"en-GB", "audio":{"sound":true,"music":true}, "haptics":false,
 	"motion":{"reduced":false}, "fps":60, "quick_spin":false, "auto_spin_batch":10,
-	"tutorial":{"completed":false}, "accessibility":{"font_scale":1.0}, "notifications":false,
+	"tutorial":{"completed":false}, "accessibility":{"font_scale":1.0,"font_pack":"default"}, "notifications":false,
 }
 var directory: String
 
@@ -32,6 +32,9 @@ func sanitize(source: Dictionary) -> Dictionary:
 		var size: Variant = accessibility.get("font_scale")
 		if (typeof(size) == TYPE_FLOAT or typeof(size) == TYPE_INT) and is_finite(float(size)):
 			clean["accessibility"]["font_scale"] = clampf(float(size), 0.85, 1.8)
+		var font_pack: Variant = accessibility.get("font_pack", "default")
+		if font_pack is String and font_pack in ["default", "nunito", "figtree", "atkinsonhyperlegiblenext"]:
+			clean["accessibility"]["font_pack"] = font_pack
 	return clean
 
 func merged(current: Dictionary, patch: Dictionary) -> Dictionary:

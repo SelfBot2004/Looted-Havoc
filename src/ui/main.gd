@@ -1,4 +1,5 @@
 extends Control
+const Typefaces = preload("res://src/presentation/typeface_catalog.gd")
 const Kit = preload("res://src/presentation/illustrated_ui_kit.gd")
 const ArtQA = preload("res://src/presentation/qa_calibration.gd")
 # Presentation only: the UI never changes wallet or game state directly.
@@ -29,6 +30,10 @@ var hud: HFlowContainer
 var notice: Label
 var heading: Label
 var brand: Label
+var _font_id := ""
+var _original_theme: Theme
+var _title_face: Font
+
 var page := "Home"
 var page_history: Array[String] = []
 var positions: Dictionary = {}
@@ -52,6 +57,7 @@ var music: AudioStreamPlayer
 const WorldMotif = preload("res://src/ui/world_motif.gd")
 
 func _ready() -> void:
+	_original_theme = theme
 	session_nonce = "%d-%d" % [Time.get_ticks_usec(), randi()]
 	_construct()
 	music = WorldMotif.new()
@@ -330,10 +336,34 @@ func _card(title: String, content: String = "") -> VBoxContainer:
 	var inside := VBoxContainer.new()
 	inside.add_theme_constant_override("separation", 8)
 	panel.add_child(inside)
-	inside.add_child(_label(title, 22, CREAM))
+	var card_title := _label(title, 22, CREAM)
+	if _title_face != null:
+		card_title.add_theme_font_override("font", _title_face)
+	inside.add_child(card_title)
 	if not content.is_empty():
 		inside.add_child(_label(content, 16, MINT))
 	return inside
+
+func _apply_typeface() -> void:
+	var settings: Dictionary = store_node.call("settings_snapshot") if store_node != null else {}
+	var id := str(_section(settings, "accessibility").get("font_pack", "default"))
+	if id == _font_id:
+		return
+	_font_id = id
+	var face := Typefaces.resolve(id)
+	_title_face = Typefaces.resolve(id, true)
+	if face == null:
+		theme = _original_theme
+	else:
+		var selected := _original_theme.duplicate() as Theme if _original_theme != null else Theme.new()
+		selected.default_font = face
+		theme = selected
+	if review_dialog != null:
+		review_dialog.theme = theme
+	if _title_face != null:
+		heading.add_theme_font_override("font", _title_face)
+	else:
+		heading.remove_theme_font_override("font")
 
 func _font_scale() -> float:
 	if store_node == null or not store_node.has_method("settings_snapshot"):
@@ -402,6 +432,7 @@ func _section(state: Dictionary, key: String) -> Dictionary:
 	return content as Dictionary if content is Dictionary else {}
 
 func _draw() -> void:
+	_apply_typeface()
 	var state := _snapshot()
 	var wallet := _section(state, "wallet")
 	_sync_music(state)
