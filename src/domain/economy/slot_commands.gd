@@ -3,6 +3,8 @@ extends RefCounted
 const Engine = preload("res://src/domain/slots/slot_engine.gd")
 const CAP := 1000000000000
 const CHOICES := [1, 2, 5, 10]
+const Income = preload("res://src/domain/economy/offline_income.gd")
+const TOKEN_CAP := 1000
 
 static func dispatch(state: Dictionary, command: Dictionary, rng: Object) -> Dictionary:
 	var draft: Dictionary = state.duplicate(true)
@@ -28,6 +30,15 @@ static func dispatch(state: Dictionary, command: Dictionary, rng: Object) -> Dic
 	var balance := int(wallet.get("gold", 10000))
 	var rounds: Array = draft.get("bonus_queue", [])
 	var actions: Array = draft.get("action_queue", [])
+	if kind == "Spin" or kind == "AdvanceBonus":
+		var active: Array = []
+		for token in actions:
+			if not bool(token.get("claimed", false)):
+				active.append(token)
+		actions = active
+		var reserve := 62 if kind == "Spin" else 3
+		if actions.size() > TOKEN_CAP - reserve:
+			return {"ok":false,"error_code":"USE_BANKED_ACTIONS_FIRST"}
 	var pools: Dictionary = draft.get("jackpot_pools", {})
 	var tickets: Array = mstate.get("_jackpot_tickets", [])
 	var m: Dictionary = mstate.get(machine_id, {"collection_meter":0,"upgrades":0})
@@ -212,6 +223,7 @@ static func _jackpot(cfg: Dictionary, pools: Dictionary, tickets: Array, machine
 static func register(store: Object) -> void:
 	for kind: String in ["Spin","AdvanceBonus","ResolveJackpot","SelectMachine","SelectStake","RedeemRecovery","UpgradeMachine"]:
 		store.register_handler(kind, _handle.bind(kind))
+	store.register_offline("income", _offline_income)
 
 static func _handle(state: Dictionary, payload: Dictionary, ctx: Dictionary, kind: String) -> Dictionary:
 	return dispatch(state, {"id":ctx.command_id,"type":kind,"payload":payload}, ctx.rng)
@@ -232,3 +244,24 @@ static func disclose(machine_id: String) -> Dictionary:
 	for def in cfg.jackpots:
 		tiers.append({"tier":def.tier,"numerator":def.weight,"denominator":cfg.jackpot_denominator,"multiplier":def.multiplier})
 	return {"machine_id":machine_id,"version":cfg.version,"provisional":cfg.provisional,"strip_order":machine.strips,"paylines":machine.lines,"multipliers":machine.paytable,"virtual_stakes":machine.stake_multipliers,"bonus_table":choices,"bonus_weight_total":total,"bonus_trigger":"Three scatters, or fill the collection meter on Havoc Royale.","jackpot_table":tiers,"jackpots_eligible":"Paid spins and Jackpot Hunt bonus spins","progressive_pool_percent":cfg.jackpot_contribution_percent,"progressive_pool_cap":cfg.jackpot_pool_cap}
+
+static func _offline_income(state: Dictionary, payload: Dictionary, ctx: Dictionary) -> Dictionary:
+	var draft := state.duplicate(true)
+	var progress: Dictionary = draft.get("progression", {})
+	var active := str(progress.get("current_world_id", progress.get("world_id", draft.get("current_world_id", "world_01"))))
+	var world: Dictionary = draft.get("worlds", {}).get(active, {})
+	var buildings: Variant = world.get("buildings", {})
+	var entries: Array = buildings.values() if buildings is Dictionary else (buildings if buildings is Array else [])
+	var stages := 0
+	for item in entries:
+		if item is Dictionary:
+			stages += clampi(int(item.get("purchased_stage", item.get("stage", 0))), 0, 5)
+	var watermarks: Dictionary = draft.get("clock_watermarks", {})
+	var grant := Income.calculate(int(payload.get("elapsed_seconds", 0)), int(watermarks.get("income_carry_s", 0)), stages)
+	watermarks["income_carry_s"] = grant.carry_s
+	draft["clock_watermarks"] = watermarks
+	draft["wallet"] = Income.apply_wallet(draft.get("wallet", {}), grant)
+	var events: Array = []
+	if int(grant.gold) > 0 or int(grant.materials) > 0:
+		events.append(_event(str(ctx.get("command_id", "offline_income")), "RewardGranted", grant))
+	return {"ok":true,"state":draft,"events":events,"display_summary":grant}
