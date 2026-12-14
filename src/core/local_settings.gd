@@ -2,7 +2,7 @@ extends RefCounted
 const DEFAULTS: Dictionary = {
 	"version":1, "language":"en-GB", "audio":{"sound":true,"music":true}, "haptics":false,
 	"motion":{"reduced":false}, "fps":60, "quick_spin":false, "auto_spin_batch":10,
-	"tutorial":{"completed":false}, "accessibility":{"font_scale":1.0}, "notifications":false,
+	"tutorial":{"completed":false,"mascot_guide":true}, "accessibility":{"font_scale":1.0}, "notifications":false,
 }
 var directory: String
 
