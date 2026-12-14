@@ -1,5 +1,5 @@
 {
-  "revision": "calibration-1",
+  "revision": "world-01-b02",
   "base": "c26b748939bc7f5e575a8db40daaf15675dac238",
   "date": "2026-12-14",
   "source": "Original OpenAI image generation for Looted Havoc under applicable service terms. No external assets. Crops and alpha normalization derived from masters.",
@@ -982,6 +982,267 @@
       ],
       "prompt_id": "duo",
       "evidence": "review/phone.png"
+    },
+    {
+      "id": "b_01_02/stage_1",
+      "type": "building",
+      "path": "world_01/b_01_02/s01.png",
+      "status": "REVIEWED",
+      "key": "placeholder/b_01_02/stage_1",
+      "stage": 1,
+      "pivot": [
+        0.5,
+        1
+      ],
+      "pixels": [
+        384,
+        384
+      ],
+      "master": "masters/fire.png",
+      "source_box": [
+        140,
+        217,
+        397,
+        394
+      ],
+      "reference": "masters/huts.png",
+      "prompt_id": "B01-fire-v1",
+      "prompt_path": "review/b02/prompt.txt",
+      "attempts": 1,
+      "alpha": true,
+      "score": [
+        5,
+        5,
+        4,
+        5,
+        4
+      ],
+      "evidence": "review/b02/fire1.png",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 39580,
+        "sha256": "a300ac7fcd0d6c38a6d989de738646e21b1f7864bf8a74a3bfb373d6735825f0"
+      },
+      "1080p": {
+        "px": [
+          512,
+          512
+        ],
+        "bytes": 82305,
+        "sha256": "9425f94168797644bb99ccec3dfc42ef28f433b1f19c46dea93a1914dce9dace"
+      }
+    },
+    {
+      "id": "b_01_02/stage_2",
+      "type": "building",
+      "path": "world_01/b_01_02/s02.png",
+      "status": "REVIEWED",
+      "key": "placeholder/b_01_02/stage_2",
+      "stage": 2,
+      "pivot": [
+        0.5,
+        1
+      ],
+      "pixels": [
+        384,
+        384
+      ],
+      "master": "masters/fire.png",
+      "source_box": [
+        570,
+        112,
+        926,
+        401
+      ],
+      "reference": "masters/huts.png",
+      "prompt_id": "B01-fire-v1",
+      "prompt_path": "review/b02/prompt.txt",
+      "attempts": 1,
+      "alpha": true,
+      "score": [
+        5,
+        5,
+        4,
+        5,
+        4
+      ],
+      "evidence": "review/b02/fire2.png",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 83584,
+        "sha256": "b4ec06231ded0fcf11941d9ddb79c0d7ea4b86ce299f0f8aa2b4bdaa46e07438"
+      },
+      "1080p": {
+        "px": [
+          512,
+          512
+        ],
+        "bytes": 175364,
+        "sha256": "e31b7856a5b9b820bc11f1f4456e6e4ce4c6fed6502c433b6d8ac571abb1e691"
+      }
+    },
+    {
+      "id": "b_01_02/stage_3",
+      "type": "building",
+      "path": "world_01/b_01_02/s03.png",
+      "status": "REVIEWED",
+      "key": "placeholder/b_01_02/stage_3",
+      "stage": 3,
+      "pivot": [
+        0.5,
+        1
+      ],
+      "pixels": [
+        384,
+        384
+      ],
+      "master": "masters/fire.png",
+      "source_box": [
+        1081,
+        65,
+        1466,
+        406
+      ],
+      "reference": "masters/huts.png",
+      "prompt_id": "B01-fire-v1",
+      "prompt_path": "review/b02/prompt.txt",
+      "attempts": 1,
+      "alpha": true,
+      "score": [
+        5,
+        5,
+        4,
+        5,
+        4
+      ],
+      "evidence": "review/b02/fire3.png",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 104671,
+        "sha256": "7858bb2fd0473b1935c164dd2c29c12edfbd6de3dd76a3a570737eac93dcc6a0"
+      },
+      "1080p": {
+        "px": [
+          512,
+          512
+        ],
+        "bytes": 218061,
+        "sha256": "4e89ef91ca61df65d605a0698221455c8d90d524f3062181303fb2b349a8ea12"
+      }
+    },
+    {
+      "id": "b_01_02/stage_4",
+      "type": "building",
+      "path": "world_01/b_01_02/s04.png",
+      "status": "REVIEWED",
+      "key": "placeholder/b_01_02/stage_4",
+      "stage": 4,
+      "pivot": [
+        0.5,
+        1
+      ],
+      "pixels": [
+        384,
+        384
+      ],
+      "master": "masters/fire.png",
+      "source_box": [
+        56,
+        482,
+        492,
+        979
+      ],
+      "reference": "masters/huts.png",
+      "prompt_id": "B01-fire-v1",
+      "prompt_path": "review/b02/prompt.txt",
+      "attempts": 1,
+      "alpha": true,
+      "score": [
+        5,
+        5,
+        4,
+        5,
+        4
+      ],
+      "evidence": "review/b02/fire4.png",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 188820,
+        "sha256": "b283ccd6bb90357364f7fe3af26ce9f3ec8b8585aef593a964186a85a28f383c"
+      },
+      "1080p": {
+        "px": [
+          512,
+          512
+        ],
+        "bytes": 379923,
+        "sha256": "a033fa35f0148ce427c60573f740352da4069a7a84488f6cdee7c1ba6521af33"
+      }
+    },
+    {
+      "id": "b_01_02/stage_5",
+      "type": "building",
+      "path": "world_01/b_01_02/s05.png",
+      "status": "REVIEWED",
+      "key": "placeholder/b_01_02/stage_5",
+      "stage": 5,
+      "pivot": [
+        0.5,
+        1
+      ],
+      "pixels": [
+        384,
+        384
+      ],
+      "master": "masters/fire.png",
+      "source_box": [
+        515,
+        532,
+        1016,
+        967
+      ],
+      "reference": "masters/huts.png",
+      "prompt_id": "B01-fire-v1",
+      "prompt_path": "review/b02/prompt.txt",
+      "attempts": 1,
+      "alpha": true,
+      "score": [
+        5,
+        5,
+        4,
+        5,
+        4
+      ],
+      "evidence": "review/b02/fire5.png",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 209738,
+        "sha256": "a4f46695a5a7d88046474650f12f88778516ca66eb9d096e54812fa6437eeaaf"
+      },
+      "1080p": {
+        "px": [
+          512,
+          512
+        ],
+        "bytes": 399255,
+        "sha256": "2bbd31a6809af4a4e0ec329edefeca5ac859ac4675dae195bba23cec0dcda2ae"
+      }
     }
-  ]
+  ],
+  "latest_review": "review/b02/QA.md"
 }

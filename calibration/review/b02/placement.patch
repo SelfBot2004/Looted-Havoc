@@ -1,0 +1,31 @@
+--- a/src/presentation/qa_calibration.gd
++++ b/src/presentation/qa_calibration.gd
+@@ -48,13 +48,25 @@
+ 	_place(board, backdrop, Rect2(0.0, 0.0, 1.0, 1.0), TextureRect.STRETCH_KEEP_ASPECT_COVERED)
+ 	_place(board, terrain, Rect2(0.08, 0.28, 0.84, 0.65), TextureRect.STRETCH_KEEP_ASPECT_CENTERED)
+ 	for row: Dictionary in world_view.get("buildings", []):
+-		if row.get("id") != "b_01_01":
++		var id := str(row.get("id", ""))
++		if id not in ["b_01_01", "b_01_02"]:
+ 			continue
+ 		var stage: int = int(row.get("purchased_stage", 0))
+ 		if stage in [1,2,3,4,5]:
+-			var t := tile("world_01/b_01_01/s%02d.png" % stage, 0.0, "Hut stage %s" % stage)
++			var t := tile("world_01/%s/s%02d.png" % [id, stage], 0.0, "%s stage %s" % [row.get("name", id), stage])
+ 			if t != null:
+-				_place(board, t, Rect2(0.23, 0.07, 0.24, 0.45), TextureRect.STRETCH_KEEP_ASPECT_CENTERED)
++				_on_plot(terrain, t, 0.321 if id == "b_01_01" else 0.660)
++
++static func _on_plot(terrain: TextureRect, sprite: TextureRect, u: float) -> void:
++	terrain.add_child(sprite)
++	var position_sprite := func() -> void:
++		var source := terrain.texture.get_size()
++		var drawn := source * minf(terrain.size.x / source.x, terrain.size.y / source.y)
++		var foot := (terrain.size - drawn) * 0.5 + drawn * Vector2(u, 0.355)
++		sprite.size = Vector2.ONE * roundf(drawn.x * 0.259)
++		sprite.position = (foot - sprite.size * Vector2(0.5, 1.0)).round()
++	terrain.resized.connect(position_sprite)
++	position_sprite.call()
+ 
+ static func _place(parent: Control, layer: TextureRect, rect: Rect2, behavior: TextureRect.StretchMode) -> void:
+ 	parent.add_child(layer)
