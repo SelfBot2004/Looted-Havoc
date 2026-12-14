@@ -1,4 +1,5 @@
 extends RefCounted
+const Kit = preload("res://src/presentation/illustrated_ui_kit.gd")
 const ArtQA = preload("res://src/presentation/qa_calibration.gd")
 # Presentation composition. Missing modules are explicit during parallel development.
 const PATHS := {
@@ -47,7 +48,9 @@ func _slots(ui: Control, state: Dictionary) -> bool:
 	var machine := str(selection.get("machine_id", "machine_classic"))
 	var multiplier := int(selection.get("stake_multiplier", 1))
 	var config: Variant = JSON.parse_string(FileAccess.get_file_as_string("res://data/machines/machines_v1.json"))
-	ArtQA.home_banner(ui.get("body"), str((state.get("progression", {}) as Dictionary).get("world_id", "world_01")))
+	var decorative := float(ui.call("_font_scale")) < 1.55
+	if decorative:
+		ArtQA.home_banner(ui.get("body"), str((state.get("progression", {}) as Dictionary).get("world_id", "world_01")))
 	var spin := _box(ui, "%s machine" % machine.trim_prefix("machine_").capitalize(), "Virtual stake ×%d" % multiplier)
 	var world: Object = modules.get("world")
 	if world != null and world.has_method("world_view"):
@@ -58,8 +61,10 @@ func _slots(ui: Control, state: Dictionary) -> bool:
 			var names := PackedStringArray()
 			for id: String in motifs:
 				names.append(id.get_slice("_", 2).capitalize())
-			spin.add_child(ui.call("_label", "%s motifs · %s" % [skin.get("name", current), " / ".join(names)], 14, Color("#b6efd3")))
-		ArtQA.motifs(spin, motifs)
+			var motif_text := "%s motifs · %s" % [skin.get("name", current), " / ".join(names)] if decorative else "Motifs · " + " / ".join(names)
+			spin.add_child(ui.call("_label", motif_text, 14, Color("#b6efd3")))
+		if decorative:
+			ArtQA.motifs(spin, motifs)
 		spin.set_meta("motifs", motifs)
 	var result: Dictionary = ui.get("last_result")
 	for event: Variant in result.get("events", []):
@@ -132,6 +137,9 @@ func _reels(ui: Control, card: VBoxContainer, columns: Array, event_id: String) 
 			tile.bg_color = Color("#10242e")
 			tile.set_corner_radius_all(7)
 			panel.add_theme_stylebox_override("panel", tile)
+			var rim := Kit.skin("machine/reel_cell_rim", Vector2(12,12), Vector2(3,4), false)
+			if rim != null:
+				panel.add_theme_stylebox_override("panel", rim)
 			panel.custom_minimum_size = Vector2(0, 68)
 			panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 			grid.add_child(panel)
@@ -422,6 +430,7 @@ func _content(ui: Control, page: String, state: Dictionary) -> bool:
 	if module == null:
 		return false
 	var filter: Dictionary = ui.get_meta("collection_filter", {})
+	var query := str(filter.get("query", "")).strip_edges().to_lower()
 	var view: Dictionary = scripts["content"].call("mission_view", state, int(Time.get_unix_time_from_system())) if page == "Missions" else scripts["content"].call("collection_view", state, filter)
 	var card := _box(ui, page, "Offline · virtual resources only")
 	if page == "Collection":
@@ -452,9 +461,7 @@ func _content(ui: Control, page: String, state: Dictionary) -> bool:
 				_box(ui, "No matching items", "Try a different search or clear the filters.")
 			var offset := clampi(int(ui.get_meta("item_offset", 0)), 0, maxi(0, rows.size() - 1))
 			if rows.size() > 24:
-				var pager := _box(ui, "Items", "%d–%d of %d" % [offset + 1, mini(offset + 24, rows.size()), rows.size()])
-				pager.add_child(ui.call("_button", "Previous items", _items_page.bind(ui, maxi(0, offset - 24)) if offset > 0 else Callable()))
-				pager.add_child(ui.call("_button", "Next items", _items_page.bind(ui, offset + 24) if offset+24 < rows.size() else Callable()))
+				_collection_pager(ui, offset, rows.size())
 			rows = rows.slice(offset, offset + 24)
 		var visible_rows := 0
 		for row: Variant in rows:
@@ -462,7 +469,7 @@ func _content(ui: Control, page: String, state: Dictionary) -> bool:
 				continue
 			var id := str(row.get("item_id", row.get("id", "")))
 			var name := str(row.get("name", row.get("title", row.get("cycle_id", id))))
-			if page == "Collection" and not name.to_lower().contains(str(filter.get("query", "")).to_lower()):
+			if page == "Collection" and not query.is_empty() and not name.to_lower().contains(query):
 				continue
 			if name.is_empty() or visible_rows >= 40:
 				continue
@@ -473,7 +480,12 @@ func _content(ui: Control, page: String, state: Dictionary) -> bool:
 			var item := _box(ui, name, info)
 			if page in ["Collection", "Market"] and not id.is_empty():
 				var art_id := "pet_capybara/level_1" if id == "pet_capybara" else id
-				ArtQA.add_id(item, art_id, 140.0 if kind == "card" else 86.0, name)
+				if kind == "card":
+					var card_art := ArtQA.tile("items/" + art_id + ".png", 0.0, name)
+					if card_art != null:
+						Kit.framed_card(item, card_art, str(row.get("rarity", "common")))
+				else:
+					ArtQA.add_id(item, art_id, 86.0, name)
 			if page == "Missions":
 				match str(key):
 					"missions", "mission_history":
@@ -517,6 +529,22 @@ func _content(ui: Control, page: String, state: Dictionary) -> bool:
 
 const COLLECTION_TYPES := ["", "card", "pet", "hero", "avatar", "decoration", "machine_skin", "title", "trophy"]
 const COLLECTION_SORTS := ["name", "rarity", "world", "owned"]
+
+func _collection_pager(ui: Control, offset: int, total: int) -> void:
+	var pager := _box(ui, "Items", "%d–%d of %d" % [offset + 1, mini(offset + 24, total), total])
+	var actions := HBoxContainer.new()
+	actions.add_theme_constant_override("separation", 8)
+	pager.add_child(actions)
+	var scale := ui.get_viewport().get_stretch_transform().get_scale().y
+	var height := maxf(96.0, ceilf(48.0 / scale)) if scale > 0.0 else 96.0
+	var previous: Button = ui.call("_button", "Previous", _items_page.bind(ui, maxi(0, offset - 24)) if offset > 0 else Callable())
+	var next: Button = ui.call("_button", "Next", _items_page.bind(ui, offset + 24) if offset + 24 < total else Callable())
+	previous.accessibility_name = "Previous items"
+	next.accessibility_name = "Next items"
+	for button: Button in [previous, next]:
+		button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		button.custom_minimum_size.y = height
+		actions.add_child(button)
 
 func _collection_controls(ui: Control, card: VBoxContainer, filter: Dictionary) -> void:
 	var expanded := bool(ui.get_meta("collection_controls_open", false))

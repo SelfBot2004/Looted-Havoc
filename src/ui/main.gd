@@ -1,4 +1,5 @@
 extends Control
+const Kit = preload("res://src/presentation/illustrated_ui_kit.gd")
 const ArtQA = preload("res://src/presentation/qa_calibration.gd")
 # Presentation only: the UI never changes wallet or game state directly.
 
@@ -24,6 +25,7 @@ var body: VBoxContainer
 var scroll: ScrollContainer
 var nav: GridContainer
 var balance: Label
+var hud: HFlowContainer
 var notice: Label
 var heading: Label
 var brand: Label
@@ -160,6 +162,11 @@ func _construct() -> void:
 	layout.add_child(heading)
 	balance = _label("", 15, CREAM)
 	layout.add_child(balance)
+	hud = HFlowContainer.new()
+	hud.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	hud.add_theme_constant_override("h_separation", 8)
+	hud.add_theme_constant_override("v_separation", 5)
+	layout.add_child(hud)
 	notice = _label("", 16, AMBER)
 	notice.visible = false
 	layout.add_child(notice)
@@ -222,7 +229,7 @@ func _fit_nav_caption(button: Button) -> void:
 	var size_px := roundi(NAV_FONT_SIZE * _font_scale())
 	if button.size.x > NAV_TEXT_GUTTER:
 		var font := button.get_theme_font("font")
-		var available := button.size.x - NAV_TEXT_GUTTER
+		var available := button.size.x - NAV_TEXT_GUTTER - (45.0 if button.icon != null else 0.0)
 		var width := font.get_string_size(button.text, HORIZONTAL_ALIGNMENT_LEFT, -1, size_px).x
 		while width > available and size_px > 18:
 			size_px -= 1
@@ -239,6 +246,8 @@ func _refresh_shell() -> void:
 	var section := "More" if page in MORE else page
 	for button: Button in nav.get_children():
 		_nav_style(button, button.text == section)
+		button.icon = Kit.texture("nav/" + button.text.to_lower()) if scale <= 1.15 else null
+		button.add_theme_constant_override("icon_max_width", 40)
 		_fit_nav_caption(button)
 
 func _apply_safe_area() -> void:
@@ -295,6 +304,10 @@ func _button(title: String, handler: Callable = Callable()) -> Button:
 			frame.border_color = Color("#708198")
 		button.add_theme_stylebox_override(style, frame)
 	button.disabled = not handler.is_valid()
+	if title.begins_with("Upgrade ·") or title.begins_with("Repair ·"):
+		Kit.button(button, "parchment")
+	elif title.begins_with("Inspect") or title == "Search & filter" or title == "Hide filters":
+		Kit.button(button, "indigo")
 	if handler.is_valid():
 		button.pressed.connect(handler)
 	return button
@@ -309,6 +322,10 @@ func _card(title: String, content: String = "") -> VBoxContainer:
 	for side: int in [SIDE_LEFT, SIDE_TOP, SIDE_RIGHT, SIDE_BOTTOM]:
 		frame.set_content_margin(side, 14.0)
 	panel.add_theme_stylebox_override("panel", frame)
+	if title.ends_with(" machine") or title in ["Collection", "Looted: Havoc"] or page == "World" and body.get_child_count() == 0:
+		var sculpted := Kit.skin("panels/collector_indigo", Vector2(27,26), Vector2(14,12))
+		if sculpted != null:
+			panel.add_theme_stylebox_override("panel", sculpted)
 	body.add_child(panel)
 	var inside := VBoxContainer.new()
 	inside.add_theme_constant_override("separation", 8)
@@ -397,6 +414,7 @@ func _draw() -> void:
 	balance.text = "%s gold  ·  %s gems  ·  %s materials" % [
 		wallet.get("gold", 0), wallet.get("gems", 0), wallet.get("materials", 0)]
 	balance.visible = ready_to_play
+	_refresh_wallet(wallet)
 	if page == "Checking local progress":
 		_card("Checking local progress", "Completed intervals are saved as they finish.")
 		body.add_child(_button("Continue without the rest", _pause_catch_up))
@@ -689,23 +707,34 @@ func _export_statistics() -> void:
 
 # Strong single primary action; no animated pressure or misleading reward cues.
 func _style_primary_action(button: Button) -> void:
-	for mode: String in ["normal", "hover", "pressed", "disabled"]:
-		var box := StyleBoxFlat.new()
-		box.set_corner_radius_all(34)
-		box.set_content_margin_all(10.0)
-		box.bg_color = Color("#18573f")
-		box.border_color = Color("#f1c87b")
-		if mode == "hover":
-			box.bg_color = Color("#226c4d")
-		elif mode == "pressed":
-			box.bg_color = Color("#104534")
-		elif mode == "disabled":
-			box.bg_color = Color("#293653")
-			box.border_color = Color("#566583")
-		box.set_border_width_all(3)
-		box.set_border_width(SIDE_BOTTOM, 7)
-		button.add_theme_stylebox_override(mode, box)
-	button.add_theme_color_override("font_color", Color("#fff8d9"))
-	button.add_theme_color_override("font_hover_color", Color.WHITE)
-	button.add_theme_color_override("font_pressed_color", Color("#fff8d9"))
+	Kit.button(button, "green")
 	button.add_theme_font_size_override("font_size", roundi(40.0 * _font_scale()))
+
+func _refresh_wallet(wallet: Dictionary) -> void:
+	for node: Node in hud.get_children():
+		hud.remove_child(node)
+		node.queue_free()
+	var plate := Kit.skin("hud/chip_plate", Vector2(14,12), Vector2(12,4))
+	hud.visible = ready_to_play and plate != null
+	balance.visible = ready_to_play and not hud.visible
+	if not hud.visible:
+		return
+	for row: Array in [["gold","coin","Gold"], ["gems","gem","Gems"], ["materials","materials","Materials"]]:
+		var value := str(wallet.get(row[0], 0))
+		var panel := PanelContainer.new()
+		panel.add_theme_stylebox_override("panel", plate)
+		panel.accessibility_name = value + " " + str(row[2])
+		panel.tooltip_text = panel.accessibility_name
+		hud.add_child(panel)
+		var parts := HBoxContainer.new()
+		parts.add_theme_constant_override("separation", 7)
+		panel.add_child(parts)
+		var icon := TextureRect.new()
+		icon.texture = Kit.texture("hud/" + row[1])
+		icon.custom_minimum_size = Vector2(29,29)
+		icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+		parts.add_child(icon)
+		var display := _label(value, 15, CREAM)
+		display.autowrap_mode = TextServer.AUTOWRAP_OFF
+		parts.add_child(display)

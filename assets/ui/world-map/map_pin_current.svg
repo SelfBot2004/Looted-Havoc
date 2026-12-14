@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32"><defs><linearGradient id="metal" x2="0" y2="1" x1="0" y1="0"><stop stop-color="#FFF3BD"/><stop offset=".42" stop-color="#E8B65B"/><stop offset="1" stop-color="#A96532"/></linearGradient><linearGradient id="ocean" x2="0" y2="1" x1="0" y1="0"><stop stop-color="#66C7F4"/><stop offset=".44" stop-color="#267CAC"/><stop offset="1" stop-color="#253D69"/></linearGradient></defs>
+<path d="M16 30.6c-2-3.1-4.8-4.7-6.9-7L3 21l1.7-4.2-.4-6 4.4-2.4L11.7 3l4.3 1.3L20.3 3l3 5.4 4.4 2.4-.4 6L29 21l-6.1 2.6c-2.1 2.3-4.9 3.9-6.9 7Z" fill="#181D30" stroke="#181D30" stroke-width="1.6"/>
+<path d="M16 30.6c-2-3.1-4.8-4.7-6.9-7L3 21l1.7-4.2-.4-6 4.4-2.4L11.7 3l4.3 1.3L20.3 3l3 5.4 4.4 2.4-.4 6L29 21l-6.1 2.6c-2.1 2.3-4.9 3.9-6.9 7Z" fill="url(#metal)" stroke="#8B4E25" stroke-width=".7"/>
+<circle cx="16" cy="14.6" r="8.7" fill="#192D46" stroke="#FBD687"/>
+<circle cx="16" cy="14.6" r="6.85" fill="url(#ocean)" stroke="#DAF3F1" stroke-width=".8"/>
+<path d="m16 9.5 1.65 3.4 3.75.45-2.8 2.55.75 3.7L16 17.75l-3.35 1.85.75-3.7-2.8-2.55 3.75-.45Z" fill="#FFF1BB" stroke="#303B55" stroke-width=".45" stroke-linejoin="round"/>
+<path d="m9 8 3-3.2L16 6l4-1.2L23 8" fill="none" stroke="#FFF6DD" stroke-width="1.1" stroke-linecap="round" stroke-linejoin="round"/></svg>

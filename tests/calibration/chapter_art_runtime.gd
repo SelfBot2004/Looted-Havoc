@@ -5,6 +5,7 @@ var store_node: Node
 var count := 0
 var problems: Array[String] = []
 var shot_dir := ""
+const Kit = preload("res://src/presentation/illustrated_ui_kit.gd")
 
 func _initialize() -> void:
 	_run.call_deferred()
@@ -22,6 +23,16 @@ func _texture(node: Node, path: String) -> TextureRect:
 		if found != null:
 			return found
 	return null
+
+func _has_reel_trim(node: Node) -> bool:
+	if node is PanelContainer:
+		var box := (node as PanelContainer).get_theme_stylebox("panel")
+		if box is StyleBoxTexture and box.texture != null and box.texture.resource_path.ends_with("/reel_cell_rim.svg"):
+			return true
+	for child: Node in node.get_children():
+		if _has_reel_trim(child):
+			return true
+	return false
 
 func _command(kind: String, payload: Dictionary = {}) -> bool:
 	var result: Dictionary = app.call("_submit", kind, payload)
@@ -65,6 +76,13 @@ func _run() -> void:
 	_go("Home")
 	_check(_texture(app, "world_01/symbol_01_flint.png") != null, "World 1 decorative motif")
 	await _capture("home")
+	var hud: Control = app.get("hud")
+	_check(hud.visible and hud.get_child_count() == 3, "Wallet uses three state-backed resource chips")
+	_check(Kit.texture("nav/home") != null and Kit.texture("buttons/green_normal") != null,
+		"Illustrated nav and primary textures resolve")
+	_command("Spin")
+	_check(_has_reel_trim(app), "Real committed spin uses illustrated reel rims")
+	await _capture("machine")
 	_go("Map")
 	for number: int in range(1, 6):
 		_check(_texture(app, "world_%02d/map.png" % number) != null, "Map icon %d" % number)
