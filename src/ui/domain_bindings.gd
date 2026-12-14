@@ -6,6 +6,7 @@ const PATHS := {
 	"content": "res://src/domain/collection/content_commands.gd",
 	"slots": "res://src/domain/economy/slot_commands.gd"}
 var modules: Dictionary = {}
+var scripts: Dictionary = {}
 
 func install(store_node: Node) -> void:
 	for key: String in PATHS:
@@ -16,7 +17,10 @@ func install(store_node: Node) -> void:
 			continue
 		var service: Object = script.new()
 		modules[key] = service
-		if service.has_method("register_with"):
+		scripts[key] = script
+		if key in ["slots", "content"]:
+			script.call("register", store_node)
+		elif service.has_method("register_with"):
 			service.call("register_with", store_node)
 		elif service.has_method("register"):
 			service.call("register", store_node)
@@ -57,24 +61,31 @@ func _slots(ui: Control, state: Dictionary) -> bool:
 			if grid is Array and not grid.is_empty():
 				spin.add_child(ui.call("_label", str(grid), 18, Color("#fff5df")))
 	var bonus: Array = state.get("bonus_queue", [])
-	_action(ui, spin, "Spin", "Spin", {}, bonus.is_empty())
+	var spinning := int(ui.get("auto_remaining")) > 0
+	_action(ui, spin, "Spin", "Spin", {}, bonus.is_empty() and not spinning)
+	spin.add_child(ui.call("_button", "Stop auto-spin" if spinning else "Auto-spin (up to 10 turns)", Callable(ui, "_player_stop") if spinning else Callable(ui, "_auto_spin") if bonus.is_empty() else Callable()))
 	if not bonus.is_empty():
 		_action(ui, spin, "Continue free spins", "AdvanceBonus")
 	_action(ui, spin, "Recovery task", "RedeemRecovery")
 	_action(ui, spin, "Upgrade machine", "UpgradeMachine", {"machine_id": machine})
 	for multiplier_option: int in [1, 2, 5, 10]:
-		_action(ui, spin, "Virtual stake ×%d" % multiplier_option, "SelectStake", {"multiplier": multiplier_option})
+		_action(ui, spin, "Virtual stake ×%d" % multiplier_option, "SelectStake", {"multiplier": multiplier_option}, not spinning and bonus.is_empty())
 	var tickets: Variant = machines.get("_jackpot_tickets", [])
 	if tickets is Array:
 		for t: Variant in tickets:
 			if t is Dictionary and t.has("id"):
 				_action(ui, spin, "Reveal jackpot", "ResolveJackpot", {"ticket_id": str(t["id"])})
 	var options: Variant = config.get("machines", []) if config is Dictionary else config
-	var details := _box(ui, "Machines and fixed odds", "The result is committed independently of its presentation.")
+	var disclosure: Dictionary = scripts["slots"].call("disclose", machine)
+	var odds_card := _box(ui, "Fixed odds and paylines", "These settings do not change based on how you play.")
+	if not disclosure.is_empty():
+		for topic: String in ["multipliers", "paylines", "strip_order", "bonus_trigger", "bonus_table", "bonus_weight_total", "jackpot_table", "jackpots_eligible"]:
+			odds_card.add_child(ui.call("_label", "%s: %s" % [topic.capitalize(), str(disclosure.get(topic, ""))], 16, Color("#fff5df")))
+	var details := _box(ui, "Machines", "The result is committed independently of its presentation.")
 	var list: Array = options.values() if options is Dictionary else options if options is Array else []
 	for item: Variant in list:
 		if item is Dictionary and item.has("id"):
-			_action(ui, details, str(item.get("name", item["id"])), "SelectMachine", {"machine_id": str(item["id"])})
+			_action(ui, details, str(item.get("name", item["id"])), "SelectMachine", {"machine_id": str(item["id"])}, not spinning and bonus.is_empty())
 			if str(item["id"]) == machine:
 				var odds := _box(ui, "Paytable", JSON.stringify(item.get("paytable", config.get("paytable", {}) if config is Dictionary else {}), " "))
 				odds.add_child(ui.call("_label", "Fixed jackpot weights: %s" % str(item.get("jackpot", item.get("jackpot_config", "Not present in this machine record"))), 16, Color("#fff5df")))
@@ -164,7 +175,7 @@ func _content(ui: Control, page: String, state: Dictionary) -> bool:
 	var module: Object = modules.get("content")
 	if module == null:
 		return false
-	var view: Dictionary = module.call("mission_view", state, int(state.get("tick", 0))) if page == "Missions" else module.call("collection_view", state)
+	var view: Dictionary = scripts["content"].call("mission_view", state, int(state.get("tick", 0))) if page == "Missions" else scripts["content"].call("collection_view", state)
 	var card := _box(ui, page, "Offline · virtual resources only")
 	if view.is_empty():
 		card.add_child(ui.call("_label", "Nothing to show yet.", 17, Color("#fff5df")))
