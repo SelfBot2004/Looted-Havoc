@@ -322,3 +322,14 @@ static func view(state: Dictionary, supplied_tick: int) -> Dictionary:
 		var run: Dictionary = archive["treasure_runs"][cycle]
 		hunts.append({"cycle_id": cycle, "completed": run["completed"], "gold": run["gold"], "dug": run["vault"].get("picked", []).duplicate(), "remaining": int(run["vault"].get("remaining", 0))})
 	return {"missions": rows, "mission_history": history, "inbox": archive.get("inbox", {}).values().duplicate(true), "seasons": seasons.duplicate(true), "active_season": _season_active(current_tick, seasons), "seen_seasons": archive.get("seen_seasons", {}).duplicate(true), "season_attempts": archive.get("season_attempts", {}).duplicate(true), "tournament": definitions.get("tournament", {}).duplicate(true), "tournament_board": board, "tournament_history": tour_history, "weekly_cycle": tournament_cycle, "treasure_hunts": hunts}
+
+static func seasonal_world_access(state: Dictionary, supplied_tick: int = 0) -> Array[Dictionary]:
+	var tick: int = _tick(state, supplied_tick)
+	var seasons: Array = Catalog.events().get("seasons", [])
+	var current: String = _season_active(tick, seasons)
+	var seen: Dictionary = state.get("event_archive", {}).get("seen_seasons", {})
+	var rows: Array[Dictionary] = []
+	for season in seasons:
+		var id: String = str(season["id"])
+		rows.append({"id": season["limited_world_key"], "offered": current == id, "archive_unlocked": seen.has(id), "source_world_id": season["theme_world_id"], "name": season["name"], "season_id": id})
+	return rows

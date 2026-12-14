@@ -28,3 +28,6 @@ static func mission_view(state: Dictionary, tick: int) -> Dictionary:
 
 static func companion_effects(state: Dictionary) -> Dictionary:
 	return Collections.effects(state)
+
+static func seasonal_world_access(state: Dictionary, supplied_tick: int = 0) -> Array[Dictionary]:
+	return Events.seasonal_world_access(state, supplied_tick)
