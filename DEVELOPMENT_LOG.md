@@ -39,3 +39,14 @@ Open at this snapshot: actual seasonal settlement route (56), safe automation sc
 - Add asset-free world audio/themed symbol presentation if still missing, and carry settings/foreground pause into these paths.
 - Finish the deferred full-command campaign runner and missing fixture coverage. Current ledger forecast deliberately bypasses bosses and full transactions. Do not execute any fixtures or simulation before the integration gate.
 - Independently inspect app-to-domain payloads and handle remaining open IDs. I4 remains locked until all planned paths have landed.
+
+## I2 checkpoint: interaction and content closure
+
+Source branches included: [9e07963](https://github.com/SelfBot2004/Looted-Havoc/commit/9e07963e67f4789ef0c0986de2429464bd975c63), [c204fca](https://github.com/SelfBot2004/Looted-Havoc/commit/c204fcaf93b563ef045d3e13a95ab5beebbd2136), [b65a743](https://github.com/SelfBot2004/Looted-Havoc/commit/b65a7437c3037fc41fea59d3ec19a68bda2c8fbb), [937a464](https://github.com/SelfBot2004/Looted-Havoc/commit/937a464575db08abeacff1ed324928b6c3f96e84).
+
+- Paid spins still use only in-game currency. Virtual jackpot tickets now support a no-cost, skippable sigil puzzle; the existing pre-sampled award is unchanged whether the puzzle is skipped or played. Gold/material recovery routes are deterministic and immediate.
+- Added faction territory diagram and accessible list, filtered AI rival details, procedural music and feedback, themed symbol labels, replayable tutorial, persistent settings, native backup/recovery flow, and exact inbox/mission/tournament/treasure actions.
+- Added `tests/integration/campaign_store_deferred.gd` source only. It exercises actual store commands across all 40 worlds, eight bosses and prestige using isolated fixture funds; it does not demonstrate organic economy pacing. The separate economy forecast and all other fixtures also remain unexecuted.
+- Latest source composition, main UI, read binding, motif and map passed the minimum Godot parser/compile invocation with no diagnostics. It launches no screens. No QA, sims, playtests, performance checks, APK export or handset testing.
+
+Open before I3 at this checkpoint: lifetime statistics and export/display coverage, actual offline receipt summary, equipped cosmetics presentation and the final cross-lane path audit. Do not treat this commit as a release or clear the I4 gate yet.

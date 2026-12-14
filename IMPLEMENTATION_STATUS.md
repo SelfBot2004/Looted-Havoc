@@ -54,16 +54,16 @@ Feature statuses: READY, ACTIVE, BLOCKED, IMPLEMENTED_UNVERIFIED, VERIFIED. A fe
 | 47 | prestige | A3 | IMPLEMENTED_UNVERIFIED | `src/domain/world/world_progression.gd; src/ui/domain_bindings.gd` | NOT_RUN |
 | 49 | marketplace | A5 | IMPLEMENTED_UNVERIFIED | `src/domain/collection/content_commands.gd; src/ui/domain_bindings.gd` | NOT_RUN |
 | 50 | post-campaign progression | A3 | IMPLEMENTED_UNVERIFIED | `src/domain/world/world_progression.gd; src/ui/domain_bindings.gd` | NOT_RUN |
-| 51 | daily missions | A5 | ACTIVE | See pending integration notes below | NOT_RUN |
-| 52 | weekly challenges | A5 | ACTIVE | See pending integration notes below | NOT_RUN |
-| 53 | seasonal campaigns | A5 | ACTIVE | See pending integration notes below | NOT_RUN |
-| 54 | treasure hunts | A5 | ACTIVE | See pending integration notes below | NOT_RUN |
-| 55 | bot tournaments | A5 | ACTIVE | See pending integration notes below | NOT_RUN |
+| 51 | daily missions | A5 | IMPLEMENTED_UNVERIFIED | `src/domain/events/event_domain.gd; src/ui/domain_bindings.gd` | NOT_RUN |
+| 52 | weekly challenges | A5 | IMPLEMENTED_UNVERIFIED | `src/domain/events/event_domain.gd; src/ui/domain_bindings.gd` | NOT_RUN |
+| 53 | seasonal campaigns | A5 | IMPLEMENTED_UNVERIFIED | `src/domain/events/event_domain.gd; src/ui/domain_bindings.gd` | NOT_RUN |
+| 54 | treasure hunts | A5 | IMPLEMENTED_UNVERIFIED | `src/domain/combat/vault.gd; src/domain/events/event_domain.gd` | NOT_RUN |
+| 55 | bot tournaments | A5 | IMPLEMENTED_UNVERIFIED | `src/domain/events/event_domain.gd; src/ui/domain_bindings.gd` | NOT_RUN |
 | 56 | limited-time themed worlds | A5 | IMPLEMENTED_UNVERIFIED | `src/domain/world/world_progression.gd; src/ui/domain_bindings.gd` | NOT_RUN |
 | 57 | world bosses | A3 | IMPLEMENTED_UNVERIFIED | `src/domain/ai/A4_HANDOFF.md; src/ui/domain_bindings.gd` | NOT_RUN |
 | 61 | card sets | A5 | IMPLEMENTED_UNVERIFIED | `src/domain/collection/content_commands.gd; src/ui/domain_bindings.gd` | NOT_RUN |
 | 62 | rarity | A5 | IMPLEMENTED_UNVERIFIED | `src/domain/collection/content_commands.gd; src/ui/domain_bindings.gd` | NOT_RUN |
-| 63 | bot trading | A5 | ACTIVE | See pending integration notes below | NOT_RUN |
+| 63 | bot trading | A5 | IMPLEMENTED_UNVERIFIED | `src/domain/collection/collection_domain.gd; src/ui/domain_bindings.gd` | NOT_RUN |
 | 64 | duplicate recycling | A5 | IMPLEMENTED_UNVERIFIED | `src/domain/collection/content_commands.gd; src/ui/domain_bindings.gd` | NOT_RUN |
 | 65 | upgradeable pets | A5 | IMPLEMENTED_UNVERIFIED | `src/domain/collection/content_commands.gd; src/ui/domain_bindings.gd` | NOT_RUN |
 | 66 | pet abilities | A5 | IMPLEMENTED_UNVERIFIED | `src/domain/collection/content_commands.gd; src/ui/domain_bindings.gd` | NOT_RUN |
@@ -72,15 +72,15 @@ Feature statuses: READY, ACTIVE, BLOCKED, IMPLEMENTED_UNVERIFIED, VERIFIED. A fe
 | 69 | decorations | A5 | IMPLEMENTED_UNVERIFIED | `src/domain/collection/content_commands.gd; src/ui/domain_bindings.gd` | NOT_RUN |
 | 70 | trophy cabinet | A5 | IMPLEMENTED_UNVERIFIED | `src/domain/collection/content_commands.gd; src/ui/domain_bindings.gd` | NOT_RUN |
 | 72 | upgradeable shields/defence | A3 | IMPLEMENTED_UNVERIFIED | `src/domain/ai/A4_HANDOFF.md; src/ui/domain_bindings.gd` | NOT_RUN |
-| 75 | random events | A5 | ACTIVE | See pending integration notes below | NOT_RUN |
+| 75 | random events | A5 | IMPLEMENTED_UNVERIFIED | `data/events/catalogue.json; src/domain/events/event_domain.gd` | NOT_RUN |
 | 76 | technology tree | A3 | IMPLEMENTED_UNVERIFIED | `src/domain/world/world_progression.gd; src/ui/domain_bindings.gd` | NOT_RUN |
 | 78 | settlement automation | A3 | IMPLEMENTED_UNVERIFIED | `src/domain/world/world_progression.gd; src/ui/domain_bindings.gd` | NOT_RUN |
-| 79 | rival factions | A4 | ACTIVE | See pending integration notes below | NOT_RUN |
+| 79 | rival factions | A4 | IMPLEMENTED_UNVERIFIED | `src/domain/combat/rival_combat.gd; src/presentation/faction_map.gd` | NOT_RUN |
 | 81 | colourful cartoon visuals | A6 | IMPLEMENTED_UNVERIFIED | `src/presentation/settlement_board.gd; src/ui/domain_bindings.gd` | NOT_RUN |
 | 83 | destruction animation | A6 | IMPLEMENTED_UNVERIFIED | `src/presentation/settlement_board.gd; src/ui/domain_bindings.gd` | NOT_RUN |
 | 85 | smooth reels | A6 | IMPLEMENTED_UNVERIFIED | `src/presentation/settlement_board.gd; src/ui/domain_bindings.gd` | NOT_RUN |
 | 88 | machine skins | A6 | IMPLEMENTED_UNVERIFIED | `src/presentation/settlement_board.gd; src/ui/domain_bindings.gd` | NOT_RUN |
-| 89 | world music | A6 | ACTIVE | See pending integration notes below | NOT_RUN |
+| 89 | world music | A6 | IMPLEMENTED_UNVERIFIED | `src/ui/world_motif.gd; src/ui/main.gd` | NOT_RUN |
 | 90 | audio/vibration settings | A6 | IMPLEMENTED_UNVERIFIED | `src/presentation/settlement_board.gd; src/ui/domain_bindings.gd` | NOT_RUN |
 | 91 | offline | A1 | IMPLEMENTED_UNVERIFIED | `project.godot; src/core/INTEGRATION.md` | NOT_RUN |
 | 92 | no mandatory account | A1 | IMPLEMENTED_UNVERIFIED | `project.godot; src/core/INTEGRATION.md` | NOT_RUN |
@@ -90,7 +90,7 @@ Feature statuses: READY, ACTIVE, BLOCKED, IMPLEMENTED_UNVERIFIED, VERIFIED. A fe
 | 97 | performance modes | A6 | IMPLEMENTED_UNVERIFIED | `src/presentation/settlement_board.gd; src/ui/domain_bindings.gd` | NOT_RUN |
 | 98 | backups/recovery | A1 | IMPLEMENTED_UNVERIFIED | `project.godot; src/core/INTEGRATION.md` | NOT_RUN |
 | 99 | stats/history | A6 | ACTIVE | See pending integration notes below | NOT_RUN |
-| 100 | diagnostics/QA | A6 | ACTIVE | See pending integration notes below | NOT_RUN |
+| 100 | diagnostics/QA | A6 | IMPLEMENTED_UNVERIFIED | `src/core/INTEGRATION.md; docs/qa/A6_UI_ACCEPTANCE.md` | NOT_RUN |
 | 101 | sticky wilds | A2 | IMPLEMENTED_UNVERIFIED | `src/domain/economy/slot_commands.gd; src/ui/domain_bindings.gd` | NOT_RUN |
 | 102 | expanding wilds | A2 | IMPLEMENTED_UNVERIFIED | `src/domain/economy/slot_commands.gd; src/ui/domain_bindings.gd` | NOT_RUN |
 | 103 | walking wilds | A2 | IMPLEMENTED_UNVERIFIED | `src/domain/economy/slot_commands.gd; src/ui/domain_bindings.gd` | NOT_RUN |
@@ -101,31 +101,31 @@ Feature statuses: READY, ACTIVE, BLOCKED, IMPLEMENTED_UNVERIFIED, VERIFIED. A fe
 | 109 | four jackpot tiers | A2 | IMPLEMENTED_UNVERIFIED | `src/domain/economy/slot_commands.gd; src/ui/domain_bindings.gd` | NOT_RUN |
 | 110 | progressive virtual jackpots | A2 | IMPLEMENTED_UNVERIFIED | `src/domain/economy/slot_commands.gd; src/ui/domain_bindings.gd` | NOT_RUN |
 | 111 | unlimited levels | A3 | IMPLEMENTED_UNVERIFIED | `src/domain/world/world_progression.gd; src/ui/domain_bindings.gd` | NOT_RUN |
-| 112 | milestone chests | A5 | ACTIVE | See pending integration notes below | NOT_RUN |
+| 112 | milestone chests | A5 | IMPLEMENTED_UNVERIFIED | `src/domain/world/world_progression.gd; src/domain/events/event_domain.gd` | NOT_RUN |
 | 113 | titles | A5 | IMPLEMENTED_UNVERIFIED | `src/domain/collection/content_commands.gd; src/ui/domain_bindings.gd` | NOT_RUN |
 | 114 | world completion rewards | A3 | IMPLEMENTED_UNVERIFIED | `src/domain/world/world_progression.gd; src/ui/domain_bindings.gd` | NOT_RUN |
 | 115 | branching paths | A3 | IMPLEMENTED_UNVERIFIED | `src/domain/world/world_progression.gd; src/ui/domain_bindings.gd` | NOT_RUN |
 | 116 | collection rewards | A5 | IMPLEMENTED_UNVERIFIED | `src/domain/collection/content_commands.gd; src/ui/domain_bindings.gd` | NOT_RUN |
 | 117 | permanent prestige bonuses | A3 | IMPLEMENTED_UNVERIFIED | `src/domain/world/world_progression.gd; src/ui/domain_bindings.gd` | NOT_RUN |
-| 118 | non-expiring achievements | A5 | ACTIVE | See pending integration notes below | NOT_RUN |
+| 118 | non-expiring achievements | A5 | IMPLEMENTED_UNVERIFIED | `src/domain/events/event_domain.gd; src/domain/world/world_progression.gd` | NOT_RUN |
 | 119 | research priorities | A3 | IMPLEMENTED_UNVERIFIED | `src/domain/world/world_progression.gd; src/ui/domain_bindings.gd` | NOT_RUN |
 | 121 | persistent AI profiles | A4 | IMPLEMENTED_UNVERIFIED | `src/domain/ai/A4_HANDOFF.md; src/ui/domain_bindings.gd` | NOT_RUN |
 | 122 | AI histories | A4 | IMPLEMENTED_UNVERIFIED | `src/domain/ai/A4_HANDOFF.md; src/ui/domain_bindings.gd` | NOT_RUN |
 | 123 | generated settlement names | A4 | IMPLEMENTED_UNVERIFIED | `src/domain/ai/A4_HANDOFF.md; src/ui/domain_bindings.gd` | NOT_RUN |
 | 124 | varied AI progression speed | A4 | IMPLEMENTED_UNVERIFIED | `src/domain/ai/A4_HANDOFF.md; src/ui/domain_bindings.gd` | NOT_RUN |
 | 126 | bot vs bot attacks | A4 | IMPLEMENTED_UNVERIFIED | `src/domain/ai/A4_HANDOFF.md; src/ui/domain_bindings.gd` | NOT_RUN |
-| 128 | trading offers | A4 | ACTIVE | See pending integration notes below | NOT_RUN |
-| 129 | faction territory maps | A4 | ACTIVE | See pending integration notes below | NOT_RUN |
+| 128 | trading offers | A4 | IMPLEMENTED_UNVERIFIED | `src/domain/combat/rival_combat.gd; src/domain/collection/collection_domain.gd` | NOT_RUN |
+| 129 | faction territory maps | A4 | IMPLEMENTED_UNVERIFIED | `src/presentation/faction_map.gd; src/ui/domain_bindings.gd` | NOT_RUN |
 | 131 | five buildings per settlement | A3 | IMPLEMENTED_UNVERIFIED | `src/domain/world/world_progression.gd; src/ui/domain_bindings.gd` | NOT_RUN |
 | 133 | visual upgrade stages | A3 | IMPLEMENTED_UNVERIFIED | `src/domain/world/world_progression.gd; src/ui/domain_bindings.gd` | NOT_RUN |
 | 134 | completion animation | A6 | IMPLEMENTED_UNVERIFIED | `src/presentation/settlement_board.gd; src/ui/domain_bindings.gd` | NOT_RUN |
 | 135 | world-specific enemies | A3 | IMPLEMENTED_UNVERIFIED | `src/domain/ai/A4_HANDOFF.md; src/ui/domain_bindings.gd` | NOT_RUN |
-| 136 | world-specific symbols | A3 | ACTIVE | See pending integration notes below | NOT_RUN |
+| 136 | world-specific symbols | A3 | IMPLEMENTED_UNVERIFIED | `data/worlds/campaign.json; src/ui/domain_bindings.gd` | NOT_RUN |
 | 137 | secret worlds | A3 | IMPLEMENTED_UNVERIFIED | `src/domain/world/world_progression.gd; src/ui/domain_bindings.gd` | NOT_RUN |
 | 141 | save each completed action | A1 | IMPLEMENTED_UNVERIFIED | `project.godot; src/core/INTEGRATION.md` | NOT_RUN |
-| 142 | deterministic QA | A1 | ACTIVE | See pending integration notes below | NOT_RUN |
-| 143 | million-spin simulator | A2 | ACTIVE | See pending integration notes below | NOT_RUN |
-| 144 | AI QA | A4 | ACTIVE | See pending integration notes below | NOT_RUN |
+| 142 | deterministic QA | A1 | IMPLEMENTED_UNVERIFIED | `tests/unit/core_deferred.gd; tests/integration/campaign_store_deferred.gd (authored)` | NOT_RUN |
+| 143 | million-spin simulator | A2 | IMPLEMENTED_UNVERIFIED | `tools/economy_sim/simulate.gd; tools/economy_sim/campaign_forecast.gd (authored)` | NOT_RUN |
+| 144 | AI QA | A4 | IMPLEMENTED_UNVERIFIED | `tests/unit/test_a4_rivals.gd (authored)` | NOT_RUN |
 | 147 | quick spins | A2 | IMPLEMENTED_UNVERIFIED | `src/domain/economy/slot_commands.gd; src/ui/domain_bindings.gd` | NOT_RUN |
 | 149 | corruption recovery | A1 | IMPLEMENTED_UNVERIFIED | `project.godot; src/core/INTEGRATION.md` | NOT_RUN |
 | 150 | export progress/stats | A1 | IMPLEMENTED_UNVERIFIED | `project.godot; src/core/INTEGRATION.md` | NOT_RUN |
@@ -164,3 +164,14 @@ Open at this snapshot: actual seasonal settlement route (56), safe automation sc
 - Add asset-free world audio/themed symbol presentation if still missing, and carry settings/foreground pause into these paths.
 - Finish the deferred full-command campaign runner and missing fixture coverage. Current ledger forecast deliberately bypasses bosses and full transactions. Do not execute any fixtures or simulation before the integration gate.
 - Independently inspect app-to-domain payloads and handle remaining open IDs. I4 remains locked until all planned paths have landed.
+
+## I2 checkpoint: interaction and content closure
+
+Source branches included: [9e07963](https://github.com/SelfBot2004/Looted-Havoc/commit/9e07963e67f4789ef0c0986de2429464bd975c63), [c204fca](https://github.com/SelfBot2004/Looted-Havoc/commit/c204fcaf93b563ef045d3e13a95ab5beebbd2136), [b65a743](https://github.com/SelfBot2004/Looted-Havoc/commit/b65a7437c3037fc41fea59d3ec19a68bda2c8fbb), [937a464](https://github.com/SelfBot2004/Looted-Havoc/commit/937a464575db08abeacff1ed324928b6c3f96e84).
+
+- Paid spins still use only in-game currency. Virtual jackpot tickets now support a no-cost, skippable sigil puzzle; the existing pre-sampled award is unchanged whether the puzzle is skipped or played. Gold/material recovery routes are deterministic and immediate.
+- Added faction territory diagram and accessible list, filtered AI rival details, procedural music and feedback, themed symbol labels, replayable tutorial, persistent settings, native backup/recovery flow, and exact inbox/mission/tournament/treasure actions.
+- Added `tests/integration/campaign_store_deferred.gd` source only. It exercises actual store commands across all 40 worlds, eight bosses and prestige using isolated fixture funds; it does not demonstrate organic economy pacing. The separate economy forecast and all other fixtures also remain unexecuted.
+- Latest source composition, main UI, read binding, motif and map passed the minimum Godot parser/compile invocation with no diagnostics. It launches no screens. No QA, sims, playtests, performance checks, APK export or handset testing.
+
+Open before I3 at this checkpoint: lifetime statistics and export/display coverage, actual offline receipt summary, equipped cosmetics presentation and the final cross-lane path audit. Do not treat this commit as a release or clear the I4 gate yet.

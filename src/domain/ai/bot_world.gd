@@ -90,7 +90,7 @@ static func add_history(target: Dictionary, tick: int, kind: String, info: Dicti
 static func advance(data: Dictionary, from_tick: int, to_tick: int, rng: Object) -> Dictionary:
 	var effective_start := maxi(maxi(from_tick, to_tick - OFFLINE_LIMIT), int(data.get("last_action_tick", 0)))
 	if effective_start >= to_tick:
-		return {"steps":0, "aggressor":""}
+		return {"steps":0, "aggressors":[]}
 	var bots: Dictionary = data["profiles"]
 	var ids: Array = bots.keys()
 	ids.sort()
@@ -103,7 +103,7 @@ static func advance(data: Dictionary, from_tick: int, to_tick: int, rng: Object)
 			actor["next_tick"] = due
 		_push(heap, [due, id])
 	var steps := 0
-	var aggressor := ""
+	var aggressors: Dictionary = {}
 	var objective_counts: Dictionary = {}
 	var styles: Dictionary = catalogue().get("styles", {})
 	while not heap.is_empty() and int(heap[0][0]) <= to_tick and steps < MAX_STEPS:
@@ -112,8 +112,8 @@ static func advance(data: Dictionary, from_tick: int, to_tick: int, rng: Object)
 		var actor: Dictionary = bots[entry[1]]
 		var style: Dictionary = styles[actor["personality"]]
 		var kind: int = rng.weighted_index(style["weights"], "ai")
-		if kind == 3 and actor["personality"] == "raider" and aggressor.is_empty():
-			aggressor = actor["id"]
+		if kind == 3 and actor["personality"] == "raider":
+			aggressors[actor["id"]] = true
 		var objective := _act(actor, bots, ids, kind, tick, rng)
 		if objective != 0:
 			var id: String = actor["id"]
@@ -127,7 +127,7 @@ static func advance(data: Dictionary, from_tick: int, to_tick: int, rng: Object)
 		_push(heap, [actor["next_tick"], actor["id"]])
 		steps += 1
 	data["last_action_tick"] = to_tick
-	return {"steps": steps, "aggressor": aggressor, "objective_counts":objective_counts}
+	return {"steps": steps, "aggressors": aggressors.keys(), "objective_counts":objective_counts}
 
 static func _act(actor: Dictionary, bots: Dictionary, ids: Array, kind: int, tick: int, rng: Object) -> int:
 	var resources: Dictionary = actor["resources"]

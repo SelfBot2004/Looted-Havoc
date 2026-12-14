@@ -22,7 +22,7 @@ func render(ui: Control, page: String, state: Dictionary) -> bool:
 	match page:
 		"Home": return _slots(ui, state)
 		"World", "Map", "Research": return _world(ui, page, state)
-		"Rivals", "Boss", "Clans", "Leaderboards": return _rivals(ui, page, state)
+		"Rivals", "Boss", "Clans", "Leaderboards", "Faction map": return _rivals(ui, page, state)
 		"Collection", "Missions", "Market": return _content(ui, page, state)
 		"Settings", "Profile", "Diagnostics": return _app(ui, page, state)
 	return false
@@ -44,6 +44,14 @@ func _slots(ui: Control, state: Dictionary) -> bool:
 	var multiplier := int(selection.get("stake_multiplier", 1))
 	var config: Variant = JSON.parse_string(FileAccess.get_file_as_string("res://data/machines/machines_v1.json"))
 	var spin := _box(ui, "Machine", "%s  •  virtual stake ×%d" % [machine, multiplier])
+	var world: Object = modules.get("world")
+	if world != null and world.has_method("world_view"):
+		var current := str((state.get("progression", {}) as Dictionary).get("world_id", "world_01"))
+		var skin: Dictionary = world.call("world_view", state, current)
+		var motifs := PackedStringArray(skin.get("themed_symbol_ids", []))
+		if not motifs.is_empty():
+			spin.add_child(ui.call("_label", "%s palette · %s" % [skin.get("name", current), " / ".join(motifs).replace("_", " ")], 14, Color("#b6efd3")))
+		spin.set_meta("motifs", motifs)
 	var result: Dictionary = ui.get("last_result")
 	for event: Variant in result.get("events", []):
 		if event is Dictionary and str(event.get("type", "")) in ["SpinResolved", "BonusAdvanced", "JackpotResolved"]:
@@ -59,7 +67,8 @@ func _slots(ui: Control, state: Dictionary) -> bool:
 	spin.add_child(ui.call("_button", "Stop auto-spin" if spinning else "Auto-spin (up to 10 turns)", Callable(ui, "_player_stop") if spinning else Callable(ui, "_auto_spin") if bonus.is_empty() else Callable()))
 	if not bonus.is_empty():
 		_action(ui, spin, "Continue free spins", "AdvanceBonus")
-	_action(ui, spin, "Recovery task", "RedeemRecovery")
+	_action(ui, spin, "Recover gold", "RedeemRecovery")
+	_action(ui, spin, "Recover materials", "RedeemRecovery", {"resource": "materials"})
 	_action(ui, spin, "Upgrade machine", "UpgradeMachine", {"machine_id": machine})
 	for multiplier_option: int in [1, 2, 5, 10]:
 		_action(ui, spin, "Virtual stake ×%d" % multiplier_option, "SelectStake", {"multiplier": multiplier_option}, not spinning and bonus.is_empty())
@@ -67,7 +76,15 @@ func _slots(ui: Control, state: Dictionary) -> bool:
 	if tickets is Array:
 		for t: Variant in tickets:
 			if t is Dictionary and t.has("id"):
-				_action(ui, spin, "Reveal jackpot", "ResolveJackpot", {"ticket_id": str(t["id"])})
+				var ticket_id := str(t["id"])
+				var puzzle: Dictionary = t.get("puzzle", {})
+				var earned := _box(ui, "%s jackpot" % str(t.get("tier", "Virtual")).capitalize(),
+					"Virtual reward: %s gold. The award is already fixed." % t.get("reward", "—"))
+				if not puzzle.is_empty() and not bool(puzzle.get("ready", false)):
+					earned.add_child(ui.call("_label", "Repeat %s · %s matched" % [" / ".join(PackedStringArray(puzzle.get("pattern", []))), puzzle.get("progress", 0)], 16, Color("#fff5df")))
+					for sigil: String in ["leaf", "moon", "star"]:
+						_action(ui, earned, sigil.capitalize(), "PlayJackpotPuzzle", {"ticket_id": ticket_id, "sigil": sigil})
+				_action(ui, earned, "Skip and collect" if not puzzle.is_empty() and not bool(puzzle.get("ready", false)) else "Collect jackpot", "ResolveJackpot", {"ticket_id": ticket_id})
 	var options: Variant = config.get("machines", []) if config is Dictionary else config
 	var disclosure: Dictionary = scripts["slots"].call("disclose", machine)
 	var odds_card := _box(ui, "Fixed odds and paylines", "These settings do not change based on how you play.")
@@ -108,7 +125,13 @@ func _reels(ui: Control, card: VBoxContainer, columns: Array, event_id: String) 
 			panel.custom_minimum_size = Vector2(0, 68)
 			panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 			grid.add_child(panel)
-			var label: Label = ui.call("_label", symbol.capitalize(), 13, tints.get(symbol, Color("#fff5df")))
+			var display := symbol.capitalize()
+			var themes: PackedStringArray = card.get_meta("motifs", PackedStringArray())
+			var tier := ["common", "uncommon", "rare"].find(symbol)
+			if tier >= 0 and tier < themes.size():
+				var caption := themes[tier].replace("_", " ").capitalize()
+				display += "\n" + caption
+			var label: Label = ui.call("_label", display, 13, tints.get(symbol, Color("#fff5df")))
 			label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 			label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 			panel.add_child(label)
@@ -177,6 +200,11 @@ func _world(ui: Control, page: String, state: Dictionary) -> bool:
 	_action(ui, world, "Unlock world", "UnlockWorld", {"world_id": selection}, bool(view.get("can_unlock", false)))
 	if view.get("completed_once", false) and not view.get("completion_claimed", false):
 		_action(ui, world, "Claim completion reward", "ClaimWorldCompletion", {"world_id": selection})
+	if scripts.has("rivals"):
+		var protection: Dictionary = scripts["rivals"].call("shield_view", state)
+		world.add_child(ui.call("_label", "Shields %s / %s" % [protection.get("charges", 0), protection.get("capacity", 1)], 16, Color("#fff5df")))
+		_action(ui, world, "Replenish shield · 2 materials", "ReplenishShield", {}, int(protection.get("charges", 0)) < int(protection.get("capacity", 1)))
+		_action(ui, world, "Upgrade shield capacity", "UpgradeShield", {}, int(protection.get("purchased_capacity", 1)) < 5)
 	var chest: Dictionary = progression.get("milestone_chests", {})
 	if bool(chest.get("available", false)):
 		_action(ui, world, "Claim milestone chest", "ClaimProgressMilestone", {"level": chest.get("next_level", 0)})
@@ -203,7 +231,6 @@ func _rivals(ui: Control, page: String, state: Dictionary) -> bool:
 	if not modules.has("rivals"):
 		return false
 	var rivals: Dictionary = state.get("bot_world", {})
-	var profiles: Dictionary = rivals.get("profiles", {})
 	if page == "Boss":
 		var id: String = ui.get_meta("world_id", str((state.get("progression", {}) as Dictionary).get("world_id", "world_01")))
 		var definitions: Dictionary = scripts["rivals"].call("encounters")
@@ -215,7 +242,7 @@ func _rivals(ui: Control, page: String, state: Dictionary) -> bool:
 			return true
 		var spec: Dictionary = matches[0]
 		var phases: Array = spec.get("phases", [])
-		var phase := int(status.get("phase_index", 0))
+		var phase := clampi(int(status.get("phase_index", 0)), 0, phases.size())
 		var eligible := bool(world.get("completed_once", false)) and not bool(status.get("cleared", false)) and phase < phases.size()
 		var caption := "Cleared" if bool(status.get("cleared", false)) else "Complete all buildings to unlock" if not eligible else "Phase %d · %s remaining" % [phase + 1, status.get("remaining", phases[phase].get("health", 0))]
 		var card := _box(ui, str(spec.get("name", "Chapter boss")), caption)
@@ -225,10 +252,33 @@ func _rivals(ui: Control, page: String, state: Dictionary) -> bool:
 				_action(ui, card, move.capitalize(), "ResolveBossPhase", {"world_id": id, "move": move})
 		return true
 	if page == "Clans":
-		for row: Variant in (rivals.get("clans", {}) as Dictionary).values():
+		for row: Variant in _rival_factions(state).get("clans", []):
 			if row is Dictionary:
 				var id := str(row.get("id", ""))
-				_action(ui, _box(ui, str(row.get("name", id)), "Simulated clan"), "Join", "JoinClan", {"clan_id": id})
+				_action(ui, _box(ui, str(row.get("name", id)), "%d AI members" % row.get("member_count", 0)), "Joined" if row.get("joined", false) else "Join", "JoinClan", {"clan_id": id}, not bool(row.get("joined", false)))
+		return true
+	if page == "Faction map":
+		var map_header := _box(ui, "Faction territory", "Simulated territory is listed by current member worlds.")
+		var factions: Dictionary = _rival_factions(state)
+		var map_path := "res://src/presentation/faction_map.gd"
+		if not factions.is_empty() and ResourceLoader.exists(map_path):
+			var map_script: Script = load(map_path)
+			var map: Control = map_script.new()
+			map_header.add_child(map)
+			map.call("configure", factions.get("territory_by_world", {}))
+		for faction: Variant in factions.get("factions", []):
+			if not faction is Dictionary:
+				continue
+			var id := str(faction.get("id", ""))
+			var membership: Dictionary = faction.get("world_members", {}).duplicate()
+
+			var title := str(faction.get("name", id))
+			var card := _box(ui, title, "Worlds with members: %d" % membership.size())
+			var worlds := membership.keys()
+			worlds.sort()
+			for world_id: Variant in worlds:
+				card.add_child(ui.call("_label", "%s · %d AI rivals" % [str(world_id).replace("_", " ").capitalize(), membership[world_id]], 14, Color("#fff5df")))
+			card.add_child(ui.call("_button", "View faction rivals", _filter_rivals.bind(ui, "faction_id", id)))
 		return true
 	if page == "Leaderboards":
 		var card := _box(ui, "Local leaderboard", "All rivals are simulated AI.")
@@ -242,27 +292,58 @@ func _rivals(ui: Control, page: String, state: Dictionary) -> bool:
 		for spot: int in range(6):
 			_action(ui, vault_card, "Dig spot %d" % (spot + 1), "RaidDig", {"spot": spot}, int(vault.get("remaining", 0)) > 0 and not (vault.get("picked", []) as Array).has(spot))
 	var offset := int(ui.get_meta("rival_offset", 0))
-	var ids := profiles.keys()
-	if ids.is_empty():
+	var filter: Dictionary = ui.get_meta("rival_filter", {})
+	var filter_key := str(filter.get("key", ""))
+	var can_query := _has_static(scripts["rivals"], "rival_profiles")
+	if not can_query:
+		return false
+	var source_rows: Array = []
+	if can_query:
+		var query := {"current_world_id": world}
+		if not filter_key.is_empty():
+			query[filter_key] = filter.get("value", "")
+		source_rows = scripts["rivals"].call("rival_profiles", state, query)
+
+	var filters := _box(ui, "Rival filters", "Players in this list are always AI.")
+	filters.add_child(ui.call("_button", "All rivals", _filter_rivals.bind(ui, "", "")))
+	filters.add_child(ui.call("_button", "Current world", _filter_rivals.bind(ui, "world_id", world)))
+	if can_query:
+		filters.add_child(ui.call("_button", "My allies", _filter_rivals.bind(ui, "ally_only", true)))
+		filters.add_child(ui.call("_button", "Recent attackers", _filter_rivals.bind(ui, "revenge_only", true)))
+		filters.add_child(ui.call("_button", "Levels 1 to 10", _filter_rivals.bind(ui, "max_level", 10)))
+		var own_clan := str(rivals.get("player_clan_id", ""))
+		if not own_clan.is_empty():
+			filters.add_child(ui.call("_button", "My clan", _filter_rivals.bind(ui, "clan_id", own_clan)))
+	filters.add_child(ui.call("_button", "Faction map", Callable(ui, "_go").bind("Faction map")))
+	if source_rows.is_empty():
 		_box(ui, "No rivals yet", "Rivals are locally simulated AI.")
 		return true
-	var pager := _box(ui, "AI rivals", "Showing %d–%d of %d" % [offset + 1, mini(offset + 12, ids.size()), ids.size()])
+	var pager := _box(ui, "AI rivals", "Showing %d–%d of %d" % [offset + 1, mini(offset + 12, source_rows.size()), source_rows.size()])
 	pager.add_child(ui.call("_button", "Previous", _rival_page.bind(ui, maxi(offset-12, 0)) if offset > 0 else Callable()))
-	pager.add_child(ui.call("_button", "Next", _rival_page.bind(ui, offset + 12) if offset+12 < ids.size() else Callable()))
-	for id: Variant in ids.slice(offset, offset+12):
-		var row: Dictionary = profiles[id]
+	pager.add_child(ui.call("_button", "Next", _rival_page.bind(ui, offset + 12) if offset+12 < source_rows.size() else Callable()))
+	for listed: Dictionary in source_rows.slice(offset, offset+12):
+		var id := str(listed.get("id", ""))
+		var row := listed
+		if can_query:
+			var exact: Array = scripts["rivals"].call("rival_profiles", state, {"bot_id": id, "current_world_id": world})
+			if not exact.is_empty():
+				row = exact[0]
 		var card := _box(ui, "%s · AI" % row.get("name", id), "%s · Level %s · Shields %s" % [row.get("settlement", ""), row.get("level", 0), row.get("shields", 0)])
-		_action(ui, card, "Offer alliance", "AcceptAlliance", {"bot_id": str(id)})
+		if not str(row.get("blocked_reason", "")).is_empty():
+			card.add_child(ui.call("_label", str(row["blocked_reason"]).replace("_", " ").capitalize(), 14, Color("#fff5df")))
+		card.add_child(ui.call("_label", "Level %s · %s · Faction %s" % [row.get("level", 1), str(row.get("personality", "")).capitalize(), row.get("faction_id", "None")], 14, Color("#fff5df")))
+		card.add_child(ui.call("_button", "View recent activity", _rival_history.bind(ui, row)))
+		_action(ui, card, "Offer alliance", "AcceptAlliance", {"bot_id": str(id)}, bool(row.get("alliance_eligible", true)))
 		for token: Variant in state.get("action_queue", []):
 			if not token is Dictionary or bool(token.get("claimed", false)):
 				continue
 			var action := str(token.get("type", "")).to_lower()
 			var payload := {"token_id": str(token.get("id", "")), "world_id": world, "bot_id": str(id)}
-			if action == "raid":
+			if action == "raid" and bool(row.get("raid_eligible", true)):
 				_action(ui, card, "Open raid vault", "RaidDig", payload)
-			elif action == "sabotage":
+			elif action == "sabotage" and bool(row.get("sabotage_eligible", true)):
 				_action(ui, card, "Sabotage shield", "Sabotage", payload)
-			elif action == "attack":
+			elif action == "attack" and bool(row.get("attack_eligible", true)):
 				var buildings: Variant = row.get("buildings", [])
 				var options: Array = buildings.keys() if buildings is Dictionary else buildings if buildings is Array else []
 				for building: Variant in options:
@@ -271,7 +352,7 @@ func _rivals(ui: Control, page: String, state: Dictionary) -> bool:
 					var target: Dictionary = payload.duplicate()
 					target["building_id"] = str(building.get("id", "")) if building is Dictionary else str(building)
 					_action(ui, card, "Prank %s" % target["building_id"], "Attack", target)
-					if (rivals.get("revenge", {}) as Dictionary).has(id):
+					if bool(row.get("revenge_available", false)):
 						_action(ui, card, "Revenge · %s" % target["building_id"], "Revenge", target)
 					var chain: Dictionary = rivals.get("chain", {})
 					if chain.get("bot_id", "") == id and int(chain.get("count", 3)) < 3:
@@ -291,7 +372,7 @@ func _content(ui: Control, page: String, state: Dictionary) -> bool:
 	if module == null:
 		return false
 	var filter: Dictionary = ui.get_meta("collection_filter", {})
-	var view: Dictionary = scripts["content"].call("mission_view", state, int(state.get("tick", 0))) if page == "Missions" else scripts["content"].call("collection_view", state, filter)
+	var view: Dictionary = scripts["content"].call("mission_view", state, int(Time.get_unix_time_from_system())) if page == "Missions" else scripts["content"].call("collection_view", state, filter)
 	var card := _box(ui, page, "Offline · virtual resources only")
 	if page == "Collection":
 		var find := LineEdit.new()
@@ -304,8 +385,20 @@ func _content(ui: Control, page: String, state: Dictionary) -> bool:
 		for sort: String in ["name", "rarity", "world", "owned"]:
 			card.add_child(ui.call("_button", "Sort by " + sort, _sort_filter.bind(ui, sort)))
 		card.add_child(ui.call("_button", "Toggle owned only", _toggle_owned.bind(ui)))
+		for type: String in ["", "card", "pet", "hero", "avatar", "decoration", "machine_skin", "title", "trophy"]:
+			card.add_child(ui.call("_button", "All categories" if type.is_empty() else type.capitalize(), _type_filter.bind(ui, type)))
 	if page == "Missions":
-		_action(ui, card, "Start treasure hunt", "StartTreasure")
+		_action(ui, card, "Start treasure hunt", "StartTreasure", {}, bool(view.get("can_start_treasure", false)))
+		var bulk: Dictionary = view.get("inbox_bulk", {})
+		if bool(bulk.get("claimable", false)):
+			var grant := _box(ui, "Banked rewards", "%s ready · total %s" % [bulk.get("count", 0), bulk.get("reward", {})])
+			_action(ui, grant, "Claim all deterministic grants", "ClaimReward", {"all": true})
+		var tournament: Dictionary = view.get("tournament_board", {})
+		if not tournament.is_empty():
+			var board := _box(ui, "Weekly local tournament", "Objective score %s / %s · window %s" % [tournament.get("score", 0), tournament.get("target", 0), tournament.get("cycle_id", "")])
+			_action(ui, board, "Claim tournament award", "ClaimTournament", {"cycle_id": tournament.get("cycle_id", "")}, bool(tournament.get("claimable", false)))
+			for row: Dictionary in (tournament.get("rankings", []) as Array).slice(0, 12):
+				board.add_child(ui.call("_label", "%s%s · %s" % [row.get("id", ""), " · AI" if row.get("ai", false) else "", row.get("score", 0)], 15, Color("#fff5df")))
 	if view.is_empty():
 		card.add_child(ui.call("_label", "Nothing to show yet.", 17, Color("#fff5df")))
 	for key: Variant in view:
@@ -315,6 +408,13 @@ func _content(ui: Control, page: String, state: Dictionary) -> bool:
 			continue
 		var group: Variant = view[key]
 		var rows: Array = group.values() if group is Dictionary else group if group is Array else []
+		if page == "Collection" and key == "items":
+			var offset := clampi(int(ui.get_meta("item_offset", 0)), 0, maxi(0, rows.size() - 1))
+			if rows.size() > 24:
+				var pager := _box(ui, "Items", "%d–%d of %d" % [offset + 1, mini(offset + 24, rows.size()), rows.size()])
+				pager.add_child(ui.call("_button", "Previous items", _items_page.bind(ui, maxi(0, offset - 24)) if offset > 0 else Callable()))
+				pager.add_child(ui.call("_button", "Next items", _items_page.bind(ui, offset + 24) if offset+24 < rows.size() else Callable()))
+			rows = rows.slice(offset, offset + 24)
 		var visible_rows := 0
 		for row: Variant in rows:
 			if not row is Dictionary:
@@ -337,17 +437,19 @@ func _content(ui: Control, page: String, state: Dictionary) -> bool:
 						if row.has("cycle_id") and not bool(row.get("claimed", false)) and int(row.get("progress", 0)) >= int(row.get("target", 1)):
 							_action(ui, item, "Claim", "ClaimMission", {"id": id, "cycle_id": row["cycle_id"]})
 					"inbox":
-						_action(ui, item, "Claim reward", "ClaimReward", {"id": id})
+						item.add_child(ui.call("_label", "Reward: %s" % str(row.get("reward", {})), 15, Color("#fff5df")))
+						_action(ui, item, "Claim reward", "ClaimReward", {"id": id}, bool(row.get("claimable", false)))
 					"seasons":
-						_action(ui, item, "Begin seasonal challenge", "StartSeason", {"id": id})
+						_action(ui, item, "Begin seasonal challenge", "StartSeason", {"id": id}, bool(row.get("can_start", false)))
 					"season_attempts":
-						_action(ui, item, "Claim seasonal reward", "ClaimSeason", {"id": row.get("season_id", id), "attempt_id": row.get("attempt_id", id)})
+						item.add_child(ui.call("_label", "Progress %s / %s" % [row.get("progress", 0), row.get("target", 0)], 15, Color("#fff5df")))
+						_action(ui, item, "Claim seasonal reward", "ClaimSeason", {"id": row.get("season_id", id), "attempt_id": row.get("attempt_id", id)}, bool(row.get("claimable", false)))
 					"tournament_history":
-						_action(ui, item, "Claim tournament award", "ClaimTournament", {"cycle_id": row.get("cycle_id", "")}, not bool(row.get("claimed", false)))
+						_action(ui, item, "Claim tournament award", "ClaimTournament", {"cycle_id": row.get("cycle_id", "")}, bool(row.get("claimable", false)))
 					"treasure_hunts":
 						for spot in range(6):
 							_action(ui, item, "Dig spot %d" % (spot + 1), "DigTreasure", {"cycle_id": row.get("cycle_id", ""), "spot": spot}, int(row.get("remaining", 0)) > 0 and not (row.get("dug", []) as Array).has(spot))
-						_action(ui, item, "Claim treasure", "ClaimTreasure", {}, bool(row.get("completed", false)))
+						_action(ui, item, "Claim treasure", "ClaimTreasure", {"cycle_id": row.get("cycle_id", "")}, bool(row.get("claimable", false)))
 			elif page == "Market" and row.has("cost"):
 				_action(ui, item, "Buy · %s %s" % [row["cost"], row.get("currency", "gold")], "BuyVirtualItem", {"item_id": id}, bool(row.get("affordable", false)))
 			elif page == "Collection":
@@ -360,19 +462,20 @@ func _content(ui: Control, page: String, state: Dictionary) -> bool:
 						_action(ui, item, "Upgrade hero", "UpgradeHero", {"item_id": id}, owned > 0)
 					"card", "cards":
 						_action(ui, item, "Recycle one duplicate", "RecycleCard", {"item_id": id, "quantity": 1}, owned > 1)
-					"avatar", "decoration", "skin", "title", "trophy", "cosmetics":
+					"avatar", "decoration", "machine_skin", "title", "cosmetics":
 						_action(ui, item, "Equip", "EquipCosmetic", {"item_id": id}, owned > 0)
 					"sets", "card_sets":
 						_action(ui, item, "Claim set reward", "ClaimCollection", {"set_id": id}, not bool(row.get("claimed", false)) and int(row.get("owned", 0)) == (row.get("cards", []) as Array).size())
 					"trade_offers":
 						item.add_child(ui.call("_label", str(row.get("exchange", row.get("terms", ""))), 16, Color("#fff5df")))
-						_action(ui, item, "Accept offer", "TradeCard", {"offer_id": id})
+						item.add_child(ui.call("_button", "Review exchange", Callable(ui, "_confirm").bind("Confirm virtual trade", str(row.get("exchange", {})), Callable(ui, "_submit").bind("TradeCard", {"offer_id": id})) if bool(row.get("can_accept", false)) else Callable()))
 	return true
 
 func _set_filter(ui: Control, input: LineEdit) -> void:
 	var filter: Dictionary = ui.get_meta("collection_filter", {}).duplicate()
 	filter["query"] = input.text.strip_edges()
 	ui.set_meta("collection_filter", filter)
+	ui.set_meta("item_offset", 0)
 	ui.call("_draw")
 
 func _sort_filter(ui: Control, sort: String) -> void:
@@ -389,6 +492,7 @@ func _toggle_owned(ui: Control) -> void:
 
 func _clear_filter(ui: Control) -> void:
 	ui.set_meta("collection_filter", {})
+	ui.set_meta("item_offset", 0)
 	ui.call("_draw")
 
 func _app(ui: Control, page: String, state: Dictionary) -> bool:
@@ -415,6 +519,7 @@ func _app(ui: Control, page: String, state: Dictionary) -> bool:
 			diagnostic.editable = false
 			diagnostic.custom_minimum_size.y = 120
 			card.add_child(diagnostic)
+			card.add_child(ui.call("_button", "Save diagnostic file", Callable(ui, "_export_diagnostics")))
 	else:
 		var service: Node = ui.get("store_node")
 		var settings: Dictionary = service.call("settings_snapshot")
@@ -436,7 +541,7 @@ func _app(ui: Control, page: String, state: Dictionary) -> bool:
 		_action(ui, card, "Text size: %d%%" % roundi(font * 100.0), "UpdateSettings", {"accessibility": {"font_scale": 1.0 if font >= 1.5 else 1.3 if font >= 1.0 and font < 1.3 else 1.6}})
 		var batch := int(settings.get("auto_spin_batch", 10))
 		_action(ui, card, "Auto-spin limit: %d" % batch, "UpdateSettings", {"auto_spin_batch": 1 if batch >= 10 else 5 if batch < 5 else 10})
-		card.add_child(ui.call("_button", "Replay help", Callable(ui, "_go").bind("Help")))
+		card.add_child(ui.call("_button", "Replay tutorial", Callable(ui, "_open_tutorial")))
 	return true
 
 func _automation_controls(ui: Control, settings: Dictionary) -> void:
@@ -483,3 +588,45 @@ func automation_candidate(state: Dictionary) -> Dictionary:
 
 func _save_profile(ui: Control, field: LineEdit, avatar: String) -> void:
 	ui.call("_submit", "CreateProfile", {"display_name": field.text.strip_edges(), "avatar_id": avatar})
+
+func _filter_rivals(ui: Control, key: String, value: Variant) -> void:
+	ui.set_meta("rival_filter", {"key": key, "value": value})
+	ui.set_meta("rival_offset", 0)
+	if str(ui.get("page")) == "Rivals":
+		ui.call("_draw")
+	else:
+		ui.call("_go", "Rivals")
+
+func _rival_history(ui: Control, rival: Dictionary) -> void:
+	var history: Array = rival.get("history", [])
+	var lines: Array[String] = []
+	for row: Variant in history.slice(0, 5):
+		if row is Dictionary:
+			lines.append(str(row.get("kind", "Local AI action")).replace("_", " ").capitalize())
+	var info := "\n".join(PackedStringArray(lines)) if not lines.is_empty() else "No recent actions."
+	ui.call("_confirm", "%s · AI activity" % rival.get("name", "Rival"), info, func() -> void: pass)
+
+func _type_filter(ui: Control, type: String) -> void:
+	var filter: Dictionary = ui.get_meta("collection_filter", {}).duplicate()
+	filter["type"] = type
+	ui.set_meta("collection_filter", filter)
+	ui.set_meta("item_offset", 0)
+	ui.call("_draw")
+
+func _items_page(ui: Control, offset: int) -> void:
+	ui.set_meta("item_offset", offset)
+	ui.call("_draw")
+
+func _has_static(script: Script, method: String) -> bool:
+	if script == null:
+		return false
+	for metadata: Dictionary in script.get_script_method_list():
+		if str(metadata.get("name", "")) == method:
+			return true
+	return false
+
+func _rival_factions(state: Dictionary) -> Dictionary:
+	var script: Script = scripts.get("rivals")
+	if _has_static(script, "faction_view"):
+		return script.call("faction_view", state)
+	return {}
