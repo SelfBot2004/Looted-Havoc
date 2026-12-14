@@ -830,13 +830,21 @@ func _run_automation() -> void:
 func _submit(command_type: String, payload: Dictionary = {}) -> Dictionary:
 	if store_node == null or not ready_to_play:
 		return {"ok": false, "error_code": "NOT_READY"}
+	# The persisted ticket names the offered reward, not what actually fit in
+	# the wallet. Compare committed balances only for this explicit claim.
+	var jackpot_gold_before := int(_section(_snapshot(), "wallet").get("gold", 0)) if command_type == "ResolveJackpot" else 0
 	sequence += 1
 	var result: Dictionary = store_node.call("submit", {"id": "ui-%s-%d" % [session_nonce, sequence],
 		"type": command_type, "expected_revision": int(store_node.call("revision")), "payload": payload})
 	if bool(result.get("ok", false)):
 		last_result = result.duplicate(true)
 		var summary: Variant = result.get("display_summary", "")
-		_status(summary if summary is String else "")
+		if command_type == "ResolveJackpot":
+			var jackpot_gold_after := int(_section(_snapshot(), "wallet").get("gold", 0))
+			var credited := maxi(0, jackpot_gold_after - jackpot_gold_before)
+			_status(tr("Jackpot collected: %d gold added.") % credited if credited > 0 else tr("Jackpot collected: no gold added."), "success")
+		else:
+			_status(summary if summary is String else "")
 		if not automation_pending and auto_remaining == 0:
 			_notify_feedback(command_type)
 	else:

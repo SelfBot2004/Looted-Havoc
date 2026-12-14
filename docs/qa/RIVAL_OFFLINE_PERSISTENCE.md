@@ -1,0 +1,7 @@
+# Fictional-rival offline persistence regression
+
+Run `bash tools/qa/rival_offline_persistence.sh` from the project checkout with Godot 4, Bash and `timeout` installed. This host-only deeper integration test is independent of the short QA presets. The runner uses isolated temporary XDG directories and deletes only those fixture directories. It never opens a player's saved game. A timeout is incomplete, never a pass.
+
+Each of two separate Godot processes starts from an identical new test save and uses the production GameStore, offline reducers, clock cap and rotating save files. The fixture sets deterministic RNG streams, switches off the tutorial, and supplies five already purchased World 1 buildings and one shield charge. Three seven-day absences each permit just 24 hours of processing (one-hour chunks). The checks cover all 500 fictional roster identities, seven archetypes, actual evolution, history bounds, one bounded attack per return, damage without loss of purchased building stages, identical repeated-command receipts, and no extra effects from repeated catch-up or clock rollback. A third process must reopen the first fixture and reproduce the same byte-level save hash, with no duplicate processing on restart.
+
+Coverage is for the existing deterministic fixture, not every possible schedule, player strategy or handset. It does not adjust reward balance, alter production code or require any new world art.

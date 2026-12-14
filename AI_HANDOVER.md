@@ -85,3 +85,6 @@ Placeholder-only tests started from 79e1e15. Integrated the Android export setti
 
 ### I4 first six-lane QA pass finished
 All combined short regressions, actual funded campaign and four-million seeded virtual spins finished. Signed ARM64 debug package and extracted-resource smoke verified. [QA report](docs/qa/I4_2026-12-14.md) lists fixes, actual evidence and open gates: progression balance, host turn/save latency, physical Android and per-feature visual/device acceptance. No final art generated; no release.
+
+### Havoc improvement Batch 04
+Continue approved stabilisation from `qa/havoc-improvement-batch-04` after checking its exact [verification receipt](docs/qa/IMPROVEMENT_BATCH_04.md). The [78-item programme](docs/qa/IMPROVEMENT_PROGRAMME.md) is not complete. Keep authored artwork capped at World 25, existing save compatibility, no release, and physical Android and organic balance gates separate. Prioritise verified existing mechanics and documented defects rather than new features.

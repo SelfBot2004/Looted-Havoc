@@ -14,26 +14,41 @@ func _init(path: String = "user://loot") -> void:
 func _target(index: int) -> String:
 	return directory.path_join("save_%d.json" % index)
 
-func _encode(value: Variant, depth: int = 0) -> Variant:
+# StringName is outside the supported save types, so valid encoded data
+# cannot collide with this marker (including an equivalent plain String).
+const INVALID_SAVE_VALUE: StringName = &"_invalid_save_value"
+
+func _encode_checked(value: Variant, depth: int = 0) -> Variant:
 	if depth > MAX_DEPTH:
-		return null
+		return INVALID_SAVE_VALUE
 	match typeof(value):
+		TYPE_NIL, TYPE_BOOL:
+			return value
 		TYPE_INT:
 			return "$i" + str(value)
 		TYPE_STRING:
 			return "$" + value if value.begins_with("$") else value
+		TYPE_FLOAT:
+			return value if is_finite(value) else INVALID_SAVE_VALUE
 		TYPE_ARRAY:
 			var list: Array = []
 			for item: Variant in value:
-				list.append(_encode(item, depth + 1))
+				var encoded: Variant = _encode_checked(item, depth + 1)
+				if typeof(encoded) == TYPE_STRING_NAME:
+					return INVALID_SAVE_VALUE
+				list.append(encoded)
 			return list
 		TYPE_DICTIONARY:
 			var dict: Dictionary = {}
 			for key: Variant in value:
-				dict[str(key)] = _encode(value[key], depth + 1)
+				if typeof(key) != TYPE_STRING:
+					return INVALID_SAVE_VALUE
+				var encoded: Variant = _encode_checked(value[key], depth + 1)
+				if typeof(encoded) == TYPE_STRING_NAME:
+					return INVALID_SAVE_VALUE
+				dict[key] = encoded
 			return dict
-		_:
-			return value
+	return INVALID_SAVE_VALUE
 
 func _decode(value: Variant, depth: int = 0) -> Variant:
 	if depth > MAX_DEPTH:
@@ -79,9 +94,12 @@ func serializable(value: Variant, depth: int = 0) -> bool:
 	return false
 
 func serialize(state: Dictionary) -> String:
-	if not Contracts.valid_state(state) or not serializable(state):
+	if not Contracts.valid_state(state):
 		return ""
-	var payload: String = JSON.stringify(_encode(state), "", true, true)
+	var encoded: Variant = _encode_checked(state)
+	if typeof(encoded) != TYPE_DICTIONARY:
+		return ""
+	var payload: String = JSON.stringify(encoded, "", true, true)
 	var version: int = Contracts.SCHEMA_VERSION
 	var content: int = Contracts.CONTENT_VERSION
 	var rev: String = str(state["revision"])

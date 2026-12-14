@@ -404,6 +404,7 @@ func world_view(snapshot: Dictionary, world_id: String) -> Dictionary:
 		"enemy_id":def["enemy_id"], "enemy_label":def["enemy_label"],
 		"prestige_appearance":snapshot.get("progression", {}).get("prestige_appearance","classic"),
 		"themed_symbol_ids":def["themed_symbol_ids"].duplicate(),
+		"themed_symbol_labels":def.get("themed_symbol_labels", []).duplicate(),
 		"placeholder_key":def["placeholder_key"] if secret.is_empty() else "placeholder/%s/background" % secret["id"]
 	}
 
@@ -525,6 +526,7 @@ func _seasonal_view(state: Dictionary, id: String) -> Dictionary:
 		"buildings":display, "boss_id":null, "boss_state":{}, "completion_reward":_season_reward(),
 		"placeholder_key":"placeholder/%s/background" % id,
 		"themed_symbol_ids":_defs[base_id]["themed_symbol_ids"].duplicate(),
+		"themed_symbol_labels":_defs[base_id].get("themed_symbol_labels", []).duplicate(),
 		"enemy_id":_defs[base_id]["enemy_id"], "enemy_label":_defs[base_id]["enemy_label"]
 	}
 

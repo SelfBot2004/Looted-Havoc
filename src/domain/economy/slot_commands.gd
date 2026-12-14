@@ -180,8 +180,10 @@ static func dispatch(state: Dictionary, command: Dictionary, rng: Object, fixed_
 				if not reserve.available:
 					return {"ok":false,"error_code":"RECOVERY_NOT_NEEDED"}
 				balance += int(reserve.gold)
+				var stock := int(wallet.get("materials", 0))
 				_credit(wallet, "materials", int(reserve.materials))
-				summary = {"gold":reserve.gold,"materials":reserve.materials,"mode":"gold_reserve"}
+				# The persisted receipt reports the credit that fit, not the nominal grant.
+				summary = {"gold":reserve.gold,"materials":int(wallet.materials) - stock,"mode":"gold_reserve"}
 			else:
 				return {"ok":false,"error_code":"RECOVERY_RESOURCE_UNKNOWN"}
 			events.append(_event(cid, "RewardGranted", summary))

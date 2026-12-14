@@ -59,13 +59,18 @@ func _slots(ui: Control, state: Dictionary) -> bool:
 		var skin: Dictionary = world.call("world_view", state, current)
 		var motifs := PackedStringArray(skin.get("themed_symbol_ids", []))
 		if not motifs.is_empty():
+			var configured := PackedStringArray(skin.get("themed_symbol_labels", []))
 			var names := PackedStringArray()
-			for id: String in motifs:
-				names.append(id.get_slice("_", 2).capitalize())
+			for i: int in range(motifs.size()):
+				var full_name := configured[i].strip_edges() if i < configured.size() else ""
+				if full_name.is_empty():
+					var parts := motifs[i].split("_", false, 2)
+					full_name = parts[2] if parts.size() == 3 else motifs[i]
+				names.append(tr(full_name).capitalize())
 			var motif_text := "%s motifs · %s" % [skin.get("name", current), " / ".join(names)] if decorative else "Motifs · " + " / ".join(names)
 			spin.add_child(ui.call("_label", motif_text, 14, Color("#b6efd3")))
-		if decorative:
-			ArtQA.motifs(spin, motifs)
+			if decorative:
+				ArtQA.motifs(spin, motifs, names)
 		spin.set_meta("motifs", motifs)
 	var bonus: Array = state.get("bonus_queue", [])
 	var spinning := int(ui.get("auto_remaining")) > 0
@@ -103,7 +108,7 @@ func _slots(ui: Control, state: Dictionary) -> bool:
 	var reserve: Dictionary = scripts["slots"].call("gold_recovery_view", state)
 	_action(ui, controls, "Spin reserve", "RedeemRecovery")
 	controls.add_child(ui.call("_label",
-		"Under %d gold? Claim %d gold and %d materials at no cost. This restores your base stake, not necessarily enough to build." % [
+		"Under %d gold? Claim %d gold and up to %d materials at no cost. This restores your base stake, not necessarily enough to build." % [
 			reserve.threshold_gold, reserve.gold, reserve.materials,
 		], 16, Color("#fff5df")))
 	_action(ui, controls, "Recover materials", "RedeemRecovery", {"resource": "materials"})

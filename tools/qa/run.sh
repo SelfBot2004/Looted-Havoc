@@ -70,6 +70,7 @@ PY
   }
   saves() {
     godot_step store-receipts store-receipts headless tests/unit/core_deferred.gd
+    godot_step save-checked-encode save-checked-encode headless tests/unit/save_checked_encode.gd
     if [[ -r "$project/tests/unit/store_offline_reentry.gd" ]]; then
       godot_step offline-reentry offline-reentry headless tests/unit/store_offline_reentry.gd
     else
@@ -99,6 +100,8 @@ PY
   cross_domain() {
     godot_step rivalry-store rivalry-store headless tests/integration/rival_store_i4.gd
     godot_step collections-store collections-store headless tests/integration/test_a5_content_store.gd
+    godot_step companion-recycle-store companion-recycle-store headless tests/integration/companion_recycle_store.gd
+    godot_step spin-reserve-credited spin-reserve-credited headless tests/integration/spin_reserve_credit_store.gd
     godot_step progression-store progression-store headless tests/integration/a3_progression_extra.gd
     godot_step campaign-chapter-one campaign-chapter-one headless tests/integration/campaign_store_deferred.gd 5 --no-enter-next
     optional slot-disclosure tests/unit/slots_disclosure.gd
@@ -112,6 +115,10 @@ PY
     mkdir -p "$run/claim320" "$run/claim412-180" || stop_incomplete "Cannot create capture directories"
     godot_step active-claim-320 active-claim-320 native tests/calibration/world_full_bleed_native.gd "$run/claim320" 320 1.0
     godot_step active-claim-large-text active-claim-large-text native tests/calibration/world_full_bleed_native.gd "$run/claim412-180" 412 1.8
+    for claim in full partial cap; do
+      godot_step "jackpot-claim-$claim" "jackpot-claim-$claim" native tests/calibration/jackpot_claim_pointer.gd "$claim"
+    done
+    godot_step world-motif-names world-motif-names native tests/calibration/world_motif_names.gd 320 780
     godot_step update-fixtures update-fixtures headless tests/calibration/github_update_qa.gd
   }
   full_audit() {

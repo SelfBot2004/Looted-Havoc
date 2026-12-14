@@ -45,12 +45,14 @@ static func add_id(parent: Control, id: String, px: float, label: String) -> voi
 	inset.add_child(t)
 	parent.add_child(inset)
 
-static func motifs(parent: Control, ids: PackedStringArray) -> void:
+static func motifs(parent: Control, ids: PackedStringArray, names: PackedStringArray) -> void:
 	var row := HBoxContainer.new()
 	row.alignment = BoxContainer.ALIGNMENT_CENTER
-	for id: String in ids:
-		var t := tile(_path(id), 48.0, "World motif: " + id.get_slice("_", 2).capitalize())
+	for i: int in range(ids.size()):
+		var name := TranslationServer.translate("World motif: %s") % names[i]
+		var t := tile(_path(ids[i]), 48.0, name)
 		if t != null:
+			t.accessibility_name = name
 			t.custom_minimum_size.x = 48.0
 			row.add_child(t)
 	if row.get_child_count() > 0:

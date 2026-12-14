@@ -94,3 +94,9 @@ Owner's six-lane [78-item checklist](https://chatgpt.com/s/t_6b2059e1c51881918dc
 
 ## Batch 01 (in verification)
 Candidate slices: guard catch-up against synchronous re-entry; present machine disclosures as readable structured data without changing odds; clarify plot cost/maxed state; keep eligible rival tokens visible and boss counters explicit; preserve overflow rewards and surface outstanding claims; align trade preview with the real eligibility check; keep Home's action before verbatim reel rows. These are partial improvements, not completed acceptance for their parent tasks. Organic economy, Android physical-device UX and any broader systemic changes remain separately tracked.
+
+## Checkpoint history
+
+- [Batch 02](IMPROVEMENT_BATCH_02.md): reserve eligibility copy and Prestige preparation reset; verified targeted and 90-second QA.
+- [Batch 03](IMPROVEMENT_BATCH_03.md): real odds and Rival filter taps, seasonal selection, and truthful companion copy.
+- [Batch 04](IMPROVEMENT_BATCH_04.md): save encoding, actual reward credits, complete motif names, and additional persistence tests. These are slices across the checklist, not sign-off on all 78 tasks.

@@ -82,3 +82,7 @@ All combined short regressions, actual funded campaign and four-million seeded v
 ### 2026-12-14 — Edge-to-edge World presentation and artwork scope through 25
 - World screenshots now read as an actual scene behind the HUD, isolated tooltip overlays and individual bottom nav buttons. Canvas still uses reviewed exact assets; leaving World clears the backdrop. Shared controls maintain layout at 320px with 180% type and art stays full viewport on native desktop checks.
 - The owner-approved authored world scope stops at 25. Later campaign entries retain any prior definitions and fallbacks, but this effort does not generate or enter World 26. The fifth chapter boss is verified as a boundary; offline progress and saves still use the production store.
+
+### 2026-12-14 — Havoc improvement Batch 04
+- Faster byte-compatible save encoding with existing durability protections; material reserve and jackpot feedback now state the actual credited amounts. Complete motif names render without changing artwork or game rules.
+- Added isolated save, collection and offline-rival coverage. Exact outcomes, commands and remaining gates: [Batch 04 QA](docs/qa/IMPROVEMENT_BATCH_04.md).
