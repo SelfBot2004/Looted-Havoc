@@ -1,0 +1,8 @@
+# Handover — 2026-12-14
+Repository SelfBot2004/Looted-Havoc. Documentation phase; no game code, generated assets, APK, QA execution or agent activation verified. User wants Coda's six agents coding concurrently and premium/high-effort Work reserved chiefly for assets later. Current task excludes asset generation and defers all formal QA until full systems implementation.
+## Start
+Read AGENTS.md, FEATURE_REGISTER.md, GAME_DESIGN.md, WORLD_CATALOGUE.md, SLOT_AND_ECONOMY.md, AI_AND_CONTENT.md, TECHNICAL_AND_UI.md, APP_SYSTEMS.md, DATA_CONTRACTS.md, CODA_SIX_AGENT_PLAN.md, DEVELOPMENT_AND_QA.md. 114 approved features, 40 worlds, 200 buildings, 1000 upgrade states. Other design choices are delegated defaults and not tested. No difficulty selector, no money/ad/account, no mandatory waiting.
+## Immediate next action
+Coda: create development and six lane branches, freeze A1 contracts, start parallel I0 implementation per six-agent plan. Use placeholders. Write test source but run no QA/simulations until I3 completion and I4 start. Minimal compilation for coding allowed, not counted as QA. Track each task as IMPLEMENTED_UNVERIFIED until actual tests run. Work through all approved systems, do not stop for artwork or routine user choices. Record blocked tasks and move to independent work.
+## Resume protocol
+Update DEVELOPMENT_LOG.md and this file at each merged implementation batch: date, lane/task ID, commit, changed files, status, dependencies, blockers, next action. No fabricated results. A later asset-focused session can supply artwork through A6 manifest; not required for systems implementation, required for final release. No claim that six agents are already running.
