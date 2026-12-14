@@ -370,75 +370,27 @@ func _world(ui: Control, page: String, state: Dictionary) -> bool:
 					_action(ui, card, "Buy research", "CompleteResearch", {"node_id": id}, bool(row.get("unlocked", false)))
 		return true
 	var view: Dictionary = domain.call("world_view", state, selection)
-	var raw_title := str(view.get("name", selection))
-	var world_title := tr(raw_title)
-	var world := _box(ui, world_title, tr("Level %s · XP %s") % [progression.get("level", 1), progression.get("xp", 0)])
-	if selection != active_id:
-		var status := str(view.get("unlock_reason", ""))
-		if status.is_empty():
-			status = tr("Previewing this world.") if view.get("can_unlock", false) else tr("This world is not available yet.")
-		world.add_child(ui.call("_label", tr(status), 16, Color("#fff5df")))
-		world.add_child(ui.call("_button", tr("Back to current world"), _show_current_world.bind(ui)))
-	var header_specs := {
-		"world_01": [Color("#fff5dd"), "symbol_01_flint", Rect2(14,38,43,43), "symbol_01_amber", Rect2(263,39,43,43)],
-		"world_02": [Color("#402820"), "symbol_02_scarab", Rect2(26,36,48,48), "symbol_02_lotus", Rect2(249,42,40,40)],
-		"world_03": [Color("#fff7da"), "symbol_03_owl", Rect2(21,37,46,46), "symbol_03_olive", Rect2(257,39,45,45)],
-		"world_04": [Color("#fff3d5"), "symbol_04_shield", Rect2(21,35,49,49), "symbol_04_laurel", Rect2(252,39,45,45)]
-	}
-	# Non-decorative title remains native on large text, alternate translations
-	# and special worlds. The established board art and actions still render.
-	if header_specs.has(selection) and world_title == raw_title and float(ui.call("_font_scale")) < 1.45 and str(view.get("secret_world_id", "")).is_empty() and str(view.get("world_id","")) == selection:
-		var backing := Kit.marker("world-headers/" + selection, 0.0, "world-heading-" + selection)
-		if backing != null:
-			var spec: Array = header_specs[selection]
-			var native_title := world.get_child(0) as Label
-			world.remove_child(native_title)
-			var plate := Control.new()
-			plate.set_meta("native_world_heading", selection)
-			plate.mouse_filter = Control.MOUSE_FILTER_IGNORE
-			plate.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-			plate.custom_minimum_size.y = 136.0
-			world.add_child(plate)
-			world.move_child(plate, 0)
-			plate.add_child(backing)
-			backing.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
-			plate.add_child(native_title)
-			native_title.text = world_title.replacen(" ", "
-") if world_title.count(" ") <= 1 else world_title
-			native_title.accessibility_name = world_title
-			native_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-			native_title.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-			native_title.add_theme_color_override("font_color", spec[0])
-			native_title.mouse_filter = Control.MOUSE_FILTER_IGNORE
-			native_title.anchor_left = 0.23
-			native_title.anchor_right = 0.77
-			native_title.anchor_top = 0.12
-			native_title.anchor_bottom = 0.89
-			native_title.offset_left = 0
-			native_title.offset_right = 0
-			native_title.offset_top = 0
-			native_title.offset_bottom = 0
-			for n: int in [1, 3]:
-				var motif := ArtQA.art_tile(str(spec[n]), 0.0, "")
-				if motif == null:
-					continue
-				var place: Rect2 = spec[n + 1]
-				plate.add_child(motif)
-				motif.anchor_left = place.position.x / 320.0
-				motif.anchor_top = place.position.y / 104.0
-				motif.anchor_right = place.end.x / 320.0
-				motif.anchor_bottom = place.end.y / 104.0
-				motif.offset_left = 0
-				motif.offset_right = 0
-				motif.offset_top = 0
-				motif.offset_bottom = 0
-			var fit_header := func() -> void:
-				var header_scale := maxf(0.85, float(ui.call("_font_scale")))
-				plate.custom_minimum_size.y = maxf(136.0, floorf(world.size.x * 104.0 / 320.0))
-				native_title.add_theme_font_size_override("font_size", roundi(clampf(0.078 * world.size.x * header_scale, 36.0, 63.0)))
-			world.resized.connect(fit_header)
-			fit_header.call()
-	var illustrated_board := ArtQA.world(world, view)
+	var title := tr(str(view.get("name", selection)))
+	var purchased := 0
+	var plots: Array = view.get("buildings", [])
+	for row: Dictionary in plots:
+		purchased += clampi(int(row.get("purchased_stage", 0)), 0, 5)
+	var world := _box(ui, title)
+	var headline := world.get_child(0) as Label
+	headline.add_theme_font_size_override("font_size", roundi(34.0 * float(ui.call("_font_scale"))))
+	headline.accessibility_name = title
+	var progress := tr("%d / %d upgrades") % [purchased, plots.size() * 5]
+	if plots.is_empty():
+		progress = tr("Level %s") % progression.get("level", 1)
+	var progress_label: Label = ui.call("_label", progress, 14, Color("#c4dbd0"))
+	world.add_child(progress_label)
+	var overlay_wanted := selection == active_id and float(ui.call("_font_scale")) < 1.45
+	var illustrated_board := ArtQA.world(world, view, true, overlay_wanted)
+	var actions: Container = world
+	var scenic := overlay_wanted and illustrated_board
+	if scenic:
+		var canvas: Control = world.get_child(world.get_child_count() - 1)
+		actions = _settlement_overlay(canvas, world, headline, progress_label)
 	var board_path := "res://src/presentation/settlement_board.gd"
 	if not illustrated_board and ResourceLoader.exists(board_path):
 		var script: Script = load(board_path)
@@ -452,11 +404,34 @@ func _world(ui: Control, page: String, state: Dictionary) -> bool:
 					recent = event
 			world.add_child(board)
 			board.call("configure", view, recent, bool((settings.get("motion", {}) as Dictionary).get("reduced", false)))
+	var completed_award := bool(view.get("completed_once", false)) and not bool(view.get("completion_claimed", false))
 	if selection != active_id:
-		var entry_label := tr("Visit world") if view.get("unlocked", false) else tr("Unlock world")
-		_action(ui, world, entry_label, "UnlockWorld", {"world_id": selection}, bool(view.get("can_unlock", false)))
-	if view.get("completed_once", false) and not view.get("completion_claimed", false):
-		_action(ui, world, "Claim completion reward", "ClaimWorldCompletion", {"world_id": selection})
+		var status := str(view.get("unlock_reason", ""))
+		if status.is_empty():
+			status = tr("Previewing this world.") if view.get("can_unlock", false) else tr("This world is not available yet.")
+		world.add_child(ui.call("_label", tr(status), 16, Color("#fff5df")))
+		if view.get("can_unlock", false):
+			var entry_label := tr("Visit world") if view.get("unlocked", false) else tr("Unlock world")
+			var visit: Button = ui.call("_button", entry_label, Callable(ui, "_submit").bind("UnlockWorld", {"world_id": selection}))
+			ui.call("_style_primary_action", visit)
+			world.add_child(visit)
+			world.add_child(ui.call("_button", tr("Back to current world"), _show_current_world.bind(ui)))
+		else:
+			var back_button: Button = ui.call("_button", tr("Back to current world"), _show_current_world.bind(ui))
+			ui.call("_style_primary_action", back_button)
+			world.add_child(back_button)
+		if completed_award:
+			_action(ui, world, tr("Claim completion reward"), "ClaimWorldCompletion", {"world_id": selection})
+	elif completed_award:
+		var claim: Button = ui.call("_button", tr("Claim completion reward"), Callable(ui, "_submit").bind("ClaimWorldCompletion", {"world_id": selection}))
+		ui.call("_style_primary_action", claim)
+		claim.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		actions.add_child(claim)
+	elif not plots.is_empty():
+		var see_buildings: Button = ui.call("_button", tr("View buildings"), _jump_to_world_buildings.bind(ui))
+		ui.call("_style_primary_action", see_buildings)
+		see_buildings.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		actions.add_child(see_buildings)
 	# Show a real chapter finale entry, even before the player is eligible.
 	# Combat commands remain guarded in the existing boss panel and store.
 	var chapter_boss: Variant = view.get("boss_id")
@@ -472,30 +447,112 @@ func _world(ui: Control, page: String, state: Dictionary) -> bool:
 			ArtQA.add_id(chapter, String(chapter_boss) + "/portrait", 152.0, boss_name)
 			chapter.add_child(ui.call("_button", tr("View chapter boss"), _open_chapter_boss.bind(ui, selection)))
 			break
+	var details_open := str(ui.get_meta("world_details_open", "")) == selection
+	var details_label := tr("Hide details") if details_open else tr("Details") if scenic else tr("World details")
+	var details_button: Button = ui.call("_button", details_label, _world_details_toggle.bind(ui, "" if details_open else selection))
+	details_button.accessibility_name = tr("Hide world details") if details_open else tr("World details")
+	if scenic:
+		var font := details_button.get_theme_font("font")
+		var font_size := details_button.get_theme_font_size("font_size")
+		var scale := absf(ui.get_viewport().get_stretch_transform().get_scale().x)
+		details_button.custom_minimum_size.x = maxf(ceilf(48.0 / maxf(scale, 0.05)),
+			ceilf(font.get_string_size(details_label, HORIZONTAL_ALIGNMENT_LEFT, -1, font_size).x) + 28.0)
+	actions.add_child(details_button)
+	var details := VBoxContainer.new()
+	details.visible = details_open
+	details.set_meta("settlement_details", true)
+	world.add_child(details)
+	details.add_child(ui.call("_label", tr("Level %s · XP %s") % [progression.get("level", 1), progression.get("xp", 0)], 14, Color("#d4e7d9")))
+	ArtQA.add_id(details, str(view.get("enemy_id", "")), 94.0, str(view.get("enemy_label", "Local AI rivals")).capitalize())
 	if scripts.has("rivals"):
 		var protection: Dictionary = scripts["rivals"].call("shield_view", state)
-		world.add_child(ui.call("_label", "Shields %s / %s" % [protection.get("charges", 0), protection.get("capacity", 1)], 16, Color("#fff5df")))
-		_action(ui, world, "Replenish shield · 2 materials", "ReplenishShield", {}, int(protection.get("charges", 0)) < int(protection.get("capacity", 1)))
-		_action(ui, world, "Upgrade shield capacity", "UpgradeShield", {}, int(protection.get("purchased_capacity", 1)) < 5)
+		details.add_child(ui.call("_label", "Shields %s / %s" % [protection.get("charges", 0), protection.get("capacity", 1)], 16, Color("#fff5df")))
+		_action(ui, details, "Replenish shield · 2 materials", "ReplenishShield", {}, int(protection.get("charges", 0)) < int(protection.get("capacity", 1)))
+		_action(ui, details, "Upgrade shield capacity", "UpgradeShield", {}, int(protection.get("purchased_capacity", 1)) < 5)
 	var chest: Dictionary = progression.get("milestone_chests", {})
 	if bool(chest.get("available", false)):
-		_action(ui, world, "Claim milestone chest", "ClaimProgressMilestone", {"level": chest.get("next_level", 0)})
+		_action(ui, details, "Claim milestone chest", "ClaimProgressMilestone", {"level": chest.get("next_level", 0)})
 	var prestige: Dictionary = progression.get("prestige", {})
 	if bool(prestige.get("available", false)):
 		var detail := "Keeps %s. Resets %s." % [", ".join(PackedStringArray(prestige.get("retains", []))), ", ".join(PackedStringArray(prestige.get("resets", [])))]
-		world.add_child(ui.call("_button", "Preview prestige", Callable(ui, "_confirm").bind("Prestige", detail, Callable(ui, "_submit").bind("Prestige", {"confirmed": true}))))
+		details.add_child(ui.call("_button", "Preview prestige", Callable(ui, "_confirm").bind("Prestige", detail, Callable(ui, "_submit").bind("Prestige", {"confirmed": true}))))
 	for building: Variant in view.get("buildings", []):
 		if building is Dictionary:
 			var payload := {"world_id": selection, "building_id": str(building["id"])}
 			var stage := int(building.get("purchased_stage", 0))
 			var damage := int(building.get("damage", 0))
 			var card := _box(ui, str(building["name"]), "%s · Stage %d/5 · Damage %d/2" % ["■".repeat(stage) + "□".repeat(5-stage), stage, damage])
+			card.get_parent().set_meta("settlement_building", true)
 			if not illustrated_board and str(view.get("secret_world_id", "")).is_empty() and stage > 0:
 				ArtQA.add_id(card, "%s/stage_%d" % [building["id"], stage], 114.0, str(building["name"]))
 			_action(ui, card, "Upgrade · %s gold / %s materials" % [building.get("next_gold", 0), building.get("next_materials", 0)], "UpgradeBuilding", payload, stage < 5 and bool(view.get("unlocked", false)))
 			if damage > 0:
 				_action(ui, card, "Repair · %s gold" % building.get("repair_gold", 0), "RepairBuilding", payload)
 	return true
+
+func _settlement_overlay(canvas: Control, world: VBoxContainer, headline: Label, progress: Label) -> HBoxContainer:
+	# The two pockets are outside painted lots; they are not part of the sprite.
+	var plaque := PanelContainer.new()
+	plaque.set_meta("settlement_title_overlay", true)
+	plaque.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	canvas.add_child(plaque)
+	plaque.set_anchors_and_offsets_preset(Control.PRESET_TOP_LEFT)
+	plaque.offset_left = 18
+	plaque.offset_top = 18
+	plaque.anchor_right = 1.0
+	plaque.offset_right = -18
+	var shading := StyleBoxFlat.new()
+	shading.bg_color = Color(0.067, 0.103, 0.147, 0.85)
+	shading.set_corner_radius_all(16)
+	shading.set_content_margin_all(9)
+	plaque.add_theme_stylebox_override("panel", shading)
+	var copy := VBoxContainer.new()
+	copy.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	copy.add_theme_constant_override("separation", 1)
+	plaque.add_child(copy)
+	world.remove_child(headline)
+	world.remove_child(progress)
+	copy.add_child(headline)
+	copy.add_child(progress)
+	var actions := HBoxContainer.new()
+	actions.add_theme_constant_override("separation", 10)
+	actions.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	canvas.add_child(actions)
+	actions.anchor_left = 0.025
+	actions.anchor_right = 0.975
+	actions.anchor_top = 1.0
+	actions.anchor_bottom = 1.0
+	actions.offset_top = -118
+	actions.offset_bottom = -18
+	actions.grow_vertical = Control.GROW_DIRECTION_BEGIN
+	return actions
+
+func _world_details_toggle(ui: Control, selection: String) -> void:
+	var scroll: ScrollContainer = ui.get("scroll")
+	var positions: Dictionary = ui.get("positions")
+	positions["World"] = scroll.scroll_vertical
+	ui.set_meta("world_details_open", selection)
+	ui.call("_draw")
+	if not selection.is_empty():
+		await ui.get_tree().process_frame
+		if not is_instance_valid(ui) or ui.get("page") != "World" or ui.get_meta("world_details_open","") != selection:
+			return
+		var body: VBoxContainer = ui.get("body")
+		if body.get_child_count() == 0:
+			return
+		var hero: Control = body.get_child(0)
+		for child: Control in hero.get_children():
+			if child.get_meta("settlement_details", false) and child.visible and child.get_child_count() > 0:
+				scroll.ensure_control_visible(child.get_child(0))
+				break
+
+func _jump_to_world_buildings(ui: Control) -> void:
+	var body: VBoxContainer = ui.get("body")
+	var scroll: ScrollContainer = ui.get("scroll")
+	for child: Control in body.get_children():
+		if child.get_meta("settlement_building", false):
+			scroll.ensure_control_visible(child)
+			return
 
 ## Decorative Map fallback only. Seasonal rows never call this helper.
 func _fallback_world_emblem(id: String) -> TextureRect:
@@ -943,6 +1000,7 @@ func _app(ui: Control, page: String, state: Dictionary) -> bool:
 		if equipment.is_empty():
 			picked.add_child(ui.call("_label", "Default appearance. Equip earned cosmetics in Collection.", 16, Color("#fff5df")))
 		var name_input := LineEdit.new()
+		name_input.add_theme_font_size_override("font_size", roundi(30.0 * float(ui.call("_font_scale"))))
 		name_input.text = str(profile.get("display_name", ""))
 		name_input.placeholder_text = "Optional local name"
 		name_input.max_length = 24
@@ -958,6 +1016,8 @@ func _app(ui: Control, page: String, state: Dictionary) -> bool:
 		card.add_child(ui.call("_label", "Revision %s · QA execution deferred" % service.call("revision"), 17, Color("#fff5df")))
 		if service.has_method("diagnostics_json"):
 			var diagnostic := TextEdit.new()
+			diagnostic.add_theme_font_size_override("font_size", roundi(30.0 * float(ui.call("_font_scale"))))
+			diagnostic.wrap_mode = TextEdit.LINE_WRAPPING_BOUNDARY
 			diagnostic.text = service.call("diagnostics_json")
 			diagnostic.editable = false
 			diagnostic.custom_minimum_size.y = 120
@@ -978,6 +1038,8 @@ func _app(ui: Control, page: String, state: Dictionary) -> bool:
 		font_menu.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 		font_menu.custom_minimum_size.y = _settings_target(ui, 112.0)
 		font_menu.add_theme_font_size_override("font_size", roundi(31.0 * font))
+		font_menu.get_popup().add_theme_font_size_override("font_size", roundi(31.0 * font))
+		font_menu.get_popup().add_theme_constant_override("v_separation", roundi(18.0 * font))
 		var arrow := Kit.texture("selectors/dropdown_chevron")
 		if arrow != null:
 			font_menu.add_theme_icon_override("arrow", arrow)

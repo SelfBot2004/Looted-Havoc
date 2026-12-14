@@ -74,3 +74,7 @@ All combined short regressions, actual funded campaign and four-million seeded v
 ### 2026-12-14 — Campaign art through World 9 and later reference work
 - Added reviewed Viking Kingdom, Medieval England, and Feudal Japan assets and exact runtime placement. World 7's staged fortress sequence was corrected before approval. All three worlds passed rendered portrait checks; cumulative Godot art smoke includes 374 manifest records.
 - Shared changes add a search-empty illustration and direct Clear filters action, plus accessible recovery status cues. The four reference-based ideas are tracked separately in docs/qa/LATER_VISUAL_REFERENCE_BACKLOG.md. Do not infer that those features are already implemented.
+
+### 2026-12-14 — Art-first World screen and branded type
+- Scenic World presentation uses floating controls clear of buildings, a local text scrim, and collapsible details rather than a button stack. Native portrait prototype uses 63.3% of the full screen for scenery, 52.1% unobstructed at 360px. Narrow 180% text uses the accessible flow fallback.
+- Nunito display and Figtree body form the branded default. Existing alternate saves retain their setting. Native font selector passed 101/101 at 320 and 360px, with separate inheritance checks on wallet, actions and text editing.

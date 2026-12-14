@@ -48,14 +48,19 @@ func _run() -> void:
 			var skin := Catalog.PACKS[i]
 			var access: Dictionary = store.call("settings_snapshot").get("accessibility", {})
 			_check(access.get("font_pack") == skin["id"],"applied "+str(skin["id"]))
-			_check((app.theme != null and app.theme.default_font is FontVariation) == (i > 0),"actual scene font inherited or restored")
+			_check((app.theme != null and app.theme.default_font is FontVariation) == true,"actual scene font inherited or restored")
 			var title: Label = app.get("heading")
-			_check(title.has_theme_font_override("font") == (i > 0),"actual heavier heading or restored")
+			_check(title.has_theme_font_override("font") == true,"actual heavier heading or restored")
 			_check(absf(float(access.get("font_scale")) - scale)<0.01,"font choice preserves text size")
-			if i > 0:
-				var face: Font = app.theme.default_font
-				_check(face.has_char("£".unicode_at(0)),"currency glyph")
-				_check(face.has_char("ü".unicode_at(0)),"accent glyph")
+			var face: FontVariation = app.theme.default_font
+			var expected_body := str(skin.get("body_face", skin["id"]))
+			var expected_heading := str(skin.get("heading_face", skin["id"]))
+			_check(face.base_font.resource_path.contains("/"+expected_body+"/"), "correct body family")
+			_check(title.get_theme_font("font").base_font.resource_path.contains("/"+expected_heading+"/"), "correct heading family")
+			_check(app.get("brand").get_theme_font("font") == title.get_theme_font("font"), "brand title shares display role")
+			_check(face.has_char("£".unicode_at(0)), "currency glyph")
+			_check(face.has_char("ü".unicode_at(0)), "accent glyph")
+			_check(_find(app).get_popup().get_theme_font_size("font_size")==roundi(31.0*scale), "typeface popup honours text size")
 			var cells: GridContainer = app.get("nav")
 			var fits := true
 			for b: Button in cells.get_children():
@@ -63,10 +68,10 @@ func _run() -> void:
 				var label_width := font.get_string_size(b.text,HORIZONTAL_ALIGNMENT_LEFT,-1,b.get_theme_font_size("font_size")).x
 				fits = fits and label_width <= b.size.x - (44.0 if b.icon != null else 19.0)
 			_check(fits,"all nav captions fit at "+str(scale))
-			if not shots.is_empty() and i > 0 and scale == 1.0:
+			if not shots.is_empty() and i == 0:
 				await RenderingServer.frame_post_draw
 				var img := root.get_texture().get_image()
-				_check(img != null and not img.is_empty() and img.save_png(shots.path_join(str(skin["id"])+".png")) == OK,"rendered typography preview")
+				_check(img != null and not img.is_empty() and img.save_png(shots.path_join(str(skin["id"])+"-"+str(roundi(scale*100))+".png")) == OK,"rendered typography preview")
 	var stored := FileAccess.get_file_as_string("user://loot/settings.json")
 	var disk: Variant = JSON.parse_string(stored)
 	_check(disk is Dictionary and disk.get("accessibility", {}).get("font_pack") == "atkinsonhyperlegiblenext","writes selected id to actual settings file")

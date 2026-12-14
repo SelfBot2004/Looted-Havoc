@@ -393,8 +393,10 @@ func _apply_typeface() -> void:
 		review_dialog.theme = theme
 	if _title_face != null:
 		heading.add_theme_font_override("font", _title_face)
+		brand.add_theme_font_override("font", _title_face)
 	else:
 		heading.remove_theme_font_override("font")
+		brand.remove_theme_font_override("font")
 
 func _font_scale() -> float:
 	if store_node == null or not store_node.has_method("settings_snapshot"):
@@ -594,6 +596,8 @@ func _recovery() -> void:
 		body.add_child(_button("Open backup file", _pick_import))
 	body.add_child(_button("Export save text", _export))
 	var input := TextEdit.new()
+	input.add_theme_font_size_override("font_size", roundi(30.0 * _font_scale()))
+	input.wrap_mode = TextEdit.LINE_WRAPPING_BOUNDARY
 	input.custom_minimum_size.y = 130.0
 	input.placeholder_text = "Paste an exported save to inspect"
 	body.add_child(input)
@@ -640,6 +644,8 @@ func _export() -> void:
 		_status("Save could not be exported.", "warning")
 		return
 	var field := TextEdit.new()
+	field.add_theme_font_size_override("font_size", roundi(30.0 * _font_scale()))
+	field.wrap_mode = TextEdit.LINE_WRAPPING_BOUNDARY
 	field.text = value
 	field.editable = false
 	field.custom_minimum_size.y = 150.0

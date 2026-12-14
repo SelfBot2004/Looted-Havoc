@@ -96,11 +96,12 @@ static func opening(body: Control) -> void:
 		if t != null:
 			body.add_child(t)
 
-static func world(body: Control, world_view: Dictionary) -> bool:
+static func world(body: Control, world_view: Dictionary, art_first: bool = false, scenic_overlay: bool = false) -> bool:
 	var id := str(world_view.get("world_id", ""))
 	if not str(world_view.get("secret_world_id", "")).is_empty():
 		return false
-	add_id(body, str(world_view.get("enemy_id", "")), 104.0, str(world_view.get("enemy_label", "Local AI rivals")).capitalize())
+	if not art_first:
+		add_id(body, str(world_view.get("enemy_id", "")), 104.0, str(world_view.get("enemy_label", "Local AI rivals")).capitalize())
 	var layout := WorldLayouts.read_world(id)
 	if layout.is_empty():
 		return false
@@ -119,7 +120,8 @@ static func world(body: Control, world_view: Dictionary) -> bool:
 			terrain.free()
 			return false
 	var board := Control.new()
-	board.custom_minimum_size = Vector2(0, 350.0)
+	board.custom_minimum_size = Vector2(0, 1084.0 if scenic_overlay else 458.0 if art_first else 350.0)
+	board.set_meta("settlement_art_board", id)
 	board.clip_contents = true
 	board.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	body.add_child(board)
@@ -127,7 +129,8 @@ static func world(body: Control, world_view: Dictionary) -> bool:
 	if band.y > 0.0:
 		_crop_vertically(backdrop, band.x, band.y)
 	_place(board, backdrop, Rect2(0.0, 0.0, 1.0, 1.0), TextureRect.STRETCH_KEEP_ASPECT_COVERED)
-	_place(board, terrain, Rect2(0.045, 0.24, 0.91, 0.71), TextureRect.STRETCH_KEEP_ASPECT_CENTERED)
+	var terrain_rect := Rect2(0.025, 0.20, 0.95, 0.57) if scenic_overlay else Rect2(0.025, 0.19, 0.95, 0.77) if art_first else Rect2(0.045, 0.24, 0.91, 0.71)
+	_place(board, terrain, terrain_rect, TextureRect.STRETCH_KEEP_ASPECT_CENTERED)
 	var slots: Array[Vector3] = layout["slots"]
 	var draw_order: Array[int] = layout["draw_order"]
 	for index: int in draw_order:

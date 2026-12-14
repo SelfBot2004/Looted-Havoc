@@ -1,7 +1,7 @@
 extends RefCounted
 ## Offline fonts. Source attribution and unmodified SIL OFL notices live in assets/fonts.
 const PACKS: Array[Dictionary] = [
-	{"id":"default", "title":"Game default", "body":0, "heading":0},
+	{"id":"default", "title":"Game default · Nunito + Figtree", "body_face":"figtree", "heading_face":"nunito", "body":500, "heading":850},
 	{"id":"nunito", "title":"Playful · Nunito", "body":500, "heading":850},
 	{"id":"figtree", "title":"Clean · Figtree", "body":500, "heading":750},
 	{"id":"atkinsonhyperlegiblenext", "title":"High readability · Atkinson", "body":500, "heading":700},
@@ -9,9 +9,10 @@ const PACKS: Array[Dictionary] = [
 
 static func resolve(id: String, heading: bool = false) -> Font:
 	for pack: Dictionary in PACKS:
-		if id != pack["id"] or id == "default":
+		if id != pack["id"]:
 			continue
-		var path := "res://assets/fonts/%s/upright-variable.ttf" % id
+		var family := str(pack.get("heading_face" if heading else "body_face", id))
+		var path := "res://assets/fonts/%s/upright-variable.ttf" % family
 		if not ResourceLoader.exists(path, "FontFile"):
 			break
 		var font := load(path) as Font
