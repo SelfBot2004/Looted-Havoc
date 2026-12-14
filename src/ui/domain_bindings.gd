@@ -443,6 +443,21 @@ func _world(ui: Control, page: String, state: Dictionary) -> bool:
 		_action(ui, world, entry_label, "UnlockWorld", {"world_id": selection}, bool(view.get("can_unlock", false)))
 	if view.get("completed_once", false) and not view.get("completion_claimed", false):
 		_action(ui, world, "Claim completion reward", "ClaimWorldCompletion", {"world_id": selection})
+	# Show a real chapter finale entry, even before the player is eligible.
+	# Combat commands remain guarded in the existing boss panel and store.
+	var chapter_boss: Variant = view.get("boss_id")
+	if scripts.has("rivals") and chapter_boss is String and not String(chapter_boss).is_empty():
+		var encounters: Dictionary = scripts["rivals"].call("encounters")
+		for encounter: Dictionary in encounters.get("bosses", []):
+			if encounter.get("id") != chapter_boss or encounter.get("world_id") != selection:
+				continue
+			var boss_name := tr(str(encounter.get("name", "Chapter boss")))
+			var boss_status: Dictionary = view.get("boss_state", {})
+			var chapter_status := tr("Cleared") if boss_status.get("cleared", false) else tr("Ready to challenge") if view.get("completed_once", false) else tr("Complete all buildings to unlock")
+			var chapter := _box(ui, boss_name, chapter_status)
+			ArtQA.add_id(chapter, String(chapter_boss) + "/portrait", 152.0, boss_name)
+			chapter.add_child(ui.call("_button", tr("View chapter boss"), _open_chapter_boss.bind(ui, selection)))
+			break
 	if scripts.has("rivals"):
 		var protection: Dictionary = scripts["rivals"].call("shield_view", state)
 		world.add_child(ui.call("_label", "Shields %s / %s" % [protection.get("charges", 0), protection.get("capacity", 1)], 16, Color("#fff5df")))
@@ -500,6 +515,12 @@ func _show_current_world(ui: Control) -> void:
 	page_positions["World"] = 0
 	ui.call("_draw")
 
+func _open_chapter_boss(ui: Control, world_id: String) -> void:
+	ui.set_meta("world_id", world_id)
+	var page_positions: Dictionary = ui.get("positions")
+	page_positions["Boss"] = 0
+	ui.call("_go", "Boss")
+
 func _rivals(ui: Control, page: String, state: Dictionary) -> bool:
 	if not modules.has("rivals"):
 		return false
@@ -518,7 +539,9 @@ func _rivals(ui: Control, page: String, state: Dictionary) -> bool:
 		var phase := clampi(int(status.get("phase_index", 0)), 0, phases.size())
 		var eligible := bool(world.get("completed_once", false)) and not bool(status.get("cleared", false)) and phase < phases.size()
 		var caption := "Cleared" if bool(status.get("cleared", false)) else "Complete all buildings to unlock" if not eligible else "Phase %d · %s remaining" % [phase + 1, status.get("remaining", phases[phase].get("health", 0))]
-		var card := _box(ui, str(spec.get("name", "Chapter boss")), caption)
+		var boss_name := tr(str(spec.get("name", "Chapter boss")))
+		var card := _box(ui, boss_name, tr(caption))
+		ArtQA.add_id(card, str(spec.get("id", "")) + "/full_body", 278.0, boss_name)
 		if eligible:
 			_action(ui, card, "Prepare for boss", "PrepareBoss", {"world_id": id})
 			for move: String in phases[phase].get("allowed", []):

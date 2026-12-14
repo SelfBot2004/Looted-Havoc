@@ -94,7 +94,7 @@ func _run() -> void:
 		_check(_texture(app, "world_%02d/enemy.png" % number) != null, "Exact world enemy art %d" % number)
 		_check(_texture(app, "world_01/bg.webp") != null if number == 1 else _texture(app, "world_01/bg.webp") == null,
 			"World 1 terrain/backdrop cannot leak to other worlds %d" % number)
-	for number: int in [1, 2, 3, 4]:
+	for number: int in [1, 2, 3, 4, 5]:
 		var world_id := "world_%02d" % number
 		app.set_meta("world_id", world_id)
 		_go("World")

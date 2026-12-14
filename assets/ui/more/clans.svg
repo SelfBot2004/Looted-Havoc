@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" width="40" height="40"><defs><linearGradient id="gold" x2="0" y2="1"><stop stop-color="#FFF1B3"/><stop offset=".46" stop-color="#E1A646"/><stop offset="1" stop-color="#A86433"/></linearGradient><linearGradient id="water" x2="0" y2="1"><stop stop-color="#6BC1F3"/><stop offset=".56" stop-color="#3079B6"/><stop offset="1" stop-color="#273D72"/></linearGradient><linearGradient id="night" x2="0" y2="1"><stop stop-color="#526783"/><stop offset="1" stop-color="#253651"/></linearGradient></defs><path d="M9 7v26m16-24v24" stroke="url(#gold)" stroke-width="2.7" stroke-linecap="round"/>
+<path d="M10 8h13l-3 6 3 7H10Zm16 2h9l-2 5 2 6h-9Z" fill="url(#water)" stroke="#F5C77A" stroke-width="1.5" stroke-linejoin="round"/>
+<path d="M15 12h4m11 2h2" stroke="#FFF2C7" stroke-width="1.5" stroke-linecap="round"/>
+<path d="M6 34h26" stroke="#25334D" stroke-width="2" stroke-linecap="round"/></svg>

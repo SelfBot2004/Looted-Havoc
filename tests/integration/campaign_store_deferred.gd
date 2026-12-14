@@ -9,6 +9,9 @@ const Settings = preload("res://src/core/local_settings.gd")
 
 var _store: Node
 var _sequence: int = 0
+var _target_world: int = 40
+var _purchases: int = 0
+var _bosses: int = 0
 var _failures: Array[String] = []
 var _directory: String = ""
 var _modules: Dictionary = {}
@@ -46,8 +49,12 @@ func _fund(candidate: Dictionary, _payload: Dictionary, _context: Dictionary) ->
 	return {"ok":true}
 
 func _run() -> void:
+	var args := OS.get_cmdline_user_args()
+	if not args.is_empty() and args[0].is_valid_int():
+		_target_world = clampi(int(args[0]), 1, 40)
 	_directory = "user://i4-campaign-fixture-%d-%d" % [OS.get_process_id(), Time.get_ticks_usec()]
 	_run_campaign()
+	print("CAMPAIGN_STORE_GATE ", _target_world, " worlds; ", _purchases, " stages; ", _bosses, " bosses; issues=", _failures.size())
 	for reason: String in _failures:
 		push_error(reason)
 	quit(0 if _failures.is_empty() else 1)
@@ -62,7 +69,7 @@ func _run_campaign() -> void:
 	if _issue("UnlockWorld", {"world_id":"world_02"}).get("ok", false):
 		_failures.append("World 2 was unlocked out of order")
 		return
-	for number: int in range(1, 41):
+	for number: int in range(1, _target_world + 1):
 		var id: String = "world_%02d" % number
 		if number > 1 and not _must("UnlockWorld", {"world_id":id}):
 			return
@@ -76,20 +83,27 @@ func _run_campaign() -> void:
 			for _level: int in range(5):
 				if not _must("UpgradeBuilding", {"world_id":id, "building_id":building["id"]}):
 					return
+				_purchases += 1
 		if not _must("ClaimWorldCompletion", {"world_id":id}):
 			return
 		var revision: int = _store.revision()
 		if _issue("ClaimWorldCompletion", {"world_id":id}).get("ok", false) or _store.revision() != revision:
 			_failures.append("Duplicate completion mutated " + id)
 			return
-		if number % 5 == 0 and not _clear_boss(id):
-			return
-		if number == 20:
+		if number % 5 == 0:
+			if not _clear_boss(id):
+				return
+			_bosses += 1
+		if number == 20 or number == _target_world and _target_world < 40:
 			var expected: Dictionary = _store.snapshot()
 			_store.free()
 			if not _open_store().get("ok", false) or _store.snapshot() != expected:
 				_failures.append("Mid-campaign save and restore mismatch")
 				return
+	if _target_world < 40:
+		if not _must("UnlockWorld", {"world_id":"world_%02d" % (_target_world + 1)}):
+			return
+		return
 	var earned: Dictionary = _store.snapshot()
 	if not _must("Prestige", {"confirmed":true}):
 		return

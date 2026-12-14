@@ -1,5 +1,5 @@
 {
-  "revision": "chapter-01-rome",
+  "revision": "chapter01-aztec-preview",
   "base": "c26b748939bc7f5e575a8db40daaf15675dac238",
   "date": "2026-12-14",
   "source": "Original OpenAI image generation for Looted Havoc under applicable service terms. No external assets. Crops and alpha normalization derived from masters.",
@@ -8388,6 +8388,739 @@
           624
         ],
         "sha256": "c78e636c6178c8cc0af28a8c93ddbb5431ac54abd71be6f01acab0f84ced1d2d"
+      }
+    },
+    {
+      "id": "b_05_01/stage_1",
+      "type": "building",
+      "path": "world_05/b_05_01/s01.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1
+      ],
+      "source": "Original art, reference-guided isolated review; WORLD_05_ART.md.",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 64414,
+        "sha256": "f88ffa494e7855c384c98a064e9e2be88054ba151744c1a3e85a8a6e2b6692f6"
+      },
+      "master_sha256": "2a9a6171b21e3d1c44b6d9531ee8032911ca53f55490bbf035c6f239fc87ede3"
+    },
+    {
+      "id": "b_05_01/stage_2",
+      "type": "building",
+      "path": "world_05/b_05_01/s02.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1
+      ],
+      "source": "Original art, reference-guided isolated review; WORLD_05_ART.md.",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 77580,
+        "sha256": "b4e4712aa0d1e9a538d8d9367d047325d5d2a7774d9f30c8037ff61c03c70201"
+      },
+      "master_sha256": "2a9a6171b21e3d1c44b6d9531ee8032911ca53f55490bbf035c6f239fc87ede3"
+    },
+    {
+      "id": "b_05_01/stage_3",
+      "type": "building",
+      "path": "world_05/b_05_01/s03.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1
+      ],
+      "source": "Original art, reference-guided isolated review; WORLD_05_ART.md.",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 85996,
+        "sha256": "836a12aaf2eb3d3c38e86763cc6ca3368a794fcf3cc677a352278e8d31de5135"
+      },
+      "master_sha256": "2a9a6171b21e3d1c44b6d9531ee8032911ca53f55490bbf035c6f239fc87ede3"
+    },
+    {
+      "id": "b_05_01/stage_4",
+      "type": "building",
+      "path": "world_05/b_05_01/s04.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1
+      ],
+      "source": "Original art, reference-guided isolated review; WORLD_05_ART.md.",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 123934,
+        "sha256": "a658d53646421f6ad5948bc98b894c119256cdc875778c2adb7e09b7d474dc5d"
+      },
+      "master_sha256": "2a9a6171b21e3d1c44b6d9531ee8032911ca53f55490bbf035c6f239fc87ede3"
+    },
+    {
+      "id": "b_05_01/stage_5",
+      "type": "building",
+      "path": "world_05/b_05_01/s05.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1
+      ],
+      "source": "Original art, reference-guided isolated review; WORLD_05_ART.md.",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 147643,
+        "sha256": "d63b90ac30b9bf09e109a0b4ecf70d842d521a740e461807dc4e042dfbefbb61"
+      },
+      "master_sha256": "2a9a6171b21e3d1c44b6d9531ee8032911ca53f55490bbf035c6f239fc87ede3"
+    },
+    {
+      "id": "b_05_02/stage_1",
+      "type": "building",
+      "path": "world_05/b_05_02/s01.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1
+      ],
+      "source": "Original art, reference-guided isolated review; WORLD_05_ART.md.",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 60709,
+        "sha256": "e3976cc1e89188b6584a030ac55d1e4f9865bdae74fc8aaeea8aafa5e9db0b60"
+      },
+      "master_sha256": "d609d9c296811d2a3f6d9488f50c445b7e69a2d3ee319ed1e95938e5001a62ef"
+    },
+    {
+      "id": "b_05_02/stage_2",
+      "type": "building",
+      "path": "world_05/b_05_02/s02.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1
+      ],
+      "source": "Original art, reference-guided isolated review; WORLD_05_ART.md.",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 102249,
+        "sha256": "3c50d79a24c236323705ef8999ef3291381b7ceebd3e030b35c45195e6043fe3"
+      },
+      "master_sha256": "d609d9c296811d2a3f6d9488f50c445b7e69a2d3ee319ed1e95938e5001a62ef"
+    },
+    {
+      "id": "b_05_02/stage_3",
+      "type": "building",
+      "path": "world_05/b_05_02/s03.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1
+      ],
+      "source": "Original art, reference-guided isolated review; WORLD_05_ART.md.",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 156940,
+        "sha256": "123e5bd18ef4212c3d49496260472b0d1d703c1da86c830682bac2e6dd38e814"
+      },
+      "master_sha256": "d609d9c296811d2a3f6d9488f50c445b7e69a2d3ee319ed1e95938e5001a62ef"
+    },
+    {
+      "id": "b_05_02/stage_4",
+      "type": "building",
+      "path": "world_05/b_05_02/s04.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1
+      ],
+      "source": "Original art, reference-guided isolated review; WORLD_05_ART.md.",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 182589,
+        "sha256": "f6d9232357c00fceaf8b5a88817b1f5312d10b99adc0d6972e145e80ff206aa1"
+      },
+      "master_sha256": "d609d9c296811d2a3f6d9488f50c445b7e69a2d3ee319ed1e95938e5001a62ef"
+    },
+    {
+      "id": "b_05_02/stage_5",
+      "type": "building",
+      "path": "world_05/b_05_02/s05.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1
+      ],
+      "source": "Original art, reference-guided isolated review; WORLD_05_ART.md.",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 215280,
+        "sha256": "d2dd5ab5d3a6203d7ab14e569cb4407ce1a0fd1f380e63ed3f839af1a22a25f8"
+      },
+      "master_sha256": "d609d9c296811d2a3f6d9488f50c445b7e69a2d3ee319ed1e95938e5001a62ef"
+    },
+    {
+      "id": "b_05_03/stage_1",
+      "type": "building",
+      "path": "world_05/b_05_03/s01.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1
+      ],
+      "source": "Original art, reference-guided isolated review; WORLD_05_ART.md.",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 86998,
+        "sha256": "5b78b2cd0f1d97722d72b129e04cdb745118fa3cc6cc95af807766b113eaabbc"
+      },
+      "master_sha256": "495d799d1b012d0ffccdb2addc28b3343cc6b234e07769408c3908597db64295"
+    },
+    {
+      "id": "b_05_03/stage_2",
+      "type": "building",
+      "path": "world_05/b_05_03/s02.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1
+      ],
+      "source": "Original art, reference-guided isolated review; WORLD_05_ART.md.",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 111598,
+        "sha256": "fff3324d5d89da8bee8fa1f4aab722f681e6dd8b469693d8a9cb7efb3794ec78"
+      },
+      "master_sha256": "495d799d1b012d0ffccdb2addc28b3343cc6b234e07769408c3908597db64295"
+    },
+    {
+      "id": "b_05_03/stage_3",
+      "type": "building",
+      "path": "world_05/b_05_03/s03.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1
+      ],
+      "source": "Original art, reference-guided isolated review; WORLD_05_ART.md.",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 132043,
+        "sha256": "e29f87b0850eaac428528c8178d3ce501acca145c1a230ac4a4f9ea10e526163"
+      },
+      "master_sha256": "495d799d1b012d0ffccdb2addc28b3343cc6b234e07769408c3908597db64295"
+    },
+    {
+      "id": "b_05_03/stage_4",
+      "type": "building",
+      "path": "world_05/b_05_03/s04.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1
+      ],
+      "source": "Original art, reference-guided isolated review; WORLD_05_ART.md.",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 133669,
+        "sha256": "c18e51e2547c96058ce15b1b8f727f840e505b01fc24c000d97dd2d82d7f196c"
+      },
+      "master_sha256": "495d799d1b012d0ffccdb2addc28b3343cc6b234e07769408c3908597db64295"
+    },
+    {
+      "id": "b_05_03/stage_5",
+      "type": "building",
+      "path": "world_05/b_05_03/s05.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1
+      ],
+      "source": "Original art, reference-guided isolated review; WORLD_05_ART.md.",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 163802,
+        "sha256": "ec7a4ca63bdd173dccac67e4ed4f2c59102937d0cc315e6e7743e8480a621b79"
+      },
+      "master_sha256": "495d799d1b012d0ffccdb2addc28b3343cc6b234e07769408c3908597db64295"
+    },
+    {
+      "id": "b_05_04/stage_1",
+      "type": "building",
+      "path": "world_05/b_05_04/s01.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1
+      ],
+      "source": "Original art, reference-guided isolated review; WORLD_05_ART.md.",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 108771,
+        "sha256": "49eac5937da8db2de14822e21806f1cd3f3c88e0e346b7840c21d36294f33e2d"
+      },
+      "master_sha256": "eafc89771ba3eed5ebf8ed2d3cfafc26977788c1802c99b61f33704e9c00ad2e"
+    },
+    {
+      "id": "b_05_04/stage_2",
+      "type": "building",
+      "path": "world_05/b_05_04/s02.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1
+      ],
+      "source": "Original art, reference-guided isolated review; WORLD_05_ART.md.",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 116092,
+        "sha256": "844125f4e757887d5c55d6b786ad0d903a3223821cbb590eb7cdec5dc93a9595"
+      },
+      "master_sha256": "eafc89771ba3eed5ebf8ed2d3cfafc26977788c1802c99b61f33704e9c00ad2e"
+    },
+    {
+      "id": "b_05_04/stage_3",
+      "type": "building",
+      "path": "world_05/b_05_04/s03.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1
+      ],
+      "source": "Original art, reference-guided isolated review; WORLD_05_ART.md.",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 126446,
+        "sha256": "101006963bfe2fa765ac4548944d5b6f4380b0932f178bbf2a3f89fe7ca8e7b0"
+      },
+      "master_sha256": "eafc89771ba3eed5ebf8ed2d3cfafc26977788c1802c99b61f33704e9c00ad2e"
+    },
+    {
+      "id": "b_05_04/stage_4",
+      "type": "building",
+      "path": "world_05/b_05_04/s04.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1
+      ],
+      "source": "Original art, reference-guided isolated review; WORLD_05_ART.md.",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 142211,
+        "sha256": "7c6b5f0b68e5ce13bb4d26bfb05bdec1003ab4a608b6e35fe95fdab7651c88eb"
+      },
+      "master_sha256": "eafc89771ba3eed5ebf8ed2d3cfafc26977788c1802c99b61f33704e9c00ad2e"
+    },
+    {
+      "id": "b_05_04/stage_5",
+      "type": "building",
+      "path": "world_05/b_05_04/s05.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1
+      ],
+      "source": "Original art, reference-guided isolated review; WORLD_05_ART.md.",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 163715,
+        "sha256": "29a9c39941d21259403cf3487cb1c63987b03912424a6feb70a4d97d4c3f5a19"
+      },
+      "master_sha256": "eafc89771ba3eed5ebf8ed2d3cfafc26977788c1802c99b61f33704e9c00ad2e"
+    },
+    {
+      "id": "b_05_05/stage_1",
+      "type": "building",
+      "path": "world_05/b_05_05/s01.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1
+      ],
+      "source": "Original art, reference-guided isolated review; WORLD_05_ART.md.",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 64508,
+        "sha256": "2d031029e41723f886e1fb990a0c645a999a7690db85016e59a81364ccab82f2"
+      },
+      "master_sha256": "fdf9dee2be36ca84e5c4dda6e4f7b39958b91e6ffd5281b397b1693482f784c9"
+    },
+    {
+      "id": "b_05_05/stage_2",
+      "type": "building",
+      "path": "world_05/b_05_05/s02.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1
+      ],
+      "source": "Original art, reference-guided isolated review; WORLD_05_ART.md.",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 93054,
+        "sha256": "8b0c49522fc4ff6d9f4ecb5b4aeaec9fa93fd818f12a255bd3a6e489defdc0b5"
+      },
+      "master_sha256": "fdf9dee2be36ca84e5c4dda6e4f7b39958b91e6ffd5281b397b1693482f784c9"
+    },
+    {
+      "id": "b_05_05/stage_3",
+      "type": "building",
+      "path": "world_05/b_05_05/s03.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1
+      ],
+      "source": "Original art, reference-guided isolated review; WORLD_05_ART.md.",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 111310,
+        "sha256": "7bcfb5e03314d23ae300e5097db1e2e903de602be0e6b6a059414ab868b8e834"
+      },
+      "master_sha256": "fdf9dee2be36ca84e5c4dda6e4f7b39958b91e6ffd5281b397b1693482f784c9"
+    },
+    {
+      "id": "b_05_05/stage_4",
+      "type": "building",
+      "path": "world_05/b_05_05/s04.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1
+      ],
+      "source": "Original art, reference-guided isolated review; WORLD_05_ART.md.",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 124326,
+        "sha256": "d55911297495d25ad539739f8c7646754451998815d3f5e69d0577824c53d358"
+      },
+      "master_sha256": "fdf9dee2be36ca84e5c4dda6e4f7b39958b91e6ffd5281b397b1693482f784c9"
+    },
+    {
+      "id": "b_05_05/stage_5",
+      "type": "building",
+      "path": "world_05/b_05_05/s05.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1
+      ],
+      "source": "Original art, reference-guided isolated review; WORLD_05_ART.md.",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 158834,
+        "sha256": "069af844a2c1f6a5edbd5d6a6484029b733209344be85289dd58b513c172b171"
+      },
+      "master_sha256": "fdf9dee2be36ca84e5c4dda6e4f7b39958b91e6ffd5281b397b1693482f784c9"
+    },
+    {
+      "id": "world_05/background",
+      "type": "background",
+      "path": "world_05/bg.webp",
+      "status": "REVIEWED",
+      "alpha": false,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "source": "Original art, reference-guided isolated review; WORLD_05_ART.md.",
+      "runtime": {
+        "px": [
+          720,
+          1280
+        ],
+        "bytes": 244558,
+        "sha256": "68d30ac0e950d27e685e87cb6f32c88e5f3c935f6c5932447436e3eeeccda4df"
+      },
+      "master_sha256": "60297adf598c0a43a751906ed764946180b33cadc4d9e5d7e0c36c45712748c5"
+    },
+    {
+      "id": "world_05/terrain",
+      "type": "terrain",
+      "path": "world_05/terrain.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1
+      ],
+      "source": "Original art, reference-guided isolated review; WORLD_05_ART.md.",
+      "runtime": {
+        "px": [
+          720,
+          411
+        ],
+        "bytes": 561992,
+        "sha256": "6211dfa1a4fe78095d5d7bcca883c7ce264f1e0fc55dbd7a8855ca5ec7cec1d2"
+      },
+      "master_sha256": "00effdfe689a04f0b557cda9adea3e53b94058e30c428fbfc1bf658214976ee6"
+    },
+    {
+      "id": "card_05_01",
+      "type": "card",
+      "path": "items/card_05_01.png",
+      "status": "REVIEWED",
+      "alpha": false,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "source": "Original art, reference-guided isolated review; WORLD_05_ART.md.",
+      "runtime": {
+        "px": [
+          256,
+          384
+        ],
+        "bytes": 216710,
+        "sha256": "c8eadbbb1fa2dbb3d743c16a59d99efc412f1def90d48652f279c34bbfa2a012"
+      },
+      "master_sha256": "ea9e02a67e71d5eaa8424fe63ec877f87ce43c1a2d0881920a55a1ce80efa8c7"
+    },
+    {
+      "id": "card_05_02",
+      "type": "card",
+      "path": "items/card_05_02.png",
+      "status": "REVIEWED",
+      "alpha": false,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "source": "Original art, reference-guided isolated review; WORLD_05_ART.md.",
+      "runtime": {
+        "px": [
+          256,
+          384
+        ],
+        "bytes": 204087,
+        "sha256": "45461a7769af65a06c162358537378509920ce9d492acc693d5c0cb3463d1201"
+      },
+      "master_sha256": "ea9e02a67e71d5eaa8424fe63ec877f87ce43c1a2d0881920a55a1ce80efa8c7"
+    },
+    {
+      "id": "card_05_03",
+      "type": "card",
+      "path": "items/card_05_03.png",
+      "status": "REVIEWED",
+      "alpha": false,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "source": "Original art, reference-guided isolated review; WORLD_05_ART.md.",
+      "runtime": {
+        "px": [
+          256,
+          384
+        ],
+        "bytes": 173892,
+        "sha256": "27c8c977f493bbabc161f176fed31238d293071da41f2bb34f8935439b0af3e8"
+      },
+      "master_sha256": "ea9e02a67e71d5eaa8424fe63ec877f87ce43c1a2d0881920a55a1ce80efa8c7"
+    },
+    {
+      "id": "card_05_04",
+      "type": "card",
+      "path": "items/card_05_04.png",
+      "status": "REVIEWED",
+      "alpha": false,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "source": "Original art, reference-guided isolated review; WORLD_05_ART.md.",
+      "runtime": {
+        "px": [
+          256,
+          384
+        ],
+        "bytes": 208600,
+        "sha256": "3f5989f46487764c719339f78873c694c39c9a144e33a844d1f4e1dcc886213f"
+      },
+      "master_sha256": "ea9e02a67e71d5eaa8424fe63ec877f87ce43c1a2d0881920a55a1ce80efa8c7"
+    },
+    {
+      "id": "card_05_05",
+      "type": "card",
+      "path": "items/card_05_05.png",
+      "status": "REVIEWED",
+      "alpha": false,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "source": "Original art, reference-guided isolated review; WORLD_05_ART.md.",
+      "runtime": {
+        "px": [
+          256,
+          384
+        ],
+        "bytes": 220785,
+        "sha256": "ef1392bdecce325550fbc3b0da0fe2e25bdeb3dd1298534d6aabd3df159a416e"
+      },
+      "master_sha256": "ea9e02a67e71d5eaa8424fe63ec877f87ce43c1a2d0881920a55a1ce80efa8c7"
+    },
+    {
+      "id": "card_05_06",
+      "type": "card",
+      "path": "items/card_05_06.png",
+      "status": "REVIEWED",
+      "alpha": false,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "source": "Original art, reference-guided isolated review; WORLD_05_ART.md.",
+      "runtime": {
+        "px": [
+          256,
+          384
+        ],
+        "bytes": 200839,
+        "sha256": "abd9775ed2352df7f4d84acba65c509da712aebca4211fa4022fbab2f0198c22"
+      },
+      "master_sha256": "ea9e02a67e71d5eaa8424fe63ec877f87ce43c1a2d0881920a55a1ce80efa8c7"
+    },
+    {
+      "id": "boss_01/portrait",
+      "path": "world_05/boss_01/portrait.png",
+      "type": "boss",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "source": "Original fictional World 5 boss; see docs/qa/WORLD_05_ART.md.",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "sha256": "926ef598d97f6c9c2af3b3313dea71182115158688c56126eb1807325ffce3b3",
+        "bytes": 155074
+      }
+    },
+    {
+      "id": "boss_01/full_body",
+      "path": "world_05/boss_01/full_body.png",
+      "type": "boss",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        0.9531
+      ],
+      "source": "Original fictional World 5 boss; see docs/qa/WORLD_05_ART.md.",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "sha256": "9ff92cbe5eb7d752d47c0be080b29b7216ebab03878da207e5b6d22382e1330f",
+        "bytes": 105562
       }
     }
   ],

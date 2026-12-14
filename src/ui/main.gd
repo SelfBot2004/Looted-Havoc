@@ -475,8 +475,7 @@ func _draw() -> void:
 		_card("Local game not ready", "Open Save and recovery to see available options.")
 		body.add_child(_button("Save and recovery", _go.bind("Save and recovery")))
 	elif page == "More":
-		for target: String in MORE:
-			body.add_child(_button(target, _go.bind(target)))
+		_more_routes()
 	elif page == "Help":
 		_help()
 	else:
@@ -484,6 +483,28 @@ func _draw() -> void:
 			_offline_card()
 		_domain_page(state)
 	scroll.set_deferred("scroll_vertical", int(positions.get(page, 0)))
+
+func _more_routes() -> void:
+	# Supplemental decoration; route labels and the existing focusable buttons remain the affordance.
+	var art := {
+		"Map": "nav/world", "Research": "more/research", "Boss": "more/boss",
+		"Clans": "more/clans", "Leaderboards": "mission-cues/local_leaderboard_medallion",
+		"Market": "more/market", "Profile": "more/profile", "Settings": "nav/settings",
+		"Save and recovery": "recovery-details/backup_shield",
+		"Diagnostics": "more/diagnostics", "Help": "more/help",
+	}
+	for target: String in MORE:
+		var route := _button(tr(target), _go.bind(target))
+		route.set_meta("more_route_id", target)
+		route.accessibility_name = tr(target)
+		route.alignment = HORIZONTAL_ALIGNMENT_LEFT
+		route.icon = Kit.texture(str(art.get(target, "")))
+		if route.icon != null:
+			route.icon_alignment = HORIZONTAL_ALIGNMENT_LEFT
+			route.expand_icon = true
+			route.add_theme_constant_override("icon_max_width", 39)
+			route.add_theme_constant_override("h_separation", 15)
+		body.add_child(route)
 
 func _sync_music(state: Dictionary) -> void:
 	if music == null or store_node == null:
