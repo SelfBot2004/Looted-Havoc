@@ -1,0 +1,10 @@
+# World 14, Crystal Caverns
+Private lane, no merge/push. Use existing World 14 chapter emblem in the Map. The inventory counts 37 new canonical art files: five stages each for crystal mine, gem refinery, luminous shrine, cavern bridge and crystal palace; three decorative motif images (quartz, geode, prism); Crystal Golems enemy art; six exact collection portraits; scenic painted world background and a separate five-plot alpha terrain. Existing game logic and save format unchanged. No audio or machine trim in this delivery.
+
+Source originals and exact briefs are in sources/, historical runtime choices in runtime/, and the merging fragments carry exact file hashes/domains. Buildings share row-relative uniform scale and center/ground anchors; cards use 2:3 exact crops and honest source density. Manual inspection and mounted-art evidence are tracked separately from the campaign's normal progression and Android-device performance.
+
+## Verified
+- Stock progression gate through World 14: 350 real staged purchases, two bosses, saved restart validation, next-world unlock, zero issues.
+- All 37 authored images validated against the canonical inventory and SHA-256, exact pixel dimensions and alpha/format expectation; Godot imported all 37. Existing map fallback retained.
+- Actual Godot 4.7.2 compatibility rendered 360×780 with X11 Mesa llvmpipe: 466/466 checks. All 25 World 14 upgrades selected the correct exact art (no premature stage), all five final sprites remained in board, three exact machine motif previews and six exact Collection card paths verified after claim. Both fresh and developed viewport images saved under shots/. No Android runtime metrics. Baseline two ObjectDB shutdown instances reproduced.
+- Mine/refinery source unexpectedly had an opaque pale backdrop despite requesting alpha. Background was removed by edge-connected near-white keying before isolating major stage components, preserving the interior artwork and ground contact. Inspection showed no distracting halo at 40/110px.

@@ -1,5 +1,5 @@
 {
-  "revision": "world-13-integrated",
+  "revision": "world-14-integrated",
   "base": "c26b748939bc7f5e575a8db40daaf15675dac238",
   "date": "2026-12-14",
   "source": "Original OpenAI image generation for Looted Havoc under applicable service terms. No external assets. Crops and alpha normalization derived from masters.",
@@ -17635,6 +17635,1278 @@
         "prompt": "terrain/prompt.txt",
         "runtime_path": "world_13/terrain.png"
       }
+    },
+    {
+      "id": "b_14_01/stage_1",
+      "type": "building",
+      "status": "REVIEWED",
+      "path": "world_14/b_14_01/s01.png",
+      "pixels": [
+        384,
+        384
+      ],
+      "pivot": [
+        0.5,
+        1
+      ],
+      "alpha": true,
+      "master": "sources/ab.png",
+      "master_sha256": "cbdbe10f853c8f978eb2311e9e13e4077182c60ba19439338160841e61c68948",
+      "source_box": [
+        15,
+        121,
+        379,
+        378
+      ],
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 141553,
+        "sha256": "a8722695a243f09138557430a11d87552c5e3d825c3cb17b32f9a7c370cbeb0d"
+      },
+      "stage": 1,
+      "key": "placeholder/b_14_01/stage_1",
+      "source": "Original reference-guided game illustration; see WORLD_14_ART.md."
+    },
+    {
+      "id": "b_14_01/stage_2",
+      "type": "building",
+      "status": "REVIEWED",
+      "path": "world_14/b_14_01/s02.png",
+      "pixels": [
+        384,
+        384
+      ],
+      "pivot": [
+        0.5,
+        1
+      ],
+      "alpha": true,
+      "master": "sources/ab.png",
+      "master_sha256": "cbdbe10f853c8f978eb2311e9e13e4077182c60ba19439338160841e61c68948",
+      "source_box": [
+        412,
+        111,
+        777,
+        377
+      ],
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 145707,
+        "sha256": "fdd675332a95a12089e79efe5b72ab4e193f68be217cfc288b38b2ef879593e6"
+      },
+      "stage": 2,
+      "key": "placeholder/b_14_01/stage_2",
+      "source": "Original reference-guided game illustration; see WORLD_14_ART.md."
+    },
+    {
+      "id": "b_14_01/stage_3",
+      "type": "building",
+      "status": "REVIEWED",
+      "path": "world_14/b_14_01/s03.png",
+      "pixels": [
+        384,
+        384
+      ],
+      "pivot": [
+        0.5,
+        1
+      ],
+      "alpha": true,
+      "master": "sources/ab.png",
+      "master_sha256": "cbdbe10f853c8f978eb2311e9e13e4077182c60ba19439338160841e61c68948",
+      "source_box": [
+        803,
+        112,
+        1173,
+        378
+      ],
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 149492,
+        "sha256": "e982e19efeac253e9047eaed6595eb8cf7e778e7bd983b2821b9ac37e2a2536c"
+      },
+      "stage": 3,
+      "key": "placeholder/b_14_01/stage_3",
+      "source": "Original reference-guided game illustration; see WORLD_14_ART.md."
+    },
+    {
+      "id": "b_14_01/stage_4",
+      "type": "building",
+      "status": "REVIEWED",
+      "path": "world_14/b_14_01/s04.png",
+      "pixels": [
+        384,
+        384
+      ],
+      "pivot": [
+        0.5,
+        1
+      ],
+      "alpha": true,
+      "master": "sources/ab.png",
+      "master_sha256": "cbdbe10f853c8f978eb2311e9e13e4077182c60ba19439338160841e61c68948",
+      "source_box": [
+        1199,
+        65,
+        1572,
+        378
+      ],
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 177540,
+        "sha256": "69261bf049db81f4f699db01a88dae78bfb908288953dd74e6d07ca51ce80f69"
+      },
+      "stage": 4,
+      "key": "placeholder/b_14_01/stage_4",
+      "source": "Original reference-guided game illustration; see WORLD_14_ART.md."
+    },
+    {
+      "id": "b_14_01/stage_5",
+      "type": "building",
+      "status": "REVIEWED",
+      "path": "world_14/b_14_01/s05.png",
+      "pixels": [
+        384,
+        384
+      ],
+      "pivot": [
+        0.5,
+        1
+      ],
+      "alpha": true,
+      "master": "sources/ab.png",
+      "master_sha256": "cbdbe10f853c8f978eb2311e9e13e4077182c60ba19439338160841e61c68948",
+      "source_box": [
+        1593,
+        12,
+        1979,
+        378
+      ],
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 204116,
+        "sha256": "b4301af31dfe8a5907da476ae831a2711dd7b9f79cff01711f31233f11a0baa1"
+      },
+      "stage": 5,
+      "key": "placeholder/b_14_01/stage_5",
+      "source": "Original reference-guided game illustration; see WORLD_14_ART.md."
+    },
+    {
+      "id": "b_14_02/stage_1",
+      "type": "building",
+      "status": "REVIEWED",
+      "path": "world_14/b_14_02/s01.png",
+      "pixels": [
+        384,
+        384
+      ],
+      "pivot": [
+        0.5,
+        1
+      ],
+      "alpha": true,
+      "master": "sources/ab.png",
+      "master_sha256": "cbdbe10f853c8f978eb2311e9e13e4077182c60ba19439338160841e61c68948",
+      "source_box": [
+        19,
+        547,
+        368,
+        763
+      ],
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 116705,
+        "sha256": "1a65aa87843533b030ad95e6b4f7dfab9604b8b127d1e3ba01640c6d4361ddea"
+      },
+      "stage": 1,
+      "key": "placeholder/b_14_02/stage_1",
+      "source": "Original reference-guided game illustration; see WORLD_14_ART.md."
+    },
+    {
+      "id": "b_14_02/stage_2",
+      "type": "building",
+      "status": "REVIEWED",
+      "path": "world_14/b_14_02/s02.png",
+      "pixels": [
+        384,
+        384
+      ],
+      "pivot": [
+        0.5,
+        1
+      ],
+      "alpha": true,
+      "master": "sources/ab.png",
+      "master_sha256": "cbdbe10f853c8f978eb2311e9e13e4077182c60ba19439338160841e61c68948",
+      "source_box": [
+        411,
+        523,
+        776,
+        763
+      ],
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 141236,
+        "sha256": "0fda99bb2ec1d85fdee736ec98d7464e9fad67ed2a15036a8d2b3d080ca0b545"
+      },
+      "stage": 2,
+      "key": "placeholder/b_14_02/stage_2",
+      "source": "Original reference-guided game illustration; see WORLD_14_ART.md."
+    },
+    {
+      "id": "b_14_02/stage_3",
+      "type": "building",
+      "status": "REVIEWED",
+      "path": "world_14/b_14_02/s03.png",
+      "pixels": [
+        384,
+        384
+      ],
+      "pivot": [
+        0.5,
+        1
+      ],
+      "alpha": true,
+      "master": "sources/ab.png",
+      "master_sha256": "cbdbe10f853c8f978eb2311e9e13e4077182c60ba19439338160841e61c68948",
+      "source_box": [
+        806,
+        506,
+        1171,
+        763
+      ],
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 154399,
+        "sha256": "e7a14b86dc373f039af3db4ddee1430f59361e0a26f0487ad0b9376dae8edfe1"
+      },
+      "stage": 3,
+      "key": "placeholder/b_14_02/stage_3",
+      "source": "Original reference-guided game illustration; see WORLD_14_ART.md."
+    },
+    {
+      "id": "b_14_02/stage_4",
+      "type": "building",
+      "status": "REVIEWED",
+      "path": "world_14/b_14_02/s04.png",
+      "pixels": [
+        384,
+        384
+      ],
+      "pivot": [
+        0.5,
+        1
+      ],
+      "alpha": true,
+      "master": "sources/ab.png",
+      "master_sha256": "cbdbe10f853c8f978eb2311e9e13e4077182c60ba19439338160841e61c68948",
+      "source_box": [
+        1200,
+        478,
+        1572,
+        763
+      ],
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 179629,
+        "sha256": "5f1290fc0d6850456cb3f20f65369bc400f0a3463470b7000283e472a94bbe39"
+      },
+      "stage": 4,
+      "key": "placeholder/b_14_02/stage_4",
+      "source": "Original reference-guided game illustration; see WORLD_14_ART.md."
+    },
+    {
+      "id": "b_14_02/stage_5",
+      "type": "building",
+      "status": "REVIEWED",
+      "path": "world_14/b_14_02/s05.png",
+      "pixels": [
+        384,
+        384
+      ],
+      "pivot": [
+        0.5,
+        1
+      ],
+      "alpha": true,
+      "master": "sources/ab.png",
+      "master_sha256": "cbdbe10f853c8f978eb2311e9e13e4077182c60ba19439338160841e61c68948",
+      "source_box": [
+        1593,
+        430,
+        1979,
+        763
+      ],
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 216394,
+        "sha256": "ab920937b315d783f53b9e8d64394ccd4741496730e114456de336f2babcd740"
+      },
+      "stage": 5,
+      "key": "placeholder/b_14_02/stage_5",
+      "source": "Original reference-guided game illustration; see WORLD_14_ART.md."
+    },
+    {
+      "id": "b_14_03/stage_1",
+      "type": "building",
+      "status": "REVIEWED",
+      "path": "world_14/b_14_03/s01.png",
+      "pixels": [
+        384,
+        384
+      ],
+      "pivot": [
+        0.5,
+        1
+      ],
+      "alpha": true,
+      "master": "sources/cd.png",
+      "master_sha256": "8463ca14861d2eebef89326af250dfd41cae97729941d0870b0110c167d29784",
+      "source_box": [
+        25,
+        133,
+        362,
+        398
+      ],
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 120920,
+        "sha256": "3c23c767910191d32971400290ec2f236c78156a20418395188fcb3fb44de7f8"
+      },
+      "stage": 1,
+      "key": "placeholder/b_14_03/stage_1",
+      "source": "Original reference-guided game illustration; see WORLD_14_ART.md."
+    },
+    {
+      "id": "b_14_03/stage_2",
+      "type": "building",
+      "status": "REVIEWED",
+      "path": "world_14/b_14_03/s02.png",
+      "pixels": [
+        384,
+        384
+      ],
+      "pivot": [
+        0.5,
+        1
+      ],
+      "alpha": true,
+      "master": "sources/cd.png",
+      "master_sha256": "8463ca14861d2eebef89326af250dfd41cae97729941d0870b0110c167d29784",
+      "source_box": [
+        412,
+        97,
+        761,
+        398
+      ],
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 144992,
+        "sha256": "212818ea84fff5d25fd0a841423e5f24a59bd5b4c024df0b33b2f1705c2a1f7b"
+      },
+      "stage": 2,
+      "key": "placeholder/b_14_03/stage_2",
+      "source": "Original reference-guided game illustration; see WORLD_14_ART.md."
+    },
+    {
+      "id": "b_14_03/stage_3",
+      "type": "building",
+      "status": "REVIEWED",
+      "path": "world_14/b_14_03/s03.png",
+      "pixels": [
+        384,
+        384
+      ],
+      "pivot": [
+        0.5,
+        1
+      ],
+      "alpha": true,
+      "master": "sources/cd.png",
+      "master_sha256": "8463ca14861d2eebef89326af250dfd41cae97729941d0870b0110c167d29784",
+      "source_box": [
+        805,
+        87,
+        1153,
+        398
+      ],
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 156533,
+        "sha256": "f70053e3dd4afbc2f1098e79122056625a48f80ac9dcb49170d517f3137c2318"
+      },
+      "stage": 3,
+      "key": "placeholder/b_14_03/stage_3",
+      "source": "Original reference-guided game illustration; see WORLD_14_ART.md."
+    },
+    {
+      "id": "b_14_03/stage_4",
+      "type": "building",
+      "status": "REVIEWED",
+      "path": "world_14/b_14_03/s04.png",
+      "pixels": [
+        384,
+        384
+      ],
+      "pivot": [
+        0.5,
+        1
+      ],
+      "alpha": true,
+      "master": "sources/cd.png",
+      "master_sha256": "8463ca14861d2eebef89326af250dfd41cae97729941d0870b0110c167d29784",
+      "source_box": [
+        1196,
+        46,
+        1551,
+        398
+      ],
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 173777,
+        "sha256": "5721035980cb2a949a707af9945faa27630998d4b859b1bf09b46db4fec9e04c"
+      },
+      "stage": 4,
+      "key": "placeholder/b_14_03/stage_4",
+      "source": "Original reference-guided game illustration; see WORLD_14_ART.md."
+    },
+    {
+      "id": "b_14_03/stage_5",
+      "type": "building",
+      "status": "REVIEWED",
+      "path": "world_14/b_14_03/s05.png",
+      "pixels": [
+        384,
+        384
+      ],
+      "pivot": [
+        0.5,
+        1
+      ],
+      "alpha": true,
+      "master": "sources/cd.png",
+      "master_sha256": "8463ca14861d2eebef89326af250dfd41cae97729941d0870b0110c167d29784",
+      "source_box": [
+        1595,
+        12,
+        1970,
+        398
+      ],
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 198267,
+        "sha256": "bd5671bc5f778ea600039e950f3d1eb0e7839979c9ad9f4ef9dca9c4c447b29c"
+      },
+      "stage": 5,
+      "key": "placeholder/b_14_03/stage_5",
+      "source": "Original reference-guided game illustration; see WORLD_14_ART.md."
+    },
+    {
+      "id": "b_14_04/stage_1",
+      "type": "building",
+      "status": "REVIEWED",
+      "path": "world_14/b_14_04/s01.png",
+      "pixels": [
+        384,
+        384
+      ],
+      "pivot": [
+        0.5,
+        1
+      ],
+      "alpha": true,
+      "master": "sources/cd.png",
+      "master_sha256": "8463ca14861d2eebef89326af250dfd41cae97729941d0870b0110c167d29784",
+      "source_box": [
+        8,
+        543,
+        373,
+        759
+      ],
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 94467,
+        "sha256": "1c7f7d32a82219d5254c47e5ac53d18e27caf846136b24d420dac9b346896c24"
+      },
+      "stage": 1,
+      "key": "placeholder/b_14_04/stage_1",
+      "source": "Original reference-guided game illustration; see WORLD_14_ART.md."
+    },
+    {
+      "id": "b_14_04/stage_2",
+      "type": "building",
+      "status": "REVIEWED",
+      "path": "world_14/b_14_04/s02.png",
+      "pixels": [
+        384,
+        384
+      ],
+      "pivot": [
+        0.5,
+        1
+      ],
+      "alpha": true,
+      "master": "sources/cd.png",
+      "master_sha256": "8463ca14861d2eebef89326af250dfd41cae97729941d0870b0110c167d29784",
+      "source_box": [
+        394,
+        533,
+        749,
+        758
+      ],
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 101205,
+        "sha256": "b2c08ab498263d1aafd200a326d94a1bbc44626bd72f68b1674a0221dd08eb15"
+      },
+      "stage": 2,
+      "key": "placeholder/b_14_04/stage_2",
+      "source": "Original reference-guided game illustration; see WORLD_14_ART.md."
+    },
+    {
+      "id": "b_14_04/stage_3",
+      "type": "building",
+      "status": "REVIEWED",
+      "path": "world_14/b_14_04/s03.png",
+      "pixels": [
+        384,
+        384
+      ],
+      "pivot": [
+        0.5,
+        1
+      ],
+      "alpha": true,
+      "master": "sources/cd.png",
+      "master_sha256": "8463ca14861d2eebef89326af250dfd41cae97729941d0870b0110c167d29784",
+      "source_box": [
+        765,
+        523,
+        1138,
+        759
+      ],
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 112624,
+        "sha256": "dd64a7bd0387d6fec186c14da23d6ae1c9c75a4d2bf2693f00e61e8bbce8c8b2"
+      },
+      "stage": 3,
+      "key": "placeholder/b_14_04/stage_3",
+      "source": "Original reference-guided game illustration; see WORLD_14_ART.md."
+    },
+    {
+      "id": "b_14_04/stage_4",
+      "type": "building",
+      "status": "REVIEWED",
+      "path": "world_14/b_14_04/s04.png",
+      "pixels": [
+        384,
+        384
+      ],
+      "pivot": [
+        0.5,
+        1
+      ],
+      "alpha": true,
+      "master": "sources/cd.png",
+      "master_sha256": "8463ca14861d2eebef89326af250dfd41cae97729941d0870b0110c167d29784",
+      "source_box": [
+        1154,
+        502,
+        1543,
+        759
+      ],
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 130620,
+        "sha256": "0de024d6be30593c12f5617cb47da17a879e6089e84956e3816eb9e90c31937c"
+      },
+      "stage": 4,
+      "key": "placeholder/b_14_04/stage_4",
+      "source": "Original reference-guided game illustration; see WORLD_14_ART.md."
+    },
+    {
+      "id": "b_14_04/stage_5",
+      "type": "building",
+      "status": "REVIEWED",
+      "path": "world_14/b_14_04/s05.png",
+      "pixels": [
+        384,
+        384
+      ],
+      "pivot": [
+        0.5,
+        1
+      ],
+      "alpha": true,
+      "master": "sources/cd.png",
+      "master_sha256": "8463ca14861d2eebef89326af250dfd41cae97729941d0870b0110c167d29784",
+      "source_box": [
+        1556,
+        458,
+        1978,
+        759
+      ],
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 166647,
+        "sha256": "f2f9bcc27226d0e3f72ba2c0945a3baf4aacb3e9dd07e84a34bae9182b52b1f1"
+      },
+      "stage": 5,
+      "key": "placeholder/b_14_04/stage_5",
+      "source": "Original reference-guided game illustration; see WORLD_14_ART.md."
+    },
+    {
+      "id": "b_14_05/stage_1",
+      "type": "building",
+      "status": "REVIEWED",
+      "path": "world_14/b_14_05/s01.png",
+      "pixels": [
+        384,
+        384
+      ],
+      "pivot": [
+        0.5,
+        1
+      ],
+      "alpha": true,
+      "master": "sources/e-motifs.png",
+      "master_sha256": "cdb2c3301ee78f56c75f05b3d69ff99fa9be489b22eec65430a3f79142565a1b",
+      "source_box": [
+        19,
+        134,
+        378,
+        363
+      ],
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 117491,
+        "sha256": "37f08bff75e56e94386f89a408bc4da875d38d565111020421c7dbebd1f789ee"
+      },
+      "stage": 1,
+      "key": "placeholder/b_14_05/stage_1",
+      "source": "Original reference-guided game illustration; see WORLD_14_ART.md."
+    },
+    {
+      "id": "b_14_05/stage_2",
+      "type": "building",
+      "status": "REVIEWED",
+      "path": "world_14/b_14_05/s02.png",
+      "pixels": [
+        384,
+        384
+      ],
+      "pivot": [
+        0.5,
+        1
+      ],
+      "alpha": true,
+      "master": "sources/e-motifs.png",
+      "master_sha256": "cdb2c3301ee78f56c75f05b3d69ff99fa9be489b22eec65430a3f79142565a1b",
+      "source_box": [
+        417,
+        97,
+        775,
+        363
+      ],
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 137807,
+        "sha256": "e6302ce983facbe04a7a978791587de413b9e61153eb95cb1281639534075b4f"
+      },
+      "stage": 2,
+      "key": "placeholder/b_14_05/stage_2",
+      "source": "Original reference-guided game illustration; see WORLD_14_ART.md."
+    },
+    {
+      "id": "b_14_05/stage_3",
+      "type": "building",
+      "status": "REVIEWED",
+      "path": "world_14/b_14_05/s03.png",
+      "pixels": [
+        384,
+        384
+      ],
+      "pivot": [
+        0.5,
+        1
+      ],
+      "alpha": true,
+      "master": "sources/e-motifs.png",
+      "master_sha256": "cdb2c3301ee78f56c75f05b3d69ff99fa9be489b22eec65430a3f79142565a1b",
+      "source_box": [
+        809,
+        70,
+        1174,
+        361
+      ],
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 155936,
+        "sha256": "9309f6644ebb570858fa26cedadf6f22a7d22709e9a7b3617d875c2dc6b7c40d"
+      },
+      "stage": 3,
+      "key": "placeholder/b_14_05/stage_3",
+      "source": "Original reference-guided game illustration; see WORLD_14_ART.md."
+    },
+    {
+      "id": "b_14_05/stage_4",
+      "type": "building",
+      "status": "REVIEWED",
+      "path": "world_14/b_14_05/s04.png",
+      "pixels": [
+        384,
+        384
+      ],
+      "pivot": [
+        0.5,
+        1
+      ],
+      "alpha": true,
+      "master": "sources/e-motifs.png",
+      "master_sha256": "cdb2c3301ee78f56c75f05b3d69ff99fa9be489b22eec65430a3f79142565a1b",
+      "source_box": [
+        1203,
+        38,
+        1575,
+        362
+      ],
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 171461,
+        "sha256": "fa5b4cd9ad69dfaa5dd6af2bb4dfcd71c2def3022b26b8c528f2572aef1ab69b"
+      },
+      "stage": 4,
+      "key": "placeholder/b_14_05/stage_4",
+      "source": "Original reference-guided game illustration; see WORLD_14_ART.md."
+    },
+    {
+      "id": "b_14_05/stage_5",
+      "type": "building",
+      "status": "REVIEWED",
+      "path": "world_14/b_14_05/s05.png",
+      "pixels": [
+        384,
+        384
+      ],
+      "pivot": [
+        0.5,
+        1
+      ],
+      "alpha": true,
+      "master": "sources/e-motifs.png",
+      "master_sha256": "cdb2c3301ee78f56c75f05b3d69ff99fa9be489b22eec65430a3f79142565a1b",
+      "source_box": [
+        1600,
+        22,
+        1976,
+        364
+      ],
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 183886,
+        "sha256": "7969629a53a3f2b363bb6cd6cc988d83a17e26c898ce45dc27cd01ee57356ae3"
+      },
+      "stage": 5,
+      "key": "placeholder/b_14_05/stage_5",
+      "source": "Original reference-guided game illustration; see WORLD_14_ART.md."
+    },
+    {
+      "id": "enemy_14_crystal_golems",
+      "type": "enemy",
+      "status": "REVIEWED",
+      "path": "world_14/enemy.png",
+      "pixels": [
+        256,
+        256
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "alpha": true,
+      "master": "sources/e-motifs.png",
+      "master_sha256": "cdb2c3301ee78f56c75f05b3d69ff99fa9be489b22eec65430a3f79142565a1b",
+      "source_box": [
+        14,
+        425,
+        382,
+        762
+      ],
+      "runtime": {
+        "px": [
+          256,
+          256
+        ],
+        "bytes": 88390,
+        "sha256": "97690c7dd5fae64cd390fa7e21153152d6c01052577f9833c113fd1793a8ffca"
+      },
+      "source": "Original reference-guided game illustration; see WORLD_14_ART.md."
+    },
+    {
+      "id": "symbol_14_quartz",
+      "type": "themed_symbol",
+      "status": "REVIEWED",
+      "path": "world_14/symbol_14_quartz.png",
+      "pixels": [
+        256,
+        256
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "alpha": true,
+      "master": "sources/e-motifs.png",
+      "master_sha256": "cdb2c3301ee78f56c75f05b3d69ff99fa9be489b22eec65430a3f79142565a1b",
+      "source_box": [
+        441,
+        427,
+        741,
+        753
+      ],
+      "runtime": {
+        "px": [
+          256,
+          256
+        ],
+        "bytes": 79638,
+        "sha256": "8cd40c8f1cd12df816db524dd4edcad9f64c78db358e96b6f1e2a7152f73c1a9"
+      },
+      "source": "Original reference-guided game illustration; see WORLD_14_ART.md."
+    },
+    {
+      "id": "symbol_14_geode",
+      "type": "themed_symbol",
+      "status": "REVIEWED",
+      "path": "world_14/symbol_14_geode.png",
+      "pixels": [
+        256,
+        256
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "alpha": true,
+      "master": "sources/e-motifs.png",
+      "master_sha256": "cdb2c3301ee78f56c75f05b3d69ff99fa9be489b22eec65430a3f79142565a1b",
+      "source_box": [
+        806,
+        466,
+        1178,
+        726
+      ],
+      "runtime": {
+        "px": [
+          256,
+          256
+        ],
+        "bytes": 81866,
+        "sha256": "149b83a7a321a21a192d27dc579af413ddc9cde5379f7e4985bdecc8f1f2b2b7"
+      },
+      "source": "Original reference-guided game illustration; see WORLD_14_ART.md."
+    },
+    {
+      "id": "symbol_14_prism",
+      "type": "themed_symbol",
+      "status": "REVIEWED",
+      "path": "world_14/symbol_14_prism.png",
+      "pixels": [
+        256,
+        256
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "alpha": true,
+      "master": "sources/e-motifs.png",
+      "master_sha256": "cdb2c3301ee78f56c75f05b3d69ff99fa9be489b22eec65430a3f79142565a1b",
+      "source_box": [
+        1228,
+        452,
+        1550,
+        738
+      ],
+      "runtime": {
+        "px": [
+          256,
+          256
+        ],
+        "bytes": 60841,
+        "sha256": "a3b46cf69b6b3d40f9e9a319f3f122f2ac070109141440bff834811036bdf470"
+      },
+      "source": "Original reference-guided game illustration; see WORLD_14_ART.md."
+    },
+    {
+      "id": "world_14/background",
+      "type": "background",
+      "status": "REVIEWED",
+      "path": "world_14/bg.webp",
+      "pixels": [
+        720,
+        1280
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "alpha": false,
+      "master": "sources/bg.png",
+      "master_sha256": "4625ff3edb7781afe47d6ac8a316e0217af7b48d8f916459aa6fa191d432079d",
+      "source_box": null,
+      "runtime": {
+        "px": [
+          720,
+          1280
+        ],
+        "bytes": 154748,
+        "sha256": "4b3915f34e4df2be263e32c03a1d45cbc86deb3fd652458479b81ea87ad91480"
+      },
+      "source": "Original reference-guided game illustration; see WORLD_14_ART.md."
+    },
+    {
+      "id": "world_14/terrain",
+      "type": "terrain",
+      "status": "REVIEWED",
+      "path": "world_14/terrain.png",
+      "pixels": [
+        720,
+        355
+      ],
+      "pivot": [
+        0.5,
+        1
+      ],
+      "alpha": true,
+      "master": "sources/terrain.png",
+      "master_sha256": "b967bd54b1e2ab129d46b9f8750438135a952f1897dcac0720ce4ba28f5b9ce1",
+      "source_box": null,
+      "runtime": {
+        "px": [
+          720,
+          355
+        ],
+        "bytes": 351723,
+        "sha256": "81c25c21d0fb2b835e2e793c133e03d1f8a36079255af7923fd5a8dd72dcfe32"
+      },
+      "source": "Original reference-guided game illustration; see WORLD_14_ART.md."
+    },
+    {
+      "id": "card_14_01",
+      "type": "card",
+      "status": "REVIEWED",
+      "path": "items/card_14_01.png",
+      "pixels": [
+        256,
+        384
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "alpha": false,
+      "master": "sources/cards.png",
+      "master_sha256": "889b30c0d2bd1b9b7a4f86fae9bbd4553b718f30857a87f88284d27774bd9284",
+      "source_box": [
+        2,
+        3,
+        416,
+        624
+      ],
+      "runtime": {
+        "px": [
+          256,
+          384
+        ],
+        "bytes": 173638,
+        "sha256": "fef38626d4a12f406f18a84265aa7a6c3d4864b8f802ae40c614e642dccc98c3"
+      },
+      "high": {
+        "px": [
+          384,
+          576
+        ],
+        "sha256": "645597fee9541c9070e9ae5d8367e22969532ba9b4cdb4f39846889facf8a5cc",
+        "bytes": 363579
+      },
+      "source": "Original reference-guided game illustration; see WORLD_14_ART.md."
+    },
+    {
+      "id": "card_14_02",
+      "type": "card",
+      "status": "REVIEWED",
+      "path": "items/card_14_02.png",
+      "pixels": [
+        256,
+        384
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "alpha": false,
+      "master": "sources/cards.png",
+      "master_sha256": "889b30c0d2bd1b9b7a4f86fae9bbd4553b718f30857a87f88284d27774bd9284",
+      "source_box": [
+        420,
+        3,
+        834,
+        624
+      ],
+      "runtime": {
+        "px": [
+          256,
+          384
+        ],
+        "bytes": 191943,
+        "sha256": "b0a041aa0d7bd01a7e15665c26ce8f31190d27018f8eeda8c8c5779756f4816e"
+      },
+      "high": {
+        "px": [
+          384,
+          576
+        ],
+        "sha256": "0dc0425d9876377eabb9caf962ca2623a30fc4de4d53ab22af02529134a856d0",
+        "bytes": 404986
+      },
+      "source": "Original reference-guided game illustration; see WORLD_14_ART.md."
+    },
+    {
+      "id": "card_14_03",
+      "type": "card",
+      "status": "REVIEWED",
+      "path": "items/card_14_03.png",
+      "pixels": [
+        256,
+        384
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "alpha": false,
+      "master": "sources/cards.png",
+      "master_sha256": "889b30c0d2bd1b9b7a4f86fae9bbd4553b718f30857a87f88284d27774bd9284",
+      "source_box": [
+        838,
+        3,
+        1252,
+        624
+      ],
+      "runtime": {
+        "px": [
+          256,
+          384
+        ],
+        "bytes": 172994,
+        "sha256": "e3112db9bea7093411a827923e6c30b711dae0cf9d6f30e057415821fa796143"
+      },
+      "high": {
+        "px": [
+          384,
+          576
+        ],
+        "sha256": "eaaecf30738017cd90dbbaf4f69ada9a8e02d3df689964a46512feb417dc29aa",
+        "bytes": 361214
+      },
+      "source": "Original reference-guided game illustration; see WORLD_14_ART.md."
+    },
+    {
+      "id": "card_14_04",
+      "type": "card",
+      "status": "REVIEWED",
+      "path": "items/card_14_04.png",
+      "pixels": [
+        256,
+        384
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "alpha": false,
+      "master": "sources/cards.png",
+      "master_sha256": "889b30c0d2bd1b9b7a4f86fae9bbd4553b718f30857a87f88284d27774bd9284",
+      "source_box": [
+        2,
+        630,
+        416,
+        1251
+      ],
+      "runtime": {
+        "px": [
+          256,
+          384
+        ],
+        "bytes": 202316,
+        "sha256": "37c9331ae27cd34ece48a6a7b8fbfe5fcb19e9991f6d020de10f0e16162756db"
+      },
+      "high": {
+        "px": [
+          384,
+          576
+        ],
+        "sha256": "007333ea5c2f7b39a4916a53ae985d563dac4c53de49187126ffb8e41ad393a0",
+        "bytes": 426015
+      },
+      "source": "Original reference-guided game illustration; see WORLD_14_ART.md."
+    },
+    {
+      "id": "card_14_05",
+      "type": "card",
+      "status": "REVIEWED",
+      "path": "items/card_14_05.png",
+      "pixels": [
+        256,
+        384
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "alpha": false,
+      "master": "sources/cards.png",
+      "master_sha256": "889b30c0d2bd1b9b7a4f86fae9bbd4553b718f30857a87f88284d27774bd9284",
+      "source_box": [
+        420,
+        630,
+        834,
+        1251
+      ],
+      "runtime": {
+        "px": [
+          256,
+          384
+        ],
+        "bytes": 185795,
+        "sha256": "8a8b621015fa77c42f3c5e5dd55a493792c48ee9158dbd7cc5138a1c79b284b7"
+      },
+      "high": {
+        "px": [
+          384,
+          576
+        ],
+        "sha256": "0c596c830e07fc2510e96269615abee0e6dab94c91507dedcd74384c53739865",
+        "bytes": 390124
+      },
+      "source": "Original reference-guided game illustration; see WORLD_14_ART.md."
+    },
+    {
+      "id": "card_14_06",
+      "type": "card",
+      "status": "REVIEWED",
+      "path": "items/card_14_06.png",
+      "pixels": [
+        256,
+        384
+      ],
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "alpha": false,
+      "master": "sources/cards.png",
+      "master_sha256": "889b30c0d2bd1b9b7a4f86fae9bbd4553b718f30857a87f88284d27774bd9284",
+      "source_box": [
+        838,
+        630,
+        1252,
+        1251
+      ],
+      "runtime": {
+        "px": [
+          256,
+          384
+        ],
+        "bytes": 187152,
+        "sha256": "8302d74822ff46aca12355f629181afcace377b74fc1c8f7895b6a4da7cbc5b2"
+      },
+      "high": {
+        "px": [
+          384,
+          576
+        ],
+        "sha256": "14970aa2740e4c7b9c34134ab3a9437daf8d41eb3b2cee226ced6e47d5ff7f1e",
+        "bytes": 393272
+      },
+      "source": "Original reference-guided game illustration; see WORLD_14_ART.md."
     }
   ],
   "latest_review": "review/chapter01/QA.md"
