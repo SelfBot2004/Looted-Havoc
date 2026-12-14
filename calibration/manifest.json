@@ -1,5 +1,5 @@
 {
-  "revision": "world-09-integrated",
+  "revision": "world-10-integrated",
   "base": "c26b748939bc7f5e575a8db40daaf15675dac238",
   "date": "2026-12-14",
   "source": "Original OpenAI image generation for Looted Havoc under applicable service terms. No external assets. Crops and alpha normalization derived from masters.",
@@ -13473,6 +13473,1139 @@
         "bytes": 426243
       },
       "source": "Original reference-guided game illustration; see WORLD_09_ART.md."
+    },
+    {
+      "id": "b_10_01/stage_1",
+      "type": "building",
+      "path": "world_10/b_10_01/s01.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1
+      ],
+      "source": "Original reference-guided artwork; Wild West scope checkpoint",
+      "source_box": [
+        44,
+        199,
+        295,
+        323
+      ],
+      "master_sha256": "d5a43aeb85acaa6c7fef1f9675fae4ea102b143a3e151d2d7947aac852895d86",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 47145,
+        "sha256": "f95a5104697da69a291e519872aa5fed5eea58535a76dde5496a47dce5b94d0a"
+      },
+      "key": "placeholder/b_10_01/stage_1",
+      "stage": 1
+    },
+    {
+      "id": "b_10_01/stage_2",
+      "type": "building",
+      "path": "world_10/b_10_01/s02.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1
+      ],
+      "source": "Original reference-guided artwork; Wild West scope checkpoint",
+      "source_box": [
+        360,
+        93,
+        612,
+        323
+      ],
+      "master_sha256": "d5a43aeb85acaa6c7fef1f9675fae4ea102b143a3e151d2d7947aac852895d86",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 92681,
+        "sha256": "804d3432245256f196af0bf83974de11f5fe542bee90d079c2a18d8d15fdcd63"
+      },
+      "key": "placeholder/b_10_01/stage_2",
+      "stage": 2
+    },
+    {
+      "id": "b_10_01/stage_3",
+      "type": "building",
+      "path": "world_10/b_10_01/s03.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1
+      ],
+      "source": "Original reference-guided artwork; Wild West scope checkpoint",
+      "source_box": [
+        677,
+        74,
+        935,
+        321
+      ],
+      "master_sha256": "d5a43aeb85acaa6c7fef1f9675fae4ea102b143a3e151d2d7947aac852895d86",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 106919,
+        "sha256": "b2393884d58cbf8163deea9b87f62b9eaf0bc25213ba23406266005d8e8bd05d"
+      },
+      "key": "placeholder/b_10_01/stage_3",
+      "stage": 3
+    },
+    {
+      "id": "b_10_01/stage_4",
+      "type": "building",
+      "path": "world_10/b_10_01/s04.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1
+      ],
+      "source": "Original reference-guided artwork; Wild West scope checkpoint",
+      "source_box": [
+        983,
+        25,
+        1254,
+        321
+      ],
+      "master_sha256": "d5a43aeb85acaa6c7fef1f9675fae4ea102b143a3e151d2d7947aac852895d86",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 127842,
+        "sha256": "32acdecbfd17902acc28b33242182ea76697d7ab11d0110da23d49f6eb99e6db"
+      },
+      "key": "placeholder/b_10_01/stage_4",
+      "stage": 4
+    },
+    {
+      "id": "b_10_01/stage_5",
+      "type": "building",
+      "path": "world_10/b_10_01/s05.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1
+      ],
+      "source": "Original reference-guided artwork; Wild West scope checkpoint",
+      "source_box": [
+        1305,
+        14,
+        1580,
+        325
+      ],
+      "master_sha256": "d5a43aeb85acaa6c7fef1f9675fae4ea102b143a3e151d2d7947aac852895d86",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 144528,
+        "sha256": "bbd9a921a6ef30ed0fa50186ac608ad96711169a2e79c1b03e58243c0a7848d6"
+      },
+      "key": "placeholder/b_10_01/stage_5",
+      "stage": 5
+    },
+    {
+      "id": "b_10_02/stage_1",
+      "type": "building",
+      "path": "world_10/b_10_02/s01.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1
+      ],
+      "source": "Original reference-guided artwork; Wild West scope checkpoint",
+      "source_box": [
+        43,
+        472,
+        292,
+        619
+      ],
+      "master_sha256": "d5a43aeb85acaa6c7fef1f9675fae4ea102b143a3e151d2d7947aac852895d86",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 49175,
+        "sha256": "5161bdd08c2189f7b53ec5debc7008681a467594c5f3728eec58c27e81e7dacc"
+      },
+      "key": "placeholder/b_10_02/stage_1",
+      "stage": 1
+    },
+    {
+      "id": "b_10_02/stage_2",
+      "type": "building",
+      "path": "world_10/b_10_02/s02.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1
+      ],
+      "source": "Original reference-guided artwork; Wild West scope checkpoint",
+      "source_box": [
+        360,
+        380,
+        614,
+        618
+      ],
+      "master_sha256": "d5a43aeb85acaa6c7fef1f9675fae4ea102b143a3e151d2d7947aac852895d86",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 96670,
+        "sha256": "17f277769bb96b2de83eed100f821c9f901d0887b139190f504d731907c06e24"
+      },
+      "key": "placeholder/b_10_02/stage_2",
+      "stage": 2
+    },
+    {
+      "id": "b_10_02/stage_3",
+      "type": "building",
+      "path": "world_10/b_10_02/s03.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1
+      ],
+      "source": "Original reference-guided artwork; Wild West scope checkpoint",
+      "source_box": [
+        658,
+        383,
+        941,
+        618
+      ],
+      "master_sha256": "d5a43aeb85acaa6c7fef1f9675fae4ea102b143a3e151d2d7947aac852895d86",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 106720,
+        "sha256": "366fcaa09f53f4e3d976510df374f4622af8d8c0e2c1c61b0e461d6dd1432dae"
+      },
+      "key": "placeholder/b_10_02/stage_3",
+      "stage": 3
+    },
+    {
+      "id": "b_10_02/stage_4",
+      "type": "building",
+      "path": "world_10/b_10_02/s04.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1
+      ],
+      "source": "Original reference-guided artwork; Wild West scope checkpoint",
+      "source_box": [
+        971,
+        361,
+        1262,
+        617
+      ],
+      "master_sha256": "d5a43aeb85acaa6c7fef1f9675fae4ea102b143a3e151d2d7947aac852895d86",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 121420,
+        "sha256": "ae2d2f635877647c41aaec5a54d6e97f35c4f214e4709a42ca923304085af009"
+      },
+      "key": "placeholder/b_10_02/stage_4",
+      "stage": 4
+    },
+    {
+      "id": "b_10_02/stage_5",
+      "type": "building",
+      "path": "world_10/b_10_02/s05.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1
+      ],
+      "source": "Original reference-guided artwork; Wild West scope checkpoint",
+      "source_box": [
+        1294,
+        343,
+        1590,
+        619
+      ],
+      "master_sha256": "d5a43aeb85acaa6c7fef1f9675fae4ea102b143a3e151d2d7947aac852895d86",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 141255,
+        "sha256": "c55fbe32c7565bfaf8d3752474342cbb8b979c779ccd46f57d9030f0040d35bc"
+      },
+      "key": "placeholder/b_10_02/stage_5",
+      "stage": 5
+    },
+    {
+      "id": "b_10_03/stage_1",
+      "type": "building",
+      "path": "world_10/b_10_03/s01.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1
+      ],
+      "source": "Original reference-guided artwork; Wild West scope checkpoint",
+      "source_box": [
+        35,
+        795,
+        292,
+        937
+      ],
+      "master_sha256": "d5a43aeb85acaa6c7fef1f9675fae4ea102b143a3e151d2d7947aac852895d86",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 51234,
+        "sha256": "9de835db3e3c85fc2521a14847a206f51dbcb12f44e370fd209c006cae11290c"
+      },
+      "key": "placeholder/b_10_03/stage_1",
+      "stage": 1
+    },
+    {
+      "id": "b_10_03/stage_2",
+      "type": "building",
+      "path": "world_10/b_10_03/s02.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1
+      ],
+      "source": "Original reference-guided artwork; Wild West scope checkpoint",
+      "source_box": [
+        354,
+        714,
+        614,
+        936
+      ],
+      "master_sha256": "d5a43aeb85acaa6c7fef1f9675fae4ea102b143a3e151d2d7947aac852895d86",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 95783,
+        "sha256": "fec12631e2966a280d3343ba6925f765332eca9a974523b5cfa142a1eed9a811"
+      },
+      "key": "placeholder/b_10_03/stage_2",
+      "stage": 2
+    },
+    {
+      "id": "b_10_03/stage_3",
+      "type": "building",
+      "path": "world_10/b_10_03/s03.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1
+      ],
+      "source": "Original reference-guided artwork; Wild West scope checkpoint",
+      "source_box": [
+        663,
+        698,
+        936,
+        936
+      ],
+      "master_sha256": "d5a43aeb85acaa6c7fef1f9675fae4ea102b143a3e151d2d7947aac852895d86",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 113115,
+        "sha256": "92fc164bb139fd6a1c56535086c545649dc6008bb72fbb611aa72bb7a9ba02f7"
+      },
+      "key": "placeholder/b_10_03/stage_3",
+      "stage": 3
+    },
+    {
+      "id": "b_10_03/stage_4",
+      "type": "building",
+      "path": "world_10/b_10_03/s04.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1
+      ],
+      "source": "Original reference-guided artwork; Wild West scope checkpoint",
+      "source_box": [
+        977,
+        676,
+        1259,
+        935
+      ],
+      "master_sha256": "d5a43aeb85acaa6c7fef1f9675fae4ea102b143a3e151d2d7947aac852895d86",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 130008,
+        "sha256": "5fa43e545003d903ca7227b06a81267f78c4f4eb1136cefce7e7db91a5b33832"
+      },
+      "key": "placeholder/b_10_03/stage_4",
+      "stage": 4
+    },
+    {
+      "id": "b_10_03/stage_5",
+      "type": "building",
+      "path": "world_10/b_10_03/s05.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1
+      ],
+      "source": "Original reference-guided artwork; Wild West scope checkpoint",
+      "source_box": [
+        1299,
+        652,
+        1595,
+        937
+      ],
+      "master_sha256": "d5a43aeb85acaa6c7fef1f9675fae4ea102b143a3e151d2d7947aac852895d86",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 149572,
+        "sha256": "8a1d865264584d38985dd48ad943c3df38d2cc9d0ddc23a24782928d40836ec7"
+      },
+      "key": "placeholder/b_10_03/stage_5",
+      "stage": 5
+    },
+    {
+      "id": "b_10_04/stage_1",
+      "type": "building",
+      "path": "world_10/b_10_04/s01.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1
+      ],
+      "source": "Original reference-guided artwork; Wild West scope checkpoint",
+      "source_box": [
+        60,
+        167,
+        372,
+        342
+      ],
+      "master_sha256": "5a74c6bf68c2349033c23e20cf8ddaab8deb8aac499ad744881c76d9de24604c",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 75176,
+        "sha256": "02b613b39a964f01e6333921bbb1053094aed575903cf47232517313e80c3434"
+      },
+      "key": "placeholder/b_10_04/stage_1",
+      "stage": 1
+    },
+    {
+      "id": "b_10_04/stage_2",
+      "type": "building",
+      "path": "world_10/b_10_04/s02.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1
+      ],
+      "source": "Original reference-guided artwork; Wild West scope checkpoint",
+      "source_box": [
+        473,
+        94,
+        803,
+        342
+      ],
+      "master_sha256": "5a74c6bf68c2349033c23e20cf8ddaab8deb8aac499ad744881c76d9de24604c",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 106168,
+        "sha256": "726addc0d9aa55106ccb78ac18308872c891c33485cac2004968ba319049858b"
+      },
+      "key": "placeholder/b_10_04/stage_2",
+      "stage": 2
+    },
+    {
+      "id": "b_10_04/stage_3",
+      "type": "building",
+      "path": "world_10/b_10_04/s03.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1
+      ],
+      "source": "Original reference-guided artwork; Wild West scope checkpoint",
+      "source_box": [
+        902,
+        62,
+        1241,
+        342
+      ],
+      "master_sha256": "5a74c6bf68c2349033c23e20cf8ddaab8deb8aac499ad744881c76d9de24604c",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 124695,
+        "sha256": "48c155a3e9e4133c836f2412d2a51c44d1b813d2b3a96339ae38dcabc95a9476"
+      },
+      "key": "placeholder/b_10_04/stage_3",
+      "stage": 3
+    },
+    {
+      "id": "b_10_04/stage_4",
+      "type": "building",
+      "path": "world_10/b_10_04/s04.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1
+      ],
+      "source": "Original reference-guided artwork; Wild West scope checkpoint",
+      "source_box": [
+        1315,
+        42,
+        1697,
+        341
+      ],
+      "master_sha256": "5a74c6bf68c2349033c23e20cf8ddaab8deb8aac499ad744881c76d9de24604c",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 155806,
+        "sha256": "a0f910fd107160ac010118da182da215f09c0c81e9ebd7d271baf1f69f426bd1"
+      },
+      "key": "placeholder/b_10_04/stage_4",
+      "stage": 4
+    },
+    {
+      "id": "b_10_04/stage_5",
+      "type": "building",
+      "path": "world_10/b_10_04/s05.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1
+      ],
+      "source": "Original reference-guided artwork; Wild West scope checkpoint",
+      "source_box": [
+        1749,
+        0,
+        2143,
+        342
+      ],
+      "master_sha256": "5a74c6bf68c2349033c23e20cf8ddaab8deb8aac499ad744881c76d9de24604c",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 166432,
+        "sha256": "740d25f12607115cf247b0dd8faf9e3c86740070a9a77b16f1e420016277b7fb"
+      },
+      "key": "placeholder/b_10_04/stage_5",
+      "stage": 5
+    },
+    {
+      "id": "b_10_05/stage_1",
+      "type": "building",
+      "path": "world_10/b_10_05/s01.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1
+      ],
+      "source": "Original reference-guided artwork; Wild West scope checkpoint",
+      "source_box": [
+        54,
+        473,
+        371,
+        706
+      ],
+      "master_sha256": "5a74c6bf68c2349033c23e20cf8ddaab8deb8aac499ad744881c76d9de24604c",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 94614,
+        "sha256": "5e1592ab42ff1b0dcb8c35c540c192c526180b829ee34cfeb6b8fbf704fbce43"
+      },
+      "key": "placeholder/b_10_05/stage_1",
+      "stage": 1
+    },
+    {
+      "id": "b_10_05/stage_2",
+      "type": "building",
+      "path": "world_10/b_10_05/s02.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1
+      ],
+      "source": "Original reference-guided artwork; Wild West scope checkpoint",
+      "source_box": [
+        471,
+        453,
+        802,
+        706
+      ],
+      "master_sha256": "5a74c6bf68c2349033c23e20cf8ddaab8deb8aac499ad744881c76d9de24604c",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 112407,
+        "sha256": "a53aaf4a50ee6141b14ab28b1ce7e29d4a1e3aeb50b87a9941507978c8141b01"
+      },
+      "key": "placeholder/b_10_05/stage_2",
+      "stage": 2
+    },
+    {
+      "id": "b_10_05/stage_3",
+      "type": "building",
+      "path": "world_10/b_10_05/s03.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1
+      ],
+      "source": "Original reference-guided artwork; Wild West scope checkpoint",
+      "source_box": [
+        894,
+        363,
+        1237,
+        706
+      ],
+      "master_sha256": "5a74c6bf68c2349033c23e20cf8ddaab8deb8aac499ad744881c76d9de24604c",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 145584,
+        "sha256": "881f83c8c281e39a618d06d7cd79993ebb9da5569e2fe9386eafa211c246bf5b"
+      },
+      "key": "placeholder/b_10_05/stage_3",
+      "stage": 3
+    },
+    {
+      "id": "b_10_05/stage_4",
+      "type": "building",
+      "path": "world_10/b_10_05/s04.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1
+      ],
+      "source": "Original reference-guided artwork; Wild West scope checkpoint",
+      "source_box": [
+        1315,
+        363,
+        1683,
+        711
+      ],
+      "master_sha256": "5a74c6bf68c2349033c23e20cf8ddaab8deb8aac499ad744881c76d9de24604c",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 172026,
+        "sha256": "98ae29b5c5ecb1c9a97f3dd4f282c6322d3dd938255d3ff6c38a2cd126d7146e"
+      },
+      "key": "placeholder/b_10_05/stage_4",
+      "stage": 4
+    },
+    {
+      "id": "b_10_05/stage_5",
+      "type": "building",
+      "path": "world_10/b_10_05/s05.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1
+      ],
+      "source": "Original reference-guided artwork; Wild West scope checkpoint",
+      "source_box": [
+        1746,
+        346,
+        2137,
+        715
+      ],
+      "master_sha256": "5a74c6bf68c2349033c23e20cf8ddaab8deb8aac499ad744881c76d9de24604c",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 193859,
+        "sha256": "d10dec8f7e8c70d5ffb26629d90c1ae67d4ef04ff6a1592c05cd54e178df3bc3"
+      },
+      "key": "placeholder/b_10_05/stage_5",
+      "stage": 5
+    },
+    {
+      "id": "symbol_10_horseshoe",
+      "type": "themed_symbol",
+      "path": "world_10/symbol_10_horseshoe.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "source": "Original reference-guided artwork; Wild West scope checkpoint",
+      "source_box": [
+        77,
+        53,
+        437,
+        441
+      ],
+      "master_sha256": "df9084c96f9a7541fd25124513442c9475755fe57ede7758d23a0f514135998f",
+      "runtime": {
+        "px": [
+          128,
+          128
+        ],
+        "bytes": 21699,
+        "sha256": "298b18f732b1ff2fe82d5358e8470839068df5e2de40aec9b8e58e28fbd96398"
+      }
+    },
+    {
+      "id": "symbol_10_hat",
+      "type": "themed_symbol",
+      "path": "world_10/symbol_10_hat.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "source": "Original reference-guided artwork; Wild West scope checkpoint",
+      "source_box": [
+        525,
+        78,
+        1011,
+        373
+      ],
+      "master_sha256": "df9084c96f9a7541fd25124513442c9475755fe57ede7758d23a0f514135998f",
+      "runtime": {
+        "px": [
+          128,
+          128
+        ],
+        "bytes": 13448,
+        "sha256": "d185b6db3fa24c9ef3304efc7f4afeee56ef984df74bad615bece0cae63dba04"
+      }
+    },
+    {
+      "id": "symbol_10_nugget",
+      "type": "themed_symbol",
+      "path": "world_10/symbol_10_nugget.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "source": "Original reference-guided artwork; Wild West scope checkpoint",
+      "source_box": [
+        1092,
+        63,
+        1462,
+        413
+      ],
+      "master_sha256": "df9084c96f9a7541fd25124513442c9475755fe57ede7758d23a0f514135998f",
+      "runtime": {
+        "px": [
+          128,
+          128
+        ],
+        "bytes": 25864,
+        "sha256": "c1d12a1cad06ac7ed4a7f08cab21e339c675510b8da8678ad20b3b0fb7bddae8"
+      }
+    },
+    {
+      "id": "enemy_10_frontier_bandits",
+      "type": "enemy",
+      "path": "world_10/enemy.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "source": "Original reference-guided artwork; Wild West scope checkpoint",
+      "source_box": [
+        29,
+        506,
+        488,
+        1006
+      ],
+      "master_sha256": "df9084c96f9a7541fd25124513442c9475755fe57ede7758d23a0f514135998f",
+      "runtime": {
+        "px": [
+          320,
+          320
+        ],
+        "bytes": 137610,
+        "sha256": "3c79b1319d88878f258d29be8226d30f3330678f2d1e5150850bae010e5114db"
+      },
+      "aliases": [
+        "enemy_10"
+      ]
+    },
+    {
+      "id": "boss_02/portrait",
+      "type": "boss_portrait",
+      "path": "world_10/boss_02/portrait.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "source": "Original reference-guided artwork; Wild West scope checkpoint",
+      "source_box": [
+        510,
+        503,
+        1028,
+        1003
+      ],
+      "master_sha256": "df9084c96f9a7541fd25124513442c9475755fe57ede7758d23a0f514135998f",
+      "runtime": {
+        "px": [
+          320,
+          320
+        ],
+        "bytes": 152539,
+        "sha256": "94a7bebfb4bd7a9457c7a405416b629f6e5323be25dc46c3d092968d4d3e570e"
+      }
+    },
+    {
+      "id": "card_10_01",
+      "type": "card",
+      "path": "items/card_10_01.png",
+      "status": "REVIEWED",
+      "alpha": false,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "source": "Original reference-guided artwork; Wild West scope checkpoint",
+      "source_box": [
+        0,
+        119,
+        339,
+        627
+      ],
+      "master_sha256": "a00e76e482422dfa5a352c8bba3f45a8573fb68586cb99647aa2417d90a300e9",
+      "runtime": {
+        "px": [
+          256,
+          384
+        ],
+        "bytes": 221126,
+        "sha256": "1e5c3a59f4db03031162c8cbd0d3d6aa2a683239cfa37fcea5499ba9523e2760"
+      }
+    },
+    {
+      "id": "card_10_02",
+      "type": "card",
+      "path": "items/card_10_02.png",
+      "status": "REVIEWED",
+      "alpha": false,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "source": "Original reference-guided artwork; Wild West scope checkpoint",
+      "source_box": [
+        339,
+        119,
+        683,
+        635
+      ],
+      "master_sha256": "a00e76e482422dfa5a352c8bba3f45a8573fb68586cb99647aa2417d90a300e9",
+      "runtime": {
+        "px": [
+          256,
+          384
+        ],
+        "bytes": 180337,
+        "sha256": "a5b4fee8343e12c1591e3c4d594dca544c3cc5a17f10b50eb5cf069658e78a26"
+      }
+    },
+    {
+      "id": "card_10_03",
+      "type": "card",
+      "path": "items/card_10_03.png",
+      "status": "REVIEWED",
+      "alpha": false,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "source": "Original reference-guided artwork; Wild West scope checkpoint",
+      "source_box": [
+        683,
+        119,
+        1024,
+        631
+      ],
+      "master_sha256": "a00e76e482422dfa5a352c8bba3f45a8573fb68586cb99647aa2417d90a300e9",
+      "runtime": {
+        "px": [
+          256,
+          384
+        ],
+        "bytes": 211115,
+        "sha256": "d89422b0de58d185ffe519f12accbc475b314968b5705bceb2637f94bbe3672a"
+      }
+    },
+    {
+      "id": "card_10_04",
+      "type": "card",
+      "path": "items/card_10_04.png",
+      "status": "REVIEWED",
+      "alpha": false,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "source": "Original reference-guided artwork; Wild West scope checkpoint",
+      "source_box": [
+        0,
+        768,
+        339,
+        1276
+      ],
+      "master_sha256": "a00e76e482422dfa5a352c8bba3f45a8573fb68586cb99647aa2417d90a300e9",
+      "runtime": {
+        "px": [
+          256,
+          384
+        ],
+        "bytes": 187546,
+        "sha256": "f07b9421adec56ace6e3f465cb712493b4695e7206117f08d5af0b0dc94b17db"
+      }
+    },
+    {
+      "id": "card_10_05",
+      "type": "card",
+      "path": "items/card_10_05.png",
+      "status": "REVIEWED",
+      "alpha": false,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "source": "Original reference-guided artwork; Wild West scope checkpoint",
+      "source_box": [
+        339,
+        768,
+        683,
+        1284
+      ],
+      "master_sha256": "a00e76e482422dfa5a352c8bba3f45a8573fb68586cb99647aa2417d90a300e9",
+      "runtime": {
+        "px": [
+          256,
+          384
+        ],
+        "bytes": 201670,
+        "sha256": "317bebe0134bef4475578051ff3171edd895a7c89cae0f62d90a674b77a8a7f7"
+      }
+    },
+    {
+      "id": "card_10_06",
+      "type": "card",
+      "path": "items/card_10_06.png",
+      "status": "REVIEWED",
+      "alpha": false,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "source": "Original reference-guided artwork; Wild West scope checkpoint",
+      "source_box": [
+        683,
+        768,
+        1024,
+        1280
+      ],
+      "master_sha256": "a00e76e482422dfa5a352c8bba3f45a8573fb68586cb99647aa2417d90a300e9",
+      "runtime": {
+        "px": [
+          256,
+          384
+        ],
+        "bytes": 204557,
+        "sha256": "9ef5cd4026d1be74b4c7f82a2392639c24ea5c2ae1a450f74e18b647264e4477"
+      }
+    },
+    {
+      "id": "world_10/background",
+      "type": "background",
+      "path": "world_10/bg.webp",
+      "status": "REVIEWED",
+      "alpha": false,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "source": "Original reference-guided artwork; Wild West scope checkpoint",
+      "source_box": [
+        0,
+        0,
+        941,
+        1672
+      ],
+      "master_sha256": "ae162cf30482a504463a539d1470400113b3c8ea9d5a20ab6656bd19d75267fb",
+      "runtime": {
+        "px": [
+          720,
+          1280
+        ],
+        "bytes": 175384,
+        "sha256": "f0704993a613684b4b70c0b758ff4ad0c602546601a2d7468f7c88a36813e0fe"
+      }
+    },
+    {
+      "id": "world_10/terrain",
+      "type": "terrain",
+      "path": "world_10/terrain.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1
+      ],
+      "source": "Original reference-guided artwork; Wild West scope checkpoint",
+      "source_box": [
+        11,
+        34,
+        1634,
+        926
+      ],
+      "master_sha256": "2ca5392707421b24e07176415b0f84537ee7908906da9944903738ed61eed47b",
+      "runtime": {
+        "px": [
+          720,
+          412
+        ],
+        "bytes": 531836,
+        "sha256": "957013cef32366541f1cf116589087ac320d3cd86213fceefd113876307ac267"
+      }
+    },
+    {
+      "id": "world_10/map",
+      "type": "map",
+      "path": "world_10/map.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "source": "Original reference-guided artwork; Wild West scope checkpoint",
+      "source_box": [
+        0,
+        0,
+        96,
+        96
+      ],
+      "master_sha256": "4ec95c65dd8d4578af6e5f6544545fdb760cd42d90ec04571fb752d90e8cdc5c",
+      "runtime": {
+        "px": [
+          96,
+          96
+        ],
+        "bytes": 18934,
+        "sha256": "9549466c870f6b71cfc6d220697547f4f6992f316e3b09b44c464d21eab4e420"
+      }
+    },
+    {
+      "id": "boss_02/full_body",
+      "type": "boss_fullbody",
+      "path": "world_10/boss_02/full_body.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        0.9531
+      ],
+      "source": "Original fictional Iron King full-body game portrait matched to reviewed Iron King bust. One generation, independent alpha edges kept.",
+      "source_box": [
+        359,
+        16,
+        900,
+        1237
+      ],
+      "master_sha256": "7c675ab01f2348fd410f844e2d6b40c8ec9eb67a8c719fb637bd67cf0e494a3d",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 104063,
+        "sha256": "1ebd07a631d86ad7cad06fb1a608dfe84af8bd2b20ba3f8dd5ec14da8f313bbe"
+      }
     }
   ],
   "latest_review": "review/chapter01/QA.md"
