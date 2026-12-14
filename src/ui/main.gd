@@ -320,7 +320,8 @@ func _submit(command_type: String, payload: Dictionary = {}) -> Dictionary:
 		"type": command_type, "expected_revision": int(_snapshot().get("revision", 0)), "payload": payload})
 	if bool(result.get("ok", false)):
 		last_result = result.duplicate(true)
-		_status(str(result.get("display_summary", "")))
+		var summary: Variant = result.get("display_summary", "")
+		_status(summary if summary is String else "")
 	else:
 		_stop_auto()
 		var code := str(result.get("error_code", "INVALID_COMMAND"))
@@ -335,3 +336,28 @@ func _submit(command_type: String, payload: Dictionary = {}) -> Dictionary:
 func _stop_auto() -> void:
 	auto_remaining = 0
 	auto_generation += 1
+
+func _auto_spin() -> void:
+	if auto_remaining > 0 or not ready_to_play or page != "Home":
+		return
+	var settings: Dictionary = store_node.call("settings_snapshot")
+	auto_remaining = clampi(int(settings.get("auto_spin_batch", 10)), 1, 10)
+	auto_generation += 1
+	var run := auto_generation
+	while run == auto_generation and auto_remaining > 0 and page == "Home":
+		var snapshot := _snapshot()
+		var machine_state := _section(snapshot, "machines")
+		if not (snapshot.get("bonus_queue", []) as Array).is_empty() or not (machine_state.get("_jackpot_tickets", []) as Array).is_empty():
+			break
+		var response := _submit("Spin")
+		if not response.get("ok", false):
+			break
+		auto_remaining -= 1
+		await get_tree().create_timer(0.38, false).timeout
+	if run == auto_generation:
+		_stop_auto()
+		_draw()
+
+func _player_stop() -> void:
+	_stop_auto()
+	_draw()
