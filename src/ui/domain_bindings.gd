@@ -274,8 +274,23 @@ func _app(ui: Control, page: String, state: Dictionary) -> bool:
 	else:
 		var service: Node = ui.get("store_node")
 		var settings: Dictionary = service.call("settings_snapshot")
-		for row: Array in [["quick_spin", "Quick spin"],["reduced_motion","Reduced motion"],["haptics","Vibration"]]:
+		var audio: Dictionary = settings.get("audio", {})
+		var motion: Dictionary = settings.get("motion", {})
+		var access: Dictionary = settings.get("accessibility", {})
+		for row: Array in [["quick_spin", "Quick spin"], ["haptics", "Vibration"]]:
 			var item: String = row[0]
 			var before := bool(settings.get(item, false))
 			_action(ui, card, "%s: %s" % [row[1], "On" if before else "Off"], "UpdateSettings", {item: not before})
+		for item: String in ["sound", "music"]:
+			var enabled := bool(audio.get(item, true))
+			_action(ui, card, "%s: %s" % [item.capitalize(), "On" if enabled else "Off"], "UpdateSettings", {"audio": {item: not enabled}})
+		var reduced := bool(motion.get("reduced", false))
+		_action(ui, card, "Reduced motion: %s" % ("On" if reduced else "Off"), "UpdateSettings", {"motion": {"reduced": not reduced}})
+		var fps := int(settings.get("fps", 60))
+		_action(ui, card, "Frame cap: %d FPS" % fps, "UpdateSettings", {"fps": 30 if fps == 60 else 60})
+		var font := float(access.get("font_scale", 1.0))
+		_action(ui, card, "Text size: %d%%" % roundi(font * 100.0), "UpdateSettings", {"accessibility": {"font_scale": 1.0 if font >= 1.5 else 1.3 if font >= 1.0 and font < 1.3 else 1.6}})
+		var batch := int(settings.get("auto_spin_batch", 10))
+		_action(ui, card, "Auto-spin limit: %d" % batch, "UpdateSettings", {"auto_spin_batch": 1 if batch >= 10 else 5 if batch < 5 else 10})
+		card.add_child(ui.call("_button", "Replay help", Callable(ui, "_go").bind("Help")))
 	return true
