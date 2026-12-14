@@ -72,6 +72,9 @@ static func tile(rel: String, px: float, label: String) -> TextureRect:
 	var texture := image(rel)
 	if texture == null:
 		return null
+	return _tile_from_texture(texture, rel, px, label)
+
+static func _tile_from_texture(texture: Texture2D, rel: String, px: float, label: String) -> TextureRect:
 	var t := TextureRect.new()
 	t.texture = texture
 	t.set_meta("calibration_key", rel)
@@ -116,12 +119,19 @@ static func world(body: Control, world_view: Dictionary, art_first: bool = false
 		if terrain != null:
 			terrain.free()
 		return false
+	# Keep preflight stage resources alive until their TextureRects own them.
+	# No cross-board cache: only the currently purchased stage per plot is retained.
+	var stage_textures: Dictionary = {}
 	for row: Dictionary in world_view.get("buildings", []):
 		var stage := int(row.get("purchased_stage", 0))
-		if stage > 0 and image(_path("%s/stage_%d" % [row.get("id", ""), stage])) == null:
-			backdrop.free()
-			terrain.free()
-			return false
+		if stage > 0:
+			var rel := _path("%s/stage_%d" % [row.get("id", ""), stage])
+			var texture := image(rel)
+			if texture == null:
+				backdrop.free()
+				terrain.free()
+				return false
+			stage_textures[rel] = texture
 	var board := Control.new()
 	board.custom_minimum_size = Vector2(0, 1084.0 if scenic_overlay else 458.0 if art_first else 350.0)
 	board.set_meta("settlement_art_board", id)
@@ -146,8 +156,10 @@ static func world(body: Control, world_view: Dictionary, art_first: bool = false
 				continue
 			var stage := int(row.get("purchased_stage", 0))
 			if stage > 0:
-				var t := tile(_path("%s/stage_%d" % [building_id, stage]), 0.0, "%s stage %d" % [row.get("name", building_id), stage])
-				if t != null:
+				var rel := _path("%s/stage_%d" % [building_id, stage])
+				var texture: Texture2D = stage_textures.get(rel)
+				if texture != null:
+					var t := _tile_from_texture(texture, rel, 0.0, "%s stage %d" % [row.get("name", building_id), stage])
 					_on_plot(terrain, t, slots[index])
 			break
 	if full_bleed:

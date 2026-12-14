@@ -1,0 +1,7 @@
+# World 21 — Industrial Revolution
+
+Canonical five building families: textile mill, steam railway, foundry, factory, clock tower. Original procedural 2.5D base preserves all 25 stage semantics, exact three motif and Steam Barons keys, and approved existing map medallion. Six original cards are fitted without stretching and exported opaque RGB 256×384.
+
+The final portrait scenery is an original generated two-panel painterly master: industrial canal and distant brick viaduct with open foreground, paired with an isolated oval 2×3 (five occupied coordinates, empty pads) warm brick/cobble game board. Raw 1774×887 master SHA-256 f2df5d3bcec60ee2b74361f04f77f7b26289134b0e32f5e746b924f2001c01bf. The folder `source/` holds the master bytes; `revise.py` isolates exact panels, fits the left to 720×1280, removes the right-side chroma matte and two contaminated source-edge pixels, and fits the transparent board to 720×412. No production logic changes. No W26.
+
+The five completed buildings use separately painted final-stage artwork from the 2172×724 source strip (SHA-256 9e93c701144c681925c0236cef04d203a086f9634312e7edb6f977f377992743). Stages 1–4 intentionally retain the lighter original procedural silhouettes, not the same final artwork reused across stages. Native 360×780 fixture QA passed 139/139 after the scenery, cards and final buildings were replaced; all 25 upgrade steps and World 22 eligibility were covered. No handset check.

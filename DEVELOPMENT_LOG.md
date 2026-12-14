@@ -78,3 +78,7 @@ All combined short regressions, actual funded campaign and four-million seeded v
 ### 2026-12-14 — Art-first World screen and branded type
 - Scenic World presentation uses floating controls clear of buildings, a local text scrim, and collapsible details rather than a button stack. Native portrait prototype uses 63.3% of the full screen for scenery, 52.1% unobstructed at 360px. Narrow 180% text uses the accessible flow fallback.
 - Nunito display and Figtree body form the branded default. Existing alternate saves retain their setting. Native font selector passed 101/101 at 320 and 360px, with separate inheritance checks on wallet, actions and text editing.
+
+### 2026-12-14 — Edge-to-edge World presentation and artwork scope through 25
+- World screenshots now read as an actual scene behind the HUD, isolated tooltip overlays and individual bottom nav buttons. Canvas still uses reviewed exact assets; leaving World clears the backdrop. Shared controls maintain layout at 320px with 180% type and art stays full viewport on native desktop checks.
+- The owner-approved authored world scope stops at 25. Later campaign entries retain any prior definitions and fallbacks, but this effort does not generate or enter World 26. The fifth chapter boss is verified as a boundary; offline progress and saves still use the production store.

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Read-only W01–20 exact canonical artwork inventory and lightweight footprint gate."""
+"""Read-only W01–25 exact canonical artwork inventory and lightweight footprint gate."""
 import argparse, csv, hashlib, json, math, re
 from pathlib import Path, PurePosixPath
 from collections import Counter, defaultdict
@@ -12,7 +12,7 @@ def valid_path(root,p):
 def rgba_alpha(im):return im.convert('RGBA').getchannel('A')
 def bounds(im):return rgba_alpha(im).point(lambda a:255 if a>=128 else 0).getbbox()
 def main():
- ap=argparse.ArgumentParser();ap.add_argument('checkout',type=Path);ap.add_argument('--out',required=True,type=Path);ap.add_argument('--through',type=int,default=20,choices=range(1,21));a=ap.parse_args()
+ ap=argparse.ArgumentParser();ap.add_argument('checkout',type=Path);ap.add_argument('--out',required=True,type=Path);ap.add_argument('--through',type=int,default=20,choices=range(1,26));a=ap.parse_args()
  root=a.checkout.resolve(); out=a.out; out.mkdir(parents=True,exist_ok=True)
  read=lambda s:json.loads((root/s).read_text())
  specs=read('data/worlds/campaign.json')['worlds'];items=read('data/items/catalogue.json')['items']; stages=read('data/buildings/campaign.json')['buildings']; stages={r['id']:r for r in stages}; encounters=read('data/enemies/encounters.json')['bosses']; bosses={r['id']:r for r in encounters}

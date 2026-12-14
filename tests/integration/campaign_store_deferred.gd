@@ -10,6 +10,7 @@ const Settings = preload("res://src/core/local_settings.gd")
 var _store: Node
 var _sequence: int = 0
 var _target_world: int = 40
+var _no_enter_next: bool = false
 var _purchases: int = 0
 var _bosses: int = 0
 var _failures: Array[String] = []
@@ -52,6 +53,7 @@ func _run() -> void:
 	var args := OS.get_cmdline_user_args()
 	if not args.is_empty() and args[0].is_valid_int():
 		_target_world = clampi(int(args[0]), 1, 40)
+	_no_enter_next = "--no-enter-next" in args
 	_directory = "user://i4-campaign-fixture-%d-%d" % [OS.get_process_id(), Time.get_ticks_usec()]
 	_run_campaign()
 	print("CAMPAIGN_STORE_GATE ", _target_world, " worlds; ", _purchases, " stages; ", _bosses, " bosses; issues=", _failures.size())
@@ -101,6 +103,12 @@ func _run_campaign() -> void:
 				_failures.append("Mid-campaign save and restore mismatch")
 				return
 	if _target_world < 40:
+		if _no_enter_next:
+			var next_id := "world_%02d" % (_target_world + 1)
+			var world_view: Dictionary = _modules["world"].call("world_view", _store.snapshot(), next_id)
+			if world_view.get("unlocked", false) or not world_view.get("can_unlock", false):
+				_failures.append("Next world was not eligible and unopened")
+			return
 		if not _must("UnlockWorld", {"world_id":"world_%02d" % (_target_world + 1)}):
 			return
 		return
