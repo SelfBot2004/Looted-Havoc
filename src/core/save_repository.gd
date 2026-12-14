@@ -101,15 +101,21 @@ func inspect_json(data: String) -> Dictionary:
 		return {"ok":false,"error_code":"SAVE_CORRUPT"}
 	var schema: Variant = envelope.get("schema_version")
 	var content_version: Variant = envelope.get("content_version")
-	if schema != Contracts.SCHEMA_VERSION or content_version != Contracts.CONTENT_VERSION:
-		return {"ok":false,"error_code":"UNSUPPORTED_SCHEMA"}
+	if (typeof(schema) != TYPE_INT and typeof(schema) != TYPE_FLOAT) or (typeof(content_version) != TYPE_INT and typeof(content_version) != TYPE_FLOAT):
+		return {"ok":false,"error_code":"SAVE_CORRUPT"}
+	if not is_finite(float(schema)) or schema < 1 or schema > 2147483647 or schema != floorf(float(schema)):
+		return {"ok":false,"error_code":"SAVE_CORRUPT"}
+	if not is_finite(float(content_version)) or content_version < 1 or content_version > 2147483647 or content_version != floorf(float(content_version)):
+		return {"ok":false,"error_code":"SAVE_CORRUPT"}
 	var payload: Variant = envelope.get("payload")
 	var rev: Variant = envelope.get("revision")
 	var checksum: Variant = envelope.get("checksum")
 	if typeof(payload) != TYPE_STRING or typeof(rev) != TYPE_STRING or typeof(checksum) != TYPE_STRING:
 		return {"ok":false,"error_code":"SAVE_CORRUPT"}
-	if _checksum(Contracts.SCHEMA_VERSION, Contracts.CONTENT_VERSION, rev, payload) != checksum:
+	if _checksum(int(schema), int(content_version), rev, payload) != checksum:
 		return {"ok":false,"error_code":"SAVE_CORRUPT"}
+	if schema != Contracts.SCHEMA_VERSION or content_version != Contracts.CONTENT_VERSION:
+		return {"ok":false,"error_code":"UNSUPPORTED_SCHEMA"}
 	var unpacked: Variant = _decode(JSON.parse_string(payload))
 	if typeof(unpacked) != TYPE_DICTIONARY or not Contracts.valid_state(unpacked) or str(unpacked["revision"]) != rev:
 		return {"ok":false,"error_code":"SAVE_CORRUPT"}

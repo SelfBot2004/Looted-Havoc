@@ -13,7 +13,7 @@ func _init() -> void:
 func observed() -> int:
 	@warning_ignore("integer_division")
 	var elapsed: int = (Time.get_ticks_msec() - _monotonic_anchor) / 1000
-	return _wall_anchor + maxi(0, elapsed)
+	return maxi(maxi(0, int(Time.get_unix_time_from_system())), _wall_anchor + maxi(0, elapsed))
 
 func wall_rollback(last_tick: int) -> bool:
 	return observed() < last_tick
