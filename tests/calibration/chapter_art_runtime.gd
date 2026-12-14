@@ -1,0 +1,126 @@
+extends SceneTree
+## Runtime art QA. Use an isolated XDG directory; fixture gold is test-only.
+var app: Control
+var store_node: Node
+var count := 0
+var problems: Array[String] = []
+var shot_dir := ""
+
+func _initialize() -> void:
+	_run.call_deferred()
+
+func _check(ok: bool, label: String) -> void:
+	count += 1
+	if not ok:
+		problems.append(label)
+
+func _texture(node: Node, path: String) -> TextureRect:
+	if node is TextureRect and node.get_meta("calibration_key", "") == path:
+		return node as TextureRect
+	for child: Node in node.get_children():
+		var found := _texture(child, path)
+		if found != null:
+			return found
+	return null
+
+func _command(kind: String, payload: Dictionary = {}) -> bool:
+	var result: Dictionary = app.call("_submit", kind, payload)
+	_check(bool(result.get("ok", false)), kind + " " + str(payload) + " "+str(result.get("error_code", "")))
+	return bool(result.get("ok", false))
+
+func _fund(candidate: Dictionary, _payload: Dictionary, _context: Dictionary) -> Dictionary:
+	candidate["wallet"]["gold"] = 1_000_000
+	candidate["wallet"]["materials"] = 10_000
+	return {"ok": true}
+
+func _go(page: String) -> void:
+	if app.get("page") == page:
+		app.call("_draw")
+	else:
+		app.call("_go", page)
+
+func _capture(name: String) -> void:
+	if shot_dir.is_empty():
+		return
+	await RenderingServer.frame_post_draw
+	var img := root.get_texture().get_image()
+	_check(img != null and not img.is_empty() and img.save_png(shot_dir.path_join(name + ".png")) == OK, "Screenshot " + name)
+
+func _run() -> void:
+	var args := OS.get_cmdline_user_args()
+	if not args.is_empty():
+		shot_dir = args[0]
+	root.size = Vector2i(360, 780)
+	app = (load("res://src/ui/main.tscn") as PackedScene).instantiate()
+	root.add_child(app)
+	await process_frame
+	store_node = root.get_node("GameStore")
+	_check(_texture(app, "brand/emblem.png") != null, "Welcome emblem")
+	app.call("_open_tutorial")
+	_check(_texture(app, "companions/pet_capybara/s01.png") != null, "Pip tutorial full body")
+	app.call("_start_playing")
+	store_node.register_handler("FixtureFund", _fund)
+	var funded: Dictionary = store_node.call("submit", {"id":"qa-fund", "type":"FixtureFund", "payload":{}, "expected_revision":store_node.call("revision")})
+	_check(bool(funded.get("ok", false)), "Fixture funded")
+	_go("Home")
+	_check(_texture(app, "world_01/symbol_01_flint.png") != null, "World 1 decorative motif")
+	await _capture("home")
+	_go("Map")
+	for number: int in range(1, 6):
+		_check(_texture(app, "world_%02d/map.png" % number) != null, "Map icon %d" % number)
+	_check(_texture(app, "world_06/map.png") == null, "Unillustrated world has no borrowed icon")
+	await _capture("map")
+	for number: int in range(1, 6):
+		app.set_meta("world_id", "world_%02d" % number)
+		_go("World")
+		_check(_texture(app, "world_%02d/enemy.png" % number) != null, "Exact world enemy art %d" % number)
+		_check(_texture(app, "world_01/bg.webp") != null if number == 1 else _texture(app, "world_01/bg.webp") == null,
+			"World 1 terrain/backdrop cannot leak to other worlds %d" % number)
+	for number: int in [1, 2]:
+		var world_id := "world_%02d" % number
+		app.set_meta("world_id", world_id)
+		_go("World")
+		if number == 2:
+			_command("UnlockWorld", {"world_id":world_id})
+		for index: int in range(1, 6):
+			var building_id := "b_%02d_%02d" % [number,index]
+			for stage: int in range(1, 6):
+				var rel := "%s/%s/s%02d.png" % [world_id, building_id, stage]
+				_check(_texture(app, rel) == null, "No premature stage " + rel)
+				if _command("UpgradeBuilding", {"world_id":world_id,"building_id":building_id}):
+					_check(_texture(app, rel) != null, "Correct purchased artwork " + rel)
+		await process_frame
+		await process_frame
+		if number == 1:
+			var terrain := _texture(app, "world_01/terrain.png")
+			if terrain != null:
+				var clip: Control = terrain.get_parent()
+				for i: int in range(1, 6):
+					var asset := _texture(app, "world_01/b_01_%02d/s05.png" % i)
+					_check(asset != null and clip.get_global_rect().grow(1.0).encloses(asset.get_global_rect()), "Stage 5 lies within board %d" % i)
+			else:
+				_check(false, "Stage 5 terrain")
+			await _capture("world-01")
+		_command("ClaimWorldCompletion", {"world_id":world_id})
+	app.set_meta("collection_filter", {"type":"card","query":"Flint"})
+	_go("Collection")
+	_check(_texture(app, "items/card_01_01.png") != null, "Card ID binds filtered collection")
+	for pair: Array in [["Fox Scout", "fox"], ["Village Chick", "chick"]]:
+		app.set_meta("collection_filter", {"type":"avatar","query":pair[0]})
+		app.set_meta("item_offset", 0)
+		_go("Collection")
+		_check(_texture(app, "items/avatar_%s.png" % pair[1]) != null, pair[0] + " binds as avatar")
+	await process_frame
+	await process_frame
+	var chick := _texture(app, "items/avatar_chick.png")
+	if chick != null:
+		app.get("scroll").ensure_control_visible(chick)
+		await process_frame
+	await _capture("collection")
+	app.queue_free()
+	await process_frame
+	await process_frame
+	for problem: String in problems:
+		push_error(problem)
+	print("CHAPTER_ART_QA ", count - problems.size(), "/", count)
+	quit(0 if problems.is_empty() else 1)

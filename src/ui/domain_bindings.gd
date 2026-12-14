@@ -51,7 +51,11 @@ func _slots(ui: Control, state: Dictionary) -> bool:
 		var skin: Dictionary = world.call("world_view", state, current)
 		var motifs := PackedStringArray(skin.get("themed_symbol_ids", []))
 		if not motifs.is_empty():
-			spin.add_child(ui.call("_label", "%s palette · %s" % [skin.get("name", current), " / ".join(motifs).replace("_", " ")], 14, Color("#b6efd3")))
+			var names := PackedStringArray()
+			for id: String in motifs:
+				names.append(id.get_slice("_", 2).capitalize())
+			spin.add_child(ui.call("_label", "%s motifs · %s" % [skin.get("name", current), " / ".join(names)], 14, Color("#b6efd3")))
+		ArtQA.motifs(spin, motifs)
 		spin.set_meta("motifs", motifs)
 	var result: Dictionary = ui.get("last_result")
 	for event: Variant in result.get("events", []):
@@ -198,6 +202,7 @@ func _world(ui: Control, page: String, state: Dictionary) -> bool:
 			if row is Dictionary:
 				var id := str(row.get("world_id", row.get("id", "")))
 				var card := _box(ui, str(row.get("name", id)), "Unlocked" if row.get("unlocked", false) else str(row.get("unlock_reason", "Locked")))
+				ArtQA.add_id(card, id + "/map", 62.0, str(row.get("name", id)))
 				card.add_child(ui.call("_button", "Inspect", _inspect_world.bind(ui, id)))
 				if bool(row.get("can_visit", false)):
 					_action(ui, card, "Open seasonal world", "UnlockWorld", {"world_id": id})
@@ -221,9 +226,9 @@ func _world(ui: Control, page: String, state: Dictionary) -> bool:
 		return true
 	var view: Dictionary = domain.call("world_view", state, selection)
 	var world := _box(ui, str(view.get("name", selection)), "Level %s · XP %s" % [progression.get("level", 1), progression.get("xp", 0)])
-	ArtQA.world(world, view)
+	var illustrated_board := ArtQA.world(world, view)
 	var board_path := "res://src/presentation/settlement_board.gd"
-	if ResourceLoader.exists(board_path):
+	if not illustrated_board and ResourceLoader.exists(board_path):
 		var script: Script = load(board_path)
 		var board: Control = script.new()
 		if board != null:
@@ -256,6 +261,8 @@ func _world(ui: Control, page: String, state: Dictionary) -> bool:
 			var stage := int(building.get("purchased_stage", 0))
 			var damage := int(building.get("damage", 0))
 			var card := _box(ui, str(building["name"]), "%s · Stage %d/5 · Damage %d/2" % ["■".repeat(stage) + "□".repeat(5-stage), stage, damage])
+			if selection != "world_01" and str(view.get("secret_world_id", "")).is_empty() and stage > 0:
+				ArtQA.add_id(card, "%s/stage_%d" % [building["id"], stage], 114.0, str(building["name"]))
 			_action(ui, card, "Upgrade · %s gold / %s materials" % [building.get("next_gold", 0), building.get("next_materials", 0)], "UpgradeBuilding", payload, stage < 5 and bool(view.get("unlocked", false)))
 			if damage > 0:
 				_action(ui, card, "Repair · %s gold" % building.get("repair_gold", 0), "RepairBuilding", payload)
@@ -468,6 +475,9 @@ func _content(ui: Control, page: String, state: Dictionary) -> bool:
 			var owned := int(row.get("quantity", row.get("count", row.get("owned", 0))))
 			var kind := str(row.get("type", key)).to_lower()
 			var item := _box(ui, name, info)
+			if page in ["Collection", "Market"] and not id.is_empty():
+				var art_id := "pet_capybara/level_1" if id == "pet_capybara" else id
+				ArtQA.add_id(item, art_id, 104.0 if kind == "card" else 76.0, name)
 			if page == "Missions":
 				match str(key):
 					"missions", "mission_history":

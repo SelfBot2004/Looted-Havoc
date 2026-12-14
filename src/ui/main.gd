@@ -363,6 +363,8 @@ func _tutorial() -> void:
 		["3 / 3 · Rivals and saves", "Use banked tokens to choose optional actions against clearly labelled AI rivals. Progress is saved locally. Back up from Save and recovery at any time."]
 	]
 	var row: Array = steps[tutorial_step]
+	if tutorial_step == 0:
+		ArtQA.add_id(body, "pet_capybara/level_1", 120.0, "Pip the capybara")
 	_card(row[0], row[1])
 	body.add_child(_button("Finish tutorial" if tutorial_step == 2 else "Next", _tutorial_next))
 	body.add_child(_button("Skip and play", _start_playing))
