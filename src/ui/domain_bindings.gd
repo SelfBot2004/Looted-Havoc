@@ -254,13 +254,20 @@ func _rivals(ui: Control, page: String, state: Dictionary) -> bool:
 				_action(ui, _box(ui, str(row.get("name", id)), "Simulated clan"), "Join", "JoinClan", {"clan_id": id})
 		return true
 	if page == "Faction map":
-		_box(ui, "Faction territory", "Simulated territory is listed by current member worlds.")
-		for faction: Variant in rivals.get("factions", []):
+		var map_header := _box(ui, "Faction territory", "Simulated territory is listed by current member worlds.")
+		var factions: Dictionary = _rival_factions(state)
+		var map_path := "res://src/presentation/faction_map.gd"
+		if not factions.is_empty() and ResourceLoader.exists(map_path):
+			var map_script: Script = load(map_path)
+			var map: Control = map_script.new()
+			map_header.add_child(map)
+			map.call("configure", factions)
+		for faction: Variant in factions.get("factions", rivals.get("factions", [])):
 			if not faction is Dictionary:
 				continue
 			var id := str(faction.get("id", ""))
-			var membership: Dictionary = {}
-			for bot: Dictionary in profiles.values():
+			var membership: Dictionary = faction.get("world_members", {}).duplicate()
+			for bot: Dictionary in profiles.values() if membership.is_empty() else []:
 				if str(bot.get("faction_id", "")) == id:
 					var world_id := str(bot.get("world_id", "world_01"))
 					membership[world_id] = int(membership.get(world_id, 0)) + 1
@@ -284,37 +291,59 @@ func _rivals(ui: Control, page: String, state: Dictionary) -> bool:
 		for spot: int in range(6):
 			_action(ui, vault_card, "Dig spot %d" % (spot + 1), "RaidDig", {"spot": spot}, int(vault.get("remaining", 0)) > 0 and not (vault.get("picked", []) as Array).has(spot))
 	var offset := int(ui.get_meta("rival_offset", 0))
-	var ids := profiles.keys()
 	var filter: Dictionary = ui.get_meta("rival_filter", {})
 	var filter_key := str(filter.get("key", ""))
-	if not filter_key.is_empty():
-		ids = ids.filter(func(id: Variant) -> bool: return str(profiles[id].get(filter_key, "")) == str(filter.get("value", "")))
+	var can_query := _has_static(scripts["rivals"], "rival_profiles")
+	var source_rows: Array = []
+	if can_query:
+		var query := {"current_world_id": world}
+		if not filter_key.is_empty():
+			query[filter_key] = filter.get("value", "")
+		source_rows = scripts["rivals"].call("rival_profiles", state, query)
+	else:
+		for row: Dictionary in profiles.values():
+			if filter_key.is_empty() or str(row.get(filter_key, "")) == str(filter.get("value", "")):
+				source_rows.append(row)
 	var filters := _box(ui, "Rival filters", "Players in this list are always AI.")
 	filters.add_child(ui.call("_button", "All rivals", _filter_rivals.bind(ui, "", "")))
 	filters.add_child(ui.call("_button", "Current world", _filter_rivals.bind(ui, "world_id", world)))
+	if can_query:
+		filters.add_child(ui.call("_button", "My allies", _filter_rivals.bind(ui, "ally_only", true)))
+		filters.add_child(ui.call("_button", "Recent attackers", _filter_rivals.bind(ui, "revenge_only", true)))
+		filters.add_child(ui.call("_button", "Levels 1 to 10", _filter_rivals.bind(ui, "max_level", 10)))
+		var own_clan := str(rivals.get("player_clan_id", ""))
+		if not own_clan.is_empty():
+			filters.add_child(ui.call("_button", "My clan", _filter_rivals.bind(ui, "clan_id", own_clan)))
 	filters.add_child(ui.call("_button", "Faction map", Callable(ui, "_go").bind("Faction map")))
-	if ids.is_empty():
+	if source_rows.is_empty():
 		_box(ui, "No rivals yet", "Rivals are locally simulated AI.")
 		return true
-	var pager := _box(ui, "AI rivals", "Showing %d–%d of %d" % [offset + 1, mini(offset + 12, ids.size()), ids.size()])
+	var pager := _box(ui, "AI rivals", "Showing %d–%d of %d" % [offset + 1, mini(offset + 12, source_rows.size()), source_rows.size()])
 	pager.add_child(ui.call("_button", "Previous", _rival_page.bind(ui, maxi(offset-12, 0)) if offset > 0 else Callable()))
-	pager.add_child(ui.call("_button", "Next", _rival_page.bind(ui, offset + 12) if offset+12 < ids.size() else Callable()))
-	for id: Variant in ids.slice(offset, offset+12):
-		var row: Dictionary = profiles[id]
+	pager.add_child(ui.call("_button", "Next", _rival_page.bind(ui, offset + 12) if offset+12 < source_rows.size() else Callable()))
+	for listed: Dictionary in source_rows.slice(offset, offset+12):
+		var id := str(listed.get("id", ""))
+		var row := listed
+		if can_query:
+			var exact: Array = scripts["rivals"].call("rival_profiles", state, {"bot_id": id, "current_world_id": world})
+			if not exact.is_empty():
+				row = exact[0]
 		var card := _box(ui, "%s · AI" % row.get("name", id), "%s · Level %s · Shields %s" % [row.get("settlement", ""), row.get("level", 0), row.get("shields", 0)])
+		if not str(row.get("blocked_reason", "")).is_empty():
+			card.add_child(ui.call("_label", str(row["blocked_reason"]).replace("_", " ").capitalize(), 14, Color("#fff5df")))
 		card.add_child(ui.call("_label", "Level %s · %s · Faction %s" % [row.get("level", 1), str(row.get("personality", "")).capitalize(), row.get("faction_id", "None")], 14, Color("#fff5df")))
 		card.add_child(ui.call("_button", "View recent activity", _rival_history.bind(ui, row)))
-		_action(ui, card, "Offer alliance", "AcceptAlliance", {"bot_id": str(id)})
+		_action(ui, card, "Offer alliance", "AcceptAlliance", {"bot_id": str(id)}, bool(row.get("alliance_eligible", true)))
 		for token: Variant in state.get("action_queue", []):
 			if not token is Dictionary or bool(token.get("claimed", false)):
 				continue
 			var action := str(token.get("type", "")).to_lower()
 			var payload := {"token_id": str(token.get("id", "")), "world_id": world, "bot_id": str(id)}
-			if action == "raid":
+			if action == "raid" and bool(row.get("raid_eligible", true)):
 				_action(ui, card, "Open raid vault", "RaidDig", payload)
-			elif action == "sabotage":
+			elif action == "sabotage" and bool(row.get("sabotage_eligible", true)):
 				_action(ui, card, "Sabotage shield", "Sabotage", payload)
-			elif action == "attack":
+			elif action == "attack" and bool(row.get("attack_eligible", true)):
 				var buildings: Variant = row.get("buildings", [])
 				var options: Array = buildings.keys() if buildings is Dictionary else buildings if buildings is Array else []
 				for building: Variant in options:
@@ -560,7 +589,7 @@ func automation_candidate(state: Dictionary) -> Dictionary:
 func _save_profile(ui: Control, field: LineEdit, avatar: String) -> void:
 	ui.call("_submit", "CreateProfile", {"display_name": field.text.strip_edges(), "avatar_id": avatar})
 
-func _filter_rivals(ui: Control, key: String, value: String) -> void:
+func _filter_rivals(ui: Control, key: String, value: Variant) -> void:
 	ui.set_meta("rival_filter", {"key": key, "value": value})
 	ui.set_meta("rival_offset", 0)
 	if str(ui.get("page")) == "Rivals":
@@ -587,3 +616,17 @@ func _type_filter(ui: Control, type: String) -> void:
 func _items_page(ui: Control, offset: int) -> void:
 	ui.set_meta("item_offset", offset)
 	ui.call("_draw")
+
+func _has_static(script: Script, method: String) -> bool:
+	if script == null:
+		return false
+	for metadata: Dictionary in script.get_script_method_list():
+		if str(metadata.get("name", "")) == method:
+			return true
+	return false
+
+func _rival_factions(state: Dictionary) -> Dictionary:
+	var script: Script = scripts.get("rivals")
+	if _has_static(script, "faction_view"):
+		return script.call("faction_view", state)
+	return {}
