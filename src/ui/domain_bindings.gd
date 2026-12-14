@@ -195,23 +195,67 @@ func _content(ui: Control, page: String, state: Dictionary) -> bool:
 	var module: Object = modules.get("content")
 	if module == null:
 		return false
-	var view: Dictionary = scripts["content"].call("mission_view", state, int(state.get("tick", 0))) if page == "Missions" else scripts["content"].call("collection_view", state)
+	var filter: Dictionary = ui.get_meta("collection_filter", {})
+	var view: Dictionary = scripts["content"].call("mission_view", state, int(state.get("tick", 0))) if page == "Missions" else scripts["content"].call("collection_view", state, filter)
 	var card := _box(ui, page, "Offline · virtual resources only")
+	if page == "Collection":
+		var find := LineEdit.new()
+		find.placeholder_text = "Filter by item name"
+		find.custom_minimum_size.y = 48
+		find.text = str(filter.get("search", ""))
+		card.add_child(find)
+		card.add_child(ui.call("_button", "Apply filter", _set_filter.bind(ui, find)))
+		card.add_child(ui.call("_button", "Clear filter", _clear_filter.bind(ui)))
 	if view.is_empty():
 		card.add_child(ui.call("_label", "Nothing to show yet.", 17, Color("#fff5df")))
 	for key: Variant in view:
 		var group: Variant = view[key]
-		if not group is Array:
-			continue
-		for row: Variant in (group as Array).slice(0, 30):
+		var rows: Array = group.values() if group is Dictionary else group if group is Array else []
+		var visible_rows := 0
+		for row: Variant in rows:
 			if not row is Dictionary:
 				continue
-			var item := _box(ui, str(row.get("name", row.get("id", key))), str(row.get("description", "")))
+			var id := str(row.get("item_id", row.get("id", "")))
+			var name := str(row.get("name", id))
+			if page == "Collection" and not name.to_lower().contains(str(filter.get("search", "")).to_lower()):
+				continue
+			if name.is_empty() or visible_rows >= 40:
+				continue
+			visible_rows += 1
+			var info := str(row.get("description", row.get("rarity", "")))
+			var owned := int(row.get("quantity", row.get("count", row.get("owned", 0))))
+			var kind := str(row.get("type", key)).to_lower()
+			var item := _box(ui, name, info)
 			if page == "Missions" and row.has("cycle_id") and bool(row.get("claimable", false)):
-				_action(ui, item, "Claim", "ClaimMission", {"id": row.get("id"), "cycle_id": row["cycle_id"]})
+				_action(ui, item, "Claim", "ClaimMission", {"id": id, "cycle_id": row["cycle_id"]})
 			elif page == "Market" and row.has("price"):
-				_action(ui, item, "Buy · %s virtual" % str(row["price"]), "BuyVirtualItem", {"item_id": row.get("id")})
+				_action(ui, item, "Buy · %s virtual" % str(row["price"]), "BuyVirtualItem", {"item_id": id})
+			elif page == "Collection":
+				match kind:
+					"pet", "pets":
+						_action(ui, item, "Equip pet", "EquipPet", {"item_id": id}, owned > 0)
+						_action(ui, item, "Upgrade pet", "UpgradePet", {"item_id": id}, owned > 0)
+					"hero", "heroes":
+						_action(ui, item, "Equip hero", "EquipHero", {"item_id": id}, owned > 0)
+						_action(ui, item, "Upgrade hero", "UpgradeHero", {"item_id": id}, owned > 0)
+					"card", "cards":
+						_action(ui, item, "Recycle one duplicate", "RecycleCard", {"item_id": id, "quantity": 1}, owned > 1)
+					"avatar", "decoration", "skin", "title", "trophy", "cosmetics":
+						_action(ui, item, "Equip", "EquipCosmetic", {"item_id": id}, owned > 0)
+					"sets", "card_sets":
+						_action(ui, item, "Claim set reward", "ClaimCollection", {"set_id": id}, bool(row.get("claimable", false)))
+					"trade_offers":
+						item.add_child(ui.call("_label", str(row.get("exchange", row.get("terms", ""))), 16, Color("#fff5df")))
+						_action(ui, item, "Accept offer", "TradeCard", {"offer_id": id})
 	return true
+
+func _set_filter(ui: Control, input: LineEdit) -> void:
+	ui.set_meta("collection_filter", {"search": input.text.strip_edges()})
+	ui.call("_draw")
+
+func _clear_filter(ui: Control) -> void:
+	ui.set_meta("collection_filter", {})
+	ui.call("_draw")
 
 func _app(ui: Control, page: String, state: Dictionary) -> bool:
 	var card := _box(ui, page, "Local only. No accounts or telemetry.")
@@ -219,7 +263,14 @@ func _app(ui: Control, page: String, state: Dictionary) -> bool:
 		var profile: Dictionary = state.get("profile", {})
 		card.add_child(ui.call("_label", str(profile.get("display_name", "Local player")), 20, Color("#fff5df")))
 	elif page == "Diagnostics":
-		card.add_child(ui.call("_label", "Revision %s · QA execution deferred" % state.get("revision", 0), 17, Color("#fff5df")))
+		var service: Node = ui.get("store_node")
+		card.add_child(ui.call("_label", "Revision %s · QA execution deferred" % service.call("revision"), 17, Color("#fff5df")))
+		if service.has_method("diagnostics_json"):
+			var diagnostic := TextEdit.new()
+			diagnostic.text = service.call("diagnostics_json")
+			diagnostic.editable = false
+			diagnostic.custom_minimum_size.y = 120
+			card.add_child(diagnostic)
 	else:
 		var service: Node = ui.get("store_node")
 		var settings: Dictionary = service.call("settings_snapshot")
