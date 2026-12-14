@@ -32,7 +32,7 @@ func _run() -> void:
 	store.register_handler("FixtureCommit", func(state: Dictionary, _payload: Dictionary, ctx: Dictionary) -> Dictionary:
 		state["wallet"]["gold"] = Catalog.MAX_VALUE - 1
 		ctx["rng"].range_int(1, 10)
-		return {"ok":true,"events":[{"type":"Fixture","payload":{}}]})
+		return {"ok":true,"events":[{"type":"SpinResolved","payload":{"gross":3,"stake":5,"net":-2}}]})
 	store.register_handler("FixtureFail", func(state: Dictionary, _payload: Dictionary, ctx: Dictionary) -> Dictionary:
 		state["wallet"]["gold"] = 1
 		ctx["rng"].range_int(1, 10)
@@ -41,6 +41,7 @@ func _run() -> void:
 	var receipt: Dictionary = store.submit(issued)
 	_check(receipt.get("ok",false),"transaction persists")
 	_check(store.submit(issued) == receipt and store.revision() == 1,"duplicate command idempotent")
+	_check(store.stats_snapshot()["paid_spins"] == 1 and store.stats_snapshot()["spin_gold_net"] == -2, "stats count the normalized event once")
 	var previous: Dictionary = store.snapshot()
 	var failed: Dictionary = store.submit({"id":"fixture:two","type":"FixtureFail","expected_revision":1,"payload":{}})
 	_check(not failed["ok"] and store.snapshot() == previous,"failed wallet and RNG update isolated")
