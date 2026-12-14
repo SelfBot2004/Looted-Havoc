@@ -8,7 +8,7 @@ const PATHS := {
 var modules: Dictionary = {}
 var scripts: Dictionary = {}
 
-func install(store_node: Node) -> void:
+func install(_store_node: Node) -> void:
 	for key: String in PATHS:
 		if not ResourceLoader.exists(PATHS[key]):
 			continue
@@ -18,12 +18,6 @@ func install(store_node: Node) -> void:
 		var service: Object = script.new()
 		modules[key] = service
 		scripts[key] = script
-		if key in ["slots", "content"]:
-			script.call("register", store_node)
-		elif service.has_method("register_with"):
-			service.call("register_with", store_node)
-		elif service.has_method("register"):
-			service.call("register", store_node)
 
 func render(ui: Control, page: String, state: Dictionary) -> bool:
 	match page:
