@@ -8,6 +8,7 @@ const Contracts = preload("res://src/core/contracts.gd")
 const Saves = preload("res://src/core/save_repository.gd")
 const Settings = preload("res://src/core/local_settings.gd")
 const Streams = preload("res://src/core/stream_rng.gd")
+const Stats = preload("res://src/core/lifetime_stats.gd")
 const GameClock = preload("res://src/core/game_clock.gd")
 const SETTINGS_COMMANDS: Array[String] = ["UpdateSettings", "ExportSave", "ImportSave", "RecoverSave"]
 
@@ -29,6 +30,17 @@ func snapshot() -> Dictionary:
 
 func settings_snapshot() -> Dictionary:
 	return _settings.duplicate(true)
+
+func stats_snapshot() -> Dictionary:
+	return Stats.normalize(_state.get("progression", {}).get("statistics"))
+
+func stats_export_json() -> String:
+	var data: Dictionary = stats_snapshot()
+	# Ordinary JSON readers may round very large integers, so export exact
+	# decimal strings for amounts/counters and retain typed metadata.
+	for key: String in Stats.COUNTERS:
+		data[key] = str(data[key])
+	return JSON.stringify({"snapshot_revision": str(revision()), "virtual_only":true, "statistics":data}, "\t")
 
 func revision() -> int:
 	return int(_state.get("revision", 0))
@@ -73,6 +85,7 @@ func new_game(confirmed: bool = false) -> Dictionary:
 	_busy = true
 	var current_rev: int = revision()
 	var candidate: Dictionary = Contracts.fresh(_clock.observed())
+	candidate["progression"]["statistics"] = Stats.normalize({})
 	var keys: Array = _initializers.keys()
 	keys.sort()
 	for key: Variant in keys:
@@ -299,6 +312,8 @@ func submit(command: Dictionary) -> Dictionary:
 		return _abort(id, "INVALID_CONFIG")
 	if type not in ["BeginOfflineInterval", "ApplyOfflineInterval"]:
 		candidate["clock_watermarks"]["last_tick"] = tick
+	# Rollback and duplicate/stale paths never reach the persisted update.
+	candidate["progression"]["statistics"] = Stats.apply(stats_snapshot(), events, type)
 	candidate["revision"] = new_revision
 	var summary: Variant = raw.get("display_summary", {})
 	if typeof(summary) != TYPE_DICTIONARY:

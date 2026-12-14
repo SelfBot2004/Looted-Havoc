@@ -1,6 +1,6 @@
 # Handover — 2026-12-14
 
-## Current checkpoint: I2 integrated source, full implementation still in progress
+## Current checkpoint: I3 source candidate assembled, verification pending
 
 - Main remains design-only at the starting snapshot `cf43026436cb50dc190058613c282597fca0773d`. Work happens on `development` and the six branches from [the lane plan](CODA_SIX_AGENT_PLAN.md). Do not write to `main` or publish a release.
 - All six implementation lanes were activated. [Implementation status](IMPLEMENTATION_STATUS.md) assigns the 114 approved IDs and records evidence as it lands. See [development log](DEVELOPMENT_LOG.md) for commits and blockers.
@@ -63,3 +63,12 @@ Source branches included: [9e07963](https://github.com/SelfBot2004/Looted-Havoc/
 - Latest source composition, main UI, read binding, motif and map passed the minimum Godot parser/compile invocation with no diagnostics. It launches no screens. No QA, sims, playtests, performance checks, APK export or handset testing.
 
 Open before I3 at this checkpoint: lifetime statistics and export/display coverage, actual offline receipt summary, equipped cosmetics presentation and the final cross-lane path audit. Do not treat this commit as a release or clear the I4 gate yet.
+
+## Latest: I3 candidate assembled, verification pending
+
+Source branches updated: [1574518](https://github.com/SelfBot2004/Looted-Havoc/commit/1574518745e3a0f8a898e9370a5bd63eadd49aef), [5c6e7e4](https://github.com/SelfBot2004/Looted-Havoc/commit/5c6e7e406525e247b022480cbee8f7c7cea3a457), [42d9ef3](https://github.com/SelfBot2004/Looted-Havoc/commit/42d9ef30405cfe3989d4379b22cc662f69aab1cb).
+
+- Lifetime statistics now update only with the committed transaction. The app can show history, statistics, and redacted export; release-path QA is still deferred. The offline screen reads actual balance deltas and combat results. Settings, equipped appearance and Android document pickers are connected. Inbox rewards stay listed when an item stack cannot fit them.
+- All 114 approved IDs now have source evidence in the implementation register. This is code-level coverage only, not proof that every branch of gameplay works. No live gameplay, economy simulations, QA tests, performance profiling, APK export, emulator or handset runs occurred. Minimal Godot 4.7.2 compiler-only checks on core/store composition and UI produced no diagnostics; do not count this as I4.
+- Main was not changed. Do not publish. Programmatic art/feedback only; no generated final assets or new dependencies.
+- Next: run the I4 checks in the QA plan once proceeding with verification. Fixtures and simulations are authored but unexecuted. Begin with save/command/Android basics and the isolated funded 40-world fixture, then natural economy balance and platform checks. Capture actual evidence, fix defects, and only then assess release readiness.

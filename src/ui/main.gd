@@ -36,6 +36,7 @@ var app_foreground := true
 var catchup_in_progress := false
 var picker_pending := false
 var tutorial_step := 0
+var offline_changes: Dictionary = {}
 var music: AudioStreamPlayer
 const WorldMotif = preload("res://src/ui/world_motif.gd")
 
@@ -79,6 +80,7 @@ func _ready() -> void:
 
 func _catch_up() -> void:
 	var previous_remaining := -1
+	var totals := {"gold": 0, "gems": 0, "materials": 0, "damage": 0, "shields": 0}
 	for chunk in range(24):
 		if catchup_cancelled:
 			_status("Offline catch-up paused. Your latest completed interval is saved.")
@@ -86,11 +88,21 @@ func _catch_up() -> void:
 		await get_tree().process_frame
 		if catchup_cancelled:
 			continue
+		var previous_wallet := _section(_snapshot(), "wallet")
 		var result: Dictionary = store_node.call("catch_up")
 		if not bool(result.get("ok", false)):
 			_status("Could not finish offline catch-up. Saved progress is still available.")
 			return
+		var current_wallet := _section(_snapshot(), "wallet")
+		for key: String in ["gold", "gems", "materials"]:
+			totals[key] = int(totals[key]) + int(current_wallet.get(key, 0)) - int(previous_wallet.get(key, 0))
 		var summary: Variant = result.get("display_summary", {})
+		if summary is Dictionary:
+			var ai: Dictionary = _section(_section(summary, "sources"), "bots")
+			totals["damage"] += int(ai.get("offline_damage", 0))
+			totals["shields"] += int(bool(ai.get("shield_absorbed", false)))
+		if totals.values().any(func(amount: Variant) -> bool: return int(amount) != 0):
+			offline_changes = totals.duplicate()
 		var remaining := int(summary.get("remaining_seconds", 0)) if summary is Dictionary else 0
 		if remaining <= 0 or remaining == previous_remaining:
 			return
@@ -263,6 +275,9 @@ func _unhandled_key_input(event: InputEvent) -> void:
 		get_viewport().set_input_as_handled()
 
 func _back() -> void:
+	if page == "Checking local progress":
+		_pause_catch_up()
+		return
 	if review_dialog.visible:
 		review_dialog.hide()
 	elif not page_history.is_empty():
@@ -315,6 +330,8 @@ func _draw() -> void:
 	elif page == "Help":
 		_help()
 	else:
+		if page == "Home" and not offline_changes.is_empty():
+			_offline_card()
 		_domain_page(state)
 	scroll.set_deferred("scroll_vertical", int(positions.get(page, 0)))
 
@@ -559,3 +576,25 @@ func _export_diagnostics() -> void:
 	if int(picker.call("pick_export", store_node.call("diagnostics_json"), "looted-havoc-diagnostics.json", _export_finished)) != OK:
 		picker_pending = false
 		_status("File picker unavailable. Select and copy the diagnostic text.")
+
+func _offline_card() -> void:
+	var card := _card("While you were away", "%+d gold · %+d gems · %+d materials · %d damage · %d blocked by shields" % [
+		offline_changes["gold"], offline_changes["gems"], offline_changes["materials"], offline_changes["damage"], offline_changes["shields"]])
+	if int(offline_changes["damage"]) > 0:
+		card.add_child(_button("Open repairs", _go.bind("World")))
+	card.add_child(_button("Dismiss", _dismiss_offline))
+
+func _dismiss_offline() -> void:
+	offline_changes.clear()
+	_draw()
+
+func _export_statistics() -> void:
+	var picker_path := "res://src/core/document_picker.gd"
+	if not ResourceLoader.exists(picker_path) or not store_node.has_method("stats_export_json"):
+		_status("Statistics export is unavailable on this device.")
+		return
+	var picker: Script = load(picker_path)
+	picker_pending = true
+	if int(picker.call("pick_export", store_node.call("stats_export_json"), "looted-havoc-statistics.json", _export_finished)) != OK:
+		picker_pending = false
+		_status("Could not open the statistics file picker.")

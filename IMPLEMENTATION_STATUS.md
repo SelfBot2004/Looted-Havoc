@@ -4,12 +4,12 @@ Development started from `cf43026436cb50dc190058613c282597fca0773d`. This regist
 
 | Lane | Working branch | Status | Feature IDs owned |
 | --- | --- | --- | ---: |
-| A1 | `agent/01-core` | ACTIVE | 9 |
-| A2 | `agent/02-slots` | ACTIVE | 26 |
-| A3 | `agent/03-world` | ACTIVE | 22 |
-| A4 | `agent/04-ai-combat` | ACTIVE | 25 |
-| A5 | `agent/05-content` | ACTIVE | 22 |
-| A6 | `agent/06-ui-app` | ACTIVE | 10 |
+| A1 | `agent/01-core` | IMPLEMENTED_UNVERIFIED | 9 |
+| A2 | `agent/02-slots` | IMPLEMENTED_UNVERIFIED | 26 |
+| A3 | `agent/03-world` | IMPLEMENTED_UNVERIFIED | 22 |
+| A4 | `agent/04-ai-combat` | IMPLEMENTED_UNVERIFIED | 25 |
+| A5 | `agent/05-content` | IMPLEMENTED_UNVERIFIED | 22 |
+| A6 | `agent/06-ui-app` | IMPLEMENTED_UNVERIFIED | 10 |
 
 Feature statuses: READY, ACTIVE, BLOCKED, IMPLEMENTED_UNVERIFIED, VERIFIED. A feature only moves to IMPLEMENTED_UNVERIFIED when its actual path is present and the evidence column names a commit and relevant source/API. Integrated I3 requires a real app or tool entry point for each feature, not merely a config or a button. VERIFIED requires executed I4 evidence.
 
@@ -89,7 +89,7 @@ Feature statuses: READY, ACTIVE, BLOCKED, IMPLEMENTED_UNVERIFIED, VERIFIED. A fe
 | 95 | no mandatory waits | A2 | IMPLEMENTED_UNVERIFIED | `src/domain/economy/slot_commands.gd; src/ui/domain_bindings.gd` | NOT_RUN |
 | 97 | performance modes | A6 | IMPLEMENTED_UNVERIFIED | `src/presentation/settlement_board.gd; src/ui/domain_bindings.gd` | NOT_RUN |
 | 98 | backups/recovery | A1 | IMPLEMENTED_UNVERIFIED | `project.godot; src/core/INTEGRATION.md` | NOT_RUN |
-| 99 | stats/history | A6 | ACTIVE | See pending integration notes below | NOT_RUN |
+| 99 | stats/history | A6 | IMPLEMENTED_UNVERIFIED | `src/core/lifetime_stats.gd; src/ui/domain_bindings.gd; src/ui/main.gd` | NOT_RUN |
 | 100 | diagnostics/QA | A6 | IMPLEMENTED_UNVERIFIED | `src/core/INTEGRATION.md; docs/qa/A6_UI_ACCEPTANCE.md` | NOT_RUN |
 | 101 | sticky wilds | A2 | IMPLEMENTED_UNVERIFIED | `src/domain/economy/slot_commands.gd; src/ui/domain_bindings.gd` | NOT_RUN |
 | 102 | expanding wilds | A2 | IMPLEMENTED_UNVERIFIED | `src/domain/economy/slot_commands.gd; src/ui/domain_bindings.gd` | NOT_RUN |
@@ -175,3 +175,12 @@ Source branches included: [9e07963](https://github.com/SelfBot2004/Looted-Havoc/
 - Latest source composition, main UI, read binding, motif and map passed the minimum Godot parser/compile invocation with no diagnostics. It launches no screens. No QA, sims, playtests, performance checks, APK export or handset testing.
 
 Open before I3 at this checkpoint: lifetime statistics and export/display coverage, actual offline receipt summary, equipped cosmetics presentation and the final cross-lane path audit. Do not treat this commit as a release or clear the I4 gate yet.
+
+## Latest: I3 candidate assembled, verification pending
+
+Source branches updated: [1574518](https://github.com/SelfBot2004/Looted-Havoc/commit/1574518745e3a0f8a898e9370a5bd63eadd49aef), [5c6e7e4](https://github.com/SelfBot2004/Looted-Havoc/commit/5c6e7e406525e247b022480cbee8f7c7cea3a457), [42d9ef3](https://github.com/SelfBot2004/Looted-Havoc/commit/42d9ef30405cfe3989d4379b22cc662f69aab1cb).
+
+- Lifetime statistics now update only with the committed transaction. The app can show history, statistics, and redacted export; release-path QA is still deferred. The offline screen reads actual balance deltas and combat results. Settings, equipped appearance and Android document pickers are connected. Inbox rewards stay listed when an item stack cannot fit them.
+- All 114 approved IDs now have source evidence in the implementation register. This is code-level coverage only, not proof that every branch of gameplay works. No live gameplay, economy simulations, QA tests, performance profiling, APK export, emulator or handset runs occurred. Minimal Godot 4.7.2 compiler-only checks on core/store composition and UI produced no diagnostics; do not count this as I4.
+- Main was not changed. Do not publish. Programmatic art/feedback only; no generated final assets or new dependencies.
+- Next: run the I4 checks in the QA plan once proceeding with verification. Fixtures and simulations are authored but unexecuted. Begin with save/command/Android basics and the isolated funded 40-world fixture, then natural economy balance and platform checks. Capture actual evidence, fix defects, and only then assess release readiness.
