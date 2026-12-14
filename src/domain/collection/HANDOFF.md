@@ -13,3 +13,6 @@ Status: IMPLEMENTED_UNVERIFIED on the lane branch. No QA, simulations, compilati
 - UTC epoch day/Monday boundaries use the monotonic effective device timestamp, not locale or network time; changing timezone cannot change a cycle ID. The mission view exposes UTC reset timestamps so the UI can format them locally without advertising a local-midnight reset.
 - Earned inbox, mission and season claims have stable ledger keys and need not be claimed within the originating rotation. Archived tours and treasure runs remain selectable by cycle. Timed themes expose seasonal_world_access for A3 to render a separately keyed variant without mutating the base world.
 - Source review only: no odds changes, network calls or QA. Asset generation not requested. Event loot tables are fixed and independent of wager or loss history.
+
+- Mission view exposes inbox_bulk {ids,count,claimable,reward}; it uses the same deterministic, item-cap-aware selection as ClaimReward {all:true}. Individual claims use {id}. Season rows expose can_start; attempt/tournament/hunt rows expose claimable and claimed. Historic hunt claims require their exact cycle_id.
+- Market and AI trade views include readable labels, fixed prices/exchange, and affordability hints. Command handlers still revalidate on submit.

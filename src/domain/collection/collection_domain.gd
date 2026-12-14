@@ -215,6 +215,26 @@ static func view(state: Dictionary, filter: Dictionary = {}) -> Dictionary:
 	var market: Array[Dictionary] = []
 	for entry in Catalog.shop().values():
 		var listing: Dictionary = entry.duplicate(true)
+		var definition: Dictionary = Catalog.item(str(listing["item_id"]))
+		listing["name"] = definition.get("name", listing["item_id"])
+		listing["description"] = str(definition.get("type", "")).replace("_", " ").capitalize()
 		listing["affordable"] = int(state.get("wallet", {}).get(str(listing["currency"]), 0)) >= int(listing["cost"]) and _count(owned, str(listing["item_id"])) == 0
 		market.append(listing)
-	return {"items": rows, "sets": set_rows, "market": market, "companions": state.get("companions", {}).duplicate(true), "equipped": state.get("collections", {}).get("equipped", {}).duplicate(true), "effects": effects(state), "trade_offers": state.get("bot_world", {}).get("trade_offers", {}).duplicate(true)}
+	var bot_world: Dictionary = state.get("bot_world", {})
+	var trade_rows: Dictionary = {}
+	for offer_id in bot_world.get("trade_offers", {}):
+		var trade: Dictionary = bot_world["trade_offers"][offer_id].duplicate(true)
+		if trade.get("accepted", false): continue
+		var bot: Dictionary = bot_world.get("profiles", {}).get(str(trade.get("bot_id", "")), {})
+		var offered: String = str(trade.get("offered_item", ""))
+		var requested: String = str(trade.get("requested_item", ""))
+		var give: int = int(trade.get("requested_quantity", 0))
+		var receive: int = int(trade.get("offered_quantity", 0))
+		var receive_card: Dictionary = Catalog.item(offered)
+		var give_card: Dictionary = Catalog.item(requested)
+		trade["id"] = offer_id
+		trade["name"] = "%s · AI trade" % bot.get("name", trade.get("bot_id", "Rival"))
+		trade["exchange"] = "Give %d × %s · Receive %d × %s" % [give, give_card.get("name", requested), receive, receive_card.get("name", offered)]
+		trade["can_accept"] = not bot.is_empty() and give > 0 and receive > 0 and _count(owned, requested) >= give and _count(owned, offered) + receive <= int(receive_card.get("stack_cap", 0)) and _count(bot.get("inventory", {}), offered) >= receive
+		trade_rows[offer_id] = trade
+	return {"items": rows, "sets": set_rows, "market": market, "companions": state.get("companions", {}).duplicate(true), "equipped": state.get("collections", {}).get("equipped", {}).duplicate(true), "effects": effects(state), "trade_offers": trade_rows}

@@ -52,6 +52,18 @@ static func _limited_reward(state: Dictionary, raw: Dictionary) -> Dictionary:
 	if items.is_empty(): reward.erase("items")
 	return reward
 
+static func _inbox_preview(state: Dictionary, inbox: Dictionary, ledger: Dictionary, id: String = "") -> Dictionary:
+	var keys: Array = inbox.keys() if id.is_empty() else [id]
+	keys.sort()
+	var ids: Array[String] = []
+	var total: Dictionary = {}
+	for key in keys:
+		var entry: Dictionary = inbox.get(key, {})
+		if entry.is_empty() or entry.get("claimed", false) or ledger.has("inbox:" + str(key)): continue
+		_reward_add(total, entry["reward"])
+		ids.append(str(key))
+	return {"ids": ids, "count": ids.size(), "claimable": not ids.is_empty(), "reward": _limited_reward(state, total)}
+
 static func _record_grant(archive: Dictionary, id: String, label: String, reward: Dictionary, kind: String = "reward") -> void:
 	var inbox: Dictionary = _ensure(archive, "inbox")
 	if not inbox.has(id):
@@ -187,20 +199,15 @@ static func execute(type: String, state: Dictionary, payload: Dictionary, ctx: D
 			return Collections.ok("MissionClaimed", {"id": id, "cycle_id": cycle}, _limited_reward(state, definition["reward"]))
 		"ClaimReward":
 			var inbox: Dictionary = _ensure(archive, "inbox")
-			var keys: Array = [str(payload.get("id", ""))]
-			if payload.get("all", false): keys = inbox.keys()
-			keys.sort()
-			var reward: Dictionary = {}
-			var claimed: Array[String] = []
-			for id in keys:
-				var entry: Dictionary = inbox.get(id, {})
-				if entry.is_empty() or ledger.has("inbox:" + str(id)): continue
-				_reward_add(reward, entry["reward"])
+			var requested: String = str(payload.get("id", ""))
+			var preview: Dictionary = _inbox_preview(state, inbox, ledger, requested if not payload.get("all", false) else "")
+			var claimed: Array = preview["ids"]
+			if claimed.is_empty() or (requested.is_empty() and not payload.get("all", false)):
+				return Collections.fail("DUPLICATE_CLAIM")
+			for id in claimed:
 				ledger["inbox:" + str(id)] = true
-				entry["claimed"] = true
-				claimed.append(str(id))
-			if claimed.is_empty(): return Collections.fail("DUPLICATE_CLAIM")
-			return Collections.ok("InboxClaimed", {"ids": claimed}, _limited_reward(state, reward))
+				inbox[id]["claimed"] = true
+			return Collections.ok("InboxClaimed", {"ids": claimed}, preview["reward"])
 		"ClaimTournament":
 			var cycle: String = str(payload.get("cycle_id", _cycle(tick, "weekly")))
 			var board: Dictionary = archive.get("tournament_boards", {}).get(cycle, {})
@@ -306,6 +313,13 @@ static func view(state: Dictionary, supplied_tick: int) -> Dictionary:
 	var seasons: Array = definitions.get("seasons", [])
 	var tournament_cycle: String = _cycle(current_tick, "weekly")
 	var board: Dictionary = archive.get("tournament_boards", {}).get(tournament_cycle, {"score": 0, "opponents": {}}).duplicate(true)
+	var ledger: Dictionary = state.get("claim_ledger", {})
+	var tournament: Dictionary = definitions.get("tournament", {})
+	var target: int = int(tournament.get("score_target", 1))
+	board["name"] = tournament.get("name", "Bot tournament")
+	board["target"] = target
+	board["claimed"] = ledger.has("tournament:" + tournament_cycle)
+	board["claimable"] = not board["claimed"] and int(board["score"]) >= target
 	var rankings: Array[Dictionary] = [{"id": "player", "ai": false, "score": int(board["score"])}]
 	for id in board["opponents"]:
 		rankings.append({"id": id, "ai": true, "score": int(board["opponents"][id])})
@@ -316,15 +330,45 @@ static func view(state: Dictionary, supplied_tick: int) -> Dictionary:
 	for cycle in archive.get("tournament_boards", {}):
 		if cycle != tournament_cycle:
 			var prior_board: Dictionary = archive["tournament_boards"][cycle]
-			tour_history.append({"cycle_id": cycle, "score": prior_board["score"], "claimed": state.get("claim_ledger", {}).has("tournament:" + str(cycle))})
+			var claimed: bool = ledger.has("tournament:" + str(cycle))
+			tour_history.append({"cycle_id": cycle, "name": "Tournament · " + str(cycle), "score": prior_board["score"], "target": target, "claimed": claimed, "claimable": not claimed and int(prior_board["score"]) >= target})
 	var day: int = floori(float(current_tick) / DAY)
 	var next_utc_midnight: int = (day + 1) * DAY
 	var next_monday_utc: int = (day + 7 - posmod(day + 3, 7)) * DAY
+	var active_season: String = _season_active(current_tick, seasons)
+	var season_rows: Array[Dictionary] = []
+	var attempt_rows: Dictionary = {}
+	for def in seasons:
+		var row: Dictionary = def.duplicate(true)
+		var id: String = str(row["id"])
+		var saved: Dictionary = archive.get("season_attempts", {}).get(id, {}).duplicate(true)
+		var unlocked: bool = active_season == id or archive.get("seen_seasons", {}).has(id)
+		var target_progress: int = int(row["target"])
+		var claimed: bool = ledger.has("season:" + id)
+		var complete: bool = not saved.is_empty() and int(saved.get("progress", 0)) >= target_progress
+		row["active"] = active_season == id
+		row["archive_unlocked"] = unlocked
+		row["can_start"] = unlocked and (saved.is_empty() or (complete and claimed))
+		row["claimed"] = claimed
+		season_rows.append(row)
+		if not saved.is_empty():
+			saved.merge({"name": row["name"], "season_id": id, "target": target_progress, "completed": complete, "claimed": claimed, "claimable": complete and not claimed}, true)
+			attempt_rows[id] = saved
+	var inbox: Dictionary = archive.get("inbox", {})
+	var inbox_rows: Array[Dictionary] = []
+	for entry in inbox.values():
+		var row: Dictionary = entry.duplicate(true)
+		row["name"] = row["label"]
+		row["claimed"] = row.get("claimed", false) or ledger.has("inbox:" + str(row["id"]))
+		row["claimable"] = not row["claimed"]
+		row["reward"] = _limited_reward(state, row["reward"])
+		inbox_rows.append(row)
 	var hunts: Array[Dictionary] = []
 	for cycle in archive.get("treasure_runs", {}):
 		var run: Dictionary = archive["treasure_runs"][cycle]
-		hunts.append({"cycle_id": cycle, "completed": run["completed"], "gold": run["gold"], "dug": run["vault"].get("picked", []).duplicate(), "remaining": int(run["vault"].get("remaining", 0))})
-	return {"missions": rows, "mission_history": history, "inbox": archive.get("inbox", {}).values().duplicate(true), "seasons": seasons.duplicate(true), "active_season": _season_active(current_tick, seasons), "seen_seasons": archive.get("seen_seasons", {}).duplicate(true), "season_attempts": archive.get("season_attempts", {}).duplicate(true), "tournament": definitions.get("tournament", {}).duplicate(true), "tournament_board": board, "tournament_history": tour_history, "weekly_cycle": tournament_cycle, "rotation_clock": "UTC", "daily_reset_utc_s": next_utc_midnight, "weekly_reset_utc_s": next_monday_utc, "treasure_hunts": hunts}
+		var claimed: bool = ledger.has("inbox:treasure:" + str(cycle))
+		hunts.append({"cycle_id": cycle, "name": "Treasure hunt · " + str(cycle), "completed": run["completed"], "claimed": claimed, "claimable": run["completed"] and not claimed, "gold": run["gold"], "dug": run["vault"].get("picked", []).duplicate(), "remaining": int(run["vault"].get("remaining", 0))})
+	return {"missions": rows, "mission_history": history, "inbox": inbox_rows, "inbox_bulk": _inbox_preview(state, inbox, ledger), "seasons": season_rows, "active_season": active_season, "seen_seasons": archive.get("seen_seasons", {}).duplicate(true), "season_attempts": attempt_rows, "tournament": tournament.duplicate(true), "tournament_board": board, "tournament_history": tour_history, "weekly_cycle": tournament_cycle, "rotation_clock": "UTC", "daily_reset_utc_s": next_utc_midnight, "weekly_reset_utc_s": next_monday_utc, "treasure_hunts": hunts, "can_start_treasure": not archive.get("treasure_runs", {}).has(tournament_cycle)}
 
 static func seasonal_world_access(state: Dictionary, supplied_tick: int = 0) -> Array[Dictionary]:
 	var tick: int = _tick(state, supplied_tick)
