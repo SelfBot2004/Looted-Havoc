@@ -49,7 +49,27 @@ func _run() -> void:
 	gate["boss_state"]["cleared"] = true
 	_expect(lane._dispatch(state, {"world_id":"world_06"},ctx,"UnlockWorld")["ok"], "boss clear opens chapter")
 	_expect(Campaign.level_for_xp(129) == 1 and Campaign.level_for_xp(130) == 2, "XP progression exact first threshold")
+	lane.register_seasonal_source(_seasons)
+	var seasonal := {"world_id":"event_world_lantern_fair"}
+	_expect(not lane._dispatch(state, seasonal, ctx, "UnlockWorld")["ok"], "inactive unseen event world locked")
+	state["event_archive"] = {"fixture_offered":true}
+	_expect(lane._dispatch(state, seasonal, ctx, "UnlockWorld")["ok"], "offered event world opens separately")
+	var event_view: Dictionary = lane.world_view(state, seasonal["world_id"])
+	_expect(event_view.get("buildings", []).size() == 5, "event world can build")
+	_expect(state["progression"]["world_id"] == "world_06", "event selection preserves campaign world")
+	var event_buy := {"world_id":seasonal["world_id"], "building_id":"b_06_01"}
+	_expect(lane._dispatch(state, event_buy, ctx, "UpgradeBuilding")["ok"], "seasonal building purchases executable")
+	_expect(state["worlds"]["world_06"]["buildings"][0]["purchased_stage"] == 0, "seasonal purchase cannot change campaign settlement")
+	state["event_archive"] = {"fixture_archived":true}
+	_expect(lane._dispatch(state, seasonal, ctx, "UnlockWorld")["ok"], "archived event world remains playable")
+	_expect(lane.progression_view(state)["map"].size() == 40, "event does not become campaign world 41")
 	quit(1 if _failed else 0)
+
+func _seasons(state: Dictionary, _tick: int) -> Array[Dictionary]:
+	var flags: Dictionary = state.get("event_archive", {})
+	return [{"id":"event_world_lantern_fair","season_id":"lantern_fair","name":"Lantern Fair",
+		"source_world_id":"world_06","offered":flags.get("fixture_offered",false),
+		"archive_unlocked":flags.get("fixture_archived",false)}]
 
 func _expect(condition: bool, label: String) -> void:
 	if not condition:
