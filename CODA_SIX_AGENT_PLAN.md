@@ -1,0 +1,20 @@
+# Six-agent implementation plan
+Coda coordinates six agents; premium/high-effort Work reserved for assets later, outside current scope. No agents launched by this document. Owner directs implementation first, QA only after all systems implemented.
+## Collaboration
+Coordinator creates development and lane branches agent/01-core, agent/02-slots, agent/03-world, agent/04-ai-combat, agent/05-content, agent/06-ui-app. Each agent owns files below; no overlapping edits, no force pushes. A1 owns shared contracts/project.godot; interface changes agreed before merge. Coordinator owns handover/log. Fixture adapters unblock consumers, remove temporary stubs before I3. PRs include task ID, feature IDs, changed files, dependencies, implementation status, known blockers; no invented test results.
+## A1 Core/platform
+Own src/core, project.godot, platform, CI. A1.1 project + contracts + schema + clock/RNG; A1.2 transaction/revision/idempotency; A1.3 saves/backup/migrations; A1.4 offline clock/import/export; A1.5 Android settings/build recipes/diagnostics hooks. Prepare test fixtures without executing. Deliver shared contract first.
+## A2 Slots/economy
+Own src/domain/slots,economy, data/machines, tools/economy_sim. A2.1 classic engine/paytable; A2.2 five reels/wilds; A2.3 cascades/meters; A2.4 ten bonus modes/retriggers; A2.5 four jackpot tiers/progressive pool/minigame; A2.6 virtual currency/stakes/recovery; A2.7 implement simulator without running. Fixed odds and net outcomes. Consume A1 contracts.
+## A3 World/progression
+Own src/domain/world, data/worlds/buildings/research. A3.1 five-building state machine; A3.2 40 worlds/200 buildings/1000 states; A3.3 map/chapters/boss gating; A3.4 XP/skills/research/automation; A3.5 branches/secret variants/prestige; A3.6 campaign fixtures. Interface with A4 damage and A2 reward config; no asset dependency.
+## A4 Bots/combat
+Own src/domain/ai,combat, data/bots/enemies. A4.1 500 profiles and fixtures; A4.2 schedules, bot resources/history; A4.3 attack/defence/sabotage/revenge/chains; A4.4 vault/boss phases; A4.5 clans/factions/allies/trade offers; A4.6 offline processing/leaderboards. Calls A3 damage contract, A2 rewards, A1 persistence. Author AI tests only.
+## A5 Collections/events/market
+Own src/domain/collection,events,data/items/missions/events. A5.1 card/pet/hero inventory; A5.2 sets/rarity/recycling/trade settlement; A5.3 upgrade utilities; A5.4 cosmetics/trophies/titles; A5.5 missions/seasonals/tournaments/treasure hunts; A5.6 marketplace/reward archive. A4 offers, A1 transactions, A2/A3 modifier contracts. Author checks only.
+## A6 App/UI/integration
+Own src/ui, placeholder manifest, app navigation, QA register, integration fixtures. A6.1 navigation/safe areas/tutorial; A6.2 machine/stakes/stop/paytable/bonus screens; A6.3 world/map/rivals/combat; A6.4 collections/market/missions/settings/stats; A6.5 accessibility, app lifecycle, save/recovery UX, diagnostics; A6.6 connect all screens to actual domain commands, implementation traceability. Write tests but do not run. No artwork generation.
+## Parallel waves
+I0 A1 contracts; A2 data design; A3 world catalogue; A4 profiles; A5 item schemas; A6 navigation scaffolding. I1 all lanes deliver basic connected feature paths. I2 lanes expand all scope concurrently. I3 complete content configs and remove stubs, map every approved ID to actual files. Coda reviews implementation completeness (not QA), resolves integration ownership. I4 only after all implemented: A1 persistence/build, A2 sim/balance, A3 campaign, A4 stress, A5 content, A6 end-to-end/device QA. Art separate premium Work session; A6 imports later.
+## Reporting
+Task READY/ACTIVE/BLOCKED/IMPLEMENTED_UNVERIFIED/VERIFIED. One active task each, take independent ready work if blocked; coordinator merges core first, then consumers. Record actual commit and next action. No repeated discovery, no two agents rewriting same system, no QA before I4. Report percentages only from task counts and label unverified. Start all six lanes when Coda can actually launch agents; do not assert activation without confirmation.
