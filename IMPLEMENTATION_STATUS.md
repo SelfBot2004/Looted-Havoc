@@ -184,3 +184,6 @@ Source branches updated: [1574518](https://github.com/SelfBot2004/Looted-Havoc/c
 - All 114 approved IDs now have source evidence in the implementation register. This is code-level coverage only, not proof that every branch of gameplay works. No live gameplay, economy simulations, QA tests, performance profiling, APK export, emulator or handset runs occurred. Minimal Godot 4.7.2 compiler-only checks on core/store composition and UI produced no diagnostics; do not count this as I4.
 - Main was not changed. Do not publish. Programmatic art/feedback only; no generated final assets or new dependencies.
 - Next: run the I4 checks in the QA plan once proceeding with verification. Fixtures and simulations are authored but unexecuted. Begin with save/command/Android basics and the isolated funded 40-world fixture, then natural economy balance and platform checks. Capture actual evidence, fix defects, and only then assess release readiness.
+
+## I4 in progress
+The I3 table is the source baseline; do not promote individual features based on aggregate suites. See [actual I4 test results and open gates](docs/qa/I4_2026-12-14.md).

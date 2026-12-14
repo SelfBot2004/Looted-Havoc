@@ -1,6 +1,6 @@
 # Handover — 2026-12-14
 
-## Current checkpoint: I3 source candidate assembled, verification pending
+## Current checkpoint: I4 in progress, placeholder-only QA
 
 - Main remains design-only at the starting snapshot `cf43026436cb50dc190058613c282597fca0773d`. Work happens on `development` and the six branches from [the lane plan](CODA_SIX_AGENT_PLAN.md). Do not write to `main` or publish a release.
 - All six implementation lanes were activated. [Implementation status](IMPLEMENTATION_STATUS.md) assigns the 114 approved IDs and records evidence as it lands. See [development log](DEVELOPMENT_LOG.md) for commits and blockers.
@@ -72,3 +72,6 @@ Source branches updated: [1574518](https://github.com/SelfBot2004/Looted-Havoc/c
 - All 114 approved IDs now have source evidence in the implementation register. This is code-level coverage only, not proof that every branch of gameplay works. No live gameplay, economy simulations, QA tests, performance profiling, APK export, emulator or handset runs occurred. Minimal Godot 4.7.2 compiler-only checks on core/store composition and UI produced no diagnostics; do not count this as I4.
 - No implementation commit was written to main. Parallel, art-planning-only updates on main were observed separately at `d713f7ccd166225e8c6b78fa2ec50940ad2caa60`; no art execution or integration from those notes. Do not publish. Programmatic art/feedback only; no generated final assets or new dependencies.
 - Next: run the I4 checks in the QA plan once proceeding with verification. Fixtures and simulations are authored but unexecuted. Begin with save/command/Android basics and the isolated funded 40-world fixture, then natural economy balance and platform checks. Capture actual evidence, fix defects, and only then assess release readiness.
+
+### I4 combined fixes and first regressions
+Placeholder-only tests started from 79e1e15. Integrated the Android export setting, quiet corruption recovery, event reward/RNG/batching fixes, world boundaries, headless audio fix and six lane QA fixtures. Ten short scripts, three recovery processes and the packaged UI and collections reruns passed. See [QA evidence](docs/qa/I4_2026-12-14.md). Full combined campaign and large simulations still running at this checkpoint; no Android install/device performance verified.

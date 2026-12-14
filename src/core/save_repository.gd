@@ -96,7 +96,10 @@ func _checksum(version: int, content_version: int, rev: String, payload: String)
 func inspect_json(data: String) -> Dictionary:
 	if data.to_utf8_buffer().size() > MAX_BYTES:
 		return {"ok":false,"error_code":"SAVE_CORRUPT"}
-	var envelope: Variant = JSON.parse_string(data)
+	var envelope_parser := JSON.new()
+	if envelope_parser.parse(data) != OK:
+		return {"ok":false,"error_code":"SAVE_CORRUPT"}
+	var envelope: Variant = envelope_parser.data
 	if typeof(envelope) != TYPE_DICTIONARY:
 		return {"ok":false,"error_code":"SAVE_CORRUPT"}
 	var schema: Variant = envelope.get("schema_version")
@@ -116,7 +119,10 @@ func inspect_json(data: String) -> Dictionary:
 		return {"ok":false,"error_code":"SAVE_CORRUPT"}
 	if schema != Contracts.SCHEMA_VERSION or content_version != Contracts.CONTENT_VERSION:
 		return {"ok":false,"error_code":"UNSUPPORTED_SCHEMA"}
-	var unpacked: Variant = _decode(JSON.parse_string(payload))
+	var payload_parser := JSON.new()
+	if payload_parser.parse(payload) != OK:
+		return {"ok":false,"error_code":"SAVE_CORRUPT"}
+	var unpacked: Variant = _decode(payload_parser.data)
 	if typeof(unpacked) != TYPE_DICTIONARY or not Contracts.valid_state(unpacked) or str(unpacked["revision"]) != rev:
 		return {"ok":false,"error_code":"SAVE_CORRUPT"}
 	return {"ok":true, "state":unpacked, "status":"READY"}

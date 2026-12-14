@@ -3,7 +3,9 @@ extends RefCounted
 const WORLD_PATH := "res://data/worlds/campaign.json"
 const BUILDING_PATH := "res://data/buildings/campaign.json"
 const RESEARCH_PATH := "res://data/research/branches.json"
-const MAX_XP := 1_000_000_000_000_000
+const CoreContracts = preload("res://src/core/contracts.gd")
+# 5n² + 25n + 100 still fits signed 64-bit at this upper bracket.
+const LEVEL_SEARCH_HIGH := 1_350_000_000
 const LIMIT_CURRENCY := 1_000_000_000_000_000
 const STAGES := 5
 const DAMAGE_CAP := 2
@@ -290,7 +292,7 @@ func _equip_prestige_appearance(state: Dictionary, payload: Dictionary, context:
 
 func _claim_milestone(state: Dictionary, payload: Dictionary, context: Dictionary) -> Dictionary:
 	var raw: Variant = payload.get("level", 0)
-	if not _is_whole(raw) or raw < 5 or raw > 100_000_000 or int(raw) % 5 != 0:
+	if not _is_whole(raw) or raw < 5 or raw > LEVEL_SEARCH_HIGH + 1 or int(raw) % 5 != 0:
 		return _error("INVALID_TARGET")
 	var milestone: int = int(raw)
 	var current: int = level_for_xp(int(state["progression"].get("xp", 0)))
@@ -309,9 +311,9 @@ func _claim_milestone(state: Dictionary, payload: Dictionary, context: Dictionar
 
 static func level_for_xp(xp: int) -> int:
 	# Level 1 starts at zero. The next-level threshold is 100 + 25n + 5n².
-	var bounded: int = clampi(xp, 0, MAX_XP)
+	var bounded: int = clampi(xp, 0, CoreContracts.MAX_VALUE)
 	var low := 0
-	var high := 20_000_000
+	var high := LEVEL_SEARCH_HIGH
 	while low < high:
 		@warning_ignore("integer_division")
 		var n: int = (low + high + 1) / 2
@@ -420,7 +422,10 @@ func progression_view(snapshot: Dictionary) -> Dictionary:
 		if secret is Dictionary:
 			var variant: Dictionary = secret.duplicate(true)
 			variant["source_world_id"] = id
-			variant["unlocked"] = achievements.has(secret["achievement_id"])
+			var earned: bool = achievements.has(secret["achievement_id"])
+			variant["earned"] = earned
+			variant["unlocked"] = earned and saved.get("unlocked", false)
+			variant["unlock_reason"] = "" if variant["unlocked"] else ("Reopen %s this prestige." % def["name"] if earned else "Finish %s first." % def["name"])
 			secret_worlds.append(variant)
 	var seasonal_worlds: Array = _season_views(snapshot)
 	var research: Dictionary = snapshot.get("research", {})

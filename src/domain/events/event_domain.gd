@@ -2,6 +2,16 @@ extends RefCounted
 ## Committed event reduction. No wall clock calls or direct persistence.
 const Catalog = preload("res://src/domain/collection/content_catalog.gd")
 const Collections = preload("res://src/domain/collection/collection_domain.gd")
+const Contracts = preload("res://src/core/contracts.gd")
+
+## The shared vault defaults to the rival RNG; treasure hunts must not advance it.
+class TreasureRng:
+	extends RefCounted
+	var source: Object
+	func _init(rng_source: Object) -> void:
+		source = rng_source
+	func range_int(low: int, high: int, _default_stream: String = "events") -> int:
+		return source.range_int(low, high, "events")
 const DAY := 86400
 const REWARD_KEYS: Array[String] = ["gold", "gems", "materials", "xp", "craft_credit"]
 const CARD_THRESHOLDS: Array[int] = [1, 2, 4, 6, 8, 10]
@@ -27,17 +37,22 @@ static func _season_active(tick: int, seasons: Array) -> String:
 	var idx: int = posmod(floori(float(maxi(tick, 0)) / (28 * DAY)), seasons.size())
 	return str(seasons[idx]["id"])
 
-static func _reward_add(whole: Dictionary, part: Dictionary) -> void:
+static func _reward_add(whole: Dictionary, part: Dictionary) -> bool:
 	for key in REWARD_KEYS:
 		var quantity: int = maxi(0, int(part.get(key, 0)))
 		if quantity > 0:
-			whole[key] = int(whole.get(key, 0)) + quantity
+			var sum: int = Contracts.add_amount(int(whole.get(key, 0)), quantity)
+			if sum < 0: return false
+			whole[key] = sum
 	var items: Dictionary = _ensure(whole, "items")
 	for id in part.get("items", {}):
 		var count: int = maxi(0, int(part["items"][id]))
 		if count > 0:
-			items[id] = int(items.get(id, 0)) + count
+			var sum: int = Contracts.add_amount(int(items.get(id, 0)), count)
+			if sum < 0: return false
+			items[id] = sum
 	if items.is_empty(): whole.erase("items")
+	return true
 
 static func _limited_reward(state: Dictionary, raw: Dictionary) -> Dictionary:
 	var reward: Dictionary = raw.duplicate(true)
@@ -52,24 +67,36 @@ static func _limited_reward(state: Dictionary, raw: Dictionary) -> Dictionary:
 	if items.is_empty(): reward.erase("items")
 	return reward
 
+static func _fits_balances(state: Dictionary, reward: Dictionary) -> bool:
+	for key in Contracts.WALLET_FIELDS:
+		if reward.has(key) and Contracts.add_amount(state.get("wallet", {}).get(key, 0), reward[key]) < 0:
+			return false
+	return not reward.has("xp") or Contracts.add_amount(state.get("progression", {}).get("xp", 0), reward["xp"]) >= 0
+
 static func _inbox_preview(state: Dictionary, inbox: Dictionary, ledger: Dictionary, id: String = "") -> Dictionary:
 	var keys: Array = inbox.keys() if id.is_empty() else [id]
 	keys.sort()
 	var ids: Array[String] = []
 	var total: Dictionary = {}
 	var blocked: Array[String] = []
+	var next_batch: int = 0
 	for key in keys:
 		var entry: Dictionary = inbox.get(key, {})
 		if entry.is_empty() or entry.get("claimed", false) or ledger.has("inbox:" + str(key)): continue
 		var candidate: Dictionary = total.duplicate(true)
-		_reward_add(candidate, entry["reward"])
+		if not _reward_add(candidate, entry["reward"]) or not _fits_balances(state, candidate):
+			blocked.append(str(key))
+			continue
+		if candidate.get("items", {}).size() > Contracts.MAX_REWARD_ENTRIES:
+			next_batch += 1
+			continue
 		var fitted: Dictionary = _limited_reward(state, candidate)
 		if fitted.get("items", {}) != candidate.get("items", {}):
 			blocked.append(str(key))
 			continue
 		total = candidate
 		ids.append(str(key))
-	return {"ids": ids, "count": ids.size(), "claimable": not ids.is_empty(), "reward": total, "blocked_ids": blocked}
+	return {"ids": ids, "count": ids.size(), "claimable": not ids.is_empty(), "reward": total, "blocked_ids": blocked, "next_batch_count": next_batch}
 
 static func _record_grant(archive: Dictionary, id: String, label: String, reward: Dictionary, kind: String = "reward") -> void:
 	var inbox: Dictionary = _ensure(archive, "inbox")
@@ -269,11 +296,11 @@ static func _treasure_command(type: String, state: Dictionary, archive: Dictiona
 			if not run.is_empty(): return Collections.fail("ACTION_BUSY")
 			if cycle != _cycle(tick, "weekly"): return Collections.fail("LOCKED_CONTENT")
 			var rng: Variant = ctx.get("rng")
-			if not rng is Object: return Collections.fail("INVALID_CONFIG")
+			if not rng is Object or not rng.has_method("range_int"): return Collections.fail("INVALID_CONFIG")
 			var progress: Dictionary = state.get("progression", {})
 			var world_id: String = str(progress.get("world_id", "world_01"))
 			var w: int = world_id.trim_prefix("world_").to_int()
-			var vault: Dictionary = script.call("begin", "treasure:" + cycle, clampi(w, 1, 40), rng)
+			var vault: Dictionary = script.call("begin", "treasure:" + cycle, clampi(w, 1, 40), TreasureRng.new(rng))
 			if vault.is_empty(): return Collections.fail("INVALID_CONFIG")
 			runs[cycle] = {"vault": vault, "gold": 0, "completed": false}
 			return Collections.ok("TreasureStarted", {"cycle_id": cycle})
@@ -371,9 +398,10 @@ static func view(state: Dictionary, supplied_tick: int) -> Dictionary:
 		var original: Dictionary = row["reward"]
 		var fitted: Dictionary = _limited_reward(state, original)
 		var has_room: bool = fitted.get("items", {}) == original.get("items", {})
-		row["claimable"] = not row["claimed"] and has_room
-		if not row["claimed"] and not has_room:
-			row["blocked_reason"] = "Make room in your inventory. This reward will stay here."
+		var fits_wallet: bool = _fits_balances(state, original)
+		row["claimable"] = not row["claimed"] and has_room and fits_wallet
+		if not row["claimed"] and not row["claimable"]:
+			row["blocked_reason"] = "Make room in your inventory. This reward will stay here." if not has_room else "Make room in your virtual balance. This reward will stay here."
 		inbox_rows.append(row)
 	var hunts: Array[Dictionary] = []
 	for cycle in archive.get("treasure_runs", {}):
