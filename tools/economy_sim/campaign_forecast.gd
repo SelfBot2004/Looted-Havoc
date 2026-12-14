@@ -7,7 +7,7 @@ const SlotEngine = preload("res://src/domain/slots/slot_engine.gd")
 const ECONOMY_CAP := 1000000000000
 const BASE_SEED := 43021
 const MAX_ACTIONS_WORLD := 15000
-const MIN_SEEDS := 10
+const MIN_SEEDS := 1
 
 func _initialize() -> void:
 	_run.call_deferred()
@@ -15,6 +15,7 @@ func _initialize() -> void:
 func _run() -> void:
 	var args := OS.get_cmdline_user_args()
 	var seeds := clampi(int(args[0]) if not args.is_empty() else 20, MIN_SEEDS, 200)
+	var action_budget := clampi(int(args[1]) if args.size() > 1 else MAX_ACTIONS_WORLD, 1, MAX_ACTIONS_WORLD)
 	var config := SlotEngine.read_config()
 	if config.is_empty():
 		push_error("No machine definitions; forecast cannot start")
@@ -28,8 +29,8 @@ func _run() -> void:
 	for policy in ["no_spin", "low_spin", "high_spin"]:
 		var reports: Array = []
 		for i in range(seeds):
-			reports.append(_campaign(config, campaign, policy, BASE_SEED + i))
-		print(JSON.stringify(_aggregate(policy, reports)))
+			reports.append(_campaign(config, campaign, policy, BASE_SEED + i, action_budget))
+		print(JSON.stringify(_aggregate(policy, reports, action_budget)))
 	quit()
 
 ## Read the same A3 costs and completion rewards as the game.
@@ -60,7 +61,7 @@ static func _campaign_data() -> Array:
 		result.append({"id":world.id,"gold":gold,"materials":materials,"completion_reward":world.completion_reward,"boss":world.boss_id})
 	return result
 
-static func _campaign(config: Dictionary, campaign: Array, policy: String, seed: int) -> Dictionary:
+static func _campaign(config: Dictionary, campaign: Array, policy: String, seed: int, action_budget: int) -> Dictionary:
 	var study_rng := RandomNumberGenerator.new()
 	study_rng.seed = seed
 	var draft := {"wallet":{"gold":10000,"materials":50,"gems":20},"machines":{}}
@@ -86,7 +87,7 @@ static func _campaign(config: Dictionary, campaign: Array, policy: String, seed:
 		draft.machines["_selection"] = {"machine_id":best,"stake_multiplier":stake_multiplier}
 		var wallet: Dictionary = draft.wallet
 		while int(wallet.gold) < int(budget.gold) or int(wallet.materials) < int(budget.materials):
-			if actions - world_start >= MAX_ACTIONS_WORLD:
+			if actions - world_start >= action_budget:
 				blocker = "ACTION_BUDGET_EXCEEDED"
 				break
 			actions += 1
@@ -100,7 +101,7 @@ static func _campaign(config: Dictionary, campaign: Array, policy: String, seed:
 			var g0 := int(wallet.gold)
 			var m0 := int(wallet.materials)
 			if use_spin:
-				var result := A2.dispatch(draft, {"id":cid,"type":"Spin","payload":{}}, study_rng)
+				var result := A2.dispatch(draft, {"id":cid,"type":"Spin","payload":{}}, study_rng, config)
 				if not result.ok:
 					blocker = str(result.error_code)
 					break
@@ -109,13 +110,13 @@ static func _campaign(config: Dictionary, campaign: Array, policy: String, seed:
 				for b in range(20):
 					if draft.bonus_queue.is_empty():
 						break
-					var next := A2.dispatch(draft, {"id":cid + ":b%d" % b,"type":"AdvanceBonus","payload":{}}, study_rng)
+					var next := A2.dispatch(draft, {"id":cid + ":b%d" % b,"type":"AdvanceBonus","payload":{}}, study_rng, config)
 					if not next.ok:
 						blocker = str(next.error_code)
 						break
 					draft = next.state
 				for ticket in draft.machines.get("_jackpot_tickets", []).duplicate():
-					var jackpot := A2.dispatch(draft, {"id":str(ticket.id) + ":settle","type":"ResolveJackpot","payload":{"ticket_id":ticket.id}}, study_rng)
+					var jackpot := A2.dispatch(draft, {"id":str(ticket.id) + ":settle","type":"ResolveJackpot","payload":{"ticket_id":ticket.id}}, study_rng, config)
 					if jackpot.ok:
 						draft = jackpot.state
 					else:
@@ -124,7 +125,7 @@ static func _campaign(config: Dictionary, campaign: Array, policy: String, seed:
 				draft.action_queue.clear() # Measured only as a ledger; no A4 award invented.
 				coin_emission += int(draft.wallet.gold) - g0 + int(result.display_summary.stake)
 			elif g0 < base:
-				var recovery := A2.dispatch(draft, {"id":cid,"type":"RedeemRecovery","payload":{}}, study_rng)
+				var recovery := A2.dispatch(draft, {"id":cid,"type":"RedeemRecovery","payload":{}}, study_rng, config)
 				if not recovery.ok:
 					blocker = str(recovery.error_code)
 					break
@@ -157,7 +158,7 @@ static func _campaign(config: Dictionary, campaign: Array, policy: String, seed:
 		reached.append(actions)
 	return {"seed":seed,"worlds_completed":reached.size(),"cumulative_actions":reached,"actions":actions,"blocker":blocker,"gold_emitted":coin_emission,"gold_spent":coin_sink,"materials_emitted":material_emission,"materials_spent":material_sink,"peak_balance":balance_mark,"ending_gold":draft.wallet.gold,"boss_gates_excluded":abstracted_bosses}
 
-static func _aggregate(policy: String, reports: Array) -> Dictionary:
+static func _aggregate(policy: String, reports: Array, action_budget: int) -> Dictionary:
 	var worlds: Array = []
 	for i in range(40):
 		var milestones: Array = []
@@ -170,7 +171,7 @@ static func _aggregate(policy: String, reports: Array) -> Dictionary:
 	for report in reports:
 		for key in summary:
 			summary[key] += int(report[key])
-	return {"mode":"forecast_only","strategy":policy,"worlds":worlds,"ledger":summary,"runs":reports,"coverage":{"real":"A2 spin, bonus, jackpot, broke recovery reducers", "catalogue":"exact A3 stage costs, materials and world completion rewards","provisional":"hypothetical repeatable study-only work grants", "unsupported":["A3 real upgrades and unlocks", "A4 boss and raids", "A5 missions and market", "elapsed-time-to-world","prestige resets and bonuses","persistence"]}}
+	return {"mode":"forecast_only","strategy":policy,"action_budget_per_world":action_budget,"worlds":worlds,"ledger":summary,"runs":reports,"coverage":{"real":"A2 spin, bonus, jackpot, broke recovery reducers", "catalogue":"exact A3 stage costs, materials and world completion rewards","provisional":"hypothetical repeatable study-only work grants", "unsupported":["A3 real upgrades and unlocks", "A4 boss and raids", "A5 missions and market", "elapsed-time-to-world","prestige resets and bonuses","persistence"]}}
 
 static func _quantile(values: Array, fraction: float) -> Variant:
 	if values.is_empty():
