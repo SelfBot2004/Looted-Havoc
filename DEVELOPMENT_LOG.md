@@ -23,3 +23,19 @@ Date | agent/task | commit | changed files | status | dependencies/blockers | ne
 Integrated the six source branches through `src/game_bootstrap.gd` and a shared GameStore. Godot 4.7.2 essential compiler-only pass for that composition produced no diagnostics after A2 renamed the native-class collision; this is not QA or a launch check. Formal tests, economy sims, performance checks and playtests: NOT_RUN. Individual paths remain unverified; do not infer complete scope from landed branches.
 
 Open at this snapshot: actual seasonal settlement route (56), safe automation scheduling and more UI wiring, full campaign QA driver vs ledger-only forecast, and the approved-ID implementation audit. Do not start I4 yet.
+
+## I2 checkpoint: seasonal worlds, settlement visuals and cross-lane wiring
+
+- A3 [07b7897](https://github.com/SelfBot2004/Looted-Havoc/commit/07b789770853b53404e1d0b0315c595d6fab766f): actual separate seasonal settlement command, stock map preserved at 40 worlds; research cancellation and prestige preview.
+- A4 [683c652](https://github.com/SelfBot2004/Looted-Havoc/commit/683c65267be83e79f1fc9b392f305baa9ca29bfb): once-per-return damage cap across offline chunks; normalized rival config integers before RNG and wallet use.
+- A5 [e3da18b](https://github.com/SelfBot2004/Looted-Havoc/commit/e3da18bd3c40df25691911ed7ee71551f68134ab): season manifest/archive access, deterministic collection automation proposals and UTC reset markers.
+- A6 [976ece7](https://github.com/SelfBot2004/Looted-Havoc/commit/976ece7b1e35f472bd2bdf7dd4483e7408039161): native backup picker, accessible settings, reel display, collection equipment, raid/boss and profile affordances, foreground automation. 
+- Coordinator connected companion and seasonal providers to the campaign, and added a programmatic five-plot settlement board. No art assets added.
+- Evidence table distinguishes a present source path from verification. 95 feature IDs have provisional implementation evidence recorded in this snapshot; remaining IDs are not represented as complete. No functional testing, economy simulation, profiling, app launch, APK export or playtest. Only essential bootstrap and UI script compilation (Godot 4.7.2) was checked while connecting modules.
+
+### Outstanding before I3 can close
+
+- Complete event/archive, inbox and tournament screens, history/statistics, faction browsing, trade and lifecycle paths; confirm every route is an actual command with serverless local state rather than a UI label.
+- Add asset-free world audio/themed symbol presentation if still missing, and carry settings/foreground pause into these paths.
+- Finish the deferred full-command campaign runner and missing fixture coverage. Current ledger forecast deliberately bypasses bosses and full transactions. Do not execute any fixtures or simulation before the integration gate.
+- Independently inspect app-to-domain payloads and handle remaining open IDs. I4 remains locked until all planned paths have landed.

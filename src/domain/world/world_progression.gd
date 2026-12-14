@@ -22,6 +22,7 @@ var _research_spec: Dictionary = {}
 var _secrets: Dictionary = {}
 var _ready := false
 var _modifier_source := Callable()
+var _seasonal_source := Callable()
 
 func _init() -> void:
 	_load_catalogue()
@@ -34,6 +35,9 @@ func register(store: Object) -> void:
 func register_modifier_source(source: Callable) -> void:
 	_modifier_source = source
 
+func register_seasonal_source(source: Callable) -> void:
+	_seasonal_source = source
+
 func _initialize_state(state: Dictionary) -> void:
 	if not _ready:
 		return
@@ -41,6 +45,7 @@ func _initialize_state(state: Dictionary) -> void:
 	var progression: Dictionary = state.get("progression", {})
 	progression["world_id"] = "world_01"
 	progression["secret_world_id"] = ""
+	progression["seasonal_world_id"] = ""
 	progression["prestige"] = 0
 	progression["prestige_appearance"] = "classic"
 	progression["achievements"] = {}
@@ -97,6 +102,8 @@ func _building_change(state: Dictionary, payload: Dictionary, context: Dictionar
 	var world_id: String = str(payload.get("world_id", ""))
 	var building_id: String = str(payload.get("building_id", ""))
 	var world: Dictionary = _saved_world(state, world_id)
+	if world_id.begins_with("event_world_") and not _can_access_season(state, world_id, int(context.get("tick", 0))):
+		return _error("LOCKED_CONTENT")
 	if not world.get("unlocked", false):
 		return _error("LOCKED_CONTENT")
 	var index: int = _building_index(world, building_id)
@@ -105,7 +112,7 @@ func _building_change(state: Dictionary, payload: Dictionary, context: Dictionar
 	var building: Dictionary = world["buildings"][index]
 	var stage: int = int(building["purchased_stage"])
 	var damage: int = int(building["damage"])
-	var cost: Dictionary = _building_price(state, building_id, stage, damage, repair)
+	var cost: Dictionary = _building_price(state, building_id, stage, damage, repair, world_id.begins_with("event_world_"))
 	if cost.is_empty():
 		return _error("INVALID_TARGET")
 	if not _pay(state, int(cost["gold"]), int(cost["materials"])):
@@ -125,17 +132,33 @@ func _building_change(state: Dictionary, payload: Dictionary, context: Dictionar
 		var achievements: Dictionary = progression.get("achievements", {})
 		achievements[world_id + "_complete"] = true
 		progression["achievements"] = achievements
-		result["events"].append(_event(context, "WorldCompleted", {"world_id": world_id, "boss_id": _defs[world_id]["boss_id"]}, 1))
+		if world_id.begins_with("event_world_"):
+			result["events"].append(_event(context, "SeasonalWorldCompleted", {"world_id":world_id}, 1))
+		else:
+			result["events"].append(_event(context, "WorldCompleted", {"world_id": world_id, "boss_id": _defs[world_id]["boss_id"]}, 1))
 	return result
 
 func _unlock(state: Dictionary, payload: Dictionary, context: Dictionary) -> Dictionary:
 	var id: String = str(payload.get("world_id", ""))
+	if id.begins_with("event_world_"):
+		var world_row: Dictionary = _season_row(state, id, int(context.get("tick", 0)))
+		if not _can_access_row(world_row):
+			return _error("LOCKED_CONTENT")
+		var season_world: Dictionary = _saved_world(state, id)
+		if season_world.is_empty():
+			season_world = _new_world(world_row["source_world_id"], true)
+			season_world["world_id"] = id
+			state["worlds"][id] = season_world
+		state["progression"]["seasonal_world_id"] = id
+		state["progression"]["secret_world_id"] = ""
+		return _success(context, "SeasonalWorldSelected", {"world_id":id, "season_id":world_row["season_id"]})
 	if _secrets.has(id):
 		var secret: Dictionary = _secrets[id]
 		var progress: Dictionary = state["progression"]
 		if not progress.get("achievements", {}).has(secret["achievement_id"]) or not _saved_world(state, secret["source_world_id"]).get("unlocked", false):
 			return _error("LOCKED_CONTENT")
 		progress["secret_world_id"] = id
+		progress["seasonal_world_id"] = ""
 		progress["world_id"] = secret["source_world_id"]
 		return _success(context, "SecretWorldSelected", {"world_id":secret["source_world_id"], "secret_world_id":id})
 	if not _defs.has(id):
@@ -149,16 +172,20 @@ func _unlock(state: Dictionary, payload: Dictionary, context: Dictionary) -> Dic
 		worlds[id] = _new_world(id, true)
 	state["progression"]["world_id"] = id
 	state["progression"]["secret_world_id"] = ""
+	state["progression"]["seasonal_world_id"] = ""
 	return _success(context, "WorldSelected" if not newly_unlocked else "WorldUnlocked", {"world_id": id})
 
 func _claim_completion(state: Dictionary, payload: Dictionary, context: Dictionary) -> Dictionary:
 	var id: String = str(payload.get("world_id", ""))
 	var world: Dictionary = _saved_world(state, id)
-	if not _defs.has(id) or not world.get("completed_once", false):
+	var seasonal: bool = id.begins_with("event_world_")
+	if not world.get("completed_once", false) or (not seasonal and not _defs.has(id)):
 		return _error("LOCKED_CONTENT")
 	if world.get("completion_claimed", false):
 		return _error("DUPLICATE_CLAIM")
 	world["completion_claimed"] = true
+	if seasonal:
+		return _success(context, "SeasonalWorldCompletionClaimed", {"world_id":id}, _season_reward())
 	var defined: Dictionary = _defs[id]["completion_reward"]
 	var reward := {"gold":int(defined["gold"]),"gems":int(defined["gems"]),
 		"materials":int(defined["materials"]),"xp":int(defined["xp"])}
@@ -172,6 +199,9 @@ func _select_research(state: Dictionary, payload: Dictionary, context: Dictionar
 	if research["completed"].has(node_id):
 		return _error("DUPLICATE_CLAIM")
 	var queue: Array = research["queue"]
+	if payload.get("cancel", false) == true:
+		queue.erase(node_id)
+		return _success(context, "ResearchPriorityCancelled", {"node_id":node_id})
 	queue.erase(node_id)
 	queue.push_front(node_id)
 	return _success(context, "ResearchPrioritized", {"node_id": node_id})
@@ -226,9 +256,14 @@ func _prestige(state: Dictionary, payload: Dictionary, context: Dictionary) -> D
 	progression["prestige"] = count + 1
 	progression["world_id"] = "world_01"
 	progression["secret_world_id"] = ""
+	progression["seasonal_world_id"] = ""
 	# Permanent collection, companions, cosmetics, titles, trophies, XP, stats,
 	# research, gems and achievements are intentionally not reset.
-	state["worlds"] = {"world_01": _new_world("world_01", true)}
+	var retained: Dictionary = {"world_01": _new_world("world_01", true)}
+	for id: String in state["worlds"]:
+		if id.begins_with("event_world_"):
+			retained[id] = state["worlds"][id]
+	state["worlds"] = retained
 	state["wallet"]["gold"] = 10_000
 	state["wallet"]["materials"] = 50
 	state["wallet"]["prestige_points"] = prestige_points + 1
@@ -299,9 +334,12 @@ func next_automation_command(state: Dictionary, collection_action: Dictionary = 
 	var material: int = int(wallet.get("materials", 0)) - int(config.get("materials_floor", 0))
 	if config.get("repairs", false):
 		var id: String = str(progression.get("world_id", "world_01"))
+		var active_season: String = str(progression.get("seasonal_world_id", ""))
+		if _can_access_season(state, active_season, 0):
+			id = active_season
 		var world: Dictionary = _saved_world(state, id)
 		for b: Dictionary in world.get("buildings", []):
-			var price: Dictionary = _building_price(state, b["id"], int(b["purchased_stage"]), int(b["damage"]), true)
+			var price: Dictionary = _building_price(state, b["id"], int(b["purchased_stage"]), int(b["damage"]), true, id.begins_with("event_world_"))
 			if not price.is_empty() and gold >= price["gold"] and material >= price["materials"]:
 				return {"type":"RepairBuilding", "payload":{"world_id": id, "building_id": b["id"]}}
 	if config.get("research", false):
@@ -315,6 +353,13 @@ func next_automation_command(state: Dictionary, collection_action: Dictionary = 
 	return {}
 
 func world_view(snapshot: Dictionary, world_id: String) -> Dictionary:
+	var progression: Dictionary = snapshot.get("progression", {})
+	if progression.get("world_id", "") == world_id:
+		var active_season: String = str(progression.get("seasonal_world_id", ""))
+		if _can_access_season(snapshot, active_season, 0):
+			world_id = active_season
+	if world_id.begins_with("event_world_"):
+		return _seasonal_view(snapshot, world_id)
 	var secret: Dictionary = _secrets.get(world_id, {})
 	var base_id: String = str(secret.get("source_world_id", world_id))
 	if secret.is_empty() and snapshot.get("progression", {}).get("world_id", "") == base_id:
@@ -346,6 +391,7 @@ func world_view(snapshot: Dictionary, world_id: String) -> Dictionary:
 	return {
 		"world_id":world_id, "name":secret.get("name",def["name"]), "secret_world_id":secret.get("id",""), "unlocked":unlocked, "can_unlock":_can_unlock(snapshot, world_id),
 		"completed_once":world["completed_once"], "completion_claimed":world["completion_claimed"],
+		"unlock_reason":_unlock_reason(snapshot, world_id),
 		"buildings":display, "boss_id":def["boss_id"], "boss_state":world["boss_state"].duplicate(true),
 		"completion_reward":def["completion_reward"].duplicate(true),
 		"enemy_id":def["enemy_id"], "enemy_label":def["enemy_label"],
@@ -368,7 +414,7 @@ func progression_view(snapshot: Dictionary) -> Dictionary:
 		map.append({
 			"id": id, "name":def["name"], "chapter":def["chapter"], "boss_id":def["boss_id"],
 			"unlocked":saved.get("unlocked", false), "completed":saved.get("completed_once", false),
-			"can_unlock":_can_unlock(snapshot, id), "boss_cleared":saved.get("boss_state", {}).get("cleared", false)
+			"can_unlock":_can_unlock(snapshot, id), "unlock_reason":_unlock_reason(snapshot, id), "boss_cleared":saved.get("boss_state", {}).get("cleared", false)
 		})
 		var secret: Variant = def["optional_secret_rule"]
 		if secret is Dictionary:
@@ -376,6 +422,7 @@ func progression_view(snapshot: Dictionary) -> Dictionary:
 			variant["source_world_id"] = id
 			variant["unlocked"] = achievements.has(secret["achievement_id"])
 			secret_worlds.append(variant)
+	var seasonal_worlds: Array = _season_views(snapshot)
 	var research: Dictionary = snapshot.get("research", {})
 	var completed: Dictionary = research.get("completed", {})
 	var final_world: Dictionary = _saved_world(snapshot, "world_40")
@@ -387,15 +434,88 @@ func progression_view(snapshot: Dictionary) -> Dictionary:
 		skills.append(view)
 	return {
 		"map":map, "world_id":progression.get("world_id", "world_01"), "xp":xp, "level":level,
+		"seasonal_world_id":progression.get("seasonal_world_id", ""), "seasonal_worlds":seasonal_worlds,
 		"research":{"branches":_research_branches_view(snapshot, completed), "completed":completed.duplicate(), "queue":research.get("queue", []).duplicate()},
 		"automation":progression.get("automation", default_automation()).duplicate(), "skills":skills,
 		"milestone_chests":{"claimed_through":claimed, "next_level":claimed+5, "available":level>=claimed+5},
 		"prestige":{"count":int(progression.get("prestige", 0)), "available":final_world.get("completed_once", false) and final_world.get("boss_state", {}).get("cleared", false),
 			"appearances":_prestige_appearances(int(progression.get("prestige", 0))),
 			"active_appearance":progression.get("prestige_appearance", "classic"),
+			"preview":_prestige_preview(snapshot),
 			"retains":["gems","xp","research","collections","pets","heroes","cosmetics","trophies","titles","stats","achievements"],
 			"resets":["gold","materials","worlds","action_queue"]},
 		"secret_worlds":secret_worlds, "modifiers":modifiers(snapshot)
+	}
+
+func _season_views(state: Dictionary) -> Array:
+	var result: Array = []
+	for row: Dictionary in _season_rows(state, 0):
+		var copy: Dictionary = row.duplicate(true)
+		var saved: Dictionary = _saved_world(state, row["id"])
+		copy["can_visit"] = _can_access_row(row)
+		copy["visited"] = not saved.is_empty()
+		copy["completed_once"] = saved.get("completed_once", false)
+		result.append(copy)
+	return result
+
+func _season_rows(state: Dictionary, tick: int) -> Array:
+	if not _seasonal_source.is_valid():
+		return []
+	var input: Variant = _seasonal_source.call(state, tick)
+	if not input is Array:
+		return []
+	var rows: Array = []
+	for row: Variant in input:
+		if row is Dictionary and str(row.get("id","")).begins_with("event_world_") and _defs.has(row.get("source_world_id", "")):
+			rows.append(row)
+	return rows
+
+func _season_row(state: Dictionary, id: String, tick: int) -> Dictionary:
+	if not id.begins_with("event_world_"):
+		return {}
+	for row: Dictionary in _season_rows(state, tick):
+		if row["id"] == id:
+			return row
+	return {}
+
+func _can_access_season(state: Dictionary, id: String, tick: int) -> bool:
+	return _can_access_row(_season_row(state, id, tick))
+
+static func _can_access_row(row: Dictionary) -> bool:
+	return row.get("offered",false) == true or row.get("archive_unlocked",false) == true
+
+static func _season_reward() -> Dictionary:
+	return {"gold":1200,"gems":2,"materials":8,"xp":50}
+
+func _seasonal_view(state: Dictionary, id: String) -> Dictionary:
+	var row: Dictionary = _season_row(state, id, 0)
+	if row.is_empty():
+		return {}
+	var saved: Dictionary = _saved_world(state, id)
+	var has_access: bool = _can_access_row(row)
+	var base_id: String = row["source_world_id"]
+	if saved.is_empty():
+		saved = _new_world(base_id, false)
+	var display: Array = []
+	for entry: Dictionary in saved["buildings"]:
+		var building_id: String = entry["id"]
+		var stage: int = int(entry["purchased_stage"])
+		var damage: int = int(entry["damage"])
+		var quote: Dictionary = _building_price(state, building_id, stage, damage, false, true)
+		var repair: Dictionary = _building_price(state, building_id, stage, damage, true, true)
+		display.append({
+			"id":building_id, "name":_buildings[building_id]["name"], "purchased_stage":stage, "damage":damage,
+			"next_gold":quote.get("gold",0), "next_materials":quote.get("materials",0), "repair_gold":repair.get("gold",0),
+			"placeholder_key":"placeholder/%s/%s/stage_%d" % [id, building_id, stage]
+		})
+	return {
+		"world_id":id, "name":row["name"], "season_id":row["season_id"], "source_world_id":base_id,
+		"offered":row["offered"], "archive_unlocked":row["archive_unlocked"], "unlocked":has_access and saved["unlocked"], "can_unlock":has_access,
+		"completed_once":saved["completed_once"], "completion_claimed":saved["completion_claimed"],
+		"buildings":display, "boss_id":null, "boss_state":{}, "completion_reward":_season_reward(),
+		"placeholder_key":"placeholder/%s/background" % id,
+		"themed_symbol_ids":_defs[base_id]["themed_symbol_ids"].duplicate(),
+		"enemy_id":_defs[base_id]["enemy_id"], "enemy_label":_defs[base_id]["enemy_label"]
 	}
 
 func modifiers(state: Dictionary) -> Dictionary:
@@ -484,12 +604,44 @@ func _can_unlock(state: Dictionary, id: String) -> bool:
 		not prerequisite["requires_boss_clear"] or prior.get("boss_state", {}).get("cleared", false)
 	)
 
-func _building_price(state: Dictionary, id: String, stage: int, damage: int, repair: bool) -> Dictionary:
+func _unlock_reason(state: Dictionary, id: String) -> String:
+	if _can_unlock(state, id):
+		return ""
+	var definition: Dictionary = _defs.get(id, {})
+	var req: Variant = definition.get("prerequisite")
+	if not req is Dictionary:
+		return "Unavailable."
+	var prior: Dictionary = _saved_world(state, req["world_id"])
+	var prior_definition: Dictionary = _defs[req["world_id"]]
+	if not prior.get("completed_once", false):
+		return "Finish %s first." % prior_definition["name"]
+	if req.get("requires_boss_clear", false):
+		return "Defeat %s first." % prior_definition["boss_name"]
+	return "Unavailable."
+
+static func _prestige_preview(state: Dictionary) -> Dictionary:
+	var wallet: Dictionary = state.get("wallet", {})
+	var campaign_worlds := 0
+	var seasonal_worlds := 0
+	for id: String in state.get("worlds", {}):
+		if id.begins_with("event_world_"):
+			seasonal_worlds += 1
+		else:
+			campaign_worlds += 1
+	return {
+		"gold_before":int(wallet.get("gold",0)), "gold_after":10_000,
+		"materials_before":int(wallet.get("materials",0)), "materials_after":50,
+		"gems_retained":int(wallet.get("gems",0)), "action_tokens_reset":state.get("action_queue",[]).size(),
+		"campaign_worlds_before":campaign_worlds, "campaign_worlds_after":1,
+		"seasonal_worlds_retained":seasonal_worlds
+	}
+
+func _building_price(state: Dictionary, id: String, stage: int, damage: int, repair: bool, seasonal: bool = false) -> Dictionary:
 	var def: Dictionary = _buildings.get(id, {})
 	if def.is_empty() or stage < 0 or stage > STAGES:
 		return {}
 	var effects: Dictionary = modifiers(state)
-	var costs: Array = def["stage_costs"]
+	var costs: Array = [250, 500, 750, 1000, 1500] if seasonal else def["stage_costs"]
 	if repair:
 		if stage == 0 or damage < 1 or damage > DAMAGE_CAP:
 			return {}
@@ -505,7 +657,8 @@ func _building_price(state: Dictionary, id: String, stage: int, damage: int, rep
 		return {}
 	@warning_ignore("integer_division")
 	var price: int = int(costs[stage]) * (10_000 - int(effects.get("construction_discount_bp", 0))) / 10_000
-	return {"gold":maxi(1, price), "materials":int(def["stage_materials"][stage])}
+	var materials: Array = [1,2,3,4,6] if seasonal else def["stage_materials"]
+	return {"gold":maxi(1, price), "materials":int(materials[stage])}
 
 static func _pay(state: Dictionary, gold: int, materials: int) -> bool:
 	var wallet: Dictionary = state.get("wallet", {})

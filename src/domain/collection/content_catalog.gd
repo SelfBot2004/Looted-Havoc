@@ -25,6 +25,9 @@ static func item(id: String) -> Dictionary:
 static func sets() -> Dictionary:
 	return _file(ITEMS_PATH).get("sets", {}).duplicate(true)
 
+static func set_definition(id: String) -> Dictionary:
+	return _file(ITEMS_PATH).get("sets", {}).get(id, {}).duplicate(true)
+
 static func shop() -> Dictionary:
 	return _file(ITEMS_PATH).get("shop", {}).duplicate(true)
 

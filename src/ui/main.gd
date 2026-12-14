@@ -31,6 +31,8 @@ var auto_remaining := 0
 var auto_generation := 0
 var started := false
 var catchup_cancelled := false
+var automation_pending := false
+var app_foreground := true
 
 func _ready() -> void:
 	session_nonce = "%d-%d" % [Time.get_ticks_usec(), randi()]
@@ -64,6 +66,8 @@ func _ready() -> void:
 		page = "Home"
 	_draw()
 	started = true
+	if store_node.has_signal("committed"):
+		store_node.connect("committed", _schedule_automation)
 
 func _catch_up() -> void:
 	var previous_remaining := -1
@@ -219,7 +223,10 @@ func _notification(what: int) -> void:
 	if not started:
 		return
 	if what == NOTIFICATION_APPLICATION_PAUSED or what == NOTIFICATION_APPLICATION_FOCUS_OUT:
+		app_foreground = false
 		_stop_auto()
+	elif what == NOTIFICATION_APPLICATION_RESUMED or what == NOTIFICATION_APPLICATION_FOCUS_IN:
+		app_foreground = true
 	elif what == NOTIFICATION_WM_GO_BACK_REQUEST:
 		_back()
 
@@ -393,6 +400,19 @@ func _domain_page(state: Dictionary) -> void:
 	if domain_bindings != null and domain_bindings.call("render", self, page, state):
 		return
 	_card("Not available yet", "This screen will use committed local game data when its domain is connected.")
+
+func _schedule_automation(result: Dictionary) -> void:
+	if not started or not app_foreground or automation_pending or auto_remaining > 0 or not bool(result.get("ok", false)):
+		return
+	automation_pending = true
+	_run_automation.call_deferred()
+
+func _run_automation() -> void:
+	if app_foreground and ready_to_play and domain_bindings != null and auto_remaining == 0:
+		var next: Dictionary = domain_bindings.call("automation_candidate", _snapshot())
+		if next.has("type"):
+			_submit(str(next["type"]), next.get("payload", {}))
+	automation_pending = false
 
 func _submit(command_type: String, payload: Dictionary = {}) -> Dictionary:
 	if store_node == null or not ready_to_play:

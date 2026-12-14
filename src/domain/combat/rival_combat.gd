@@ -51,6 +51,10 @@ static func encounters() -> Dictionary:
 		if file != null:
 			var decoded: Variant = JSON.parse_string(file.get_as_text())
 			if decoded is Dictionary:
+				for boss: Dictionary in decoded.get("bosses", []):
+					var reward: Dictionary = boss.get("reward", {})
+					for key: String in reward:
+						reward[key] = int(reward[key])
 				_encounters = decoded
 	return _encounters.duplicate(true)
 
@@ -99,7 +103,7 @@ static func _record(data: Dictionary, info: Dictionary) -> void:
 
 static func _new_token(ctx: Dictionary, kind: String, world_id: String) -> Dictionary:
 	var source := str(ctx["command_id"])
-	return {"id":source + ":" + kind, "type":kind, "source":source, "world_id":world_id, "claimed":false}
+	return {"id":"rival:" + source.sha256_text().left(32) + ":" + kind, "type":kind, "source":source, "world_id":world_id, "claimed":false}
 
 static func attack(game: Dictionary, payload: Dictionary, ctx: Dictionary) -> Dictionary:
 	return _hostile(game, payload, ctx, "attack", false)
@@ -379,7 +383,7 @@ static func refresh_trade_offers(game: Dictionary, _payload: Dictionary, ctx: Di
 					continue
 				var pair := "%s:%s:%s" % [id, ask, offer]
 				if not active_pairs.has(pair):
-					var offer_id := "trade:" + str(ctx["command_id"]) + ":" + pair
+					var offer_id := "trade:" + str(ctx["command_id"]).sha256_text().left(16) + ":" + pair
 					active_pairs[pair] = true
 					existing[offer_id] = {"id":offer_id, "bot_id":id, "offered_item":offer, "requested_item":ask, "offered_quantity":1, "requested_quantity":1, "fair_value_band":values[slot - 1], "accepted":false}
 					added += 1

@@ -7,3 +7,9 @@ Status: IMPLEMENTED_UNVERIFIED on the lane branch. No QA, simulations, compilati
 - Treasure commands reuse A4's six-spot Vault.begin/dig. Seasonal challenges keep a selected themed world key and replay after rotation. Rendering those themed worlds depends on the A3/A6 view and routing, not these handlers.
 - New files are JSON and GDScript; Android export must include data/**/*.json through the root export preset.
 - Feature mapping: 49 marketplace; 51/52 daily/weekly; 53/56 seasonal rotation/themes; 54 vault hunt; 55 objective tournament; 61/62 sets/rarities; 63/128 trade settlement/offer view; 64 recycling/crafting; 65/66/67 companions; 68/69/70 cosmetics/trophy inventory; 75 random world events; 112 milestone inbox; 113 titles; 116 set claims; 118 persistent milestones. UI, cross-lane integration and verification still pending.
+
+## Integration notes
+- A6 calls next_deterministic_collection_action(state) only while opt-in collection automation is enabled. It returns at most one complete, still-unclaimed ClaimCollection proposal and never submits or modifies state.
+- UTC epoch day/Monday boundaries use the monotonic effective device timestamp, not locale or network time; changing timezone cannot change a cycle ID. The mission view exposes UTC reset timestamps so the UI can format them locally without advertising a local-midnight reset.
+- Earned inbox, mission and season claims have stable ledger keys and need not be claimed within the originating rotation. Archived tours and treasure runs remain selectable by cycle. Timed themes expose seasonal_world_access for A3 to render a separately keyed variant without mutating the base world.
+- Source review only: no odds changes, network calls or QA. Asset generation not requested. Event loot tables are fixed and independent of wager or loss history.

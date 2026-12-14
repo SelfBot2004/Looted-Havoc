@@ -14,6 +14,7 @@ static func register_all(store: Node) -> Dictionary:
 		return installed.duplicate()
 	var world = WorldProgression.new()
 	world.register_modifier_source(_companion_effects)
+	world.register_seasonal_source(_seasonal_worlds)
 	world.register(store)
 	Slots.register(store)
 	Rivals.register_modifier_source(_companion_effects)
@@ -31,3 +32,7 @@ static func register_all(store: Node) -> Dictionary:
 
 static func _companion_effects(state: Dictionary) -> Dictionary:
 	return Content.companion_effects(state)
+
+
+static func _seasonal_worlds(state: Dictionary, tick: int) -> Array[Dictionary]:
+	return Content.seasonal_world_access(state, tick)

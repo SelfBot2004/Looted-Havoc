@@ -15,120 +15,120 @@ Feature statuses: READY, ACTIVE, BLOCKED, IMPLEMENTED_UNVERIFIED, VERIFIED. A fe
 
 | ID | Feature | Owner | Status | Implementation evidence | QA |
 | ---: | --- | --- | --- | --- | --- |
-| 1 | three reels | A2 | READY | — | NOT_RUN |
-| 2 | five reels | A2 | READY | — | NOT_RUN |
-| 3 | themed machines | A2 | READY | — | NOT_RUN |
-| 4 | virtual stake multipliers | A2 | READY | — | NOT_RUN |
-| 5 | auto-spin with stop | A2 | READY | — | NOT_RUN |
-| 6 | free spins/bonuses | A2 | READY | — | NOT_RUN |
-| 7 | wilds | A2 | READY | — | NOT_RUN |
-| 8 | scatters | A2 | READY | — | NOT_RUN |
-| 9 | jackpot mini-games | A2 | READY | — | NOT_RUN |
-| 10 | machine upgrades | A2 | READY | — | NOT_RUN |
-| 11 | personal settlements | A3 | READY | — | NOT_RUN |
-| 14 | themed worlds | A3 | READY | — | NOT_RUN |
-| 18 | repairable damage | A3 | READY | — | NOT_RUN |
-| 20 | permanent world map | A3 | READY | — | NOT_RUN |
-| 21 | settlement attacks | A4 | READY | — | NOT_RUN |
-| 22 | building targeting | A4 | READY | — | NOT_RUN |
-| 23 | vault raids | A4 | READY | — | NOT_RUN |
-| 24 | digging | A4 | READY | — | NOT_RUN |
-| 26 | revenge | A4 | READY | — | NOT_RUN |
-| 27 | chain attacks | A4 | READY | — | NOT_RUN |
-| 28 | sabotage | A4 | READY | — | NOT_RUN |
-| 29 | boss raids | A4 | READY | — | NOT_RUN |
-| 31 | hundreds of AI players | A4 | READY | — | NOT_RUN |
-| 32 | names/avatars | A4 | READY | — | NOT_RUN |
-| 33 | personalities | A4 | READY | — | NOT_RUN |
-| 34 | independent upgrades | A4 | READY | — | NOT_RUN |
-| 35 | offline attacks | A4 | READY | — | NOT_RUN |
-| 37 | friendly allies | A4 | READY | — | NOT_RUN |
-| 38 | clans/alliances | A4 | READY | — | NOT_RUN |
-| 39 | offline leaderboards | A4 | READY | — | NOT_RUN |
-| 41 | gold | A2 | READY | — | NOT_RUN |
-| 42 | gems | A2 | READY | — | NOT_RUN |
-| 43 | materials | A2 | READY | — | NOT_RUN |
-| 44 | offline income | A2 | READY | — | NOT_RUN |
-| 45 | XP/levels | A3 | READY | — | NOT_RUN |
-| 46 | permanent skills | A3 | READY | — | NOT_RUN |
-| 47 | prestige | A3 | READY | — | NOT_RUN |
-| 49 | marketplace | A5 | READY | — | NOT_RUN |
-| 50 | post-campaign progression | A3 | READY | — | NOT_RUN |
-| 51 | daily missions | A5 | READY | — | NOT_RUN |
-| 52 | weekly challenges | A5 | READY | — | NOT_RUN |
-| 53 | seasonal campaigns | A5 | READY | — | NOT_RUN |
-| 54 | treasure hunts | A5 | READY | — | NOT_RUN |
-| 55 | bot tournaments | A5 | READY | — | NOT_RUN |
-| 56 | limited-time themed worlds | A5 | READY | — | NOT_RUN |
-| 57 | world bosses | A3 | READY | — | NOT_RUN |
-| 61 | card sets | A5 | READY | — | NOT_RUN |
-| 62 | rarity | A5 | READY | — | NOT_RUN |
-| 63 | bot trading | A5 | READY | — | NOT_RUN |
-| 64 | duplicate recycling | A5 | READY | — | NOT_RUN |
-| 65 | upgradeable pets | A5 | READY | — | NOT_RUN |
-| 66 | pet abilities | A5 | READY | — | NOT_RUN |
-| 67 | heroes | A5 | READY | — | NOT_RUN |
-| 68 | avatars | A5 | READY | — | NOT_RUN |
-| 69 | decorations | A5 | READY | — | NOT_RUN |
-| 70 | trophy cabinet | A5 | READY | — | NOT_RUN |
-| 72 | upgradeable shields/defence | A3 | READY | — | NOT_RUN |
-| 75 | random events | A5 | READY | — | NOT_RUN |
-| 76 | technology tree | A3 | READY | — | NOT_RUN |
-| 78 | settlement automation | A3 | READY | — | NOT_RUN |
-| 79 | rival factions | A4 | READY | — | NOT_RUN |
-| 81 | colourful cartoon visuals | A6 | READY | — | NOT_RUN |
-| 83 | destruction animation | A6 | READY | — | NOT_RUN |
-| 85 | smooth reels | A6 | READY | — | NOT_RUN |
-| 88 | machine skins | A6 | READY | — | NOT_RUN |
-| 89 | world music | A6 | READY | — | NOT_RUN |
-| 90 | audio/vibration settings | A6 | READY | — | NOT_RUN |
-| 91 | offline | A1 | READY | — | NOT_RUN |
-| 92 | no mandatory account | A1 | READY | — | NOT_RUN |
-| 93 | no ads | A1 | READY | — | NOT_RUN |
-| 94 | no real purchases | A1 | READY | — | NOT_RUN |
-| 95 | no mandatory waits | A2 | READY | — | NOT_RUN |
-| 97 | performance modes | A6 | READY | — | NOT_RUN |
-| 98 | backups/recovery | A1 | READY | — | NOT_RUN |
-| 99 | stats/history | A6 | READY | — | NOT_RUN |
-| 100 | diagnostics/QA | A6 | READY | — | NOT_RUN |
-| 101 | sticky wilds | A2 | READY | — | NOT_RUN |
-| 102 | expanding wilds | A2 | READY | — | NOT_RUN |
-| 103 | walking wilds | A2 | READY | — | NOT_RUN |
-| 104 | cascades | A2 | READY | — | NOT_RUN |
-| 105 | paylines | A2 | READY | — | NOT_RUN |
-| 106 | collection meters | A2 | READY | — | NOT_RUN |
-| 107 | retriggers | A2 | READY | — | NOT_RUN |
-| 109 | four jackpot tiers | A2 | READY | — | NOT_RUN |
-| 110 | progressive virtual jackpots | A2 | READY | — | NOT_RUN |
-| 111 | unlimited levels | A3 | READY | — | NOT_RUN |
-| 112 | milestone chests | A5 | READY | — | NOT_RUN |
-| 113 | titles | A5 | READY | — | NOT_RUN |
-| 114 | world completion rewards | A3 | READY | — | NOT_RUN |
-| 115 | branching paths | A3 | READY | — | NOT_RUN |
-| 116 | collection rewards | A5 | READY | — | NOT_RUN |
-| 117 | permanent prestige bonuses | A3 | READY | — | NOT_RUN |
-| 118 | non-expiring achievements | A5 | READY | — | NOT_RUN |
-| 119 | research priorities | A3 | READY | — | NOT_RUN |
-| 121 | persistent AI profiles | A4 | READY | — | NOT_RUN |
-| 122 | AI histories | A4 | READY | — | NOT_RUN |
-| 123 | generated settlement names | A4 | READY | — | NOT_RUN |
-| 124 | varied AI progression speed | A4 | READY | — | NOT_RUN |
-| 126 | bot vs bot attacks | A4 | READY | — | NOT_RUN |
-| 128 | trading offers | A4 | READY | — | NOT_RUN |
-| 129 | faction territory maps | A4 | READY | — | NOT_RUN |
-| 131 | five buildings per settlement | A3 | READY | — | NOT_RUN |
-| 133 | visual upgrade stages | A3 | READY | — | NOT_RUN |
-| 134 | completion animation | A6 | READY | — | NOT_RUN |
-| 135 | world-specific enemies | A3 | READY | — | NOT_RUN |
-| 136 | world-specific symbols | A3 | READY | — | NOT_RUN |
-| 137 | secret worlds | A3 | READY | — | NOT_RUN |
-| 141 | save each completed action | A1 | READY | — | NOT_RUN |
-| 142 | deterministic QA | A1 | READY | — | NOT_RUN |
-| 143 | million-spin simulator | A2 | READY | — | NOT_RUN |
-| 144 | AI QA | A4 | READY | — | NOT_RUN |
-| 147 | quick spins | A2 | READY | — | NOT_RUN |
-| 149 | corruption recovery | A1 | READY | — | NOT_RUN |
-| 150 | export progress/stats | A1 | READY | — | NOT_RUN |
+| 1 | three reels | A2 | IMPLEMENTED_UNVERIFIED | `src/domain/economy/slot_commands.gd; src/ui/domain_bindings.gd` | NOT_RUN |
+| 2 | five reels | A2 | IMPLEMENTED_UNVERIFIED | `src/domain/economy/slot_commands.gd; src/ui/domain_bindings.gd` | NOT_RUN |
+| 3 | themed machines | A2 | IMPLEMENTED_UNVERIFIED | `src/domain/economy/slot_commands.gd; src/ui/domain_bindings.gd` | NOT_RUN |
+| 4 | virtual stake multipliers | A2 | IMPLEMENTED_UNVERIFIED | `src/domain/economy/slot_commands.gd; src/ui/domain_bindings.gd` | NOT_RUN |
+| 5 | auto-spin with stop | A2 | IMPLEMENTED_UNVERIFIED | `src/domain/economy/slot_commands.gd; src/ui/domain_bindings.gd` | NOT_RUN |
+| 6 | free spins/bonuses | A2 | IMPLEMENTED_UNVERIFIED | `src/domain/economy/slot_commands.gd; src/ui/domain_bindings.gd` | NOT_RUN |
+| 7 | wilds | A2 | IMPLEMENTED_UNVERIFIED | `src/domain/economy/slot_commands.gd; src/ui/domain_bindings.gd` | NOT_RUN |
+| 8 | scatters | A2 | IMPLEMENTED_UNVERIFIED | `src/domain/economy/slot_commands.gd; src/ui/domain_bindings.gd` | NOT_RUN |
+| 9 | jackpot mini-games | A2 | IMPLEMENTED_UNVERIFIED | `src/domain/economy/slot_commands.gd; src/ui/domain_bindings.gd` | NOT_RUN |
+| 10 | machine upgrades | A2 | IMPLEMENTED_UNVERIFIED | `src/domain/economy/slot_commands.gd; src/ui/domain_bindings.gd` | NOT_RUN |
+| 11 | personal settlements | A3 | IMPLEMENTED_UNVERIFIED | `src/domain/world/world_progression.gd; src/ui/domain_bindings.gd` | NOT_RUN |
+| 14 | themed worlds | A3 | IMPLEMENTED_UNVERIFIED | `src/domain/world/world_progression.gd; src/ui/domain_bindings.gd` | NOT_RUN |
+| 18 | repairable damage | A3 | IMPLEMENTED_UNVERIFIED | `src/domain/world/world_progression.gd; src/ui/domain_bindings.gd` | NOT_RUN |
+| 20 | permanent world map | A3 | IMPLEMENTED_UNVERIFIED | `src/domain/world/world_progression.gd; src/ui/domain_bindings.gd` | NOT_RUN |
+| 21 | settlement attacks | A4 | IMPLEMENTED_UNVERIFIED | `src/domain/ai/A4_HANDOFF.md; src/ui/domain_bindings.gd` | NOT_RUN |
+| 22 | building targeting | A4 | IMPLEMENTED_UNVERIFIED | `src/domain/ai/A4_HANDOFF.md; src/ui/domain_bindings.gd` | NOT_RUN |
+| 23 | vault raids | A4 | IMPLEMENTED_UNVERIFIED | `src/domain/ai/A4_HANDOFF.md; src/ui/domain_bindings.gd` | NOT_RUN |
+| 24 | digging | A4 | IMPLEMENTED_UNVERIFIED | `src/domain/ai/A4_HANDOFF.md; src/ui/domain_bindings.gd` | NOT_RUN |
+| 26 | revenge | A4 | IMPLEMENTED_UNVERIFIED | `src/domain/ai/A4_HANDOFF.md; src/ui/domain_bindings.gd` | NOT_RUN |
+| 27 | chain attacks | A4 | IMPLEMENTED_UNVERIFIED | `src/domain/ai/A4_HANDOFF.md; src/ui/domain_bindings.gd` | NOT_RUN |
+| 28 | sabotage | A4 | IMPLEMENTED_UNVERIFIED | `src/domain/ai/A4_HANDOFF.md; src/ui/domain_bindings.gd` | NOT_RUN |
+| 29 | boss raids | A4 | IMPLEMENTED_UNVERIFIED | `src/domain/ai/A4_HANDOFF.md; src/ui/domain_bindings.gd` | NOT_RUN |
+| 31 | hundreds of AI players | A4 | IMPLEMENTED_UNVERIFIED | `src/domain/ai/A4_HANDOFF.md; src/ui/domain_bindings.gd` | NOT_RUN |
+| 32 | names/avatars | A4 | IMPLEMENTED_UNVERIFIED | `src/domain/ai/A4_HANDOFF.md; src/ui/domain_bindings.gd` | NOT_RUN |
+| 33 | personalities | A4 | IMPLEMENTED_UNVERIFIED | `src/domain/ai/A4_HANDOFF.md; src/ui/domain_bindings.gd` | NOT_RUN |
+| 34 | independent upgrades | A4 | IMPLEMENTED_UNVERIFIED | `src/domain/ai/A4_HANDOFF.md; src/ui/domain_bindings.gd` | NOT_RUN |
+| 35 | offline attacks | A4 | IMPLEMENTED_UNVERIFIED | `src/domain/ai/A4_HANDOFF.md; src/ui/domain_bindings.gd` | NOT_RUN |
+| 37 | friendly allies | A4 | IMPLEMENTED_UNVERIFIED | `src/domain/ai/A4_HANDOFF.md; src/ui/domain_bindings.gd` | NOT_RUN |
+| 38 | clans/alliances | A4 | IMPLEMENTED_UNVERIFIED | `src/domain/ai/A4_HANDOFF.md; src/ui/domain_bindings.gd` | NOT_RUN |
+| 39 | offline leaderboards | A4 | IMPLEMENTED_UNVERIFIED | `src/domain/ai/A4_HANDOFF.md; src/ui/domain_bindings.gd` | NOT_RUN |
+| 41 | gold | A2 | IMPLEMENTED_UNVERIFIED | `src/domain/economy/slot_commands.gd; src/ui/domain_bindings.gd` | NOT_RUN |
+| 42 | gems | A2 | IMPLEMENTED_UNVERIFIED | `src/domain/economy/slot_commands.gd; src/ui/domain_bindings.gd` | NOT_RUN |
+| 43 | materials | A2 | IMPLEMENTED_UNVERIFIED | `src/domain/economy/slot_commands.gd; src/ui/domain_bindings.gd` | NOT_RUN |
+| 44 | offline income | A2 | IMPLEMENTED_UNVERIFIED | `src/domain/economy/slot_commands.gd; src/ui/domain_bindings.gd` | NOT_RUN |
+| 45 | XP/levels | A3 | IMPLEMENTED_UNVERIFIED | `src/domain/world/world_progression.gd; src/ui/domain_bindings.gd` | NOT_RUN |
+| 46 | permanent skills | A3 | IMPLEMENTED_UNVERIFIED | `src/domain/world/world_progression.gd; src/ui/domain_bindings.gd` | NOT_RUN |
+| 47 | prestige | A3 | IMPLEMENTED_UNVERIFIED | `src/domain/world/world_progression.gd; src/ui/domain_bindings.gd` | NOT_RUN |
+| 49 | marketplace | A5 | IMPLEMENTED_UNVERIFIED | `src/domain/collection/content_commands.gd; src/ui/domain_bindings.gd` | NOT_RUN |
+| 50 | post-campaign progression | A3 | IMPLEMENTED_UNVERIFIED | `src/domain/world/world_progression.gd; src/ui/domain_bindings.gd` | NOT_RUN |
+| 51 | daily missions | A5 | ACTIVE | See pending integration notes below | NOT_RUN |
+| 52 | weekly challenges | A5 | ACTIVE | See pending integration notes below | NOT_RUN |
+| 53 | seasonal campaigns | A5 | ACTIVE | See pending integration notes below | NOT_RUN |
+| 54 | treasure hunts | A5 | ACTIVE | See pending integration notes below | NOT_RUN |
+| 55 | bot tournaments | A5 | ACTIVE | See pending integration notes below | NOT_RUN |
+| 56 | limited-time themed worlds | A5 | IMPLEMENTED_UNVERIFIED | `src/domain/world/world_progression.gd; src/ui/domain_bindings.gd` | NOT_RUN |
+| 57 | world bosses | A3 | IMPLEMENTED_UNVERIFIED | `src/domain/ai/A4_HANDOFF.md; src/ui/domain_bindings.gd` | NOT_RUN |
+| 61 | card sets | A5 | IMPLEMENTED_UNVERIFIED | `src/domain/collection/content_commands.gd; src/ui/domain_bindings.gd` | NOT_RUN |
+| 62 | rarity | A5 | IMPLEMENTED_UNVERIFIED | `src/domain/collection/content_commands.gd; src/ui/domain_bindings.gd` | NOT_RUN |
+| 63 | bot trading | A5 | ACTIVE | See pending integration notes below | NOT_RUN |
+| 64 | duplicate recycling | A5 | IMPLEMENTED_UNVERIFIED | `src/domain/collection/content_commands.gd; src/ui/domain_bindings.gd` | NOT_RUN |
+| 65 | upgradeable pets | A5 | IMPLEMENTED_UNVERIFIED | `src/domain/collection/content_commands.gd; src/ui/domain_bindings.gd` | NOT_RUN |
+| 66 | pet abilities | A5 | IMPLEMENTED_UNVERIFIED | `src/domain/collection/content_commands.gd; src/ui/domain_bindings.gd` | NOT_RUN |
+| 67 | heroes | A5 | IMPLEMENTED_UNVERIFIED | `src/domain/collection/content_commands.gd; src/ui/domain_bindings.gd` | NOT_RUN |
+| 68 | avatars | A5 | IMPLEMENTED_UNVERIFIED | `src/domain/collection/content_commands.gd; src/ui/domain_bindings.gd` | NOT_RUN |
+| 69 | decorations | A5 | IMPLEMENTED_UNVERIFIED | `src/domain/collection/content_commands.gd; src/ui/domain_bindings.gd` | NOT_RUN |
+| 70 | trophy cabinet | A5 | IMPLEMENTED_UNVERIFIED | `src/domain/collection/content_commands.gd; src/ui/domain_bindings.gd` | NOT_RUN |
+| 72 | upgradeable shields/defence | A3 | IMPLEMENTED_UNVERIFIED | `src/domain/ai/A4_HANDOFF.md; src/ui/domain_bindings.gd` | NOT_RUN |
+| 75 | random events | A5 | ACTIVE | See pending integration notes below | NOT_RUN |
+| 76 | technology tree | A3 | IMPLEMENTED_UNVERIFIED | `src/domain/world/world_progression.gd; src/ui/domain_bindings.gd` | NOT_RUN |
+| 78 | settlement automation | A3 | IMPLEMENTED_UNVERIFIED | `src/domain/world/world_progression.gd; src/ui/domain_bindings.gd` | NOT_RUN |
+| 79 | rival factions | A4 | ACTIVE | See pending integration notes below | NOT_RUN |
+| 81 | colourful cartoon visuals | A6 | IMPLEMENTED_UNVERIFIED | `src/presentation/settlement_board.gd; src/ui/domain_bindings.gd` | NOT_RUN |
+| 83 | destruction animation | A6 | IMPLEMENTED_UNVERIFIED | `src/presentation/settlement_board.gd; src/ui/domain_bindings.gd` | NOT_RUN |
+| 85 | smooth reels | A6 | IMPLEMENTED_UNVERIFIED | `src/presentation/settlement_board.gd; src/ui/domain_bindings.gd` | NOT_RUN |
+| 88 | machine skins | A6 | IMPLEMENTED_UNVERIFIED | `src/presentation/settlement_board.gd; src/ui/domain_bindings.gd` | NOT_RUN |
+| 89 | world music | A6 | ACTIVE | See pending integration notes below | NOT_RUN |
+| 90 | audio/vibration settings | A6 | IMPLEMENTED_UNVERIFIED | `src/presentation/settlement_board.gd; src/ui/domain_bindings.gd` | NOT_RUN |
+| 91 | offline | A1 | IMPLEMENTED_UNVERIFIED | `project.godot; src/core/INTEGRATION.md` | NOT_RUN |
+| 92 | no mandatory account | A1 | IMPLEMENTED_UNVERIFIED | `project.godot; src/core/INTEGRATION.md` | NOT_RUN |
+| 93 | no ads | A1 | IMPLEMENTED_UNVERIFIED | `project.godot; src/core/INTEGRATION.md` | NOT_RUN |
+| 94 | no real purchases | A1 | IMPLEMENTED_UNVERIFIED | `project.godot; src/core/INTEGRATION.md` | NOT_RUN |
+| 95 | no mandatory waits | A2 | IMPLEMENTED_UNVERIFIED | `src/domain/economy/slot_commands.gd; src/ui/domain_bindings.gd` | NOT_RUN |
+| 97 | performance modes | A6 | IMPLEMENTED_UNVERIFIED | `src/presentation/settlement_board.gd; src/ui/domain_bindings.gd` | NOT_RUN |
+| 98 | backups/recovery | A1 | IMPLEMENTED_UNVERIFIED | `project.godot; src/core/INTEGRATION.md` | NOT_RUN |
+| 99 | stats/history | A6 | ACTIVE | See pending integration notes below | NOT_RUN |
+| 100 | diagnostics/QA | A6 | ACTIVE | See pending integration notes below | NOT_RUN |
+| 101 | sticky wilds | A2 | IMPLEMENTED_UNVERIFIED | `src/domain/economy/slot_commands.gd; src/ui/domain_bindings.gd` | NOT_RUN |
+| 102 | expanding wilds | A2 | IMPLEMENTED_UNVERIFIED | `src/domain/economy/slot_commands.gd; src/ui/domain_bindings.gd` | NOT_RUN |
+| 103 | walking wilds | A2 | IMPLEMENTED_UNVERIFIED | `src/domain/economy/slot_commands.gd; src/ui/domain_bindings.gd` | NOT_RUN |
+| 104 | cascades | A2 | IMPLEMENTED_UNVERIFIED | `src/domain/economy/slot_commands.gd; src/ui/domain_bindings.gd` | NOT_RUN |
+| 105 | paylines | A2 | IMPLEMENTED_UNVERIFIED | `src/domain/economy/slot_commands.gd; src/ui/domain_bindings.gd` | NOT_RUN |
+| 106 | collection meters | A2 | IMPLEMENTED_UNVERIFIED | `src/domain/economy/slot_commands.gd; src/ui/domain_bindings.gd` | NOT_RUN |
+| 107 | retriggers | A2 | IMPLEMENTED_UNVERIFIED | `src/domain/economy/slot_commands.gd; src/ui/domain_bindings.gd` | NOT_RUN |
+| 109 | four jackpot tiers | A2 | IMPLEMENTED_UNVERIFIED | `src/domain/economy/slot_commands.gd; src/ui/domain_bindings.gd` | NOT_RUN |
+| 110 | progressive virtual jackpots | A2 | IMPLEMENTED_UNVERIFIED | `src/domain/economy/slot_commands.gd; src/ui/domain_bindings.gd` | NOT_RUN |
+| 111 | unlimited levels | A3 | IMPLEMENTED_UNVERIFIED | `src/domain/world/world_progression.gd; src/ui/domain_bindings.gd` | NOT_RUN |
+| 112 | milestone chests | A5 | ACTIVE | See pending integration notes below | NOT_RUN |
+| 113 | titles | A5 | IMPLEMENTED_UNVERIFIED | `src/domain/collection/content_commands.gd; src/ui/domain_bindings.gd` | NOT_RUN |
+| 114 | world completion rewards | A3 | IMPLEMENTED_UNVERIFIED | `src/domain/world/world_progression.gd; src/ui/domain_bindings.gd` | NOT_RUN |
+| 115 | branching paths | A3 | IMPLEMENTED_UNVERIFIED | `src/domain/world/world_progression.gd; src/ui/domain_bindings.gd` | NOT_RUN |
+| 116 | collection rewards | A5 | IMPLEMENTED_UNVERIFIED | `src/domain/collection/content_commands.gd; src/ui/domain_bindings.gd` | NOT_RUN |
+| 117 | permanent prestige bonuses | A3 | IMPLEMENTED_UNVERIFIED | `src/domain/world/world_progression.gd; src/ui/domain_bindings.gd` | NOT_RUN |
+| 118 | non-expiring achievements | A5 | ACTIVE | See pending integration notes below | NOT_RUN |
+| 119 | research priorities | A3 | IMPLEMENTED_UNVERIFIED | `src/domain/world/world_progression.gd; src/ui/domain_bindings.gd` | NOT_RUN |
+| 121 | persistent AI profiles | A4 | IMPLEMENTED_UNVERIFIED | `src/domain/ai/A4_HANDOFF.md; src/ui/domain_bindings.gd` | NOT_RUN |
+| 122 | AI histories | A4 | IMPLEMENTED_UNVERIFIED | `src/domain/ai/A4_HANDOFF.md; src/ui/domain_bindings.gd` | NOT_RUN |
+| 123 | generated settlement names | A4 | IMPLEMENTED_UNVERIFIED | `src/domain/ai/A4_HANDOFF.md; src/ui/domain_bindings.gd` | NOT_RUN |
+| 124 | varied AI progression speed | A4 | IMPLEMENTED_UNVERIFIED | `src/domain/ai/A4_HANDOFF.md; src/ui/domain_bindings.gd` | NOT_RUN |
+| 126 | bot vs bot attacks | A4 | IMPLEMENTED_UNVERIFIED | `src/domain/ai/A4_HANDOFF.md; src/ui/domain_bindings.gd` | NOT_RUN |
+| 128 | trading offers | A4 | ACTIVE | See pending integration notes below | NOT_RUN |
+| 129 | faction territory maps | A4 | ACTIVE | See pending integration notes below | NOT_RUN |
+| 131 | five buildings per settlement | A3 | IMPLEMENTED_UNVERIFIED | `src/domain/world/world_progression.gd; src/ui/domain_bindings.gd` | NOT_RUN |
+| 133 | visual upgrade stages | A3 | IMPLEMENTED_UNVERIFIED | `src/domain/world/world_progression.gd; src/ui/domain_bindings.gd` | NOT_RUN |
+| 134 | completion animation | A6 | IMPLEMENTED_UNVERIFIED | `src/presentation/settlement_board.gd; src/ui/domain_bindings.gd` | NOT_RUN |
+| 135 | world-specific enemies | A3 | IMPLEMENTED_UNVERIFIED | `src/domain/ai/A4_HANDOFF.md; src/ui/domain_bindings.gd` | NOT_RUN |
+| 136 | world-specific symbols | A3 | ACTIVE | See pending integration notes below | NOT_RUN |
+| 137 | secret worlds | A3 | IMPLEMENTED_UNVERIFIED | `src/domain/world/world_progression.gd; src/ui/domain_bindings.gd` | NOT_RUN |
+| 141 | save each completed action | A1 | IMPLEMENTED_UNVERIFIED | `project.godot; src/core/INTEGRATION.md` | NOT_RUN |
+| 142 | deterministic QA | A1 | ACTIVE | See pending integration notes below | NOT_RUN |
+| 143 | million-spin simulator | A2 | ACTIVE | See pending integration notes below | NOT_RUN |
+| 144 | AI QA | A4 | ACTIVE | See pending integration notes below | NOT_RUN |
+| 147 | quick spins | A2 | IMPLEMENTED_UNVERIFIED | `src/domain/economy/slot_commands.gd; src/ui/domain_bindings.gd` | NOT_RUN |
+| 149 | corruption recovery | A1 | IMPLEMENTED_UNVERIFIED | `project.godot; src/core/INTEGRATION.md` | NOT_RUN |
+| 150 | export progress/stats | A1 | IMPLEMENTED_UNVERIFIED | `project.godot; src/core/INTEGRATION.md` | NOT_RUN |
 
 ## Visual scope
 
@@ -148,3 +148,19 @@ Use the in-app shapes, labels, contrast, animations and procedural presentation 
 Integrated the six source branches through `src/game_bootstrap.gd` and a shared GameStore. Godot 4.7.2 essential compiler-only pass for that composition produced no diagnostics after A2 renamed the native-class collision; this is not QA or a launch check. Formal tests, economy sims, performance checks and playtests: NOT_RUN. Individual paths remain unverified; do not infer complete scope from landed branches.
 
 Open at this snapshot: actual seasonal settlement route (56), safe automation scheduling and more UI wiring, full campaign QA driver vs ledger-only forecast, and the approved-ID implementation audit. Do not start I4 yet.
+
+## I2 checkpoint: seasonal worlds, settlement visuals and cross-lane wiring
+
+- A3 [07b7897](https://github.com/SelfBot2004/Looted-Havoc/commit/07b789770853b53404e1d0b0315c595d6fab766f): actual separate seasonal settlement command, stock map preserved at 40 worlds; research cancellation and prestige preview.
+- A4 [683c652](https://github.com/SelfBot2004/Looted-Havoc/commit/683c65267be83e79f1fc9b392f305baa9ca29bfb): once-per-return damage cap across offline chunks; normalized rival config integers before RNG and wallet use.
+- A5 [e3da18b](https://github.com/SelfBot2004/Looted-Havoc/commit/e3da18bd3c40df25691911ed7ee71551f68134ab): season manifest/archive access, deterministic collection automation proposals and UTC reset markers.
+- A6 [976ece7](https://github.com/SelfBot2004/Looted-Havoc/commit/976ece7b1e35f472bd2bdf7dd4483e7408039161): native backup picker, accessible settings, reel display, collection equipment, raid/boss and profile affordances, foreground automation. 
+- Coordinator connected companion and seasonal providers to the campaign, and added a programmatic five-plot settlement board. No art assets added.
+- Evidence table distinguishes a present source path from verification. 95 feature IDs have provisional implementation evidence recorded in this snapshot; remaining IDs are not represented as complete. No functional testing, economy simulation, profiling, app launch, APK export or playtest. Only essential bootstrap and UI script compilation (Godot 4.7.2) was checked while connecting modules.
+
+### Outstanding before I3 can close
+
+- Complete event/archive, inbox and tournament screens, history/statistics, faction browsing, trade and lifecycle paths; confirm every route is an actual command with serverless local state rather than a UI label.
+- Add asset-free world audio/themed symbol presentation if still missing, and carry settings/foreground pause into these paths.
+- Finish the deferred full-command campaign runner and missing fixture coverage. Current ledger forecast deliberately bypasses bosses and full transactions. Do not execute any fixtures or simulation before the integration gate.
+- Independently inspect app-to-domain payloads and handle remaining open IDs. I4 remains locked until all planned paths have landed.

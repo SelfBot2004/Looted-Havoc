@@ -16,6 +16,11 @@ static func catalogue() -> Dictionary:
 		if file != null:
 			var decoded: Variant = JSON.parse_string(file.get_as_text())
 			if decoded is Dictionary:
+				# Godot JSON numbers are floats; RNG requires integer weights.
+				for style: Dictionary in decoded.get("styles", {}).values():
+					var weights: Array = style.get("weights", [])
+					for i: int in range(weights.size()):
+						weights[i] = int(weights[i])
 				_catalogue = decoded
 	return _catalogue
 
