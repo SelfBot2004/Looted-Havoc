@@ -1,0 +1,864 @@
+{
+  "version": 1,
+  "provisional": true,
+  "machines": {
+    "machine_classic": {
+      "unlock_world": 1,
+      "reels": 3,
+      "rows": 3,
+      "strips": [
+        [
+          "common",
+          "uncommon",
+          "common",
+          "rare",
+          "common",
+          "scatter",
+          "uncommon",
+          "attack",
+          "common",
+          "premium",
+          "raid",
+          "common",
+          "wild",
+          "common",
+          "uncommon",
+          "rare",
+          "common",
+          "meter"
+        ],
+        [
+          "common",
+          "rare",
+          "uncommon",
+          "common",
+          "attack",
+          "common",
+          "scatter",
+          "uncommon",
+          "common",
+          "raid",
+          "premium",
+          "common",
+          "wild",
+          "rare",
+          "common",
+          "uncommon",
+          "meter",
+          "common"
+        ],
+        [
+          "uncommon",
+          "common",
+          "raid",
+          "common",
+          "rare",
+          "common",
+          "wild",
+          "common",
+          "uncommon",
+          "scatter",
+          "common",
+          "premium",
+          "attack",
+          "common",
+          "meter",
+          "rare",
+          "common",
+          "uncommon"
+        ]
+      ],
+      "lines": [
+        [
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          1
+        ],
+        [
+          2,
+          2,
+          2
+        ]
+      ],
+      "paytable": {
+        "common": [
+          1
+        ],
+        "uncommon": [
+          2
+        ],
+        "rare": [
+          5
+        ],
+        "premium": [
+          10
+        ]
+      },
+      "cascade_cap": 0,
+      "meter_target": 0,
+      "bonus_weights": [
+        100,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "stake_multipliers": [
+        1,
+        2,
+        5,
+        10
+      ]
+    },
+    "machine_treasure": {
+      "unlock_world": 6,
+      "reels": 5,
+      "rows": 3,
+      "strips": [
+        [
+          "common",
+          "uncommon",
+          "common",
+          "rare",
+          "common",
+          "scatter",
+          "uncommon",
+          "attack",
+          "common",
+          "premium",
+          "raid",
+          "common",
+          "wild",
+          "common",
+          "uncommon",
+          "rare",
+          "common",
+          "meter"
+        ],
+        [
+          "common",
+          "rare",
+          "uncommon",
+          "common",
+          "attack",
+          "common",
+          "scatter",
+          "uncommon",
+          "common",
+          "raid",
+          "premium",
+          "common",
+          "wild",
+          "rare",
+          "common",
+          "uncommon",
+          "meter",
+          "common"
+        ],
+        [
+          "uncommon",
+          "common",
+          "raid",
+          "common",
+          "rare",
+          "common",
+          "wild",
+          "common",
+          "uncommon",
+          "scatter",
+          "common",
+          "premium",
+          "attack",
+          "common",
+          "meter",
+          "rare",
+          "common",
+          "uncommon"
+        ],
+        [
+          "common",
+          "scatter",
+          "rare",
+          "common",
+          "uncommon",
+          "wild",
+          "common",
+          "raid",
+          "common",
+          "meter",
+          "uncommon",
+          "common",
+          "attack",
+          "rare",
+          "common",
+          "premium",
+          "uncommon",
+          "common"
+        ],
+        [
+          "rare",
+          "common",
+          "uncommon",
+          "common",
+          "raid",
+          "uncommon",
+          "common",
+          "attack",
+          "premium",
+          "common",
+          "wild",
+          "common",
+          "meter",
+          "common",
+          "rare",
+          "scatter",
+          "uncommon",
+          "common"
+        ]
+      ],
+      "lines": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        [
+          0,
+          1,
+          2,
+          1,
+          0
+        ],
+        [
+          2,
+          1,
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          0,
+          1,
+          2,
+          2
+        ],
+        [
+          2,
+          2,
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          1,
+          2,
+          1
+        ],
+        [
+          1,
+          2,
+          1,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          0,
+          1,
+          0
+        ]
+      ],
+      "paytable": {
+        "common": [
+          1,
+          2,
+          4
+        ],
+        "uncommon": [
+          2,
+          4,
+          8
+        ],
+        "rare": [
+          3,
+          8,
+          16
+        ],
+        "premium": [
+          5,
+          12,
+          30
+        ]
+      },
+      "cascade_cap": 0,
+      "meter_target": 0,
+      "bonus_weights": [
+        20,
+        14,
+        12,
+        10,
+        10,
+        8,
+        8,
+        4,
+        8,
+        6
+      ],
+      "stake_multipliers": [
+        1,
+        2,
+        5,
+        10
+      ]
+    },
+    "machine_cascade": {
+      "unlock_world": 13,
+      "reels": 5,
+      "rows": 3,
+      "strips": [
+        [
+          "common",
+          "uncommon",
+          "common",
+          "rare",
+          "common",
+          "scatter",
+          "uncommon",
+          "attack",
+          "common",
+          "premium",
+          "raid",
+          "common",
+          "wild",
+          "common",
+          "uncommon",
+          "rare",
+          "common",
+          "meter"
+        ],
+        [
+          "common",
+          "rare",
+          "uncommon",
+          "common",
+          "attack",
+          "common",
+          "scatter",
+          "uncommon",
+          "common",
+          "raid",
+          "premium",
+          "common",
+          "wild",
+          "rare",
+          "common",
+          "uncommon",
+          "meter",
+          "common"
+        ],
+        [
+          "uncommon",
+          "common",
+          "raid",
+          "common",
+          "rare",
+          "common",
+          "wild",
+          "common",
+          "uncommon",
+          "scatter",
+          "common",
+          "premium",
+          "attack",
+          "common",
+          "meter",
+          "rare",
+          "common",
+          "uncommon"
+        ],
+        [
+          "common",
+          "scatter",
+          "rare",
+          "common",
+          "uncommon",
+          "wild",
+          "common",
+          "raid",
+          "common",
+          "meter",
+          "uncommon",
+          "common",
+          "attack",
+          "rare",
+          "common",
+          "premium",
+          "uncommon",
+          "common"
+        ],
+        [
+          "rare",
+          "common",
+          "uncommon",
+          "common",
+          "raid",
+          "uncommon",
+          "common",
+          "attack",
+          "premium",
+          "common",
+          "wild",
+          "common",
+          "meter",
+          "common",
+          "rare",
+          "scatter",
+          "uncommon",
+          "common"
+        ]
+      ],
+      "lines": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        [
+          0,
+          1,
+          2,
+          1,
+          0
+        ],
+        [
+          2,
+          1,
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          0,
+          1,
+          2,
+          2
+        ],
+        [
+          2,
+          2,
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          1,
+          2,
+          1
+        ],
+        [
+          1,
+          2,
+          1,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          0,
+          1,
+          0
+        ]
+      ],
+      "paytable": {
+        "common": [
+          1,
+          2,
+          4
+        ],
+        "uncommon": [
+          2,
+          4,
+          8
+        ],
+        "rare": [
+          3,
+          8,
+          16
+        ],
+        "premium": [
+          5,
+          12,
+          30
+        ]
+      },
+      "cascade_cap": 5,
+      "meter_target": 0,
+      "bonus_weights": [
+        20,
+        14,
+        12,
+        10,
+        10,
+        8,
+        8,
+        4,
+        8,
+        6
+      ],
+      "stake_multipliers": [
+        1,
+        2,
+        5,
+        10
+      ]
+    },
+    "machine_royale": {
+      "unlock_world": 25,
+      "reels": 5,
+      "rows": 3,
+      "strips": [
+        [
+          "common",
+          "uncommon",
+          "common",
+          "rare",
+          "common",
+          "scatter",
+          "uncommon",
+          "attack",
+          "common",
+          "premium",
+          "raid",
+          "common",
+          "wild",
+          "common",
+          "uncommon",
+          "rare",
+          "common",
+          "meter"
+        ],
+        [
+          "common",
+          "rare",
+          "uncommon",
+          "common",
+          "attack",
+          "common",
+          "scatter",
+          "uncommon",
+          "common",
+          "raid",
+          "premium",
+          "common",
+          "wild",
+          "rare",
+          "common",
+          "uncommon",
+          "meter",
+          "common"
+        ],
+        [
+          "uncommon",
+          "common",
+          "raid",
+          "common",
+          "rare",
+          "common",
+          "wild",
+          "common",
+          "uncommon",
+          "scatter",
+          "common",
+          "premium",
+          "attack",
+          "common",
+          "meter",
+          "rare",
+          "common",
+          "uncommon"
+        ],
+        [
+          "common",
+          "scatter",
+          "rare",
+          "common",
+          "uncommon",
+          "wild",
+          "common",
+          "raid",
+          "common",
+          "meter",
+          "uncommon",
+          "common",
+          "attack",
+          "rare",
+          "common",
+          "premium",
+          "uncommon",
+          "common"
+        ],
+        [
+          "rare",
+          "common",
+          "uncommon",
+          "common",
+          "raid",
+          "uncommon",
+          "common",
+          "attack",
+          "premium",
+          "common",
+          "wild",
+          "common",
+          "meter",
+          "common",
+          "rare",
+          "scatter",
+          "uncommon",
+          "common"
+        ]
+      ],
+      "lines": [
+        [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        [
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        [
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        [
+          0,
+          1,
+          2,
+          1,
+          0
+        ],
+        [
+          2,
+          1,
+          0,
+          1,
+          2
+        ],
+        [
+          0,
+          0,
+          1,
+          2,
+          2
+        ],
+        [
+          2,
+          2,
+          1,
+          0,
+          0
+        ],
+        [
+          1,
+          0,
+          1,
+          2,
+          1
+        ],
+        [
+          1,
+          2,
+          1,
+          0,
+          1
+        ],
+        [
+          0,
+          1,
+          0,
+          1,
+          0
+        ]
+      ],
+      "paytable": {
+        "common": [
+          1,
+          2,
+          4
+        ],
+        "uncommon": [
+          2,
+          4,
+          8
+        ],
+        "rare": [
+          3,
+          8,
+          16
+        ],
+        "premium": [
+          5,
+          12,
+          30
+        ]
+      },
+      "cascade_cap": 0,
+      "meter_target": 8,
+      "bonus_weights": [
+        20,
+        14,
+        12,
+        10,
+        10,
+        8,
+        8,
+        4,
+        8,
+        6
+      ],
+      "stake_multipliers": [
+        1,
+        2,
+        5,
+        10
+      ]
+    }
+  },
+  "bonuses": [
+    {
+      "id": "bonus_classic",
+      "spins": 10,
+      "modifier": "classic"
+    },
+    {
+      "id": "bonus_gold_rush",
+      "spins": 12,
+      "modifier": "gold_rush"
+    },
+    {
+      "id": "bonus_wild_havoc",
+      "spins": 10,
+      "modifier": "wild_havoc"
+    },
+    {
+      "id": "bonus_gem_frenzy",
+      "spins": 10,
+      "modifier": "gem_frenzy"
+    },
+    {
+      "id": "bonus_raid_rampage",
+      "spins": 10,
+      "modifier": "raid_rampage"
+    },
+    {
+      "id": "bonus_vault_breaker",
+      "spins": 10,
+      "modifier": "vault_breaker"
+    },
+    {
+      "id": "bonus_multiplier_madness",
+      "spins": 8,
+      "modifier": "multiplier_madness"
+    },
+    {
+      "id": "bonus_jackpot_hunt",
+      "spins": 10,
+      "modifier": "jackpot_hunt"
+    },
+    {
+      "id": "bonus_companion_frenzy",
+      "spins": 10,
+      "modifier": "companion_frenzy"
+    },
+    {
+      "id": "bonus_mega_havoc",
+      "spins": 15,
+      "modifier": "mega_havoc"
+    }
+  ],
+  "jackpots": [
+    {
+      "tier": "mini",
+      "weight": 1000,
+      "multiplier": 25
+    },
+    {
+      "tier": "major",
+      "weight": 100,
+      "multiplier": 100
+    },
+    {
+      "tier": "mega",
+      "weight": 10,
+      "multiplier": 500
+    },
+    {
+      "tier": "havoc",
+      "weight": 1,
+      "multiplier": 2500
+    }
+  ],
+  "jackpot_denominator": 100000,
+  "jackpot_pool_cap": 250000,
+  "jackpot_contribution_percent": 1
+}
