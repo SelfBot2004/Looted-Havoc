@@ -8,16 +8,15 @@ const PATHS := {
 var modules: Dictionary = {}
 var scripts: Dictionary = {}
 
-func install(_store_node: Node) -> void:
-	for key: String in PATHS:
-		if not ResourceLoader.exists(PATHS[key]):
-			continue
-		var script: Script = load(PATHS[key])
-		if script == null or not script.can_instantiate():
-			continue
-		var service: Object = script.new()
-		modules[key] = service
-		scripts[key] = script
+func install(retained: Dictionary) -> void:
+	modules = retained
+	for key: Variant in retained:
+		var value: Variant = retained[key]
+		if value is Script:
+			scripts[key] = value
+		elif value is Object:
+			scripts[key] = value.get_script()
+
 
 func render(ui: Control, page: String, state: Dictionary) -> bool:
 	match page:
@@ -133,7 +132,11 @@ func _rivals(ui: Control, page: String, state: Dictionary) -> bool:
 	var rivals: Dictionary = state.get("bot_world", {})
 	var profiles: Dictionary = rivals.get("profiles", {})
 	if page == "Boss":
-		_box(ui, "Boss encounters", "Boss actions appear after campaign prerequisites are met; this panel still needs the boss read model.")
+		var id: String = ui.get_meta("world_id", str(state.get("active_world_id", "world_01")))
+		var card := _box(ui, "Boss encounters", "Choose a move after preparing. Chapter prerequisites still apply.")
+		_action(ui, card, "Prepare for boss", "PrepareBoss", {"world_id": id})
+		for move: String in ["strike", "breach", "distract"]:
+			_action(ui, card, move.capitalize(), "ResolveBossPhase", {"world_id": id, "move": move})
 		return true
 	if page == "Clans":
 		for row: Variant in (rivals.get("clans", {}) as Dictionary).values():
@@ -142,11 +145,16 @@ func _rivals(ui: Control, page: String, state: Dictionary) -> bool:
 				_action(ui, _box(ui, str(row.get("name", id)), "Simulated clan"), "Join", "JoinClan", {"clan_id": id})
 		return true
 	if page == "Leaderboards":
-		var rival: Object = modules.get("rivals")
 		var card := _box(ui, "Local leaderboard", "All rivals are simulated AI.")
-		for row: Variant in (rival.call("leaderboard", state) as Array).slice(0, 30):
+		for row: Variant in (scripts["rivals"].call("leaderboard", state) as Array).slice(0, 30):
 			card.add_child(ui.call("_label", "%s · AI · Level %s" % [row.get("name", "Rival"), row.get("level", 0)], 17, Color("#fff5df")))
 		return true
+	var world: String = ui.get_meta("world_id", str(state.get("active_world_id", "world_01")))
+	var vault: Dictionary = scripts["rivals"].call("vault_view", state)
+	if bool(vault.get("active", not vault.is_empty())):
+		var vault_card := _box(ui, "Raid vault", "Remaining digs: %s. No additional stake." % vault.get("remaining", vault.get("remaining_digs", "—")))
+		for spot: int in range(6):
+			_action(ui, vault_card, "Dig spot %d" % (spot + 1), "RaidDig", {"spot": spot})
 	var offset := int(ui.get_meta("rival_offset", 0))
 	var ids := profiles.keys()
 	if ids.is_empty():
@@ -159,6 +167,24 @@ func _rivals(ui: Control, page: String, state: Dictionary) -> bool:
 		var row: Dictionary = profiles[id]
 		var card := _box(ui, "%s · AI" % row.get("name", id), "%s · Level %s · Shields %s" % [row.get("settlement", ""), row.get("level", 0), row.get("shields", 0)])
 		_action(ui, card, "Offer alliance", "AcceptAlliance", {"bot_id": str(id)})
+		for token: Variant in state.get("action_queue", []):
+			if not token is Dictionary or bool(token.get("claimed", false)):
+				continue
+			var action := str(token.get("type", "")).to_lower()
+			var payload := {"token_id": str(token.get("id", "")), "world_id": world, "bot_id": str(id)}
+			if action == "raid":
+				_action(ui, card, "Open raid vault", "RaidDig", payload)
+			elif action == "sabotage":
+				_action(ui, card, "Sabotage shield", "Sabotage", payload)
+			elif action == "attack":
+				var buildings: Variant = row.get("buildings", [])
+				var options: Array = buildings.keys() if buildings is Dictionary else buildings if buildings is Array else []
+				for building: Variant in options:
+					var target: Dictionary = payload.duplicate()
+					target["building_id"] = str(building.get("id", "")) if building is Dictionary else str(building)
+					_action(ui, card, "Prank %s" % target["building_id"], "Attack", target)
+			if action in ["attack", "raid", "sabotage"]:
+				break
 	return true
 
 func _rival_page(ui: Control, offset: int) -> void:
