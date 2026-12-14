@@ -4,11 +4,11 @@ extends Control
 const PAGES := ["Home", "World", "Rivals", "Collection", "Missions"]
 const MORE := ["Map", "Research", "Boss", "Clans", "Leaderboards", "Market",
 	"Profile", "Settings", "Save and recovery", "Diagnostics", "Help"]
-const INK := Color("#10242e")
-const CARD := Color("#203b48")
-const MINT := Color("#b6efd3")
-const CREAM := Color("#fff5df")
-const AMBER := Color("#ffd29b")
+const INK := Color("#DFF4FF")
+const CARD := Color("#FFF9E8")
+const MINT := Color("#176B67")
+const CREAM := Color("#173D55")
+const AMBER := Color("#9A4730")
 var store_node: Node
 var domain_bindings: RefCounted
 var viewport_shell: MarginContainer
@@ -202,9 +202,13 @@ func _button(title: String, handler: Callable = Callable()) -> Button:
 	button.custom_minimum_size.y = 96.0
 	button.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	button.add_theme_font_size_override("font_size", roundi(34.0 * _font_scale()))
+	for color_key: String in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color"]:
+		button.add_theme_color_override(color_key, CREAM)
+	button.add_theme_color_override("font_disabled_color", Color("#527084"))
 	for style: String in ["normal", "hover", "pressed", "focus", "disabled"]:
 		var frame := StyleBoxFlat.new()
-		frame.bg_color = CARD.lightened(0.13) if style in ["focus", "hover"] else CARD
+		var base: Color = Color("#FF805F") if title in ["Spin", "Stop", "Attack", "Raid"] else CARD
+		frame.bg_color = base.lightened(0.13) if style in ["focus", "hover"] else base
 		frame.set_corner_radius_all(10)
 		frame.set_border_width_all(2 if style == "focus" else 0)
 		frame.border_color = MINT
@@ -346,9 +350,15 @@ func _sync_music(state: Dictionary) -> void:
 	music.call("configure", world_key, ready_to_play and bool(_section(settings, "audio").get("music", true)), app_foreground)
 
 func _welcome() -> void:
+	if _mascot_guide_enabled():
+		_card("Meet Pip", "Your capybara companion joins you for free. Equip and upgrade Pip in Collection.")
 	_card("Build your village. Bother the neighbours.", "Gold, gems and materials are earned in-game. Rival players are simulated AI. No accounts, purchases or cash prizes.")
 	body.add_child(_button("Begin tutorial", _open_tutorial))
 	body.add_child(_button("Skip tutorial and play", _start_playing))
+
+func _mascot_guide_enabled() -> bool:
+	var settings: Dictionary = store_node.call("settings_snapshot")
+	return bool(_section(settings, "tutorial").get("mascot_guide", true))
 
 func _open_tutorial() -> void:
 	tutorial_step = 0
@@ -362,6 +372,9 @@ func _tutorial() -> void:
 	]
 	var row: Array = steps[tutorial_step]
 	_card(row[0], row[1])
+	if _mascot_guide_enabled():
+		var tips := ["Pip: The paytable explains your virtual turn.", "Pip: Let us build something!", "Pip: Your adventure is saved on this device."]
+		_card("Pip", tips[tutorial_step])
 	body.add_child(_button("Finish tutorial" if tutorial_step == 2 else "Next", _tutorial_next))
 	body.add_child(_button("Skip and play", _start_playing))
 
