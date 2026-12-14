@@ -46,7 +46,9 @@ func _ready() -> void:
 	var bootstrap_path := "res://src/game_bootstrap.gd"
 	if ResourceLoader.exists(bootstrap_path):
 		var bootstrap: Script = load(bootstrap_path)
-		bootstrap.call("register_all", store_node)
+		var modules: Dictionary = bootstrap.call("register_all", store_node)
+		if domain_bindings != null:
+			domain_bindings.call("install", modules)
 	boot_status = store_node.call("boot")
 	ready_to_play = bool(boot_status.get("ok", false)) and str(boot_status.get("status", "")) != "CORRUPT"
 	if not ready_to_play:
@@ -92,7 +94,6 @@ func _register_domains() -> void:
 		var bindings: Script = load(bridge)
 		if bindings != null and bindings.can_instantiate():
 			domain_bindings = bindings.new()
-			domain_bindings.call("install", store_node)
 
 func _construct() -> void:
 	var bg := ColorRect.new()
