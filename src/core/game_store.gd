@@ -73,9 +73,37 @@ func boot() -> Dictionary:
 	var result: Dictionary = _saves.load_best()
 	_status = str(result["status"])
 	_state = result.get("state", {})
+	if result["ok"] and not _state.is_empty():
+		var candidate: Dictionary = _state.duplicate(true)
+		if _grant_starter_capybara(candidate):
+			var next_revision: int = Contracts.add_amount(revision(), 1)
+			if next_revision < 0:
+				_record("starter_migration", "OVERFLOW")
+			else:
+				candidate["revision"] = next_revision
+				if Contracts.valid_state(candidate) and _saves.write(candidate):
+					_state = candidate
+				else:
+					_record("starter_migration", "SAVE_FAILED")
 	if not result["ok"]:
 		_record("boot", str(result["error_code"]))
 	return {"ok":result["ok"], "error_code":result.get("error_code",""), "revision":revision(), "status":_status}
+
+## Idempotent content migration; never replaces an existing equipped pet.
+static func _grant_starter_capybara(candidate: Dictionary) -> bool:
+	var ledger: Dictionary = candidate["claim_ledger"]
+	if ledger.has("starter:capybara"):
+		return false
+	var inventory: Dictionary = candidate["inventory"]
+	inventory["pet_capybara"] = 1
+	var companions: Dictionary = candidate["companions"]
+	var levels: Dictionary = companions.get("levels", {})
+	levels["pet_capybara"] = clampi(int(levels.get("pet_capybara", 1)), 1, 5)
+	companions["levels"] = levels
+	if str(companions.get("active_pet", "")).is_empty() and not companions.has("active_pet"):
+		companions["active_pet"] = "pet_capybara"
+	ledger["starter:capybara"] = true
+	return true
 
 func new_game(confirmed: bool = false) -> Dictionary:
 	if _busy or _status == "NOT_BOOTED":
@@ -160,6 +188,7 @@ func import_save(json_text: String, confirmed: bool) -> Dictionary:
 	if next_rev < 0:
 		return _fail("", "OVERFLOW")
 	candidate["revision"] = next_rev
+	_grant_starter_capybara(candidate)
 	candidate["receipt_queue"] = []
 	var water: Dictionary = candidate["clock_watermarks"]
 	water["last_tick"] = maxi(_clock.observed(), int(water["last_tick"]))
