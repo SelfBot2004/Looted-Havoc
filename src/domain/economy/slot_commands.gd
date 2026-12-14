@@ -6,9 +6,9 @@ const CHOICES := [1, 2, 5, 10]
 const Income = preload("res://src/domain/economy/offline_income.gd")
 const TOKEN_CAP := 1000
 
-static func dispatch(state: Dictionary, command: Dictionary, rng: Object) -> Dictionary:
+static func dispatch(state: Dictionary, command: Dictionary, rng: Object, fixed_study_config: Dictionary = {}) -> Dictionary:
 	var draft: Dictionary = state.duplicate(true)
-	var cfg := SlotEngine.read_config()
+	var cfg := SlotEngine.read_config() if fixed_study_config.is_empty() else fixed_study_config
 	if cfg.is_empty():
 		return {"ok":false,"error_code":"MACHINE_CONFIG_UNAVAILABLE"}
 	var machines: Dictionary = cfg.machines
