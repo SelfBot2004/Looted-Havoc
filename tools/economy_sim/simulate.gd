@@ -23,7 +23,7 @@ func _run() -> void:
 		for run_seed in range(seeds):
 			var rng := RandomNumberGenerator.new()
 			rng.seed = run_seed + 31337
-			var draft := {"wallet":{"gold":500000000000},"progression":{"world_id":world},"selected_machine":machine_id}
+			var draft := {"wallet":{"gold":500000000000},"progression":{"world_id":world},"machines":{"_selection":{"machine_id":machine_id,"stake_multiplier":1}}}
 			var count: int = spins / seeds + (1 if run_seed < spins % seeds else 0)
 			for i in range(count):
 				var cid := "s%d_%d" % [run_seed,i]
@@ -58,7 +58,7 @@ func _run() -> void:
 							return
 						draft = bonus.state
 						totals.bonus_payout += int(bonus.display_summary.gross)
-				var initial_tickets: Array = draft.jackpot_tickets.duplicate()
+				var initial_tickets: Array = draft.machines._jackpot_tickets.duplicate()
 				for ticket in initial_tickets:
 					var settled := Economy.dispatch(draft, {"id":str(ticket.id) + "_claim","type":"ResolveJackpot","payload":{"ticket_id":ticket.id}}, rng)
 					if not settled.ok:
