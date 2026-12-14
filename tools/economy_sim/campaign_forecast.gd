@@ -3,7 +3,7 @@ extends SceneTree
 ## godot --headless --script tools/economy_sim/campaign_forecast.gd -- 20
 ## Uses real A2 spin/bonus/jackpot/recovery reducers; construction is a forecast ledger.
 const A2 = preload("res://src/domain/economy/slot_commands.gd")
-const Engine = preload("res://src/domain/slots/slot_engine.gd")
+const SlotEngine = preload("res://src/domain/slots/slot_engine.gd")
 const ECONOMY_CAP := 1000000000000
 const BASE_SEED := 43021
 const MAX_ACTIONS_WORLD := 15000
@@ -15,7 +15,7 @@ func _initialize() -> void:
 func _run() -> void:
 	var args := OS.get_cmdline_user_args()
 	var seeds := clampi(int(args[0]) if not args.is_empty() else 20, MIN_SEEDS, 200)
-	var config := Engine.read_config()
+	var config := SlotEngine.read_config()
 	if config.is_empty():
 		push_error("No machine definitions; forecast cannot start")
 		quit(2)
