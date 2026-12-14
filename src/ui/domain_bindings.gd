@@ -137,7 +137,7 @@ func _world(ui: Control, page: String, state: Dictionary) -> bool:
 		for row: Variant in destinations:
 			if row is Dictionary:
 				var id := str(row.get("world_id", row.get("id", "")))
-				var card := _box(ui, str(row.get("name", id)), "Unlocked" if row.get("unlocked", false) else "Locked")
+				var card := _box(ui, str(row.get("name", id)), "Unlocked" if row.get("unlocked", false) else str(row.get("unlock_reason", "Locked")))
 				card.add_child(ui.call("_button", "Inspect", _inspect_world.bind(ui, id)))
 				if bool(row.get("can_visit", false)):
 					_action(ui, card, "Open seasonal world", "UnlockWorld", {"world_id": id})
@@ -155,7 +155,8 @@ func _world(ui: Control, page: String, state: Dictionary) -> bool:
 				if bool(row.get("completed", false)):
 					card.add_child(ui.call("_label", "Completed", 16, Color("#fff5df")))
 				else:
-					_action(ui, card, "Queue priority", "SelectResearch", {"node_id": id})
+					var queued := (research.get("queue", []) as Array).has(id)
+					_action(ui, card, "Remove from queue" if queued else "Queue priority", "SelectResearch", {"node_id": id, "cancel": queued})
 					_action(ui, card, "Buy research", "CompleteResearch", {"node_id": id}, bool(row.get("unlocked", false)))
 		return true
 	var view: Dictionary = domain.call("world_view", state, selection)
@@ -205,10 +206,23 @@ func _rivals(ui: Control, page: String, state: Dictionary) -> bool:
 	var profiles: Dictionary = rivals.get("profiles", {})
 	if page == "Boss":
 		var id: String = ui.get_meta("world_id", str((state.get("progression", {}) as Dictionary).get("world_id", "world_01")))
-		var card := _box(ui, "Boss encounters", "Choose a move after preparing. Chapter prerequisites still apply.")
-		_action(ui, card, "Prepare for boss", "PrepareBoss", {"world_id": id})
-		for move: String in ["strike", "breach", "distract"]:
-			_action(ui, card, move.capitalize(), "ResolveBossPhase", {"world_id": id, "move": move})
+		var definitions: Dictionary = scripts["rivals"].call("encounters")
+		var world: Dictionary = (state.get("worlds", {}) as Dictionary).get(id, {})
+		var status: Dictionary = world.get("boss_state", {})
+		var matches: Array = (definitions.get("bosses", []) as Array).filter(func(row: Variant) -> bool: return row is Dictionary and row.get("world_id", "") == id)
+		if matches.is_empty():
+			_box(ui, "No boss in this world", "Select a chapter finale in the World map.")
+			return true
+		var spec: Dictionary = matches[0]
+		var phases: Array = spec.get("phases", [])
+		var phase := int(status.get("phase_index", 0))
+		var eligible := bool(world.get("completed_once", false)) and not bool(status.get("cleared", false)) and phase < phases.size()
+		var caption := "Cleared" if bool(status.get("cleared", false)) else "Complete all buildings to unlock" if not eligible else "Phase %d · %s remaining" % [phase + 1, status.get("remaining", phases[phase].get("health", 0))]
+		var card := _box(ui, str(spec.get("name", "Chapter boss")), caption)
+		if eligible:
+			_action(ui, card, "Prepare for boss", "PrepareBoss", {"world_id": id})
+			for move: String in phases[phase].get("allowed", []):
+				_action(ui, card, move.capitalize(), "ResolveBossPhase", {"world_id": id, "move": move})
 		return true
 	if page == "Clans":
 		for row: Variant in (rivals.get("clans", {}) as Dictionary).values():
@@ -223,10 +237,10 @@ func _rivals(ui: Control, page: String, state: Dictionary) -> bool:
 		return true
 	var world: String = ui.get_meta("world_id", str((state.get("progression", {}) as Dictionary).get("world_id", "world_01")))
 	var vault: Dictionary = scripts["rivals"].call("vault_view", state)
-	if bool(vault.get("active", not vault.is_empty())):
+	if not vault.is_empty():
 		var vault_card := _box(ui, "Raid vault", "Remaining digs: %s. No additional stake." % vault.get("remaining", vault.get("remaining_digs", "—")))
 		for spot: int in range(6):
-			_action(ui, vault_card, "Dig spot %d" % (spot + 1), "RaidDig", {"spot": spot})
+			_action(ui, vault_card, "Dig spot %d" % (spot + 1), "RaidDig", {"spot": spot}, int(vault.get("remaining", 0)) > 0 and not (vault.get("picked", []) as Array).has(spot))
 	var offset := int(ui.get_meta("rival_offset", 0))
 	var ids := profiles.keys()
 	if ids.is_empty():
@@ -252,9 +266,18 @@ func _rivals(ui: Control, page: String, state: Dictionary) -> bool:
 				var buildings: Variant = row.get("buildings", [])
 				var options: Array = buildings.keys() if buildings is Dictionary else buildings if buildings is Array else []
 				for building: Variant in options:
+					if building is Dictionary and (int(building.get("purchased_stage", 0)) <= 0 or int(building.get("damage", 0)) >= 2):
+						continue
 					var target: Dictionary = payload.duplicate()
 					target["building_id"] = str(building.get("id", "")) if building is Dictionary else str(building)
 					_action(ui, card, "Prank %s" % target["building_id"], "Attack", target)
+					if (rivals.get("revenge", {}) as Dictionary).has(id):
+						_action(ui, card, "Revenge · %s" % target["building_id"], "Revenge", target)
+					var chain: Dictionary = rivals.get("chain", {})
+					if chain.get("bot_id", "") == id and int(chain.get("count", 3)) < 3:
+						var chain_payload := target.duplicate()
+						chain_payload.merge({"chain_id": chain.get("id", ""), "confirm_chain": true})
+						card.add_child(ui.call("_button", "Confirm next chain action", Callable(ui, "_confirm").bind("Use another attack token", "Only one action will be committed.", Callable(ui, "_submit").bind("Attack", chain_payload))))
 			if action in ["attack", "raid", "sabotage"]:
 				break
 	return true
@@ -372,7 +395,17 @@ func _app(ui: Control, page: String, state: Dictionary) -> bool:
 	var card := _box(ui, page, "Local only. No accounts or telemetry.")
 	if page == "Profile":
 		var profile: Dictionary = state.get("profile", {})
-		card.add_child(ui.call("_label", str(profile.get("display_name", "Local player")), 20, Color("#fff5df")))
+		var name_input := LineEdit.new()
+		name_input.text = str(profile.get("display_name", ""))
+		name_input.placeholder_text = "Optional local name"
+		name_input.max_length = 24
+		name_input.custom_minimum_size.y = 96
+		card.add_child(name_input)
+		card.add_child(ui.call("_button", "Save local profile", _save_profile.bind(ui, name_input, str(profile.get("avatar_id", "")))))
+		var history: Array = state.get("history", [])
+		for row: Variant in history.slice(maxi(0, history.size() - 15)):
+			if row is Dictionary:
+				card.add_child(ui.call("_label", str(row.get("type", row.get("summary", "Completed action"))).capitalize(), 16, Color("#fff5df")))
 	elif page == "Diagnostics":
 		var service: Node = ui.get("store_node")
 		card.add_child(ui.call("_label", "Revision %s · QA execution deferred" % service.call("revision"), 17, Color("#fff5df")))
@@ -443,7 +476,10 @@ func automation_candidate(state: Dictionary) -> Dictionary:
 	var content_script: Script = scripts.get("content")
 	if content_script != null:
 		for method: Dictionary in content_script.get_script_method_list():
-			if method.get("name") == "next_collection_claim":
-				collection = content_script.call("next_collection_claim", state)
+			if method.get("name") == "next_deterministic_collection_action":
+				collection = content_script.call("next_deterministic_collection_action", state)
 				break
 	return world.call("next_automation_command", state, collection)
+
+func _save_profile(ui: Control, field: LineEdit, avatar: String) -> void:
+	ui.call("_submit", "CreateProfile", {"display_name": field.text.strip_edges(), "avatar_id": avatar})
