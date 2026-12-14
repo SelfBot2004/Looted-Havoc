@@ -562,6 +562,8 @@ func _app(ui: Control, page: String, state: Dictionary) -> bool:
 		_action(ui, card, "Text size: %d%%" % roundi(font * 100.0), "UpdateSettings", {"accessibility": {"font_scale": 1.0 if font >= 1.5 else 1.3 if font >= 1.0 and font < 1.3 else 1.6}})
 		var batch := int(settings.get("auto_spin_batch", 10))
 		_action(ui, card, "Auto-spin limit: %d" % batch, "UpdateSettings", {"auto_spin_batch": 1 if batch >= 10 else 5 if batch < 5 else 10})
+		var guide := bool(settings.get("tutorial", {}).get("mascot_guide", true))
+		_action(ui, card, "Pip tutorial guide: %s" % ("On" if guide else "Off"), "UpdateSettings", {"tutorial": {"mascot_guide": not guide}})
 		card.add_child(ui.call("_button", "Replay tutorial", Callable(ui, "_open_tutorial")))
 	return true
 
