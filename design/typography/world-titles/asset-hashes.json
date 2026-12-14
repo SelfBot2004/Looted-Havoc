@@ -1,0 +1,42 @@
+[
+  {
+    "file": "svg/world_01_backing.svg",
+    "bytes": 1399,
+    "sha256": "e3ac3e9a145cd609411b5ae69e19a899609de33674bb4a503ca723d07601ebb4"
+  },
+  {
+    "file": "svg/world_01_editable.svg",
+    "bytes": 65853,
+    "sha256": "95ea187443bb0de9cfef2fea153cf4d5442b095ad5fe3e32d82af11f1c5ff4d5"
+  },
+  {
+    "file": "svg/world_02_backing.svg",
+    "bytes": 1167,
+    "sha256": "9afd7fc646e34f833dd9fc3481fca63f13f828e108baaa5f21a1e2129390d477"
+  },
+  {
+    "file": "svg/world_02_editable.svg",
+    "bytes": 56982,
+    "sha256": "1d600780d2776383d26f3da16f69ebabfd20ac8e96c7c19f2f8ed5fbf3bed065"
+  },
+  {
+    "file": "svg/world_03_backing.svg",
+    "bytes": 1192,
+    "sha256": "4969f1ba175d8296c0f18def1621044dee328639c4c99e27fba08e028a89f907"
+  },
+  {
+    "file": "svg/world_03_editable.svg",
+    "bytes": 62530,
+    "sha256": "7a60b4f3b9c0305ce70f5790483f84fdea6ca37d99f1bdb79cd1e4f954e85657"
+  },
+  {
+    "file": "svg/world_04_backing.svg",
+    "bytes": 1313,
+    "sha256": "8b303c469ccd19607aff890560c53825091c3adddbedeedea388899197879c55"
+  },
+  {
+    "file": "svg/world_04_editable.svg",
+    "bytes": 61659,
+    "sha256": "b43d409041ae33b025077928c5b4ad3ff59d34c3e0578d9d518d61a1adb26727"
+  }
+]

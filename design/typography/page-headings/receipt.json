@@ -1,0 +1,18 @@
+{
+  "frames/collection.svg": {
+    "sha256": "cf32319be2a6782e61244eecd569c999fcfcdb9eb1ab00414d6537e238a92592",
+    "bytes": 1646
+  },
+  "frames/map.svg": {
+    "sha256": "9cc1af515130f20ccc064b84b93f078c66f266981fbcfebe9fde7e8a88d6da94",
+    "bytes": 1563
+  },
+  "frames/world.svg": {
+    "sha256": "8ce93bb24204bf2c27b4ebd0461b9262009a4198176d455bbc0164d3b9a2c3f2",
+    "bytes": 1447
+  },
+  "frames/home.svg": {
+    "sha256": "0de4012d9c2e7ad3d7045252c834e82d3cd6e6577696d3f6104a73a862c8d7bf",
+    "bytes": 1460
+  }
+}

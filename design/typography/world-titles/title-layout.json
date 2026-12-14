@@ -1,0 +1,226 @@
+[
+  {
+    "world": "world_01",
+    "canonical": "Prehistoric Wilderness",
+    "font": "Nunito",
+    "font_path": "assets/fonts/nunito/upright-variable.ttf",
+    "font_sha256": "bb55a5ca5c2042335b3991af27c4d0705d0ef41cac6164ac737fd8f2a1e85207",
+    "weight": 900,
+    "fill": "#FFF5DD",
+    "stroke": "#2A2529",
+    "lines": [
+      {
+        "text": "Prehistoric",
+        "font_px": 26,
+        "baseline": 48,
+        "font_extent": [
+          91,
+          28,
+          230,
+          49
+        ]
+      },
+      {
+        "text": "Wilderness",
+        "font_px": 32,
+        "baseline": 80,
+        "font_extent": [
+          70,
+          55,
+          250,
+          81
+        ]
+      }
+    ],
+    "accents": [
+      {
+        "source": "calibration/runtime/world_01/symbol_01_flint.png",
+        "box": [
+          14,
+          38,
+          43,
+          43
+        ],
+        "sha256": "0af1449ee571b8240d6921fe5ef3eb021d8e1158614ce490f3cc728902481dfe"
+      },
+      {
+        "source": "calibration/runtime/world_01/symbol_01_amber.png",
+        "box": [
+          263,
+          39,
+          43,
+          43
+        ],
+        "sha256": "6a6b31446550f5ffe758a26c4ddd74f7c3f4aadae821f7ca75825e452a7d634d"
+      }
+    ]
+  },
+  {
+    "world": "world_02",
+    "canonical": "Ancient Egypt",
+    "font": "Figtree",
+    "font_path": "assets/fonts/figtree/upright-variable.ttf",
+    "font_sha256": "26ad3db9b31ff7dde67a91ff515d022d2f495cd506590699cf264f0bfe6fb714",
+    "weight": 900,
+    "fill": "#402820",
+    "stroke": "#FCE4AE",
+    "lines": [
+      {
+        "text": "Ancient",
+        "font_px": 25,
+        "baseline": 45,
+        "font_extent": [
+          112,
+          25,
+          208,
+          46
+        ]
+      },
+      {
+        "text": "Egypt",
+        "font_px": 40,
+        "baseline": 77,
+        "font_extent": [
+          102,
+          47,
+          218,
+          87
+        ]
+      }
+    ],
+    "accents": [
+      {
+        "source": "calibration/runtime/world_02/symbol_02_scarab.png",
+        "box": [
+          26,
+          36,
+          48,
+          48
+        ],
+        "sha256": "658f519311dad3dcc86f661c0131aa04f1b46f6cd4678d4b4bd960e58ecea3f9"
+      },
+      {
+        "source": "calibration/runtime/world_02/symbol_02_lotus.png",
+        "box": [
+          249,
+          42,
+          40,
+          40
+        ],
+        "sha256": "6374c04b66d4b5e813c74e9a4eda1cd7c44f9631088c623a2bd7a37bc88f5186"
+      }
+    ]
+  },
+  {
+    "world": "world_03",
+    "canonical": "Ancient Greece",
+    "font": "Atkinson Hyperlegible Next",
+    "font_path": "assets/fonts/atkinsonhyperlegiblenext/upright-variable.ttf",
+    "font_sha256": "5a455d1cfa099b601ab70751bb9673e8fe1854dc4500c80e1a220d0d75e31745",
+    "weight": 800,
+    "fill": "#FFF7DA",
+    "stroke": "#142744",
+    "lines": [
+      {
+        "text": "Ancient",
+        "font_px": 25,
+        "baseline": 44,
+        "font_extent": [
+          113,
+          23,
+          208,
+          45
+        ]
+      },
+      {
+        "text": "Greece",
+        "font_px": 39,
+        "baseline": 80,
+        "font_extent": [
+          94,
+          53,
+          227,
+          81
+        ]
+      }
+    ],
+    "accents": [
+      {
+        "source": "calibration/runtime/world_03/symbol_03_owl.png",
+        "box": [
+          21,
+          37,
+          46,
+          46
+        ],
+        "sha256": "79fbddc8e405fccfd56dfa4a79ec9e08aea212ab059d3913e010f0773dc74627"
+      },
+      {
+        "source": "calibration/runtime/world_03/symbol_03_olive.png",
+        "box": [
+          257,
+          39,
+          45,
+          45
+        ],
+        "sha256": "eb300a17fff2b0661a88d9cd4018874ce55673656e4e8454a7d7a9b6748ea06a"
+      }
+    ]
+  },
+  {
+    "world": "world_04",
+    "canonical": "Roman Empire",
+    "font": "Figtree",
+    "font_path": "assets/fonts/figtree/upright-variable.ttf",
+    "font_sha256": "26ad3db9b31ff7dde67a91ff515d022d2f495cd506590699cf264f0bfe6fb714",
+    "weight": 850,
+    "fill": "#FFF3D5",
+    "stroke": "#531F30",
+    "lines": [
+      {
+        "text": "Roman",
+        "font_px": 28,
+        "baseline": 45,
+        "font_extent": [
+          114,
+          25,
+          207,
+          46
+        ]
+      },
+      {
+        "text": "Empire",
+        "font_px": 37,
+        "baseline": 80,
+        "font_extent": [
+          97,
+          51,
+          223,
+          88
+        ]
+      }
+    ],
+    "accents": [
+      {
+        "source": "calibration/runtime/world_04/symbol_04_shield.png",
+        "box": [
+          21,
+          35,
+          49,
+          49
+        ],
+        "sha256": "82ef7849acd917ca51ffcabcaac9d0983716b8f5529af54162090396fca32c57"
+      },
+      {
+        "source": "calibration/runtime/world_04/symbol_04_laurel.png",
+        "box": [
+          252,
+          39,
+          45,
+          45
+        ],
+        "sha256": "f57c04cf9aa5fa327e699e6e6bed3eb2c2048b47ead01a3e57df9a4c02430745"
+      }
+    ]
+  }
+]

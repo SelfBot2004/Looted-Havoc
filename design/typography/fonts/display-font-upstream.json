@@ -1,0 +1,98 @@
+{
+  "source_commit": "99c71a05dd6b9e1224bd42d3ecef52ad91f72f65",
+  "packs": [
+    {
+      "id": "lilitaone",
+      "family": "Lilita One",
+      "style": "Regular",
+      "version": "Version 1.002",
+      "axes": {},
+      "font": {
+        "path": "packs/lilitaone/display.ttf",
+        "sha256": "f5b641c45c69d772ee4eda687bc9fda411d5cad6b0b45371491da4580cbc8d59",
+        "bytes": 28092
+      },
+      "notice": {
+        "path": "packs/lilitaone/OFL.txt",
+        "sha256": "255d5debbb80eb2ea762644311f266a279e8778f00156655a516e2b7781a63e1",
+        "bytes": 4392
+      },
+      "binary_source": "https://github.com/google/fonts/blob/99c71a05dd6b9e1224bd42d3ecef52ad91f72f65/ofl/lilitaone/LilitaOne-Regular.ttf",
+      "notice_source": "https://github.com/google/fonts/blob/99c71a05dd6b9e1224bd42d3ecef52ad91f72f65/ofl/lilitaone/OFL.txt",
+      "fallback_chars": [
+        "★",
+        "☆",
+        "✓",
+        "✕",
+        "◆",
+        "■",
+        "□",
+        "⚡",
+        "→",
+        "←",
+        "▲",
+        "▼"
+      ],
+      "required_glyph_check": "PASS",
+      "typography_pair": "Nunito",
+      "usage": "Chests, mission headers and short action titles"
+    },
+    {
+      "id": "fraunces",
+      "family": "Fraunces",
+      "style": "Regular",
+      "version": "Version 1.000;[b76b70a41]",
+      "axes": {
+        "opsz": [
+          9.0,
+          9.0,
+          144.0
+        ],
+        "wght": [
+          100.0,
+          900.0,
+          900.0
+        ],
+        "SOFT": [
+          0.0,
+          0.0,
+          100.0
+        ],
+        "WONK": [
+          0.0,
+          1.0,
+          1.0
+        ]
+      },
+      "font": {
+        "path": "packs/fraunces/display.ttf",
+        "sha256": "177ff6c0f14e5550a3c624247cd1189611d4eb65d000b14944c63d967958abbb",
+        "bytes": 360440
+      },
+      "notice": {
+        "path": "packs/fraunces/OFL.txt",
+        "sha256": "bdf4c22802eaf804f998195871c6b8938aac2ac14b2d78a8bd66a6f1eced833b",
+        "bytes": 4391
+      },
+      "binary_source": "https://github.com/google/fonts/blob/99c71a05dd6b9e1224bd42d3ecef52ad91f72f65/ofl/fraunces/Fraunces%5BSOFT%2CWONK%2Copsz%2Cwght%5D.ttf",
+      "notice_source": "https://github.com/google/fonts/blob/99c71a05dd6b9e1224bd42d3ecef52ad91f72f65/ofl/fraunces/OFL.txt",
+      "fallback_chars": [
+        "★",
+        "☆",
+        "✓",
+        "✕",
+        "◆",
+        "■",
+        "□",
+        "⚡",
+        "→",
+        "←",
+        "▲",
+        "▼"
+      ],
+      "required_glyph_check": "PASS",
+      "typography_pair": "Figtree or Atkinson Hyperlegible Next",
+      "usage": "World names, story chapter titles and collection albums"
+    }
+  ]
+}

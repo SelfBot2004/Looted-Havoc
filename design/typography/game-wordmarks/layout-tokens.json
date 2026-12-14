@@ -1,0 +1,122 @@
+{
+  "faces": [
+    {
+      "family": "Lilita One",
+      "file": "fonts/lilita/display.ttf",
+      "weight": "400",
+      "sha256": "f5b641c45c69d772ee4eda687bc9fda411d5cad6b0b45371491da4580cbc8d59",
+      "licence": "fonts/lilita/OFL.txt"
+    },
+    {
+      "family": "Nunito",
+      "file": "fonts/nunito/upright-variable.ttf",
+      "weight": "900 title; variable 200–1000 upstream",
+      "sha256": "bb55a5ca5c2042335b3991af27c4d0705d0ef41cac6164ac737fd8f2a1e85207",
+      "licence": "fonts/nunito/OFL.txt"
+    }
+  ],
+  "live_copy": {
+    "game_title": "Looted: Havoc",
+    "sample_header": "Collection"
+  },
+  "notes": "Only no-brand backings are per-screen assets. Localize live copy separately; editable branded SVGs are specimens and possible fixed product-logo source, not game labels.",
+  "designs": {
+    "crest": {
+      "dimensions": [
+        320,
+        196
+      ],
+      "safe_text_rect": [
+        48,
+        38,
+        224,
+        120
+      ],
+      "description": "Stacked splash crest; dark ocean-enamel contour with antique brass and jade rivet.",
+      "title": [
+        {
+          "text": "LOOTED:",
+          "x_anchor": 157,
+          "baseline": 85,
+          "font_px": 55,
+          "fill": "url(#paper)",
+          "font_family": "Lilita One",
+          "font_weight": 400,
+          "effect": "premium"
+        },
+        {
+          "text": "HAVOC",
+          "x_anchor": 158,
+          "baseline": 146,
+          "font_px": 66,
+          "fill": "url(#gold)",
+          "font_family": "Lilita One",
+          "font_weight": 400,
+          "effect": "premium"
+        }
+      ]
+    },
+    "plaque": {
+      "dimensions": [
+        320,
+        94
+      ],
+      "safe_text_rect": [
+        59,
+        28,
+        202,
+        44
+      ],
+      "description": "Compact one-line landscape or menu banner; rounded dark teal indigo with angled sail tips.",
+      "title": [
+        {
+          "text": "Looted: Havoc",
+          "x_anchor": 160,
+          "baseline": 60,
+          "font_px": 32,
+          "fill": "url(#paper)",
+          "font_family": "Lilita One",
+          "font_weight": 400,
+          "effect": "premium"
+        }
+      ]
+    },
+    "parchment": {
+      "dimensions": [
+        320,
+        80
+      ],
+      "safe_text_rect": [
+        75,
+        16,
+        170,
+        48
+      ],
+      "description": "Quieter parchment with painted leather ribbon ends, best for shorter editable section names.",
+      "title": [
+        {
+          "text": "Looted: Havoc",
+          "x_anchor": 160,
+          "baseline": 47,
+          "font_px": 23,
+          "fill": "#3c2927",
+          "font_family": "Nunito",
+          "font_weight": 900,
+          "effect": "flat"
+        }
+      ],
+      "sample_header": [
+        {
+          "text": "Collection",
+          "x_anchor": 160,
+          "baseline": 48,
+          "font_px": 29,
+          "fill": "#3c2927",
+          "font_family": "Nunito",
+          "font_weight": 900,
+          "effect": "flat"
+        }
+      ]
+    }
+  }
+}

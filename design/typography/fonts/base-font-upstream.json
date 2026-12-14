@@ -1,0 +1,127 @@
+{
+  "source_commit": "99c71a05dd6b9e1224bd42d3ecef52ad91f72f65",
+  "packs": [
+    {
+      "id": "nunito",
+      "label": "Playful",
+      "family": "Nunito",
+      "version": "Version 3.602",
+      "font": {
+        "path": "packs/nunito/upright-variable.ttf",
+        "sha256": "bb55a5ca5c2042335b3991af27c4d0705d0ef41cac6164ac737fd8f2a1e85207",
+        "bytes": 276932
+      },
+      "license": {
+        "path": "packs/nunito/OFL.txt",
+        "sha256": "580df76c95a1ec5ab878ceb25bb3d85c6a076804e9c970c8c6972aea775fdf65",
+        "bytes": 4385
+      },
+      "font_source": "https://github.com/google/fonts/blob/99c71a05dd6b9e1224bd42d3ecef52ad91f72f65/ofl/nunito/Nunito%5Bwght%5D.ttf",
+      "license_source": "https://github.com/google/fonts/blob/99c71a05dd6b9e1224bd42d3ecef52ad91f72f65/ofl/nunito/OFL.txt",
+      "axis": {
+        "wght": [
+          200.0,
+          200.0,
+          1000.0
+        ]
+      },
+      "body_weight": 500,
+      "heading_weight": 850,
+      "characters_requiring_fallback": [
+        "\u2605",
+        "\u2606",
+        "\u2713",
+        "\u2715",
+        "\u25c6",
+        "\u25a0",
+        "\u25a1",
+        "\u26a1",
+        "\u2192",
+        "\u2190",
+        "\u25b2",
+        "\u25bc"
+      ]
+    },
+    {
+      "id": "figtree",
+      "label": "Clean",
+      "family": "Figtree",
+      "version": "Version 2.002",
+      "font": {
+        "path": "packs/figtree/upright-variable.ttf",
+        "sha256": "26ad3db9b31ff7dde67a91ff515d022d2f495cd506590699cf264f0bfe6fb714",
+        "bytes": 62712
+      },
+      "license": {
+        "path": "packs/figtree/OFL.txt",
+        "sha256": "140d37233e7f3ce7313798befa9600893bcceaf41a55fa0fa5ad52f7f657a268",
+        "bytes": 4388
+      },
+      "font_source": "https://github.com/google/fonts/blob/99c71a05dd6b9e1224bd42d3ecef52ad91f72f65/ofl/figtree/Figtree%5Bwght%5D.ttf",
+      "license_source": "https://github.com/google/fonts/blob/99c71a05dd6b9e1224bd42d3ecef52ad91f72f65/ofl/figtree/OFL.txt",
+      "axis": {
+        "wght": [
+          300.0,
+          300.0,
+          900.0
+        ]
+      },
+      "body_weight": 500,
+      "heading_weight": 750,
+      "characters_requiring_fallback": [
+        "\u2605",
+        "\u2606",
+        "\u2713",
+        "\u2715",
+        "\u25c6",
+        "\u25a0",
+        "\u25a1",
+        "\u26a1",
+        "\u25b2",
+        "\u25bc"
+      ]
+    },
+    {
+      "id": "atkinsonhyperlegiblenext",
+      "label": "Clear",
+      "family": "Atkinson Hyperlegible Next",
+      "version": "Version 2.001",
+      "font": {
+        "path": "packs/atkinsonhyperlegiblenext/upright-variable.ttf",
+        "sha256": "5a455d1cfa099b601ab70751bb9673e8fe1854dc4500c80e1a220d0d75e31745",
+        "bytes": 114552
+      },
+      "license": {
+        "path": "packs/atkinsonhyperlegiblenext/OFL.txt",
+        "sha256": "aca6a428580965d2297d1b718042dd427c2a9443ece3b0d02d758e161e0c4030",
+        "bytes": 4431
+      },
+      "font_source": "https://github.com/google/fonts/blob/99c71a05dd6b9e1224bd42d3ecef52ad91f72f65/ofl/atkinsonhyperlegiblenext/AtkinsonHyperlegibleNext%5Bwght%5D.ttf",
+      "license_source": "https://github.com/google/fonts/blob/99c71a05dd6b9e1224bd42d3ecef52ad91f72f65/ofl/atkinsonhyperlegiblenext/OFL.txt",
+      "axis": {
+        "wght": [
+          200.0,
+          400.0,
+          800.0
+        ]
+      },
+      "body_weight": 500,
+      "heading_weight": 700,
+      "characters_requiring_fallback": [
+        "\u2605",
+        "\u2606",
+        "\u2713",
+        "\u2715",
+        "\u25c6",
+        "\u25a0",
+        "\u25a1",
+        "\u26a1",
+        "\u2192",
+        "\u2190",
+        "\u25b2",
+        "\u25bc"
+      ]
+    }
+  ],
+  "fallback": "Retain Godot default/project fallback for missing glyphs; use an SVG for any critical ornamental glyph not guaranteed by fallback."
+}

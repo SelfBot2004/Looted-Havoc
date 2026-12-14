@@ -1,0 +1,90 @@
+[
+  {
+    "key": "spin",
+    "narrow_decorative_svg": "spin.svg",
+    "backing": "spin-backing.svg",
+    "font": "Nunito variable wght 900",
+    "viewbox": [
+      221,
+      70
+    ],
+    "sha256": "1d5ff7c9bb9ba40e166eee33f0ad55b134c736712a4ed14e41b712fe1353c03a"
+  },
+  {
+    "key": "build",
+    "narrow_decorative_svg": "build.svg",
+    "backing": "build-backing.svg",
+    "font": "Nunito variable wght 900",
+    "viewbox": [
+      256,
+      70
+    ],
+    "sha256": "74b78afb9c83b53d8aebe3ff565cc25bcef6dcf561ae5b719654928834c6681d"
+  },
+  {
+    "key": "explore",
+    "narrow_decorative_svg": "explore.svg",
+    "backing": "explore-backing.svg",
+    "font": "Nunito variable wght 900",
+    "viewbox": [
+      329,
+      70
+    ],
+    "sha256": "08b47a9211942d113199a00dfe019538a035a7f9c4120ed4a8f7657e0228273b"
+  },
+  {
+    "key": "collection",
+    "narrow_decorative_svg": "collection.svg",
+    "backing": "collection-backing.svg",
+    "font": "Nunito variable wght 900",
+    "viewbox": [
+      415,
+      70
+    ],
+    "sha256": "7bd00da26257fe6413ad27fe1ae77b991e736d8e2446769d27ed42de88de79be"
+  },
+  {
+    "key": "treasure-hunt",
+    "narrow_decorative_svg": "treasure-hunt.svg",
+    "backing": "treasure-hunt-backing.svg",
+    "font": "Nunito variable wght 900",
+    "viewbox": [
+      521,
+      70
+    ],
+    "sha256": "ce6338b386dd649ff9b970134b4d33bd0c15f1d3d0ff90eac0ed590e3016f276"
+  },
+  {
+    "key": "world-complete",
+    "narrow_decorative_svg": "world-complete.svg",
+    "backing": "world-complete-backing.svg",
+    "font": "Nunito variable wght 900",
+    "viewbox": [
+      575,
+      70
+    ],
+    "sha256": "f88a19d906026e3f57b65c43068d33df352312f0f976fe9d3b2beb981dbba263"
+  },
+  {
+    "key": "welcome",
+    "narrow_decorative_svg": "welcome.svg",
+    "backing": "welcome-backing.svg",
+    "font": "Nunito variable wght 900",
+    "viewbox": [
+      358,
+      70
+    ],
+    "sha256": "ce5ee9cd3e790f19cdbca1bb3427060e22da97ed7ac98e3a1f6a759e60f6209a"
+  },
+  {
+    "key": "research",
+    "narrow_decorative_svg": "research.svg",
+    "backing": "research-backing.svg",
+    "font": "Nunito variable wght 900",
+    "viewbox": [
+      370,
+      70
+    ],
+    "sha256": "588265cef65da121afefac50438cd32238c4d605755e0cf9c5a501f4a6adfe99"
+  }
+]

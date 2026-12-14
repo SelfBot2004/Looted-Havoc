@@ -1,0 +1,511 @@
+[
+  {
+    "id": "settings",
+    "view": 320,
+    "scale": 1.0,
+    "header": [
+      "Settings"
+    ],
+    "body": [
+      "Make sound, text and display feel",
+      "right."
+    ],
+    "w": 294,
+    "h": 116,
+    "lead": 19,
+    "kind": "utility",
+    "ink": "#FFF1D4",
+    "muted": "#D4DEEA",
+    "title_font_px": 27,
+    "body_font_px": 15,
+    "stem": "settings-320-100"
+  },
+  {
+    "id": "save_recovery",
+    "view": 320,
+    "scale": 1.0,
+    "header": [
+      "Save & recovery"
+    ],
+    "body": [
+      "See your local progress and recovery",
+      "options."
+    ],
+    "w": 294,
+    "h": 116,
+    "lead": 19,
+    "kind": "utility",
+    "ink": "#FFF1D4",
+    "muted": "#D4DEEA",
+    "title_font_px": 27,
+    "body_font_px": 15,
+    "stem": "save_recovery-320-100"
+  },
+  {
+    "id": "help",
+    "view": 320,
+    "scale": 1.0,
+    "header": [
+      "Help"
+    ],
+    "body": [
+      "Find answers about the game and its",
+      "controls."
+    ],
+    "w": 294,
+    "h": 116,
+    "lead": 19,
+    "kind": "utility",
+    "ink": "#FFF1D4",
+    "muted": "#D4DEEA",
+    "title_font_px": 27,
+    "body_font_px": 15,
+    "stem": "help-320-100"
+  },
+  {
+    "id": "nothing_saved",
+    "view": 320,
+    "scale": 1.0,
+    "header": [
+      "Nothing saved yet"
+    ],
+    "body": [
+      "Your saved items will appear here."
+    ],
+    "w": 294,
+    "h": 116,
+    "lead": 38,
+    "kind": "empty",
+    "ink": "#342237",
+    "muted": "#644636",
+    "title_font_px": 27,
+    "body_font_px": 15,
+    "stem": "nothing_saved-320-100"
+  },
+  {
+    "id": "no_matches",
+    "view": 320,
+    "scale": 1.0,
+    "header": [
+      "No matching items"
+    ],
+    "body": [
+      "Try changing or clearing your filters."
+    ],
+    "w": 294,
+    "h": 116,
+    "lead": 38,
+    "kind": "empty",
+    "ink": "#342237",
+    "muted": "#644636",
+    "title_font_px": 27,
+    "body_font_px": 15,
+    "stem": "no_matches-320-100"
+  },
+  {
+    "id": "no_notices",
+    "view": 320,
+    "scale": 1.0,
+    "header": [
+      "No notices yet"
+    ],
+    "body": [
+      "New notices will appear here."
+    ],
+    "w": 294,
+    "h": 116,
+    "lead": 38,
+    "kind": "empty",
+    "ink": "#342237",
+    "muted": "#644636",
+    "title_font_px": 27,
+    "body_font_px": 15,
+    "stem": "no_notices-320-100"
+  },
+  {
+    "id": "settings",
+    "view": 320,
+    "scale": 1.8,
+    "header": [
+      "Settings"
+    ],
+    "body": [
+      "Make sound, text",
+      "and display feel",
+      "right."
+    ],
+    "w": 294,
+    "h": 208,
+    "lead": 19,
+    "kind": "utility",
+    "ink": "#FFF1D4",
+    "muted": "#D4DEEA",
+    "title_font_px": 49,
+    "body_font_px": 27,
+    "stem": "settings-320-180"
+  },
+  {
+    "id": "save_recovery",
+    "view": 320,
+    "scale": 1.8,
+    "header": [
+      "Save &",
+      "recovery"
+    ],
+    "body": [
+      "See your local",
+      "progress and",
+      "recovery options."
+    ],
+    "w": 294,
+    "h": 264,
+    "lead": 19,
+    "kind": "utility",
+    "ink": "#FFF1D4",
+    "muted": "#D4DEEA",
+    "title_font_px": 49,
+    "body_font_px": 27,
+    "stem": "save_recovery-320-180"
+  },
+  {
+    "id": "help",
+    "view": 320,
+    "scale": 1.8,
+    "header": [
+      "Help"
+    ],
+    "body": [
+      "Find answers about",
+      "the game and its",
+      "controls."
+    ],
+    "w": 294,
+    "h": 208,
+    "lead": 19,
+    "kind": "utility",
+    "ink": "#FFF1D4",
+    "muted": "#D4DEEA",
+    "title_font_px": 49,
+    "body_font_px": 27,
+    "stem": "help-320-180"
+  },
+  {
+    "id": "nothing_saved",
+    "view": 320,
+    "scale": 1.8,
+    "header": [
+      "Nothing",
+      "saved yet"
+    ],
+    "body": [
+      "Your saved items",
+      "will appear here."
+    ],
+    "w": 294,
+    "h": 248,
+    "lead": 38,
+    "kind": "empty",
+    "ink": "#342237",
+    "muted": "#644636",
+    "title_font_px": 49,
+    "body_font_px": 27,
+    "stem": "nothing_saved-320-180"
+  },
+  {
+    "id": "no_matches",
+    "view": 320,
+    "scale": 1.8,
+    "header": [
+      "No",
+      "matching",
+      "items"
+    ],
+    "body": [
+      "Try changing or",
+      "clearing your filters."
+    ],
+    "w": 294,
+    "h": 304,
+    "lead": 38,
+    "kind": "empty",
+    "ink": "#342237",
+    "muted": "#644636",
+    "title_font_px": 49,
+    "body_font_px": 27,
+    "stem": "no_matches-320-180"
+  },
+  {
+    "id": "no_notices",
+    "view": 320,
+    "scale": 1.8,
+    "header": [
+      "No notices",
+      "yet"
+    ],
+    "body": [
+      "New notices will",
+      "appear here."
+    ],
+    "w": 294,
+    "h": 248,
+    "lead": 38,
+    "kind": "empty",
+    "ink": "#342237",
+    "muted": "#644636",
+    "title_font_px": 49,
+    "body_font_px": 27,
+    "stem": "no_notices-320-180"
+  },
+  {
+    "id": "settings",
+    "view": 360,
+    "scale": 1.0,
+    "header": [
+      "Settings"
+    ],
+    "body": [
+      "Make sound, text and display feel right."
+    ],
+    "w": 334,
+    "h": 97,
+    "lead": 19,
+    "kind": "utility",
+    "ink": "#FFF1D4",
+    "muted": "#D4DEEA",
+    "title_font_px": 27,
+    "body_font_px": 15,
+    "stem": "settings-360-100"
+  },
+  {
+    "id": "save_recovery",
+    "view": 360,
+    "scale": 1.0,
+    "header": [
+      "Save & recovery"
+    ],
+    "body": [
+      "See your local progress and recovery",
+      "options."
+    ],
+    "w": 334,
+    "h": 116,
+    "lead": 19,
+    "kind": "utility",
+    "ink": "#FFF1D4",
+    "muted": "#D4DEEA",
+    "title_font_px": 27,
+    "body_font_px": 15,
+    "stem": "save_recovery-360-100"
+  },
+  {
+    "id": "help",
+    "view": 360,
+    "scale": 1.0,
+    "header": [
+      "Help"
+    ],
+    "body": [
+      "Find answers about the game and its",
+      "controls."
+    ],
+    "w": 334,
+    "h": 116,
+    "lead": 19,
+    "kind": "utility",
+    "ink": "#FFF1D4",
+    "muted": "#D4DEEA",
+    "title_font_px": 27,
+    "body_font_px": 15,
+    "stem": "help-360-100"
+  },
+  {
+    "id": "nothing_saved",
+    "view": 360,
+    "scale": 1.0,
+    "header": [
+      "Nothing saved yet"
+    ],
+    "body": [
+      "Your saved items will appear here."
+    ],
+    "w": 334,
+    "h": 116,
+    "lead": 38,
+    "kind": "empty",
+    "ink": "#342237",
+    "muted": "#644636",
+    "title_font_px": 27,
+    "body_font_px": 15,
+    "stem": "nothing_saved-360-100"
+  },
+  {
+    "id": "no_matches",
+    "view": 360,
+    "scale": 1.0,
+    "header": [
+      "No matching items"
+    ],
+    "body": [
+      "Try changing or clearing your filters."
+    ],
+    "w": 334,
+    "h": 116,
+    "lead": 38,
+    "kind": "empty",
+    "ink": "#342237",
+    "muted": "#644636",
+    "title_font_px": 27,
+    "body_font_px": 15,
+    "stem": "no_matches-360-100"
+  },
+  {
+    "id": "no_notices",
+    "view": 360,
+    "scale": 1.0,
+    "header": [
+      "No notices yet"
+    ],
+    "body": [
+      "New notices will appear here."
+    ],
+    "w": 334,
+    "h": 116,
+    "lead": 38,
+    "kind": "empty",
+    "ink": "#342237",
+    "muted": "#644636",
+    "title_font_px": 27,
+    "body_font_px": 15,
+    "stem": "no_notices-360-100"
+  },
+  {
+    "id": "settings",
+    "view": 360,
+    "scale": 1.8,
+    "header": [
+      "Settings"
+    ],
+    "body": [
+      "Make sound, text and",
+      "display feel right."
+    ],
+    "w": 334,
+    "h": 173,
+    "lead": 19,
+    "kind": "utility",
+    "ink": "#FFF1D4",
+    "muted": "#D4DEEA",
+    "title_font_px": 49,
+    "body_font_px": 27,
+    "stem": "settings-360-180"
+  },
+  {
+    "id": "save_recovery",
+    "view": 360,
+    "scale": 1.8,
+    "header": [
+      "Save &",
+      "recovery"
+    ],
+    "body": [
+      "See your local progress",
+      "and recovery options."
+    ],
+    "w": 334,
+    "h": 229,
+    "lead": 19,
+    "kind": "utility",
+    "ink": "#FFF1D4",
+    "muted": "#D4DEEA",
+    "title_font_px": 49,
+    "body_font_px": 27,
+    "stem": "save_recovery-360-180"
+  },
+  {
+    "id": "help",
+    "view": 360,
+    "scale": 1.8,
+    "header": [
+      "Help"
+    ],
+    "body": [
+      "Find answers about the",
+      "game and its controls."
+    ],
+    "w": 334,
+    "h": 173,
+    "lead": 19,
+    "kind": "utility",
+    "ink": "#FFF1D4",
+    "muted": "#D4DEEA",
+    "title_font_px": 49,
+    "body_font_px": 27,
+    "stem": "help-360-180"
+  },
+  {
+    "id": "nothing_saved",
+    "view": 360,
+    "scale": 1.8,
+    "header": [
+      "Nothing",
+      "saved yet"
+    ],
+    "body": [
+      "Your saved items will",
+      "appear here."
+    ],
+    "w": 334,
+    "h": 248,
+    "lead": 38,
+    "kind": "empty",
+    "ink": "#342237",
+    "muted": "#644636",
+    "title_font_px": 49,
+    "body_font_px": 27,
+    "stem": "nothing_saved-360-180"
+  },
+  {
+    "id": "no_matches",
+    "view": 360,
+    "scale": 1.8,
+    "header": [
+      "No matching",
+      "items"
+    ],
+    "body": [
+      "Try changing or",
+      "clearing your filters."
+    ],
+    "w": 334,
+    "h": 248,
+    "lead": 38,
+    "kind": "empty",
+    "ink": "#342237",
+    "muted": "#644636",
+    "title_font_px": 49,
+    "body_font_px": 27,
+    "stem": "no_matches-360-180"
+  },
+  {
+    "id": "no_notices",
+    "view": 360,
+    "scale": 1.8,
+    "header": [
+      "No notices",
+      "yet"
+    ],
+    "body": [
+      "New notices will appear",
+      "here."
+    ],
+    "w": 334,
+    "h": 248,
+    "lead": 38,
+    "kind": "empty",
+    "ink": "#342237",
+    "muted": "#644636",
+    "title_font_px": 49,
+    "body_font_px": 27,
+    "stem": "no_notices-360-180"
+  }
+]
