@@ -470,7 +470,9 @@ func _confirm(title: String, message: String, action: Callable) -> void:
 func _domain_page(state: Dictionary) -> void:
 	if domain_bindings != null and domain_bindings.call("render", self, page, state):
 		return
-	_card("Not available yet", "This screen will use committed local game data when its domain is connected.")
+	_card("Local content unavailable", "This screen could not read its local configuration. Your save has not changed. Try reopening the app or check Diagnostics.")
+	body.add_child(_button("Open diagnostics", _go.bind("Diagnostics")))
+	body.add_child(_button("Back to Home", _go.bind("Home")))
 
 func _schedule_automation(result: Dictionary) -> void:
 	if not started or not app_foreground or catchup_in_progress or automation_pending or auto_remaining > 0 or not bool(result.get("ok", false)):
