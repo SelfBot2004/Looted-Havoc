@@ -47,8 +47,12 @@ func load_current() -> Dictionary:
 	var file := FileAccess.open(directory.path_join("settings.json"), FileAccess.READ)
 	if file == null or file.get_length() > 65536:
 		return DEFAULTS.duplicate(true)
-	var data: Variant = JSON.parse_string(file.get_as_text())
+	var text: String = file.get_as_text()
 	file.close()
+	var parser := JSON.new()
+	if parser.parse(text) != OK:
+		return DEFAULTS.duplicate(true)
+	var data: Variant = parser.data
 	return sanitize(data) if typeof(data) == TYPE_DICTIONARY and data.get("version") == 1 else DEFAULTS.duplicate(true)
 
 func write(settings: Dictionary) -> bool:
