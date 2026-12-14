@@ -65,3 +65,8 @@ Placeholder-only tests started from 79e1e15. Integrated the Android export setti
 
 ### I4 first six-lane QA pass finished
 All combined short regressions, actual funded campaign and four-million seeded virtual spins finished. Signed ARM64 debug package and extracted-resource smoke verified. [QA report](docs/qa/I4_2026-12-14.md) lists fixes, actual evidence and open gates: progression balance, host turn/save latency, physical Android and per-feature visual/device acceptance. No final art generated; no release.
+
+### 2026-12-14 — World 5 and World 6 illustrated candidate
+- Preserved the reusable World art layout registry and scoped manifest IDs. Integrated World 5 art and Ancient Emperor entry, then World 6 art. Individual QA branches retain the reviewed art without merging to main or publishing an APK.
+- Desktop portrait QA: World 5, 206 graphical checks; World 6, 553 graphical checks. Funded campaign test: 20 worlds, 500 upgrades and four bosses; graphics coverage is only through World 6.
+- Shared UI: 11 More route icons, seven new; high-text reel action moved above the result summary without altering spin logic. Added a regression for the large-text free-spin action at 320 px. No physical handset checks.

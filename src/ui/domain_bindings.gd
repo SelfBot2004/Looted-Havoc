@@ -67,6 +67,20 @@ func _slots(ui: Control, state: Dictionary) -> bool:
 		if decorative:
 			ArtQA.motifs(spin, motifs)
 		spin.set_meta("motifs", motifs)
+	var bonus: Array = state.get("bonus_queue", [])
+	var spinning := int(ui.get("auto_remaining")) > 0
+	# At enlarged text sizes the full narrated result can run below the fold.
+	# Put the one live slot action above that readout, with the same callbacks.
+	if not decorative:
+		if spinning:
+			spin.add_child(ui.call("_button", "Stop auto-spin", Callable(ui, "_player_stop")))
+		elif not bonus.is_empty():
+			_action(ui, spin, "Play free spin", "AdvanceBonus")
+			var next_free: Button = spin.get_child(-1)
+			next_free.accessibility_name = "Continue free spins"
+			next_free.tooltip_text = "Continue free spins"
+		else:
+			_action(ui, spin, "Spin", "Spin")
 	var result: Dictionary = ui.get("last_result")
 	for event: Variant in result.get("events", []):
 		if event is Dictionary and str(event.get("type", "")) in ["SpinResolved", "BonusAdvanced", "JackpotResolved"]:
@@ -75,11 +89,11 @@ func _slots(ui: Control, state: Dictionary) -> bool:
 			var grid: Variant = item.get("grid", [])
 			if grid is Array and not grid.is_empty():
 				_reels(ui, spin, grid, str(event.get("id", "")))
-	var bonus: Array = state.get("bonus_queue", [])
-	var spinning := int(ui.get("auto_remaining")) > 0
-	_action(ui, spin, "Spin", "Spin", {}, bonus.is_empty() and not spinning)
-	spin.add_child(ui.call("_button", "Stop auto-spin" if spinning else "Auto-spin (up to 10 turns)", Callable(ui, "_player_stop") if spinning else Callable(ui, "_auto_spin") if bonus.is_empty() else Callable()))
-	if not bonus.is_empty():
+	if decorative or spinning or not bonus.is_empty():
+		_action(ui, spin, "Spin", "Spin", {}, bonus.is_empty() and not spinning)
+	if decorative or not spinning:
+		spin.add_child(ui.call("_button", "Stop auto-spin" if spinning else "Auto-spin (up to 10 turns)", Callable(ui, "_player_stop") if spinning else Callable(ui, "_auto_spin") if bonus.is_empty() else Callable()))
+	if decorative and not bonus.is_empty():
 		_action(ui, spin, "Continue free spins", "AdvanceBonus")
 	var controls := _box(ui, "Machine options", "Change your virtual stake or recover resources.")
 	_action(ui, controls, "Recover gold", "RedeemRecovery")
