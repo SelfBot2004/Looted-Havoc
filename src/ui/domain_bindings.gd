@@ -499,6 +499,14 @@ func _app(ui: Control, page: String, state: Dictionary) -> bool:
 	var card := _box(ui, page, "Local only. No accounts or telemetry.")
 	if page == "Profile":
 		var profile: Dictionary = state.get("profile", {})
+		var equipment: Dictionary = (state.get("collections", {}) as Dictionary).get("equipped", {})
+		var picked := _box(ui, "Equipped appearance")
+		for slot: Variant in equipment:
+			var id := str(equipment[slot])
+			if not id.is_empty():
+				picked.add_child(ui.call("_label", "%s: %s" % [str(slot).capitalize(), id.replace("_", " ").capitalize()], 16, Color("#fff5df")))
+		if equipment.is_empty():
+			picked.add_child(ui.call("_label", "Default appearance. Equip earned cosmetics in Collection.", 16, Color("#fff5df")))
 		var name_input := LineEdit.new()
 		name_input.text = str(profile.get("display_name", ""))
 		name_input.placeholder_text = "Optional local name"
