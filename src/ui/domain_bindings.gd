@@ -126,21 +126,23 @@ func _reels(ui: Control, card: VBoxContainer, columns: Array, event_id: String) 
 			panel.custom_minimum_size = Vector2(0, 68)
 			panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 			grid.add_child(panel)
-			var display := symbol.capitalize()
-			var themes: PackedStringArray = card.get_meta("motifs", PackedStringArray())
-			var tier := ["common", "uncommon", "rare"].find(symbol)
-			if tier >= 0 and tier < themes.size():
-				var caption := themes[tier].replace("_", " ").capitalize()
-				display += "\n" + caption
-			var label: Label = ui.call("_label", display, 13, tints.get(symbol, Color("#fff5df")))
+			var captions := _reel_captions(symbol)
+			var label: Label = ui.call("_label", captions[0], 13, tints.get(symbol, Color("#fff5df")))
 			label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 			label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+			label.autowrap_mode = TextServer.AUTOWRAP_OFF
+			label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+			label.set_meta("reel_role", symbol)
+			label.tooltip_text = symbol.capitalize()
+			panel.tooltip_text = label.tooltip_text
+			label.resized.connect(_fit_reel_caption.bind(label, captions))
 			var contents := VBoxContainer.new()
 			panel.add_child(contents)
 			var art := ArtQA.reel(symbol)
 			if art != null:
 				contents.add_child(art)
 			contents.add_child(label)
+			_fit_reel_caption.call_deferred(label, captions)
 		spoken.append("Row %d: %s" % [row+1,", ".join(PackedStringArray(names))])
 	for caption: String in spoken:
 		card.add_child(ui.call("_label", caption, 13, Color("#fff5df")))
@@ -151,6 +153,35 @@ func _reels(ui: Control, card: VBoxContainer, columns: Array, event_id: String) 
 		if not bool(settings.get("quick_spin", false)) and not bool(motion.get("reduced", false)):
 			grid.modulate.a = 0.42
 			grid.create_tween().tween_property(grid, "modulate:a", 1.0, 0.22)
+
+
+func _reel_captions(symbol: String) -> PackedStringArray:
+	# Keep the motif in the machine header and the full game role in the row
+	# readout. Tiles prioritise one line, without reducing the user's font scale.
+	match symbol:
+		"common": return PackedStringArray(["Coin", "CN", "G"])
+		"uncommon": return PackedStringArray(["Silver", "SLV", "S"])
+		"rare": return PackedStringArray(["Ruby", "RBY", "R"])
+		"premium": return PackedStringArray(["Crown", "CRN", "C"])
+		"scatter": return PackedStringArray(["Bonus", "BNS", "B"])
+		"attack": return PackedStringArray(["Attack", "ATK", "A"])
+		"raid": return PackedStringArray(["Raid", "RD", "D"])
+		"wild": return PackedStringArray(["Wild", "WLD", "W"])
+		"meter": return PackedStringArray(["Meter", "MTR", "M"])
+		_: return PackedStringArray(["—"])
+
+
+func _fit_reel_caption(label: Label, captions: PackedStringArray) -> void:
+	if not is_instance_valid(label) or not label.is_inside_tree() or label.size.x <= 4.0:
+		return
+	var font := label.get_theme_font("font")
+	var font_px := label.get_theme_font_size("font_size")
+	for caption: String in captions:
+		var width := font.get_string_size(caption, HORIZONTAL_ALIGNMENT_LEFT, -1, font_px).x
+		if width <= label.size.x - 4.0:
+			label.text = caption
+			return
+	label.text = captions[-1]
 
 
 func _world(ui: Control, page: String, state: Dictionary) -> bool:

@@ -18,3 +18,14 @@
 No APK was built from this QA-only overlay; current main and development are not changed by it.
 
 A separate debug Web export of the QA scene also succeeded, but the browser could not reach the local test server. No in-game portrait screenshot or device acceptance was obtained from that export.
+
+
+## Narrow portrait follow-up: reel labels
+
+The five-reel grid at 360×780 had 6/15 multiline tile captions at normal text size and 12/15 at 180%. The tile put the full functional name and an extra themed caption in the same narrow cell.
+
+The QA branch now uses a one-line name alongside the art, such as Coin, Silver, or Attack. At larger text settings it selects a shorter caption only when the cell needs it, without reducing the font setting. The theme remains in the machine header, and full functional roles remain in the full-width results and tooltip. No reel probabilities, odds, committed outcomes, or generated assets changed.
+
+Executed `godot --headless --path . --script res://tests/calibration/reel_label_layout.gd -- WIDTH HEIGHT` at 320×568, 360×780 and 412×915 for both three and five reels, each at 100% and 180% font scaling. All **12 layout cases passed**: zero wrapped or over-width tile captions, equal-width columns within layout rounding, stable semantic role metadata and the full-width readout. Baseline QA smoke reruns also passed: 27/27 with art; 17/17 with runtime art removed.
+
+This clears the label-width check by measuring the live Godot Control layout and font metrics. It is not a real-handset screenshot; the hut placement and broader portrait visual gate are unchanged. Development and main are untouched.
