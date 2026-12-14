@@ -76,11 +76,11 @@ func _run() -> void:
 		_check(_texture(app, "world_%02d/enemy.png" % number) != null, "Exact world enemy art %d" % number)
 		_check(_texture(app, "world_01/bg.webp") != null if number == 1 else _texture(app, "world_01/bg.webp") == null,
 			"World 1 terrain/backdrop cannot leak to other worlds %d" % number)
-	for number: int in [1, 2]:
+	for number: int in [1, 2, 3]:
 		var world_id := "world_%02d" % number
 		app.set_meta("world_id", world_id)
 		_go("World")
-		if number == 2:
+		if number > 1:
 			_command("UnlockWorld", {"world_id":world_id})
 		for index: int in range(1, 6):
 			var building_id := "b_%02d_%02d" % [number,index]
@@ -101,15 +101,15 @@ func _run() -> void:
 			else:
 				_check(false, "Stage 5 terrain")
 			await _capture("world-01")
-		if number == 2:
-			var terrain := _texture(app, "world_02/terrain.png")
-			_check(terrain != null and _texture(app, "world_02/bg.webp") != null, "Egypt backdrop and terrain present")
+		if number > 1:
+			var terrain := _texture(app, world_id + "/terrain.png")
+			_check(terrain != null and _texture(app, world_id + "/bg.webp") != null, world_id + " backdrop and terrain present")
 			if terrain != null:
 				var clip: Control = terrain.get_parent()
 				for i: int in range(1, 6):
-					var asset := _texture(app, "world_02/b_02_%02d/s05.png" % i)
-					_check(asset != null and asset.get_parent() == terrain and clip.get_global_rect().grow(1.0).encloses(asset.get_global_rect()), "Egypt stage 5 anchored and within board %d" % i)
-			await _capture("world-02")
+					var asset := _texture(app, "%s/b_%02d_%02d/s05.png" % [world_id,number,i])
+					_check(asset != null and asset.get_parent() == terrain and clip.get_global_rect().grow(1.0).encloses(asset.get_global_rect()), world_id + " stage 5 anchored and within board %d" % i)
+			await _capture("world-%02d" % number)
 		_command("ClaimWorldCompletion", {"world_id":world_id})
 	app.set_meta("collection_filter", {"type":"card","query":"Flint"})
 	_go("Collection")

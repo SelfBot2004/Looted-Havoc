@@ -1,5 +1,5 @@
 {
-  "revision": "chapter-01-egypt-scenery",
+  "revision": "chapter-01-greece-candidate",
   "base": "c26b748939bc7f5e575a8db40daaf15675dac238",
   "date": "2026-12-14",
   "source": "Original OpenAI image generation for Looted Havoc under applicable service terms. No external assets. Crops and alpha normalization derived from masters.",
@@ -6268,6 +6268,1074 @@
         ],
         "bytes": 1049092,
         "sha256": "76def8f5e9dc401dc644251f1450b3df6f2e91df958588ea6d610d24ae663715"
+      }
+    },
+    {
+      "id": "b_03_01/stage_1",
+      "type": "building",
+      "path": "world_03/b_03_01/s01.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1
+      ],
+      "source": "Original project art; WORLD_03_ART receipt.",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 63621,
+        "sha256": "afea1e94353a676d963531d6b944a138ae89a0439be0d1d5f706768cccf5b3de"
+      },
+      "master_receipt": {
+        "px": [
+          1536,
+          1024
+        ],
+        "bytes": 1971039,
+        "sha256": "cc4ff787349a6d42ced260c62f0a8c244840b6766997dd123276cede08323df3"
+      }
+    },
+    {
+      "id": "b_03_01/stage_2",
+      "type": "building",
+      "path": "world_03/b_03_01/s02.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1
+      ],
+      "source": "Original project art; WORLD_03_ART receipt.",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 87183,
+        "sha256": "09d1a5f495027a664ef121abf365653df67b83f194edc2272512720e9bc76593"
+      },
+      "master_receipt": {
+        "px": [
+          1536,
+          1024
+        ],
+        "bytes": 1971039,
+        "sha256": "cc4ff787349a6d42ced260c62f0a8c244840b6766997dd123276cede08323df3"
+      }
+    },
+    {
+      "id": "b_03_01/stage_3",
+      "type": "building",
+      "path": "world_03/b_03_01/s03.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1
+      ],
+      "source": "Original project art; WORLD_03_ART receipt.",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 108125,
+        "sha256": "7f784130c2c764c85ef2addea541f765ed31fc78c043e01102032e855d2227c3"
+      },
+      "master_receipt": {
+        "px": [
+          1536,
+          1024
+        ],
+        "bytes": 1971039,
+        "sha256": "cc4ff787349a6d42ced260c62f0a8c244840b6766997dd123276cede08323df3"
+      }
+    },
+    {
+      "id": "b_03_01/stage_4",
+      "type": "building",
+      "path": "world_03/b_03_01/s04.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1
+      ],
+      "source": "Original project art; WORLD_03_ART receipt.",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 126798,
+        "sha256": "56912699fcaf1b4abd31f31c808c704317d8e54063a3f0c2202c3fa8cd81c838"
+      },
+      "master_receipt": {
+        "px": [
+          1536,
+          1024
+        ],
+        "bytes": 1971039,
+        "sha256": "cc4ff787349a6d42ced260c62f0a8c244840b6766997dd123276cede08323df3"
+      }
+    },
+    {
+      "id": "b_03_01/stage_5",
+      "type": "building",
+      "path": "world_03/b_03_01/s05.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1
+      ],
+      "source": "Original project art; WORLD_03_ART receipt.",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 153632,
+        "sha256": "9a569763685014ca47af6b76950a2308e9596114d10b795fdac3863c8e5b20c6"
+      },
+      "master_receipt": {
+        "px": [
+          1536,
+          1024
+        ],
+        "bytes": 1971039,
+        "sha256": "cc4ff787349a6d42ced260c62f0a8c244840b6766997dd123276cede08323df3"
+      }
+    },
+    {
+      "id": "b_03_02/stage_1",
+      "type": "building",
+      "path": "world_03/b_03_02/s01.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1
+      ],
+      "source": "Original project art; WORLD_03_ART receipt.",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 48388,
+        "sha256": "58cf6f541885cfff28de6c84ce1a8002f6667d2f72b91cea2b3dbbe790b40f5a"
+      },
+      "master_receipt": {
+        "px": [
+          1536,
+          1024
+        ],
+        "bytes": 1901305,
+        "sha256": "6834d0a813331e3758c8c4618abc8e01b8d9b1cf7f9b484db4a8e7bd3716a17d"
+      },
+      "1080p": {
+        "px": [
+          512,
+          512
+        ],
+        "bytes": 80092,
+        "sha256": "8874a230ac0715cea895794553c6bea8c54d122d892e10ed74c66c5e59c99aee"
+      }
+    },
+    {
+      "id": "b_03_02/stage_2",
+      "type": "building",
+      "path": "world_03/b_03_02/s02.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1
+      ],
+      "source": "Original project art; WORLD_03_ART receipt.",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 95312,
+        "sha256": "46144d49fdb52f1f2220494fe9f144888d587c1c53a81acef66dae30af852cf3"
+      },
+      "master_receipt": {
+        "px": [
+          1536,
+          1024
+        ],
+        "bytes": 1901305,
+        "sha256": "6834d0a813331e3758c8c4618abc8e01b8d9b1cf7f9b484db4a8e7bd3716a17d"
+      },
+      "1080p": {
+        "px": [
+          512,
+          512
+        ],
+        "bytes": 158984,
+        "sha256": "a42856c9475a864dec6959cfd56de61dad64b91fa88feb5a318216afea8316dc"
+      }
+    },
+    {
+      "id": "b_03_02/stage_3",
+      "type": "building",
+      "path": "world_03/b_03_02/s03.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1
+      ],
+      "source": "Original project art; WORLD_03_ART receipt.",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 156612,
+        "sha256": "4f84b49cab2f83a5c538bff71b72a8ed9b7aa53939f06ac3713b2c4f67da9363"
+      },
+      "master_receipt": {
+        "px": [
+          1536,
+          1024
+        ],
+        "bytes": 1901305,
+        "sha256": "6834d0a813331e3758c8c4618abc8e01b8d9b1cf7f9b484db4a8e7bd3716a17d"
+      },
+      "1080p": {
+        "px": [
+          512,
+          512
+        ],
+        "bytes": 259993,
+        "sha256": "e3bbbd0d943bdc86929c1f02b3aad73a1009ed96be8faca4abac82d43685f097"
+      }
+    },
+    {
+      "id": "b_03_02/stage_4",
+      "type": "building",
+      "path": "world_03/b_03_02/s04.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1
+      ],
+      "source": "Original project art; WORLD_03_ART receipt.",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 213394,
+        "sha256": "2902e0b0da546ef4c3abcf33eb198a397389657495ba0e469501a9044b810546"
+      },
+      "master_receipt": {
+        "px": [
+          1536,
+          1024
+        ],
+        "bytes": 1901305,
+        "sha256": "6834d0a813331e3758c8c4618abc8e01b8d9b1cf7f9b484db4a8e7bd3716a17d"
+      },
+      "1080p": {
+        "px": [
+          512,
+          512
+        ],
+        "bytes": 353563,
+        "sha256": "a2a31e122a8f556bc88f2ae3f3fee164c6dd375351cd802243534b083ec603d2"
+      }
+    },
+    {
+      "id": "b_03_02/stage_5",
+      "type": "building",
+      "path": "world_03/b_03_02/s05.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1
+      ],
+      "source": "Original project art; WORLD_03_ART receipt.",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 242340,
+        "sha256": "498ee448cd218db4dcc46ea44dee301299978399bb534e32d4ff01bcea154328"
+      },
+      "master_receipt": {
+        "px": [
+          1536,
+          1024
+        ],
+        "bytes": 1901305,
+        "sha256": "6834d0a813331e3758c8c4618abc8e01b8d9b1cf7f9b484db4a8e7bd3716a17d"
+      },
+      "1080p": {
+        "px": [
+          512,
+          512
+        ],
+        "bytes": 399375,
+        "sha256": "b79ef33367ca2b5b1ec52b8b1b05884f5cef3da0301ae837549e80b16e0161fb"
+      }
+    },
+    {
+      "id": "b_03_03/stage_1",
+      "type": "building",
+      "path": "world_03/b_03_03/s01.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1
+      ],
+      "source": "Original project art; WORLD_03_ART receipt.",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 113847,
+        "sha256": "d23a9df404d326234cc016e9e2fac9b1aa73816d9339abbaeb6990b7fc3d7062"
+      },
+      "master_receipt": {
+        "px": [
+          1536,
+          1024
+        ],
+        "bytes": 2110381,
+        "sha256": "93ec80098dafd789a902dd9b3d0a77584aa27f2f5146768ea9be6d21dc251ecc"
+      },
+      "1080p": {
+        "px": [
+          512,
+          512
+        ],
+        "bytes": 188406,
+        "sha256": "1a81e58d714302c489f29557d23c1cdb48cc29f3814708d50fbe427fd253b03a"
+      }
+    },
+    {
+      "id": "b_03_03/stage_2",
+      "type": "building",
+      "path": "world_03/b_03_03/s02.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1
+      ],
+      "source": "Original project art; WORLD_03_ART receipt.",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 135782,
+        "sha256": "e8213684f73f1323a891cbc2198d910e04af8f3cfa5c16135b0b9af76638bfa1"
+      },
+      "master_receipt": {
+        "px": [
+          1536,
+          1024
+        ],
+        "bytes": 2110381,
+        "sha256": "93ec80098dafd789a902dd9b3d0a77584aa27f2f5146768ea9be6d21dc251ecc"
+      },
+      "1080p": {
+        "px": [
+          512,
+          512
+        ],
+        "bytes": 225051,
+        "sha256": "b0856bd38120da57785c8f95fe83252a45b8620906a56ff0b6e80c32f4d6ca43"
+      }
+    },
+    {
+      "id": "b_03_03/stage_3",
+      "type": "building",
+      "path": "world_03/b_03_03/s03.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1
+      ],
+      "source": "Original project art; WORLD_03_ART receipt.",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 166681,
+        "sha256": "c6f1b45e82cdbb18e0f541ccb2dd7ee0c72245e84aba9337672cd7713dc9895e"
+      },
+      "master_receipt": {
+        "px": [
+          1536,
+          1024
+        ],
+        "bytes": 2110381,
+        "sha256": "93ec80098dafd789a902dd9b3d0a77584aa27f2f5146768ea9be6d21dc251ecc"
+      },
+      "1080p": {
+        "px": [
+          512,
+          512
+        ],
+        "bytes": 277266,
+        "sha256": "881f81445a4bcb5139d6d1690f1b4f4af74ee7d3b45a2b88eb7f9464efb1c88a"
+      }
+    },
+    {
+      "id": "b_03_03/stage_4",
+      "type": "building",
+      "path": "world_03/b_03_03/s04.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1
+      ],
+      "source": "Original project art; WORLD_03_ART receipt.",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 191308,
+        "sha256": "375955da40861154f3c2f413f255abcd4682c5996b798750a23afad56ba1bd5e"
+      },
+      "master_receipt": {
+        "px": [
+          1536,
+          1024
+        ],
+        "bytes": 2110381,
+        "sha256": "93ec80098dafd789a902dd9b3d0a77584aa27f2f5146768ea9be6d21dc251ecc"
+      },
+      "1080p": {
+        "px": [
+          512,
+          512
+        ],
+        "bytes": 317407,
+        "sha256": "45c9794012d449e9e9b8b61d0da3dc22c833aabe1970ed03e29ed2e4f2eb6930"
+      }
+    },
+    {
+      "id": "b_03_03/stage_5",
+      "type": "building",
+      "path": "world_03/b_03_03/s05.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1
+      ],
+      "source": "Original project art; WORLD_03_ART receipt.",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 218886,
+        "sha256": "97433936298a30136737c87ebcb89a3007e8a9eac9c55ca952c6b3bb18b57be9"
+      },
+      "master_receipt": {
+        "px": [
+          1536,
+          1024
+        ],
+        "bytes": 2110381,
+        "sha256": "93ec80098dafd789a902dd9b3d0a77584aa27f2f5146768ea9be6d21dc251ecc"
+      },
+      "1080p": {
+        "px": [
+          512,
+          512
+        ],
+        "bytes": 363515,
+        "sha256": "1d09748379e88e00d8fc0482d4e17d8b42f86bc5b58232f9cb32ad8fc5653f0a"
+      }
+    },
+    {
+      "id": "b_03_04/stage_1",
+      "type": "building",
+      "path": "world_03/b_03_04/s01.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1
+      ],
+      "source": "Original project art; WORLD_03_ART receipt.",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 79294,
+        "sha256": "c80cace571cb5a5d73346ab2e0b39a158e95320f597cf55ecaece41fbb65e6a2"
+      },
+      "master_receipt": {
+        "px": [
+          1536,
+          1024
+        ],
+        "bytes": 2108433,
+        "sha256": "47183a39f393c7e5c68082d38eb32d0ea21f90d5d387ed7e7cfbf0a59b3289eb"
+      },
+      "1080p": {
+        "px": [
+          512,
+          512
+        ],
+        "bytes": 167895,
+        "sha256": "1d688e43fae5f16f0fbbfaa50bf6ffa705b5633e4177cbad0c56819fdc0a5468"
+      }
+    },
+    {
+      "id": "b_03_04/stage_2",
+      "type": "building",
+      "path": "world_03/b_03_04/s02.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1
+      ],
+      "source": "Original project art; WORLD_03_ART receipt.",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 115563,
+        "sha256": "4cf454d473d207f5263bc67226f0ed06d59191dbe0554266024cadffde380911"
+      },
+      "master_receipt": {
+        "px": [
+          1536,
+          1024
+        ],
+        "bytes": 2108433,
+        "sha256": "47183a39f393c7e5c68082d38eb32d0ea21f90d5d387ed7e7cfbf0a59b3289eb"
+      },
+      "1080p": {
+        "px": [
+          512,
+          512
+        ],
+        "bytes": 239499,
+        "sha256": "44d4a0d0753bb810fcf192f8083d87c150c8d7924307611c4e3316544bb65f07"
+      }
+    },
+    {
+      "id": "b_03_04/stage_3",
+      "type": "building",
+      "path": "world_03/b_03_04/s03.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1
+      ],
+      "source": "Original project art; WORLD_03_ART receipt.",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 151836,
+        "sha256": "277f15b127902b2b64422e77fbd6638a23960c5b065a362a58b43c05d0b9e2d7"
+      },
+      "master_receipt": {
+        "px": [
+          1536,
+          1024
+        ],
+        "bytes": 2108433,
+        "sha256": "47183a39f393c7e5c68082d38eb32d0ea21f90d5d387ed7e7cfbf0a59b3289eb"
+      },
+      "1080p": {
+        "px": [
+          512,
+          512
+        ],
+        "bytes": 290982,
+        "sha256": "ddf2bb115075650e83f447c665a2b59b482fa6dea28f705f020cd020c507982a"
+      }
+    },
+    {
+      "id": "b_03_04/stage_4",
+      "type": "building",
+      "path": "world_03/b_03_04/s04.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1
+      ],
+      "source": "Original project art; WORLD_03_ART receipt.",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 164217,
+        "sha256": "c934de54a6a26c9aaf7d42b650821da82aa0e32d7527348b480db04ef18ae53d"
+      },
+      "master_receipt": {
+        "px": [
+          1536,
+          1024
+        ],
+        "bytes": 2108433,
+        "sha256": "47183a39f393c7e5c68082d38eb32d0ea21f90d5d387ed7e7cfbf0a59b3289eb"
+      },
+      "1080p": {
+        "px": [
+          512,
+          512
+        ],
+        "bytes": 312245,
+        "sha256": "80931da3f4a20a499a24bd7d82c56ea642e94153d20f7bd86be59cf8443b841e"
+      }
+    },
+    {
+      "id": "b_03_04/stage_5",
+      "type": "building",
+      "path": "world_03/b_03_04/s05.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1
+      ],
+      "source": "Original project art; WORLD_03_ART receipt.",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 223223,
+        "sha256": "68a13fbe02fcaeec4e672361f0e85c6afce89c19526741aaa5e0421302278708"
+      },
+      "master_receipt": {
+        "px": [
+          1536,
+          1024
+        ],
+        "bytes": 2108433,
+        "sha256": "47183a39f393c7e5c68082d38eb32d0ea21f90d5d387ed7e7cfbf0a59b3289eb"
+      },
+      "1080p": {
+        "px": [
+          512,
+          512
+        ],
+        "bytes": 423736,
+        "sha256": "7c46b21aa03ad7582bf90bf807b349bf83bf957a20189fe6ad83304ba3060e9d"
+      }
+    },
+    {
+      "id": "b_03_05/stage_1",
+      "type": "building",
+      "path": "world_03/b_03_05/s01.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1
+      ],
+      "source": "Original project art; WORLD_03_ART receipt.",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 57108,
+        "sha256": "b38dc18c3c99da34ae3b37743de3d10e7dd82d7984d8d9f93238c79e3c342f1c"
+      },
+      "master_receipt": {
+        "px": [
+          1536,
+          1024
+        ],
+        "bytes": 2191556,
+        "sha256": "cadb1a702a56eecf58852506aca65cd53646ec62d1f332b187cd5545831bd43c"
+      }
+    },
+    {
+      "id": "b_03_05/stage_2",
+      "type": "building",
+      "path": "world_03/b_03_05/s02.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1
+      ],
+      "source": "Original project art; WORLD_03_ART receipt.",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 81355,
+        "sha256": "c4480786cf5984a7651ccbc074261dedd7b3a73d6ec9d5e88a462b8d254101c8"
+      },
+      "master_receipt": {
+        "px": [
+          1536,
+          1024
+        ],
+        "bytes": 2191556,
+        "sha256": "cadb1a702a56eecf58852506aca65cd53646ec62d1f332b187cd5545831bd43c"
+      }
+    },
+    {
+      "id": "b_03_05/stage_3",
+      "type": "building",
+      "path": "world_03/b_03_05/s03.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1
+      ],
+      "source": "Original project art; WORLD_03_ART receipt.",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 138852,
+        "sha256": "a2fcad07b5dab7dc563502df14639fe5b32b60ab6743c14e33fd730d88d416ae"
+      },
+      "master_receipt": {
+        "px": [
+          1536,
+          1024
+        ],
+        "bytes": 2191556,
+        "sha256": "cadb1a702a56eecf58852506aca65cd53646ec62d1f332b187cd5545831bd43c"
+      }
+    },
+    {
+      "id": "b_03_05/stage_4",
+      "type": "building",
+      "path": "world_03/b_03_05/s04.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1
+      ],
+      "source": "Original project art; WORLD_03_ART receipt.",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 194843,
+        "sha256": "8c9004c2545fb060dcdbd23f0ecee804fc709f3cdd0b247b0d796ced28d6a189"
+      },
+      "master_receipt": {
+        "px": [
+          1536,
+          1024
+        ],
+        "bytes": 2191556,
+        "sha256": "cadb1a702a56eecf58852506aca65cd53646ec62d1f332b187cd5545831bd43c"
+      }
+    },
+    {
+      "id": "b_03_05/stage_5",
+      "type": "building",
+      "path": "world_03/b_03_05/s05.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1
+      ],
+      "source": "Original project art; WORLD_03_ART receipt.",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 225026,
+        "sha256": "1acbd7b8f452d76b3b02e1213841a9fcb6aebb5e20fc3bf4b3da3a8e21bcdab6"
+      },
+      "master_receipt": {
+        "px": [
+          1536,
+          1024
+        ],
+        "bytes": 2191556,
+        "sha256": "cadb1a702a56eecf58852506aca65cd53646ec62d1f332b187cd5545831bd43c"
+      }
+    },
+    {
+      "id": "world_03/background",
+      "type": "background",
+      "path": "world_03/bg.webp",
+      "status": "REVIEWED",
+      "alpha": false,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "source": "Original project art; WORLD_03_ART receipt.",
+      "runtime": {
+        "px": [
+          720,
+          1280
+        ],
+        "bytes": 178058,
+        "sha256": "ec435118c3669e47cc73bb35db66931e5aadf9ceb13fef091428969ff026ee29"
+      },
+      "master_receipt": {
+        "px": [
+          941,
+          1672
+        ],
+        "bytes": 2377700,
+        "sha256": "d3ea817356974e35376cbadeb92b580dc8ed21b3e99a44d419312c54caa6e78d"
+      },
+      "1080p": {
+        "px": [
+          1080,
+          1920
+        ],
+        "bytes": 312962,
+        "sha256": "36b3e86b7e8ae781b3f38eece9fb66880e374a87bef6fc4216114e872e4ff5b9"
+      }
+    },
+    {
+      "id": "card_03_01",
+      "type": "card",
+      "path": "items/card_03_01.png",
+      "status": "REVIEWED",
+      "alpha": false,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "source": "Original project art; WORLD_03_ART receipt.",
+      "runtime": {
+        "px": [
+          256,
+          384
+        ],
+        "bytes": 224021,
+        "sha256": "dedcbac70d29dba416cf780317ef3a5805da0c6132cd483d17922403313f4485"
+      }
+    },
+    {
+      "id": "card_03_02",
+      "type": "card",
+      "path": "items/card_03_02.png",
+      "status": "REVIEWED",
+      "alpha": false,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "source": "Original project art; WORLD_03_ART receipt.",
+      "runtime": {
+        "px": [
+          256,
+          384
+        ],
+        "bytes": 195974,
+        "sha256": "07d9b3aa14de2030b35dfae6d7cb7ed98d774d51b84ec54d018e6e484001ba65"
+      },
+      "1080p": {
+        "px": [
+          384,
+          576
+        ],
+        "bytes": 394790,
+        "sha256": "343de716c91be11e4fecb99f371b12bfe1288b2307ca5176650e98c7e8c8ebd6"
+      }
+    },
+    {
+      "id": "card_03_03",
+      "type": "card",
+      "path": "items/card_03_03.png",
+      "status": "REVIEWED",
+      "alpha": false,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "source": "Original project art; WORLD_03_ART receipt.",
+      "runtime": {
+        "px": [
+          256,
+          384
+        ],
+        "bytes": 199621,
+        "sha256": "06f1b5b1c6129670622d3656660a38ef18339fd063b207cf7fa61e2cd32a2dc4"
+      }
+    },
+    {
+      "id": "world_03/terrain",
+      "type": "terrain",
+      "path": "world_03/terrain.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1
+      ],
+      "source": "Original project art; WORLD_03_ART receipt.",
+      "runtime": {
+        "px": [
+          720,
+          416
+        ],
+        "bytes": 509899,
+        "sha256": "8232c8296f8dbf393355da2168c89b41a4e99eccc2d19d9263aa815b09a5490f"
+      },
+      "master_receipt": {
+        "px": [
+          1659,
+          948
+        ],
+        "bytes": 2661996,
+        "sha256": "2abf0def4ce23c7a89b0a8b47246bb8213a53f1fcba3d704bc3d1f706dbc5d54"
+      },
+      "1080p": {
+        "px": [
+          1080,
+          624
+        ],
+        "bytes": 1118988,
+        "sha256": "3f0576263da4b69f5913d8b3ff398e0a57ea8e9b64c1ab5e8a63b440938d4426"
+      }
+    },
+    {
+      "id": "card_03_04",
+      "type": "card",
+      "path": "items/card_03_04.png",
+      "status": "REVIEWED",
+      "alpha": false,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "source": "Original project art; WORLD_03_ART receipt.",
+      "runtime": {
+        "px": [
+          256,
+          384
+        ],
+        "bytes": 196704,
+        "sha256": "6de92741d5724a0f3e0eb2290989224781749fd9030accc2b5fb3717f2e2bfef"
+      },
+      "master_receipt": {
+        "px": [
+          1536,
+          1024
+        ],
+        "bytes": 2600668,
+        "sha256": "99b3e5ead0f77c021ae5151e41da3cc950085956527bd678c6b94d97e940de57"
+      },
+      "1080p": {
+        "px": [
+          384,
+          576
+        ],
+        "bytes": 407867,
+        "sha256": "ccdf823e171e5301019f5d9bec753aea452b9cdbb2b62aedbd4f40decc0bdd2b"
+      }
+    },
+    {
+      "id": "card_03_05",
+      "type": "card",
+      "path": "items/card_03_05.png",
+      "status": "REVIEWED",
+      "alpha": false,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "source": "Original project art; WORLD_03_ART receipt.",
+      "runtime": {
+        "px": [
+          256,
+          384
+        ],
+        "bytes": 189186,
+        "sha256": "3bfa85440dafdca4d37beb42a5afbeff6f2d623b211cbddbd84af7e8687ff0cf"
+      },
+      "master_receipt": {
+        "px": [
+          1536,
+          1024
+        ],
+        "bytes": 2600668,
+        "sha256": "99b3e5ead0f77c021ae5151e41da3cc950085956527bd678c6b94d97e940de57"
+      },
+      "1080p": {
+        "px": [
+          384,
+          576
+        ],
+        "bytes": 388948,
+        "sha256": "d0726be261e2414e05925e3d9c72076ce2694cd3157f2b5b6b455da0ce20fa79"
+      }
+    },
+    {
+      "id": "card_03_06",
+      "type": "card",
+      "path": "items/card_03_06.png",
+      "status": "REVIEWED",
+      "alpha": false,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "source": "Original project art; WORLD_03_ART receipt.",
+      "runtime": {
+        "px": [
+          256,
+          384
+        ],
+        "bytes": 184471,
+        "sha256": "781015b1e4035891a0f96f7b391fdac416af49ab52f5afe3c12bc2b275bccdcc"
+      },
+      "master_receipt": {
+        "px": [
+          1536,
+          1024
+        ],
+        "bytes": 2600668,
+        "sha256": "99b3e5ead0f77c021ae5151e41da3cc950085956527bd678c6b94d97e940de57"
+      },
+      "1080p": {
+        "px": [
+          384,
+          576
+        ],
+        "bytes": 383661,
+        "sha256": "e66a29828b41e8f6b8500f8441afdc68ce52f60374e4242e64744139954e2f6c"
       }
     }
   ],
