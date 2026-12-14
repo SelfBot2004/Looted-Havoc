@@ -423,7 +423,9 @@ func _world(ui: Control, page: String, state: Dictionary) -> bool:
 		if completed_award:
 			_action(ui, world, tr("Claim completion reward"), "ClaimWorldCompletion", {"world_id": selection})
 	elif completed_award:
-		var claim: Button = ui.call("_button", tr("Claim completion reward"), Callable(ui, "_submit").bind("ClaimWorldCompletion", {"world_id": selection}))
+		var claim: Button = ui.call("_button", tr("Claim reward"), Callable(ui, "_submit").bind("ClaimWorldCompletion", {"world_id": selection}))
+		claim.accessibility_name = tr("Claim completion reward")
+		claim.tooltip_text = claim.accessibility_name
 		ui.call("_style_primary_action", claim)
 		claim.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		actions.add_child(claim)

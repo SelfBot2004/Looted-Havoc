@@ -579,12 +579,12 @@ func _start_playing() -> void:
 		_go("Home")
 
 func _help() -> void:
+	_card("Game updates", "Checks GitHub only on request. Android confirms installation.")
+	body.add_child(_button("Check for updates", _check_game_update))
+	body.add_child(_button("Open official releases", _open_official_releases))
 	_card("The village loop", "Use a virtual stake, inspect the published odds, then use the resources or optional actions in your village. Shields and repairs protect progress.")
 	_card("Spin results", "Gross is the amount returned. Net is gross minus stake. Quick spin and animation settings do not change outcomes.")
 	_card("Local saves", "Completed actions are saved locally. Make a backup from Save and recovery before replacing a save.")
-	_card("Game updates", "Checking connects to GitHub only when you ask. Download from the official release page, then confirm the update in Android.")
-	body.add_child(_button("Check for updates", _check_game_update))
-	body.add_child(_button("Open official releases", _open_official_releases))
 	body.add_child(_button("Back to Home", _go.bind("Home")))
 
 func _check_game_update() -> void:
