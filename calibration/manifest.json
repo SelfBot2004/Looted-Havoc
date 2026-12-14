@@ -1,5 +1,5 @@
 {
-  "revision": "world-14-integrated",
+  "revision": "world-15-integrated",
   "base": "c26b748939bc7f5e575a8db40daaf15675dac238",
   "date": "2026-12-14",
   "source": "Original OpenAI image generation for Looted Havoc under applicable service terms. No external assets. Crops and alpha normalization derived from masters.",
@@ -18907,6 +18907,1139 @@
         "bytes": 393272
       },
       "source": "Original reference-guided game illustration; see WORLD_14_ART.md."
+    },
+    {
+      "id": "b_15_01/stage_1",
+      "type": "building",
+      "path": "world_15/b_15_01/s01.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1
+      ],
+      "source": "Original reference-guided artwork; Dragon Kingdom scope checkpoint",
+      "source_box": [
+        59,
+        144,
+        259,
+        294
+      ],
+      "master_sha256": "613c5ffa8c15787e8ae39b736acec7706b66f31522c44bbd500b4859452a3e12",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 48532,
+        "sha256": "95757571ac3988b30577da0291c0a153299923ec4cfc1b0b845a423d1ac7a7d7"
+      },
+      "key": "placeholder/b_15_01/stage_1",
+      "stage": 1
+    },
+    {
+      "id": "b_15_01/stage_2",
+      "type": "building",
+      "path": "world_15/b_15_01/s02.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1
+      ],
+      "source": "Original reference-guided artwork; Dragon Kingdom scope checkpoint",
+      "source_box": [
+        351,
+        133,
+        568,
+        294
+      ],
+      "master_sha256": "613c5ffa8c15787e8ae39b736acec7706b66f31522c44bbd500b4859452a3e12",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 59789,
+        "sha256": "1f74da0cf8ad32bf1a3cf06ee109850587b128cf797edb30ff5662da54e254ac"
+      },
+      "key": "placeholder/b_15_01/stage_2",
+      "stage": 2
+    },
+    {
+      "id": "b_15_01/stage_3",
+      "type": "building",
+      "path": "world_15/b_15_01/s03.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1
+      ],
+      "source": "Original reference-guided artwork; Dragon Kingdom scope checkpoint",
+      "source_box": [
+        638,
+        61,
+        887,
+        293
+      ],
+      "master_sha256": "613c5ffa8c15787e8ae39b736acec7706b66f31522c44bbd500b4859452a3e12",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 96244,
+        "sha256": "fe7f1ad7c45b81bd46106c5d547356f866eaf74979295f3e880027c71ba0d87c"
+      },
+      "key": "placeholder/b_15_01/stage_3",
+      "stage": 3
+    },
+    {
+      "id": "b_15_01/stage_4",
+      "type": "building",
+      "path": "world_15/b_15_01/s04.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1
+      ],
+      "source": "Original reference-guided artwork; Dragon Kingdom scope checkpoint",
+      "source_box": [
+        947,
+        44,
+        1199,
+        295
+      ],
+      "master_sha256": "613c5ffa8c15787e8ae39b736acec7706b66f31522c44bbd500b4859452a3e12",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 109022,
+        "sha256": "a4c763418d69634fdf2990ed0d7151f9de39ec3d70b78806af44d6804ecb807f"
+      },
+      "key": "placeholder/b_15_01/stage_4",
+      "stage": 4
+    },
+    {
+      "id": "b_15_01/stage_5",
+      "type": "building",
+      "path": "world_15/b_15_01/s05.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1
+      ],
+      "source": "Original reference-guided artwork; Dragon Kingdom scope checkpoint",
+      "source_box": [
+        1248,
+        17,
+        1516,
+        294
+      ],
+      "master_sha256": "613c5ffa8c15787e8ae39b736acec7706b66f31522c44bbd500b4859452a3e12",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 125844,
+        "sha256": "bc32229b65dd8386b23d2070d66fc6dbef1e0cda855e6b2daf3cb3d1287bc745"
+      },
+      "key": "placeholder/b_15_01/stage_5",
+      "stage": 5
+    },
+    {
+      "id": "b_15_02/stage_1",
+      "type": "building",
+      "path": "world_15/b_15_02/s01.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1
+      ],
+      "source": "Original reference-guided artwork; Dragon Kingdom scope checkpoint",
+      "source_box": [
+        31,
+        494,
+        267,
+        634
+      ],
+      "master_sha256": "613c5ffa8c15787e8ae39b736acec7706b66f31522c44bbd500b4859452a3e12",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 52482,
+        "sha256": "cbf2d5be522f329d1f1abb5a607a0fba84a3a5a94bb3445cf76bffe6adbb7a1f"
+      },
+      "key": "placeholder/b_15_02/stage_1",
+      "stage": 1
+    },
+    {
+      "id": "b_15_02/stage_2",
+      "type": "building",
+      "path": "world_15/b_15_02/s02.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1
+      ],
+      "source": "Original reference-guided artwork; Dragon Kingdom scope checkpoint",
+      "source_box": [
+        335,
+        448,
+        574,
+        636
+      ],
+      "master_sha256": "613c5ffa8c15787e8ae39b736acec7706b66f31522c44bbd500b4859452a3e12",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 68854,
+        "sha256": "fec5a3fcfbbcf3f0f4523a9b14303aacfa7891baba809143ebb0ae9a396f2193"
+      },
+      "key": "placeholder/b_15_02/stage_2",
+      "stage": 2
+    },
+    {
+      "id": "b_15_02/stage_3",
+      "type": "building",
+      "path": "world_15/b_15_02/s03.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1
+      ],
+      "source": "Original reference-guided artwork; Dragon Kingdom scope checkpoint",
+      "source_box": [
+        631,
+        403,
+        876,
+        635
+      ],
+      "master_sha256": "613c5ffa8c15787e8ae39b736acec7706b66f31522c44bbd500b4859452a3e12",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 86584,
+        "sha256": "8040c822f032cb0c25a8a8e7f7c0d133d0416a1763f8eaf04562759ce4a37dc4"
+      },
+      "key": "placeholder/b_15_02/stage_3",
+      "stage": 3
+    },
+    {
+      "id": "b_15_02/stage_4",
+      "type": "building",
+      "path": "world_15/b_15_02/s04.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1
+      ],
+      "source": "Original reference-guided artwork; Dragon Kingdom scope checkpoint",
+      "source_box": [
+        930,
+        406,
+        1194,
+        640
+      ],
+      "master_sha256": "613c5ffa8c15787e8ae39b736acec7706b66f31522c44bbd500b4859452a3e12",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 104568,
+        "sha256": "c2bece5bf188c5981e60df14038eddfbfcfefc2ea6d0d611a36103d4b2b33a59"
+      },
+      "key": "placeholder/b_15_02/stage_4",
+      "stage": 4
+    },
+    {
+      "id": "b_15_02/stage_5",
+      "type": "building",
+      "path": "world_15/b_15_02/s05.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1
+      ],
+      "source": "Original reference-guided artwork; Dragon Kingdom scope checkpoint",
+      "source_box": [
+        1240,
+        355,
+        1515,
+        637
+      ],
+      "master_sha256": "613c5ffa8c15787e8ae39b736acec7706b66f31522c44bbd500b4859452a3e12",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 125757,
+        "sha256": "07866fa8dd833a3d1372f7f8601eb338fa57f189eb56a2d2ce9568cb529bdec0"
+      },
+      "key": "placeholder/b_15_02/stage_5",
+      "stage": 5
+    },
+    {
+      "id": "b_15_03/stage_1",
+      "type": "building",
+      "path": "world_15/b_15_03/s01.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1
+      ],
+      "source": "Original reference-guided artwork; Dragon Kingdom scope checkpoint",
+      "source_box": [
+        32,
+        857,
+        271,
+        1006
+      ],
+      "master_sha256": "613c5ffa8c15787e8ae39b736acec7706b66f31522c44bbd500b4859452a3e12",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 55782,
+        "sha256": "bcd048c19d68c94e38f179a6acd2df161b2e2ec7a058f616d5ea56b0520bedab"
+      },
+      "key": "placeholder/b_15_03/stage_1",
+      "stage": 1
+    },
+    {
+      "id": "b_15_03/stage_2",
+      "type": "building",
+      "path": "world_15/b_15_03/s02.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1
+      ],
+      "source": "Original reference-guided artwork; Dragon Kingdom scope checkpoint",
+      "source_box": [
+        330,
+        804,
+        575,
+        1005
+      ],
+      "master_sha256": "613c5ffa8c15787e8ae39b736acec7706b66f31522c44bbd500b4859452a3e12",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 71634,
+        "sha256": "314dd664e0aefd01926cccda352a5e7cfd4313f9daefce5b153331525f0d4056"
+      },
+      "key": "placeholder/b_15_03/stage_2",
+      "stage": 2
+    },
+    {
+      "id": "b_15_03/stage_3",
+      "type": "building",
+      "path": "world_15/b_15_03/s03.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1
+      ],
+      "source": "Original reference-guided artwork; Dragon Kingdom scope checkpoint",
+      "source_box": [
+        624,
+        728,
+        876,
+        1008
+      ],
+      "master_sha256": "613c5ffa8c15787e8ae39b736acec7706b66f31522c44bbd500b4859452a3e12",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 103903,
+        "sha256": "16dae242542a211deadb64320b4ae5b3a0af1be4dfc2c2e8211769224bc0319a"
+      },
+      "key": "placeholder/b_15_03/stage_3",
+      "stage": 3
+    },
+    {
+      "id": "b_15_03/stage_4",
+      "type": "building",
+      "path": "world_15/b_15_03/s04.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1
+      ],
+      "source": "Original reference-guided artwork; Dragon Kingdom scope checkpoint",
+      "source_box": [
+        924,
+        705,
+        1202,
+        1011
+      ],
+      "master_sha256": "613c5ffa8c15787e8ae39b736acec7706b66f31522c44bbd500b4859452a3e12",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 128191,
+        "sha256": "8c6145d8258d3d39088de14652abf1fc533e88a87fddd489ff30cadb51600e4d"
+      },
+      "key": "placeholder/b_15_03/stage_4",
+      "stage": 4
+    },
+    {
+      "id": "b_15_03/stage_5",
+      "type": "building",
+      "path": "world_15/b_15_03/s05.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1
+      ],
+      "source": "Original reference-guided artwork; Dragon Kingdom scope checkpoint",
+      "source_box": [
+        1235,
+        704,
+        1521,
+        1009
+      ],
+      "master_sha256": "613c5ffa8c15787e8ae39b736acec7706b66f31522c44bbd500b4859452a3e12",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 143314,
+        "sha256": "a3020cb445e190b76a1641e421b207ae4d6d5e4f1983bc67f7173d37ddb06abf"
+      },
+      "key": "placeholder/b_15_03/stage_5",
+      "stage": 5
+    },
+    {
+      "id": "b_15_04/stage_1",
+      "type": "building",
+      "path": "world_15/b_15_04/s01.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1
+      ],
+      "source": "Original reference-guided artwork; Dragon Kingdom scope checkpoint",
+      "source_box": [
+        32,
+        184,
+        334,
+        381
+      ],
+      "master_sha256": "362101a27b7b463bc3cfb9964ee24ba9ef8a3e924204679a9924ec1dc08b91b5",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 69436,
+        "sha256": "2138a3c7801161bd9e8dccce100c9db0c258c704b339a09fdd0f02aae902774a"
+      },
+      "key": "placeholder/b_15_04/stage_1",
+      "stage": 1
+    },
+    {
+      "id": "b_15_04/stage_2",
+      "type": "building",
+      "path": "world_15/b_15_04/s02.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1
+      ],
+      "source": "Original reference-guided artwork; Dragon Kingdom scope checkpoint",
+      "source_box": [
+        388,
+        165,
+        694,
+        384
+      ],
+      "master_sha256": "362101a27b7b463bc3cfb9964ee24ba9ef8a3e924204679a9924ec1dc08b91b5",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 87266,
+        "sha256": "1bf8d5dc27cb7e26e4f6b59c29d8666c5ce267d99eb618c092c95d9ec00aad93"
+      },
+      "key": "placeholder/b_15_04/stage_2",
+      "stage": 2
+    },
+    {
+      "id": "b_15_04/stage_3",
+      "type": "building",
+      "path": "world_15/b_15_04/s03.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1
+      ],
+      "source": "Original reference-guided artwork; Dragon Kingdom scope checkpoint",
+      "source_box": [
+        742,
+        124,
+        1048,
+        379
+      ],
+      "master_sha256": "362101a27b7b463bc3cfb9964ee24ba9ef8a3e924204679a9924ec1dc08b91b5",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 108091,
+        "sha256": "e8c7cdccd78dd6b252168b9e98ecf161f7a58bcc762f9912055bee6d6cf5757e"
+      },
+      "key": "placeholder/b_15_04/stage_3",
+      "stage": 3
+    },
+    {
+      "id": "b_15_04/stage_4",
+      "type": "building",
+      "path": "world_15/b_15_04/s04.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1
+      ],
+      "source": "Original reference-guided artwork; Dragon Kingdom scope checkpoint",
+      "source_box": [
+        1090,
+        83,
+        1400,
+        381
+      ],
+      "master_sha256": "362101a27b7b463bc3cfb9964ee24ba9ef8a3e924204679a9924ec1dc08b91b5",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 135573,
+        "sha256": "49edd04af09a35bed652f1addff27599532676047488ae30bd8361d541b2e51f"
+      },
+      "key": "placeholder/b_15_04/stage_4",
+      "stage": 4
+    },
+    {
+      "id": "b_15_04/stage_5",
+      "type": "building",
+      "path": "world_15/b_15_04/s05.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1
+      ],
+      "source": "Original reference-guided artwork; Dragon Kingdom scope checkpoint",
+      "source_box": [
+        1433,
+        20,
+        1754,
+        388
+      ],
+      "master_sha256": "362101a27b7b463bc3cfb9964ee24ba9ef8a3e924204679a9924ec1dc08b91b5",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 164908,
+        "sha256": "76bcf4c1376aef1efc8bec32bceda32cda1ee3c9846d7ded1e82a0be12806f40"
+      },
+      "key": "placeholder/b_15_04/stage_5",
+      "stage": 5
+    },
+    {
+      "id": "b_15_05/stage_1",
+      "type": "building",
+      "path": "world_15/b_15_05/s01.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1
+      ],
+      "source": "Original reference-guided artwork; Dragon Kingdom scope checkpoint",
+      "source_box": [
+        29,
+        652,
+        318,
+        823
+      ],
+      "master_sha256": "362101a27b7b463bc3cfb9964ee24ba9ef8a3e924204679a9924ec1dc08b91b5",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 74386,
+        "sha256": "9b56c2cb88f8de49c44f009ae4e50d196abd216d580d2c21e981f05ccdd32269"
+      },
+      "key": "placeholder/b_15_05/stage_1",
+      "stage": 1
+    },
+    {
+      "id": "b_15_05/stage_2",
+      "type": "building",
+      "path": "world_15/b_15_05/s02.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1
+      ],
+      "source": "Original reference-guided artwork; Dragon Kingdom scope checkpoint",
+      "source_box": [
+        376,
+        584,
+        658,
+        833
+      ],
+      "master_sha256": "362101a27b7b463bc3cfb9964ee24ba9ef8a3e924204679a9924ec1dc08b91b5",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 91921,
+        "sha256": "a5ba16eecd91d0385cfec1692895539c0c96718a18162913cd4a0083a3be9831"
+      },
+      "key": "placeholder/b_15_05/stage_2",
+      "stage": 2
+    },
+    {
+      "id": "b_15_05/stage_3",
+      "type": "building",
+      "path": "world_15/b_15_05/s03.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1
+      ],
+      "source": "Original reference-guided artwork; Dragon Kingdom scope checkpoint",
+      "source_box": [
+        716,
+        525,
+        1006,
+        836
+      ],
+      "master_sha256": "362101a27b7b463bc3cfb9964ee24ba9ef8a3e924204679a9924ec1dc08b91b5",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 115821,
+        "sha256": "151db682727e49b913b1c19491abb9790a621cc37949e6158c78516184c10c52"
+      },
+      "key": "placeholder/b_15_05/stage_3",
+      "stage": 3
+    },
+    {
+      "id": "b_15_05/stage_4",
+      "type": "building",
+      "path": "world_15/b_15_05/s04.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1
+      ],
+      "source": "Original reference-guided artwork; Dragon Kingdom scope checkpoint",
+      "source_box": [
+        1066,
+        517,
+        1372,
+        841
+      ],
+      "master_sha256": "362101a27b7b463bc3cfb9964ee24ba9ef8a3e924204679a9924ec1dc08b91b5",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 139772,
+        "sha256": "007f5b7e75b1fb413784b1047d8e9ae690cfd313745a7b000891b11f2149768b"
+      },
+      "key": "placeholder/b_15_05/stage_4",
+      "stage": 4
+    },
+    {
+      "id": "b_15_05/stage_5",
+      "type": "building",
+      "path": "world_15/b_15_05/s05.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1
+      ],
+      "source": "Original reference-guided artwork; Dragon Kingdom scope checkpoint",
+      "source_box": [
+        1412,
+        440,
+        1748,
+        842
+      ],
+      "master_sha256": "362101a27b7b463bc3cfb9964ee24ba9ef8a3e924204679a9924ec1dc08b91b5",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 186130,
+        "sha256": "1812a3aec2a6aed73c144501ec67f61e5b7830c02bd86636327700536360b09b"
+      },
+      "key": "placeholder/b_15_05/stage_5",
+      "stage": 5
+    },
+    {
+      "id": "symbol_15_scale",
+      "type": "themed_symbol",
+      "path": "world_15/symbol_15_scale.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "source": "Original reference-guided artwork; Dragon Kingdom scope checkpoint",
+      "source_box": [
+        146,
+        47,
+        379,
+        433
+      ],
+      "master_sha256": "88ec4655500448ee086fcec4811b7a814b9cbc720f3c905fe8a5cd739449e2ce",
+      "runtime": {
+        "px": [
+          128,
+          128
+        ],
+        "bytes": 14089,
+        "sha256": "53044cd290b0019b242ea1c4fab995f1ab377ffeac6881e224646889f6d782a5"
+      }
+    },
+    {
+      "id": "symbol_15_egg",
+      "type": "themed_symbol",
+      "path": "world_15/symbol_15_egg.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "source": "Original reference-guided artwork; Dragon Kingdom scope checkpoint",
+      "source_box": [
+        602,
+        47,
+        916,
+        434
+      ],
+      "master_sha256": "88ec4655500448ee086fcec4811b7a814b9cbc720f3c905fe8a5cd739449e2ce",
+      "runtime": {
+        "px": [
+          128,
+          128
+        ],
+        "bytes": 20531,
+        "sha256": "4d8f3a6258f7c9ce5c7e4c9b820abb83b9b2803717a30e3d363879db2698cbb1"
+      }
+    },
+    {
+      "id": "symbol_15_flame",
+      "type": "themed_symbol",
+      "path": "world_15/symbol_15_flame.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "source": "Original reference-guided artwork; Dragon Kingdom scope checkpoint",
+      "source_box": [
+        1132,
+        25,
+        1396,
+        439
+      ],
+      "master_sha256": "88ec4655500448ee086fcec4811b7a814b9cbc720f3c905fe8a5cd739449e2ce",
+      "runtime": {
+        "px": [
+          128,
+          128
+        ],
+        "bytes": 12804,
+        "sha256": "42ebd8e82a8446693c4458fdd8c12656ca2cf9c73b4f0c8402ce678b3ad4710d"
+      }
+    },
+    {
+      "id": "enemy_15_ember_dragons",
+      "type": "enemy",
+      "path": "world_15/enemy.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "source": "Original reference-guided artwork; Dragon Kingdom scope checkpoint",
+      "source_box": [
+        60,
+        510,
+        432,
+        984
+      ],
+      "master_sha256": "88ec4655500448ee086fcec4811b7a814b9cbc720f3c905fe8a5cd739449e2ce",
+      "runtime": {
+        "px": [
+          320,
+          320
+        ],
+        "bytes": 128089,
+        "sha256": "e31f70851156940525983553d128e13d35c6f6c157a1e708757fa59c44b79f6e"
+      },
+      "aliases": [
+        "enemy_15"
+      ]
+    },
+    {
+      "id": "boss_03/portrait",
+      "type": "boss_portrait",
+      "path": "world_15/boss_03/portrait.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "source": "Original reference-guided artwork; Dragon Kingdom scope checkpoint",
+      "source_box": [
+        518,
+        480,
+        933,
+        990
+      ],
+      "master_sha256": "88ec4655500448ee086fcec4811b7a814b9cbc720f3c905fe8a5cd739449e2ce",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 204334,
+        "sha256": "be037b9275c640198e5c578594d034fac779c778c5804add9b5c353dcf018cad"
+      }
+    },
+    {
+      "id": "boss_03/full_body",
+      "type": "boss_fullbody",
+      "path": "world_15/boss_03/full_body.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        0.9531
+      ],
+      "source": "Original reference-guided artwork; Dragon Kingdom scope checkpoint",
+      "source_box": [
+        994,
+        489,
+        1483,
+        988
+      ],
+      "master_sha256": "88ec4655500448ee086fcec4811b7a814b9cbc720f3c905fe8a5cd739449e2ce",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 231625,
+        "sha256": "53afd2a44355595b026ce850fca505f4c788ec9b2be5c25e6f3cd9e68acbd49d"
+      }
+    },
+    {
+      "id": "card_15_01",
+      "type": "card",
+      "path": "items/card_15_01.png",
+      "status": "REVIEWED",
+      "alpha": false,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "source": "Original reference-guided artwork; Dragon Kingdom scope checkpoint",
+      "source_box": [
+        0,
+        107,
+        339,
+        615
+      ],
+      "master_sha256": "1238d4d08bd806324f1e6f8239556c0505edcfe7f201a7e3d4c215ab22df001c",
+      "runtime": {
+        "px": [
+          256,
+          384
+        ],
+        "bytes": 205275,
+        "sha256": "612b1338cd8e170aa10cf30d3de9e5fe24efc490b4a34ae442a6b7e176e524e4"
+      }
+    },
+    {
+      "id": "card_15_02",
+      "type": "card",
+      "path": "items/card_15_02.png",
+      "status": "REVIEWED",
+      "alpha": false,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "source": "Original reference-guided artwork; Dragon Kingdom scope checkpoint",
+      "source_box": [
+        339,
+        107,
+        683,
+        623
+      ],
+      "master_sha256": "1238d4d08bd806324f1e6f8239556c0505edcfe7f201a7e3d4c215ab22df001c",
+      "runtime": {
+        "px": [
+          256,
+          384
+        ],
+        "bytes": 179977,
+        "sha256": "60dd25d9d39cd6956750f4a059689cba52d65b8b765ce5539e81991737ab384f"
+      }
+    },
+    {
+      "id": "card_15_03",
+      "type": "card",
+      "path": "items/card_15_03.png",
+      "status": "REVIEWED",
+      "alpha": false,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "source": "Original reference-guided artwork; Dragon Kingdom scope checkpoint",
+      "source_box": [
+        683,
+        107,
+        1024,
+        619
+      ],
+      "master_sha256": "1238d4d08bd806324f1e6f8239556c0505edcfe7f201a7e3d4c215ab22df001c",
+      "runtime": {
+        "px": [
+          256,
+          384
+        ],
+        "bytes": 166260,
+        "sha256": "e179ec2070497859175622be567034978e49854069dc01166ddf51e29ba685b6"
+      }
+    },
+    {
+      "id": "card_15_04",
+      "type": "card",
+      "path": "items/card_15_04.png",
+      "status": "REVIEWED",
+      "alpha": false,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "source": "Original reference-guided artwork; Dragon Kingdom scope checkpoint",
+      "source_box": [
+        0,
+        731,
+        339,
+        1239
+      ],
+      "master_sha256": "1238d4d08bd806324f1e6f8239556c0505edcfe7f201a7e3d4c215ab22df001c",
+      "runtime": {
+        "px": [
+          256,
+          384
+        ],
+        "bytes": 195090,
+        "sha256": "23332b72f1f7608c19f6e9b5045b7c01d08bf683a73900c094a9a9f9dafbaec5"
+      }
+    },
+    {
+      "id": "card_15_05",
+      "type": "card",
+      "path": "items/card_15_05.png",
+      "status": "REVIEWED",
+      "alpha": false,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "source": "Original reference-guided artwork; Dragon Kingdom scope checkpoint",
+      "source_box": [
+        339,
+        731,
+        683,
+        1247
+      ],
+      "master_sha256": "1238d4d08bd806324f1e6f8239556c0505edcfe7f201a7e3d4c215ab22df001c",
+      "runtime": {
+        "px": [
+          256,
+          384
+        ],
+        "bytes": 195024,
+        "sha256": "b217a4dd357f21ec93415ce5b8e9631ddff9c31007467d8b11f2c270add8423c"
+      }
+    },
+    {
+      "id": "card_15_06",
+      "type": "card",
+      "path": "items/card_15_06.png",
+      "status": "REVIEWED",
+      "alpha": false,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "source": "Original reference-guided artwork; Dragon Kingdom scope checkpoint",
+      "source_box": [
+        683,
+        731,
+        1024,
+        1243
+      ],
+      "master_sha256": "1238d4d08bd806324f1e6f8239556c0505edcfe7f201a7e3d4c215ab22df001c",
+      "runtime": {
+        "px": [
+          256,
+          384
+        ],
+        "bytes": 205362,
+        "sha256": "2648d4f757f59d48c176d5c7d44c5bd5d05ec5efd1aa1c855170776f8e30c511"
+      }
+    },
+    {
+      "id": "world_15/background",
+      "type": "background",
+      "path": "world_15/bg.webp",
+      "status": "REVIEWED",
+      "alpha": false,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "source": "Original reference-guided artwork; Dragon Kingdom scope checkpoint",
+      "source_box": [
+        0,
+        0,
+        941,
+        1671
+      ],
+      "master_sha256": "1769dfa83c4d3973a63625dd7568a6842e886faff026850dc24235205d1ca43f",
+      "runtime": {
+        "px": [
+          720,
+          1280
+        ],
+        "bytes": 149044,
+        "sha256": "f2a5c8dc1e88ca189f17da84960748199768298d395f2743f1435eca9c03d8e2"
+      }
+    },
+    {
+      "id": "world_15/terrain",
+      "type": "terrain",
+      "path": "world_15/terrain.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1
+      ],
+      "source": "Original reference-guided artwork; Dragon Kingdom scope checkpoint",
+      "source_box": [
+        20,
+        26,
+        1636,
+        902
+      ],
+      "master_sha256": "9197b8e5e35f4e70431710abc72d6606453722f0a9a629f4218802295e487c48",
+      "runtime": {
+        "px": [
+          720,
+          412
+        ],
+        "bytes": 534065,
+        "sha256": "2d7e38779b80dd792476c1fe3340cbceebd8e64eb5146ea04beb1ef39858a96b"
+      }
+    },
+    {
+      "id": "world_15/map",
+      "type": "map",
+      "path": "world_15/map.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "source": "Original reference-guided artwork; Dragon Kingdom scope checkpoint",
+      "source_box": [
+        0,
+        0,
+        96,
+        96
+      ],
+      "master_sha256": "4ec95c65dd8d4578af6e5f6544545fdb760cd42d90ec04571fb752d90e8cdc5c",
+      "runtime": {
+        "px": [
+          96,
+          96
+        ],
+        "bytes": 18731,
+        "sha256": "8b526f8d5258f02dc65eed87a4198efe86afdf1e34f053c0ec99e7d24c46ec0e"
+      }
     }
   ],
   "latest_review": "review/chapter01/QA.md"
