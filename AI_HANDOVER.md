@@ -1,6 +1,6 @@
 # Handover — 2026-12-14
 
-## Current checkpoint: I0/I1, implementation in progress
+## Current checkpoint: I1 integrated source, full implementation still in progress
 
 - Main remains design-only at the starting snapshot `cf43026436cb50dc190058613c282597fca0773d`. Work happens on `development` and the six branches from [the lane plan](CODA_SIX_AGENT_PLAN.md). Do not write to `main` or publish a release.
 - All six implementation lanes were activated. [Implementation status](IMPLEMENTATION_STATUS.md) assigns the 114 approved IDs and records evidence as it lands. See [development log](DEVELOPMENT_LOG.md) for commits and blockers.
@@ -21,3 +21,18 @@ A1 owns `src/core/game_store.gd`. GameStore exposes `snapshot()`, `submit(comman
 1. Land the shared store and decide exact preload and register order. Preserve single file ownership.
 2. Wire every domain through the store and its real app entry point. Resolve reward claims, collection awards, world/AI bridge and offline processing before marking individual paths integrated. Keep progress, tuneables and unverified values explicit.
 3. Remove stubs as actual implementations land. Keep docs/status and original domain histories in Git. Once every approved path is integrated, finish the I3 implementation review before running I4.
+
+## I1 integration snapshot
+
+| Lane | Source commit | Evidence |
+| --- | --- | --- |
+| A1 | [686cf5e](https://github.com/SelfBot2004/Looted-Havoc/commit/686cf5e7d54038f7445edcd2cb8f275e028394a1) | [Source notes](src/core/INTEGRATION.md) |
+| A2 | [d512239](https://github.com/SelfBot2004/Looted-Havoc/commit/d5122397188dd68849ede43a20e744ba5aa73169) | [Source notes](src/domain/economy/slot_commands.gd) |
+| A3 | [fc69933](https://github.com/SelfBot2004/Looted-Havoc/commit/fc699331cc6d980e538d07cdf79de7f7b05bf654) | [Source notes](src/domain/world/README.md) |
+| A4 | [595dff4](https://github.com/SelfBot2004/Looted-Havoc/commit/595dff4649a78d6be629ec6dc7b5e652cbecec94) | [Source notes](src/domain/ai/A4_HANDOFF.md) |
+| A5 | [2ab6e2f](https://github.com/SelfBot2004/Looted-Havoc/commit/2ab6e2fafd33050dfd20d688fa1f59d3caab35ee) | [Source notes](src/domain/collection/HANDOFF.md) |
+| A6 | [a8f7d51](https://github.com/SelfBot2004/Looted-Havoc/commit/a8f7d519c6ced7a5ad02a27b5e632fe35ea4f6c7) | [Source notes](docs/qa/A6_UI_ACCEPTANCE.md) |
+
+Integrated the six source branches through `src/game_bootstrap.gd` and a shared GameStore. Godot 4.7.2 essential compiler-only pass for that composition produced no diagnostics after A2 renamed the native-class collision; this is not QA or a launch check. Formal tests, economy sims, performance checks and playtests: NOT_RUN. Individual paths remain unverified; do not infer complete scope from landed branches.
+
+Open at this snapshot: actual seasonal settlement route (56), safe automation scheduling and more UI wiring, full campaign QA driver vs ledger-only forecast, and the approved-ID implementation audit. Do not start I4 yet.

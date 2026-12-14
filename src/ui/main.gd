@@ -1,0 +1,445 @@
+extends Control
+# Presentation only: the UI never changes wallet or game state directly.
+
+const PAGES := ["Home", "World", "Rivals", "Collection", "Missions"]
+const MORE := ["Map", "Research", "Boss", "Clans", "Leaderboards", "Market",
+	"Profile", "Settings", "Save and recovery", "Diagnostics", "Help"]
+const INK := Color("#10242e")
+const CARD := Color("#203b48")
+const MINT := Color("#b6efd3")
+const CREAM := Color("#fff5df")
+const AMBER := Color("#ffd29b")
+var store_node: Node
+var domain_bindings: RefCounted
+var viewport_shell: MarginContainer
+var body: VBoxContainer
+var scroll: ScrollContainer
+var nav: GridContainer
+var balance: Label
+var notice: Label
+var heading: Label
+var page := "Home"
+var page_history: Array[String] = []
+var positions: Dictionary = {}
+var boot_status: Dictionary = {}
+var ready_to_play := false
+var sequence := 0
+var session_nonce := ""
+var review_dialog: ConfirmationDialog
+var last_result: Dictionary = {}
+var auto_remaining := 0
+var auto_generation := 0
+var started := false
+var catchup_cancelled := false
+
+func _ready() -> void:
+	session_nonce = "%d-%d" % [Time.get_ticks_usec(), randi()]
+	_construct()
+	get_viewport().size_changed.connect(_apply_safe_area)
+	_apply_safe_area()
+	store_node = get_node_or_null("/root/GameStore")
+	if store_node == null:
+		_status("Local game storage is unavailable.")
+		_draw()
+		return
+	_register_domains()
+	var bootstrap_path := "res://src/game_bootstrap.gd"
+	if ResourceLoader.exists(bootstrap_path):
+		var bootstrap: Script = load(bootstrap_path)
+		var modules: Dictionary = bootstrap.call("register_all", store_node)
+		if domain_bindings != null:
+			domain_bindings.call("install", modules)
+	boot_status = store_node.call("boot")
+	ready_to_play = bool(boot_status.get("ok", false)) and str(boot_status.get("status", "")) != "CORRUPT"
+	if not ready_to_play:
+		page = "Save and recovery"
+	elif str(boot_status.get("status", "")) == "NEW":
+		var creation: Dictionary = store_node.call("new_game")
+		ready_to_play = bool(creation.get("ok", false))
+		page = "Welcome" if ready_to_play else "Save and recovery"
+	elif store_node.has_method("catch_up"):
+		page = "Checking local progress"
+		_draw()
+		await _catch_up()
+		page = "Home"
+	_draw()
+	started = true
+
+func _catch_up() -> void:
+	var previous_remaining := -1
+	for chunk in range(24):
+		if catchup_cancelled:
+			_status("Offline catch-up paused. Your latest completed interval is saved.")
+			return
+		await get_tree().process_frame
+		if catchup_cancelled:
+			continue
+		var result: Dictionary = store_node.call("catch_up")
+		if not bool(result.get("ok", false)):
+			_status("Could not finish offline catch-up. Saved progress is still available.")
+			return
+		var summary: Variant = result.get("display_summary", {})
+		var remaining := int(summary.get("remaining_seconds", 0)) if summary is Dictionary else 0
+		if remaining <= 0 or remaining == previous_remaining:
+			return
+		previous_remaining = remaining
+		_status("Checking local progress: %d hours remaining" % ceili(remaining / 3600.0))
+
+func _pause_catch_up() -> void:
+	catchup_cancelled = true
+
+func _register_domains() -> void:
+	var bridge: String = "res://src/ui/domain_bindings.gd"
+	if ResourceLoader.exists(bridge):
+		var bindings: Script = load(bridge)
+		if bindings != null and bindings.can_instantiate():
+			domain_bindings = bindings.new()
+
+func _construct() -> void:
+	var bg := ColorRect.new()
+	bg.color = INK
+	bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	add_child(bg)
+	viewport_shell = MarginContainer.new()
+	viewport_shell.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	add_child(viewport_shell)
+	var layout := VBoxContainer.new()
+	layout.add_theme_constant_override("separation", 10)
+	viewport_shell.add_child(layout)
+	var brand := _label("LOOTED: HAVOC  /  OFFLINE", 17, MINT)
+	layout.add_child(brand)
+	heading = _label("Home", 32, CREAM)
+	layout.add_child(heading)
+	balance = _label("", 17, CREAM)
+	layout.add_child(balance)
+	notice = _label("", 16, AMBER)
+	notice.visible = false
+	layout.add_child(notice)
+	scroll = ScrollContainer.new()
+	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
+	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	layout.add_child(scroll)
+	body = VBoxContainer.new()
+	body.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	body.add_theme_constant_override("separation", 10)
+	scroll.add_child(body)
+	nav = GridContainer.new()
+	nav.columns = 3
+	nav.add_theme_constant_override("h_separation", 6)
+	nav.add_theme_constant_override("v_separation", 6)
+	layout.add_child(nav)
+	for item: String in PAGES + ["More"]:
+		var button := _button(item, _go.bind(item))
+		button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		nav.add_child(button)
+	review_dialog = ConfirmationDialog.new()
+	add_child(review_dialog)
+
+func _apply_safe_area() -> void:
+	var pad := Vector4(14, 12, 14, 12)
+	if OS.has_feature("android"):
+		var safe := DisplayServer.get_display_safe_area()
+		var display := DisplayServer.screen_get_size()
+		if display.x > 0 and display.y > 0 and safe.size.x > 0 and safe.size.y > 0:
+			var view := get_viewport_rect().size
+			pad.x += float(maxi(0, safe.position.x)) * view.x / float(display.x)
+			pad.y += float(maxi(0, safe.position.y)) * view.y / float(display.y)
+			pad.z += float(maxi(0, display.x - safe.end.x)) * view.x / float(display.x)
+			pad.w += float(maxi(0, display.y - safe.end.y)) * view.y / float(display.y)
+	for entry: Array in [["left", pad.x], ["top", pad.y], ["right", pad.z], ["bottom", pad.w]]:
+		viewport_shell.add_theme_constant_override("margin_" + str(entry[0]), roundi(float(entry[1])))
+
+func _label(value: String, font_size: int, tint: Color) -> Label:
+	var label := Label.new()
+	label.text = value
+	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	label.add_theme_font_size_override("font_size", roundi(2.0 * float(font_size) * _font_scale()))
+	label.add_theme_color_override("font_color", tint)
+	return label
+
+func _button(title: String, handler: Callable = Callable()) -> Button:
+	var button := Button.new()
+	button.text = title
+	button.custom_minimum_size.y = 96.0
+	button.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	button.add_theme_font_size_override("font_size", roundi(34.0 * _font_scale()))
+	for style: String in ["normal", "hover", "pressed", "focus", "disabled"]:
+		var frame := StyleBoxFlat.new()
+		frame.bg_color = CARD.lightened(0.13) if style in ["focus", "hover"] else CARD
+		frame.set_corner_radius_all(10)
+		frame.set_border_width_all(2 if style == "focus" else 0)
+		frame.border_color = MINT
+		button.add_theme_stylebox_override(style, frame)
+	button.disabled = not handler.is_valid()
+	if handler.is_valid():
+		button.pressed.connect(handler)
+	return button
+
+func _card(title: String, content: String = "") -> VBoxContainer:
+	var panel := PanelContainer.new()
+	var frame := StyleBoxFlat.new()
+	frame.bg_color = CARD
+	frame.set_corner_radius_all(12)
+	for side: int in [SIDE_LEFT, SIDE_TOP, SIDE_RIGHT, SIDE_BOTTOM]:
+		frame.set_content_margin(side, 14.0)
+	panel.add_theme_stylebox_override("panel", frame)
+	body.add_child(panel)
+	var inside := VBoxContainer.new()
+	inside.add_theme_constant_override("separation", 8)
+	panel.add_child(inside)
+	inside.add_child(_label(title, 22, CREAM))
+	if not content.is_empty():
+		inside.add_child(_label(content, 16, MINT))
+	return inside
+
+func _font_scale() -> float:
+	if store_node == null or not store_node.has_method("settings_snapshot"):
+		return 1.0
+	var configured: Dictionary = store_node.call("settings_snapshot")
+	return clampf(float(_section(configured, "accessibility").get("font_scale", 1.0)), 0.85, 1.8)
+
+func _status(message: String) -> void:
+	notice.text = message
+	notice.visible = not message.is_empty()
+
+func _go(next: String) -> void:
+	if page == next:
+		return
+	_stop_auto()
+	positions[page] = scroll.scroll_vertical
+	page_history.append(page)
+	if page_history.size() > 24:
+		page_history.pop_front()
+	page = next
+	_status("")
+	_draw()
+
+func _notification(what: int) -> void:
+	if not started:
+		return
+	if what == NOTIFICATION_APPLICATION_PAUSED or what == NOTIFICATION_APPLICATION_FOCUS_OUT:
+		_stop_auto()
+	elif what == NOTIFICATION_WM_GO_BACK_REQUEST:
+		_back()
+
+func _unhandled_key_input(event: InputEvent) -> void:
+	if event.is_action_pressed("ui_cancel"):
+		_back()
+		get_viewport().set_input_as_handled()
+
+func _back() -> void:
+	if review_dialog.visible:
+		review_dialog.hide()
+	elif not page_history.is_empty():
+		positions[page] = scroll.scroll_vertical
+		_stop_auto()
+		page = page_history.pop_back()
+		_draw()
+	elif page != "Home":
+		_go("Home")
+
+func _snapshot() -> Dictionary:
+	if store_node == null or not ready_to_play:
+		return {}
+	return store_node.call("snapshot")
+
+func _section(state: Dictionary, key: String) -> Dictionary:
+	var content: Variant = state.get(key)
+	return content as Dictionary if content is Dictionary else {}
+
+func _draw() -> void:
+	var state := _snapshot()
+	var wallet := _section(state, "wallet")
+	for node: Node in body.get_children():
+		body.remove_child(node)
+		node.queue_free()
+	heading.text = page
+	heading.add_theme_font_size_override("font_size", roundi(64.0 * _font_scale()))
+	for button: Node in nav.get_children():
+		button.add_theme_font_size_override("font_size", roundi(17.0 * _font_scale()))
+	nav.visible = ready_to_play and page not in ["Welcome", "Checking local progress"]
+	balance.text = "%s gold  ·  %s gems  ·  %s materials" % [
+		wallet.get("gold", 0), wallet.get("gems", 0), wallet.get("materials", 0)]
+	balance.visible = ready_to_play
+	if page == "Checking local progress":
+		_card("Checking local progress", "Completed intervals are saved as they finish.")
+		body.add_child(_button("Continue without the rest", _pause_catch_up))
+	elif page == "Welcome":
+		_welcome()
+	elif page == "Save and recovery":
+		_recovery()
+	elif not ready_to_play:
+		_card("Local game not ready", "Open Save and recovery to see available options.")
+		body.add_child(_button("Save and recovery", _go.bind("Save and recovery")))
+	elif page == "More":
+		for target: String in MORE:
+			body.add_child(_button(target, _go.bind(target)))
+	elif page == "Help":
+		_help()
+	else:
+		_domain_page(state)
+	scroll.set_deferred("scroll_vertical", int(positions.get(page, 0)))
+
+func _welcome() -> void:
+	_card("Build your village. Bother the neighbours.", "Gold, gems and materials are earned in-game. Rival players are simulated AI. No accounts, purchases or cash prizes.")
+	body.add_child(_button("How to play", _go.bind("Help")))
+	body.add_child(_button("Start playing", _start_playing))
+
+func _start_playing() -> void:
+	var result := _submit("UpdateSettings", {"tutorial": {"completed": true}})
+	if bool(result.get("ok", false)):
+		_go("Home")
+
+func _help() -> void:
+	_card("The village loop", "Use a virtual stake, inspect the published odds, then use the resources or optional actions in your village. Shields and repairs protect progress.")
+	_card("Spin results", "Gross is the amount returned. Net is gross minus stake. Quick spin and animation settings do not change outcomes.")
+	_card("Local saves", "Completed actions are saved locally. Make a backup from Save and recovery before replacing a save.")
+	body.add_child(_button("Back to Home", _go.bind("Home")))
+
+func _recovery() -> void:
+	var title := "Progress is stored on this device" if ready_to_play else "Could not load progress"
+	var subtitle := "Backup, inspect or restore an existing save." if ready_to_play else "A damaged save is not overwritten automatically."
+	_card(title, subtitle)
+	if store_node == null:
+		return
+	var picker_path := "res://src/core/document_picker.gd"
+	if ResourceLoader.exists(picker_path):
+		body.add_child(_button("Save backup file", _pick_export))
+		body.add_child(_button("Open backup file", _pick_import))
+	body.add_child(_button("Export save text", _export))
+	var input := TextEdit.new()
+	input.custom_minimum_size.y = 130.0
+	input.placeholder_text = "Paste an exported save to inspect"
+	body.add_child(input)
+	body.add_child(_button("Preview import", _preview_import.bind(input)))
+	body.add_child(_button("Start new game", _confirm_reset))
+
+func _pick_export() -> void:
+	var result: Dictionary = store_node.call("export_save")
+	var json_text := str(result.get("json", ""))
+	if not bool(result.get("ok", false)) or json_text.is_empty():
+		_status("No valid progress to export.")
+		return
+	var picker: Script = load("res://src/core/document_picker.gd")
+	if int(picker.call("pick_export", json_text, "looted-havoc-save.json", _export_finished)) != OK:
+		_status("File picker unavailable. Use the text backup instead.")
+
+func _export_finished(result: Dictionary) -> void:
+	if bool(result.get("ok", false)):
+		_status("Backup saved.")
+	elif str(result.get("error_code", "")) != "CANCELLED":
+		_status("Could not write the backup. Your in-game save was not changed.")
+
+func _pick_import() -> void:
+	var picker: Script = load("res://src/core/document_picker.gd")
+	if int(picker.call("pick_import", _import_picked)) != OK:
+		_status("File picker unavailable. Paste an exported save instead.")
+
+func _import_picked(result: Dictionary) -> void:
+	if bool(result.get("ok", false)):
+		_preview_raw(str(result.get("json", "")))
+	elif str(result.get("error_code", "")) != "CANCELLED":
+		_status("Could not open that backup. Your current progress was not changed.")
+
+func _export() -> void:
+	var result: Dictionary = store_node.call("export_save")
+	var value: String = str(result.get("json", result.get("text", "")))
+	if not bool(result.get("ok", false)) or value.is_empty():
+		_status("Save could not be exported.")
+		return
+	var field := TextEdit.new()
+	field.text = value
+	field.editable = false
+	field.custom_minimum_size.y = 150.0
+	body.add_child(field)
+	_status("Select and copy the exported save text.")
+
+func _preview_import(input: TextEdit) -> void:
+	_preview_raw(input.text)
+
+func _preview_raw(raw: String) -> void:
+	var preview: Dictionary = store_node.call("preview_import", raw)
+	if not bool(preview.get("ok", false)):
+		_status("Save could not be read. Your progress was not changed.")
+		return
+	_confirm("Import save", "This replaces active progress. Imported revision: %s" % preview.get("revision", "unknown"), _import_save.bind(raw))
+
+func _import_save(raw: String) -> void:
+	_finish_load(store_node.call("import_save", raw, true))
+
+func _confirm_reset() -> void:
+	_confirm("Start new game", "This replaces active progress. Export first if you want a separate copy.", _reset)
+
+func _reset() -> void:
+	_finish_load(store_node.call("new_game", true))
+
+func _finish_load(result: Dictionary) -> void:
+	if bool(result.get("ok", false)):
+		ready_to_play = true
+		_go("Welcome")
+	else:
+		_status("Could not change saves. Your current progress was not replaced.")
+
+func _confirm(title: String, message: String, action: Callable) -> void:
+	for connection: Dictionary in review_dialog.confirmed.get_connections():
+		review_dialog.confirmed.disconnect(connection["callable"])
+	review_dialog.title = title
+	review_dialog.dialog_text = message
+	review_dialog.confirmed.connect(action, CONNECT_ONE_SHOT)
+	review_dialog.popup_centered()
+
+func _domain_page(state: Dictionary) -> void:
+	if domain_bindings != null and domain_bindings.call("render", self, page, state):
+		return
+	_card("Not available yet", "This screen will use committed local game data when its domain is connected.")
+
+func _submit(command_type: String, payload: Dictionary = {}) -> Dictionary:
+	if store_node == null or not ready_to_play:
+		return {"ok": false, "error_code": "NOT_READY"}
+	sequence += 1
+	var result: Dictionary = store_node.call("submit", {"id": "ui-%s-%d" % [session_nonce, sequence],
+		"type": command_type, "expected_revision": int(store_node.call("revision")), "payload": payload})
+	if bool(result.get("ok", false)):
+		last_result = result.duplicate(true)
+		var summary: Variant = result.get("display_summary", "")
+		_status(summary if summary is String else "")
+	else:
+		_stop_auto()
+		var code := str(result.get("error_code", "INVALID_COMMAND"))
+		var labels := {"INSUFFICIENT_RESOURCES": "Not enough resources.", "LOCKED_CONTENT": "This is still locked.",
+			"STALE_REVISION": "Progress has changed. Review it and try again.", "SAVE_FAILED": "Could not save. Try freeing device storage.",
+			"INVALID_TARGET": "That target is no longer available.", "DUPLICATE_CLAIM": "This reward was already claimed."}
+		_status(str(labels.get(code, "Action could not be completed (%s)." % code)))
+	positions[page] = scroll.scroll_vertical
+	_draw()
+	return result
+
+func _stop_auto() -> void:
+	auto_remaining = 0
+	auto_generation += 1
+
+func _auto_spin() -> void:
+	if auto_remaining > 0 or not ready_to_play or page != "Home":
+		return
+	var settings: Dictionary = store_node.call("settings_snapshot")
+	auto_remaining = clampi(int(settings.get("auto_spin_batch", 10)), 1, 10)
+	auto_generation += 1
+	var run := auto_generation
+	while run == auto_generation and auto_remaining > 0 and page == "Home":
+		var snapshot := _snapshot()
+		var machine_state := _section(snapshot, "machines")
+		if not (snapshot.get("bonus_queue", []) as Array).is_empty() or not (machine_state.get("_jackpot_tickets", []) as Array).is_empty():
+			break
+		var response := _submit("Spin")
+		if not response.get("ok", false):
+			break
+		auto_remaining -= 1
+		await get_tree().create_timer(0.38, false).timeout
+	if run == auto_generation:
+		_stop_auto()
+		_draw()
+
+func _player_stop() -> void:
+	_stop_auto()
+	_draw()

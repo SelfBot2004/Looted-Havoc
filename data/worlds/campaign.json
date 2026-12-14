@@ -1,0 +1,1570 @@
+{
+  "version": 1,
+  "worlds": [
+    {
+      "id": "world_01",
+      "name": "Prehistoric Wilderness",
+      "chapter": 1,
+      "order": 1,
+      "prerequisite": null,
+      "building_ids": [
+        "b_01_01",
+        "b_01_02",
+        "b_01_03",
+        "b_01_04",
+        "b_01_05"
+      ],
+      "boss_id": null,
+      "boss_name": null,
+      "themed_symbol_ids": [
+        "symbol_01_flint",
+        "symbol_01_bone",
+        "symbol_01_amber"
+      ],
+      "themed_symbol_labels": [
+        "flint",
+        "bone",
+        "amber"
+      ],
+      "enemy_id": "enemy_01_mammoth_clan",
+      "enemy_label": "mammoth clan",
+      "placeholder_key": "placeholder/world_01/background",
+      "optional_secret_rule": null,
+      "completion_reward": {
+        "gold": 2500,
+        "gems": 1,
+        "materials": 2,
+        "xp": 50
+      }
+    },
+    {
+      "id": "world_02",
+      "name": "Ancient Egypt",
+      "chapter": 1,
+      "order": 2,
+      "prerequisite": {
+        "world_id": "world_01",
+        "requires_boss_clear": false
+      },
+      "building_ids": [
+        "b_02_01",
+        "b_02_02",
+        "b_02_03",
+        "b_02_04",
+        "b_02_05"
+      ],
+      "boss_id": null,
+      "boss_name": null,
+      "themed_symbol_ids": [
+        "symbol_02_scarab",
+        "symbol_02_lotus",
+        "symbol_02_sun"
+      ],
+      "themed_symbol_labels": [
+        "scarab",
+        "lotus",
+        "sun"
+      ],
+      "enemy_id": "enemy_02_desert_guardians",
+      "enemy_label": "desert guardians",
+      "placeholder_key": "placeholder/world_02/background",
+      "optional_secret_rule": null,
+      "completion_reward": {
+        "gold": 3500,
+        "gems": 1,
+        "materials": 2,
+        "xp": 50
+      }
+    },
+    {
+      "id": "world_03",
+      "name": "Ancient Greece",
+      "chapter": 1,
+      "order": 3,
+      "prerequisite": {
+        "world_id": "world_02",
+        "requires_boss_clear": false
+      },
+      "building_ids": [
+        "b_03_01",
+        "b_03_02",
+        "b_03_03",
+        "b_03_04",
+        "b_03_05"
+      ],
+      "boss_id": null,
+      "boss_name": null,
+      "themed_symbol_ids": [
+        "symbol_03_owl",
+        "symbol_03_olive",
+        "symbol_03_amphora"
+      ],
+      "themed_symbol_labels": [
+        "owl",
+        "olive",
+        "amphora"
+      ],
+      "enemy_id": "enemy_03_bronze_champions",
+      "enemy_label": "bronze champions",
+      "placeholder_key": "placeholder/world_03/background",
+      "optional_secret_rule": null,
+      "completion_reward": {
+        "gold": 4900,
+        "gems": 1,
+        "materials": 2,
+        "xp": 50
+      }
+    },
+    {
+      "id": "world_04",
+      "name": "Roman Empire",
+      "chapter": 1,
+      "order": 4,
+      "prerequisite": {
+        "world_id": "world_03",
+        "requires_boss_clear": false
+      },
+      "building_ids": [
+        "b_04_01",
+        "b_04_02",
+        "b_04_03",
+        "b_04_04",
+        "b_04_05"
+      ],
+      "boss_id": null,
+      "boss_name": null,
+      "themed_symbol_ids": [
+        "symbol_04_laurel",
+        "symbol_04_shield",
+        "symbol_04_coin"
+      ],
+      "themed_symbol_labels": [
+        "laurel",
+        "shield",
+        "coin"
+      ],
+      "enemy_id": "enemy_04_legion_rivals",
+      "enemy_label": "legion rivals",
+      "placeholder_key": "placeholder/world_04/background",
+      "optional_secret_rule": null,
+      "completion_reward": {
+        "gold": 6860,
+        "gems": 1,
+        "materials": 2,
+        "xp": 50
+      }
+    },
+    {
+      "id": "world_05",
+      "name": "Aztec Empire",
+      "chapter": 1,
+      "order": 5,
+      "prerequisite": {
+        "world_id": "world_04",
+        "requires_boss_clear": false
+      },
+      "building_ids": [
+        "b_05_01",
+        "b_05_02",
+        "b_05_03",
+        "b_05_04",
+        "b_05_05"
+      ],
+      "boss_id": "boss_01",
+      "boss_name": "Ancient Emperor",
+      "themed_symbol_ids": [
+        "symbol_05_jade",
+        "symbol_05_maize",
+        "symbol_05_feather"
+      ],
+      "themed_symbol_labels": [
+        "jade",
+        "maize",
+        "feather"
+      ],
+      "enemy_id": "enemy_05_jaguar_guardians",
+      "enemy_label": "jaguar guardians",
+      "placeholder_key": "placeholder/world_05/background",
+      "optional_secret_rule": null,
+      "completion_reward": {
+        "gold": 9604,
+        "gems": 1,
+        "materials": 2,
+        "xp": 50
+      }
+    },
+    {
+      "id": "world_06",
+      "name": "Imperial China",
+      "chapter": 2,
+      "order": 6,
+      "prerequisite": {
+        "world_id": "world_05",
+        "requires_boss_clear": true
+      },
+      "building_ids": [
+        "b_06_01",
+        "b_06_02",
+        "b_06_03",
+        "b_06_04",
+        "b_06_05"
+      ],
+      "boss_id": null,
+      "boss_name": null,
+      "themed_symbol_ids": [
+        "symbol_06_lantern",
+        "symbol_06_silk",
+        "symbol_06_porcelain"
+      ],
+      "themed_symbol_labels": [
+        "lantern",
+        "silk",
+        "porcelain"
+      ],
+      "enemy_id": "enemy_06_jade_sentinels",
+      "enemy_label": "jade sentinels",
+      "placeholder_key": "placeholder/world_06/background",
+      "optional_secret_rule": null,
+      "completion_reward": {
+        "gold": 13445,
+        "gems": 2,
+        "materials": 4,
+        "xp": 100
+      }
+    },
+    {
+      "id": "world_07",
+      "name": "Viking Kingdom",
+      "chapter": 2,
+      "order": 7,
+      "prerequisite": {
+        "world_id": "world_06",
+        "requires_boss_clear": false
+      },
+      "building_ids": [
+        "b_07_01",
+        "b_07_02",
+        "b_07_03",
+        "b_07_04",
+        "b_07_05"
+      ],
+      "boss_id": null,
+      "boss_name": null,
+      "themed_symbol_ids": [
+        "symbol_07_rune",
+        "symbol_07_horn",
+        "symbol_07_axe"
+      ],
+      "themed_symbol_labels": [
+        "rune",
+        "horn",
+        "axe"
+      ],
+      "enemy_id": "enemy_07_fjord_raiders",
+      "enemy_label": "fjord raiders",
+      "placeholder_key": "placeholder/world_07/background",
+      "optional_secret_rule": null,
+      "completion_reward": {
+        "gold": 18823,
+        "gems": 2,
+        "materials": 4,
+        "xp": 100
+      }
+    },
+    {
+      "id": "world_08",
+      "name": "Medieval England",
+      "chapter": 2,
+      "order": 8,
+      "prerequisite": {
+        "world_id": "world_07",
+        "requires_boss_clear": false
+      },
+      "building_ids": [
+        "b_08_01",
+        "b_08_02",
+        "b_08_03",
+        "b_08_04",
+        "b_08_05"
+      ],
+      "boss_id": null,
+      "boss_name": null,
+      "themed_symbol_ids": [
+        "symbol_08_crown",
+        "symbol_08_sword",
+        "symbol_08_crest"
+      ],
+      "themed_symbol_labels": [
+        "crown",
+        "sword",
+        "crest"
+      ],
+      "enemy_id": "enemy_08_iron_knights",
+      "enemy_label": "iron knights",
+      "placeholder_key": "placeholder/world_08/background",
+      "optional_secret_rule": null,
+      "completion_reward": {
+        "gold": 26353,
+        "gems": 2,
+        "materials": 4,
+        "xp": 100
+      }
+    },
+    {
+      "id": "world_09",
+      "name": "Feudal Japan",
+      "chapter": 2,
+      "order": 9,
+      "prerequisite": {
+        "world_id": "world_08",
+        "requires_boss_clear": false
+      },
+      "building_ids": [
+        "b_09_01",
+        "b_09_02",
+        "b_09_03",
+        "b_09_04",
+        "b_09_05"
+      ],
+      "boss_id": null,
+      "boss_name": null,
+      "themed_symbol_ids": [
+        "symbol_09_fan",
+        "symbol_09_blossom",
+        "symbol_09_armour"
+      ],
+      "themed_symbol_labels": [
+        "fan",
+        "blossom",
+        "armour"
+      ],
+      "enemy_id": "enemy_09_moon_warriors",
+      "enemy_label": "moon warriors",
+      "placeholder_key": "placeholder/world_09/background",
+      "optional_secret_rule": null,
+      "completion_reward": {
+        "gold": 36894,
+        "gems": 2,
+        "materials": 4,
+        "xp": 100
+      }
+    },
+    {
+      "id": "world_10",
+      "name": "Wild West",
+      "chapter": 2,
+      "order": 10,
+      "prerequisite": {
+        "world_id": "world_09",
+        "requires_boss_clear": false
+      },
+      "building_ids": [
+        "b_10_01",
+        "b_10_02",
+        "b_10_03",
+        "b_10_04",
+        "b_10_05"
+      ],
+      "boss_id": "boss_02",
+      "boss_name": "Iron King",
+      "themed_symbol_ids": [
+        "symbol_10_horseshoe",
+        "symbol_10_hat",
+        "symbol_10_nugget"
+      ],
+      "themed_symbol_labels": [
+        "horseshoe",
+        "hat",
+        "nugget"
+      ],
+      "enemy_id": "enemy_10_frontier_bandits",
+      "enemy_label": "frontier bandits",
+      "placeholder_key": "placeholder/world_10/background",
+      "optional_secret_rule": null,
+      "completion_reward": {
+        "gold": 51652,
+        "gems": 2,
+        "materials": 4,
+        "xp": 100
+      }
+    },
+    {
+      "id": "world_11",
+      "name": "Enchanted Forest",
+      "chapter": 3,
+      "order": 11,
+      "prerequisite": {
+        "world_id": "world_10",
+        "requires_boss_clear": true
+      },
+      "building_ids": [
+        "b_11_01",
+        "b_11_02",
+        "b_11_03",
+        "b_11_04",
+        "b_11_05"
+      ],
+      "boss_id": null,
+      "boss_name": null,
+      "themed_symbol_ids": [
+        "symbol_11_leaf",
+        "symbol_11_acorn",
+        "symbol_11_mushroom"
+      ],
+      "themed_symbol_labels": [
+        "leaf",
+        "acorn",
+        "mushroom"
+      ],
+      "enemy_id": "enemy_11_thorn_sprites",
+      "enemy_label": "thorn sprites",
+      "placeholder_key": "placeholder/world_11/background",
+      "optional_secret_rule": {
+        "id": "secret_twilight_forest",
+        "achievement_id": "world_11_complete",
+        "name": "Twilight Forest"
+      },
+      "completion_reward": {
+        "gold": 72314,
+        "gems": 3,
+        "materials": 6,
+        "xp": 150
+      }
+    },
+    {
+      "id": "world_12",
+      "name": "Fairytale Village",
+      "chapter": 3,
+      "order": 12,
+      "prerequisite": {
+        "world_id": "world_11",
+        "requires_boss_clear": false
+      },
+      "building_ids": [
+        "b_12_01",
+        "b_12_02",
+        "b_12_03",
+        "b_12_04",
+        "b_12_05"
+      ],
+      "boss_id": null,
+      "boss_name": null,
+      "themed_symbol_ids": [
+        "symbol_12_rose",
+        "symbol_12_key",
+        "symbol_12_book"
+      ],
+      "themed_symbol_labels": [
+        "rose",
+        "key",
+        "book"
+      ],
+      "enemy_id": "enemy_12_storybook_rogues",
+      "enemy_label": "storybook rogues",
+      "placeholder_key": "placeholder/world_12/background",
+      "optional_secret_rule": null,
+      "completion_reward": {
+        "gold": 101239,
+        "gems": 3,
+        "materials": 6,
+        "xp": 150
+      }
+    },
+    {
+      "id": "world_13",
+      "name": "Wizard Academy",
+      "chapter": 3,
+      "order": 13,
+      "prerequisite": {
+        "world_id": "world_12",
+        "requires_boss_clear": false
+      },
+      "building_ids": [
+        "b_13_01",
+        "b_13_02",
+        "b_13_03",
+        "b_13_04",
+        "b_13_05"
+      ],
+      "boss_id": null,
+      "boss_name": null,
+      "themed_symbol_ids": [
+        "symbol_13_wand",
+        "symbol_13_potion",
+        "symbol_13_tome"
+      ],
+      "themed_symbol_labels": [
+        "wand",
+        "potion",
+        "tome"
+      ],
+      "enemy_id": "enemy_13_rogue_mages",
+      "enemy_label": "rogue mages",
+      "placeholder_key": "placeholder/world_13/background",
+      "optional_secret_rule": null,
+      "completion_reward": {
+        "gold": 141735,
+        "gems": 3,
+        "materials": 6,
+        "xp": 150
+      }
+    },
+    {
+      "id": "world_14",
+      "name": "Crystal Caverns",
+      "chapter": 3,
+      "order": 14,
+      "prerequisite": {
+        "world_id": "world_13",
+        "requires_boss_clear": false
+      },
+      "building_ids": [
+        "b_14_01",
+        "b_14_02",
+        "b_14_03",
+        "b_14_04",
+        "b_14_05"
+      ],
+      "boss_id": null,
+      "boss_name": null,
+      "themed_symbol_ids": [
+        "symbol_14_quartz",
+        "symbol_14_geode",
+        "symbol_14_prism"
+      ],
+      "themed_symbol_labels": [
+        "quartz",
+        "geode",
+        "prism"
+      ],
+      "enemy_id": "enemy_14_crystal_golems",
+      "enemy_label": "crystal golems",
+      "placeholder_key": "placeholder/world_14/background",
+      "optional_secret_rule": null,
+      "completion_reward": {
+        "gold": 198430,
+        "gems": 3,
+        "materials": 6,
+        "xp": 150
+      }
+    },
+    {
+      "id": "world_15",
+      "name": "Dragon Kingdom",
+      "chapter": 3,
+      "order": 15,
+      "prerequisite": {
+        "world_id": "world_14",
+        "requires_boss_clear": false
+      },
+      "building_ids": [
+        "b_15_01",
+        "b_15_02",
+        "b_15_03",
+        "b_15_04",
+        "b_15_05"
+      ],
+      "boss_id": "boss_03",
+      "boss_name": "Elder Dragon",
+      "themed_symbol_ids": [
+        "symbol_15_scale",
+        "symbol_15_egg",
+        "symbol_15_flame"
+      ],
+      "themed_symbol_labels": [
+        "scale",
+        "egg",
+        "flame"
+      ],
+      "enemy_id": "enemy_15_ember_dragons",
+      "enemy_label": "ember dragons",
+      "placeholder_key": "placeholder/world_15/background",
+      "optional_secret_rule": null,
+      "completion_reward": {
+        "gold": 277802,
+        "gems": 3,
+        "materials": 6,
+        "xp": 150
+      }
+    },
+    {
+      "id": "world_16",
+      "name": "Goblin Stronghold",
+      "chapter": 4,
+      "order": 16,
+      "prerequisite": {
+        "world_id": "world_15",
+        "requires_boss_clear": true
+      },
+      "building_ids": [
+        "b_16_01",
+        "b_16_02",
+        "b_16_03",
+        "b_16_04",
+        "b_16_05"
+      ],
+      "boss_id": null,
+      "boss_name": null,
+      "themed_symbol_ids": [
+        "symbol_16_gear",
+        "symbol_16_sack",
+        "symbol_16_wrench"
+      ],
+      "themed_symbol_labels": [
+        "gear",
+        "sack",
+        "wrench"
+      ],
+      "enemy_id": "enemy_16_scrap_goblins",
+      "enemy_label": "scrap goblins",
+      "placeholder_key": "placeholder/world_16/background",
+      "optional_secret_rule": null,
+      "completion_reward": {
+        "gold": 388923,
+        "gems": 4,
+        "materials": 8,
+        "xp": 200
+      }
+    },
+    {
+      "id": "world_17",
+      "name": "Giant's Realm",
+      "chapter": 4,
+      "order": 17,
+      "prerequisite": {
+        "world_id": "world_16",
+        "requires_boss_clear": false
+      },
+      "building_ids": [
+        "b_17_01",
+        "b_17_02",
+        "b_17_03",
+        "b_17_04",
+        "b_17_05"
+      ],
+      "boss_id": null,
+      "boss_name": null,
+      "themed_symbol_ids": [
+        "symbol_17_boulder",
+        "symbol_17_boot",
+        "symbol_17_hammer"
+      ],
+      "themed_symbol_labels": [
+        "boulder",
+        "boot",
+        "hammer"
+      ],
+      "enemy_id": "enemy_17_mountain_giants",
+      "enemy_label": "mountain giants",
+      "placeholder_key": "placeholder/world_17/background",
+      "optional_secret_rule": null,
+      "completion_reward": {
+        "gold": 544492,
+        "gems": 4,
+        "materials": 8,
+        "xp": 200
+      }
+    },
+    {
+      "id": "world_18",
+      "name": "Floating Islands",
+      "chapter": 4,
+      "order": 18,
+      "prerequisite": {
+        "world_id": "world_17",
+        "requires_boss_clear": false
+      },
+      "building_ids": [
+        "b_18_01",
+        "b_18_02",
+        "b_18_03",
+        "b_18_04",
+        "b_18_05"
+      ],
+      "boss_id": null,
+      "boss_name": null,
+      "themed_symbol_ids": [
+        "symbol_18_feather",
+        "symbol_18_balloon",
+        "symbol_18_compass"
+      ],
+      "themed_symbol_labels": [
+        "feather",
+        "balloon",
+        "compass"
+      ],
+      "enemy_id": "enemy_18_cloud_pirates",
+      "enemy_label": "cloud pirates",
+      "placeholder_key": "placeholder/world_18/background",
+      "optional_secret_rule": null,
+      "completion_reward": {
+        "gold": 762289,
+        "gems": 4,
+        "materials": 8,
+        "xp": 200
+      }
+    },
+    {
+      "id": "world_19",
+      "name": "Undead Kingdom",
+      "chapter": 4,
+      "order": 19,
+      "prerequisite": {
+        "world_id": "world_18",
+        "requires_boss_clear": false
+      },
+      "building_ids": [
+        "b_19_01",
+        "b_19_02",
+        "b_19_03",
+        "b_19_04",
+        "b_19_05"
+      ],
+      "boss_id": null,
+      "boss_name": null,
+      "themed_symbol_ids": [
+        "symbol_19_skull",
+        "symbol_19_candle",
+        "symbol_19_scroll"
+      ],
+      "themed_symbol_labels": [
+        "skull",
+        "candle",
+        "scroll"
+      ],
+      "enemy_id": "enemy_19_skeleton_guards",
+      "enemy_label": "skeleton guards",
+      "placeholder_key": "placeholder/world_19/background",
+      "optional_secret_rule": null,
+      "completion_reward": {
+        "gold": 1067205,
+        "gems": 4,
+        "materials": 8,
+        "xp": 200
+      }
+    },
+    {
+      "id": "world_20",
+      "name": "Underworld",
+      "chapter": 4,
+      "order": 20,
+      "prerequisite": {
+        "world_id": "world_19",
+        "requires_boss_clear": false
+      },
+      "building_ids": [
+        "b_20_01",
+        "b_20_02",
+        "b_20_03",
+        "b_20_04",
+        "b_20_05"
+      ],
+      "boss_id": "boss_04",
+      "boss_name": "Soulkeeper",
+      "themed_symbol_ids": [
+        "symbol_20_ember",
+        "symbol_20_obsidian",
+        "symbol_20_chain"
+      ],
+      "themed_symbol_labels": [
+        "ember",
+        "obsidian",
+        "chain"
+      ],
+      "enemy_id": "enemy_20_infernal_wardens",
+      "enemy_label": "infernal wardens",
+      "placeholder_key": "placeholder/world_20/background",
+      "optional_secret_rule": null,
+      "completion_reward": {
+        "gold": 1494088,
+        "gems": 4,
+        "materials": 8,
+        "xp": 200
+      }
+    },
+    {
+      "id": "world_21",
+      "name": "Industrial Revolution",
+      "chapter": 5,
+      "order": 21,
+      "prerequisite": {
+        "world_id": "world_20",
+        "requires_boss_clear": true
+      },
+      "building_ids": [
+        "b_21_01",
+        "b_21_02",
+        "b_21_03",
+        "b_21_04",
+        "b_21_05"
+      ],
+      "boss_id": null,
+      "boss_name": null,
+      "themed_symbol_ids": [
+        "symbol_21_cog",
+        "symbol_21_steam_whistle",
+        "symbol_21_brass"
+      ],
+      "themed_symbol_labels": [
+        "cog",
+        "steam whistle",
+        "brass"
+      ],
+      "enemy_id": "enemy_21_steam_barons",
+      "enemy_label": "steam barons",
+      "placeholder_key": "placeholder/world_21/background",
+      "optional_secret_rule": null,
+      "completion_reward": {
+        "gold": 2091723,
+        "gems": 5,
+        "materials": 10,
+        "xp": 250
+      }
+    },
+    {
+      "id": "world_22",
+      "name": "British Seaside Town",
+      "chapter": 5,
+      "order": 22,
+      "prerequisite": {
+        "world_id": "world_21",
+        "requires_boss_clear": false
+      },
+      "building_ids": [
+        "b_22_01",
+        "b_22_02",
+        "b_22_03",
+        "b_22_04",
+        "b_22_05"
+      ],
+      "boss_id": null,
+      "boss_name": null,
+      "themed_symbol_ids": [
+        "symbol_22_shell",
+        "symbol_22_chips",
+        "symbol_22_ticket"
+      ],
+      "themed_symbol_labels": [
+        "shell",
+        "chips",
+        "ticket"
+      ],
+      "enemy_id": "enemy_22_pier_rivals",
+      "enemy_label": "pier rivals",
+      "placeholder_key": "placeholder/world_22/background",
+      "optional_secret_rule": null,
+      "completion_reward": {
+        "gold": 2928412,
+        "gems": 5,
+        "materials": 10,
+        "xp": 250
+      }
+    },
+    {
+      "id": "world_23",
+      "name": "American Suburbia",
+      "chapter": 5,
+      "order": 23,
+      "prerequisite": {
+        "world_id": "world_22",
+        "requires_boss_clear": false
+      },
+      "building_ids": [
+        "b_23_01",
+        "b_23_02",
+        "b_23_03",
+        "b_23_04",
+        "b_23_05"
+      ],
+      "boss_id": null,
+      "boss_name": null,
+      "themed_symbol_ids": [
+        "symbol_23_burger",
+        "symbol_23_bicycle",
+        "symbol_23_mailbox"
+      ],
+      "themed_symbol_labels": [
+        "burger",
+        "bicycle",
+        "mailbox"
+      ],
+      "enemy_id": "enemy_23_neighbourhood_rivals",
+      "enemy_label": "neighbourhood rivals",
+      "placeholder_key": "placeholder/world_23/background",
+      "optional_secret_rule": null,
+      "completion_reward": {
+        "gold": 4099778,
+        "gems": 5,
+        "materials": 10,
+        "xp": 250
+      }
+    },
+    {
+      "id": "world_24",
+      "name": "Hollywood-inspired Film District",
+      "chapter": 5,
+      "order": 24,
+      "prerequisite": {
+        "world_id": "world_23",
+        "requires_boss_clear": false
+      },
+      "building_ids": [
+        "b_24_01",
+        "b_24_02",
+        "b_24_03",
+        "b_24_04",
+        "b_24_05"
+      ],
+      "boss_id": null,
+      "boss_name": null,
+      "themed_symbol_ids": [
+        "symbol_24_clapperboard",
+        "symbol_24_film_reel",
+        "symbol_24_star"
+      ],
+      "themed_symbol_labels": [
+        "clapperboard",
+        "film reel",
+        "star"
+      ],
+      "enemy_id": "enemy_24_studio_rivals",
+      "enemy_label": "studio rivals",
+      "placeholder_key": "placeholder/world_24/background",
+      "optional_secret_rule": null,
+      "completion_reward": {
+        "gold": 5739689,
+        "gems": 5,
+        "materials": 10,
+        "xp": 250
+      }
+    },
+    {
+      "id": "world_25",
+      "name": "Modern Metropolis",
+      "chapter": 5,
+      "order": 25,
+      "prerequisite": {
+        "world_id": "world_24",
+        "requires_boss_clear": false
+      },
+      "building_ids": [
+        "b_25_01",
+        "b_25_02",
+        "b_25_03",
+        "b_25_04",
+        "b_25_05"
+      ],
+      "boss_id": "boss_05",
+      "boss_name": "Industrial Baron",
+      "themed_symbol_ids": [
+        "symbol_25_briefcase",
+        "symbol_25_train",
+        "symbol_25_skyline"
+      ],
+      "themed_symbol_labels": [
+        "briefcase",
+        "train",
+        "skyline"
+      ],
+      "enemy_id": "enemy_25_corporate_rivals",
+      "enemy_label": "corporate rivals",
+      "placeholder_key": "placeholder/world_25/background",
+      "optional_secret_rule": null,
+      "completion_reward": {
+        "gold": 8035565,
+        "gems": 5,
+        "materials": 10,
+        "xp": 250
+      }
+    },
+    {
+      "id": "world_26",
+      "name": "Mountain Resort",
+      "chapter": 6,
+      "order": 26,
+      "prerequisite": {
+        "world_id": "world_25",
+        "requires_boss_clear": true
+      },
+      "building_ids": [
+        "b_26_01",
+        "b_26_02",
+        "b_26_03",
+        "b_26_04",
+        "b_26_05"
+      ],
+      "boss_id": null,
+      "boss_name": null,
+      "themed_symbol_ids": [
+        "symbol_26_skis",
+        "symbol_26_snowflake",
+        "symbol_26_pine"
+      ],
+      "themed_symbol_labels": [
+        "skis",
+        "snowflake",
+        "pine"
+      ],
+      "enemy_id": "enemy_26_alpine_rivals",
+      "enemy_label": "alpine rivals",
+      "placeholder_key": "placeholder/world_26/background",
+      "optional_secret_rule": null,
+      "completion_reward": {
+        "gold": 11249791,
+        "gems": 6,
+        "materials": 12,
+        "xp": 300
+      }
+    },
+    {
+      "id": "world_27",
+      "name": "Tropical Holiday Resort",
+      "chapter": 6,
+      "order": 27,
+      "prerequisite": {
+        "world_id": "world_26",
+        "requires_boss_clear": false
+      },
+      "building_ids": [
+        "b_27_01",
+        "b_27_02",
+        "b_27_03",
+        "b_27_04",
+        "b_27_05"
+      ],
+      "boss_id": null,
+      "boss_name": null,
+      "themed_symbol_ids": [
+        "symbol_27_coconut",
+        "symbol_27_surfboard",
+        "symbol_27_palm"
+      ],
+      "themed_symbol_labels": [
+        "coconut",
+        "surfboard",
+        "palm"
+      ],
+      "enemy_id": "enemy_27_island_rivals",
+      "enemy_label": "island rivals",
+      "placeholder_key": "placeholder/world_27/background",
+      "optional_secret_rule": null,
+      "completion_reward": {
+        "gold": 15749707,
+        "gems": 6,
+        "materials": 12,
+        "xp": 300
+      }
+    },
+    {
+      "id": "world_28",
+      "name": "Theme Park",
+      "chapter": 6,
+      "order": 28,
+      "prerequisite": {
+        "world_id": "world_27",
+        "requires_boss_clear": false
+      },
+      "building_ids": [
+        "b_28_01",
+        "b_28_02",
+        "b_28_03",
+        "b_28_04",
+        "b_28_05"
+      ],
+      "boss_id": null,
+      "boss_name": null,
+      "themed_symbol_ids": [
+        "symbol_28_balloon",
+        "symbol_28_ticket",
+        "symbol_28_carousel"
+      ],
+      "themed_symbol_labels": [
+        "balloon",
+        "ticket",
+        "carousel"
+      ],
+      "enemy_id": "enemy_28_carnival_rivals",
+      "enemy_label": "carnival rivals",
+      "placeholder_key": "placeholder/world_28/background",
+      "optional_secret_rule": null,
+      "completion_reward": {
+        "gold": 22049591,
+        "gems": 6,
+        "materials": 12,
+        "xp": 300
+      }
+    },
+    {
+      "id": "world_29",
+      "name": "Las Vegas-inspired Casino City",
+      "chapter": 6,
+      "order": 29,
+      "prerequisite": {
+        "world_id": "world_28",
+        "requires_boss_clear": false
+      },
+      "building_ids": [
+        "b_29_01",
+        "b_29_02",
+        "b_29_03",
+        "b_29_04",
+        "b_29_05"
+      ],
+      "boss_id": null,
+      "boss_name": null,
+      "themed_symbol_ids": [
+        "symbol_29_marquee",
+        "symbol_29_star",
+        "symbol_29_spotlight"
+      ],
+      "themed_symbol_labels": [
+        "marquee",
+        "star",
+        "spotlight"
+      ],
+      "enemy_id": "enemy_29_showtime_rivals",
+      "enemy_label": "showtime rivals",
+      "placeholder_key": "placeholder/world_29/background",
+      "optional_secret_rule": null,
+      "completion_reward": {
+        "gold": 30869427,
+        "gems": 6,
+        "materials": 12,
+        "xp": 300
+      }
+    },
+    {
+      "id": "world_30",
+      "name": "Luxury Island",
+      "chapter": 6,
+      "order": 30,
+      "prerequisite": {
+        "world_id": "world_29",
+        "requires_boss_clear": false
+      },
+      "building_ids": [
+        "b_30_01",
+        "b_30_02",
+        "b_30_03",
+        "b_30_04",
+        "b_30_05"
+      ],
+      "boss_id": "boss_06",
+      "boss_name": "Luxury Overlord",
+      "themed_symbol_ids": [
+        "symbol_30_yacht",
+        "symbol_30_pearl",
+        "symbol_30_sunglasses"
+      ],
+      "themed_symbol_labels": [
+        "yacht",
+        "pearl",
+        "sunglasses"
+      ],
+      "enemy_id": "enemy_30_luxury_rivals",
+      "enemy_label": "luxury rivals",
+      "placeholder_key": "placeholder/world_30/background",
+      "optional_secret_rule": null,
+      "completion_reward": {
+        "gold": 43217198,
+        "gems": 6,
+        "materials": 12,
+        "xp": 300
+      }
+    },
+    {
+      "id": "world_31",
+      "name": "Cyberpunk City",
+      "chapter": 7,
+      "order": 31,
+      "prerequisite": {
+        "world_id": "world_30",
+        "requires_boss_clear": true
+      },
+      "building_ids": [
+        "b_31_01",
+        "b_31_02",
+        "b_31_03",
+        "b_31_04",
+        "b_31_05"
+      ],
+      "boss_id": null,
+      "boss_name": null,
+      "themed_symbol_ids": [
+        "symbol_31_chip",
+        "symbol_31_visor",
+        "symbol_31_hologram"
+      ],
+      "themed_symbol_labels": [
+        "chip",
+        "visor",
+        "hologram"
+      ],
+      "enemy_id": "enemy_31_neon_syndicate",
+      "enemy_label": "neon syndicate",
+      "placeholder_key": "placeholder/world_31/background",
+      "optional_secret_rule": null,
+      "completion_reward": {
+        "gold": 60504078,
+        "gems": 7,
+        "materials": 14,
+        "xp": 350
+      }
+    },
+    {
+      "id": "world_32",
+      "name": "Neon Megacity",
+      "chapter": 7,
+      "order": 32,
+      "prerequisite": {
+        "world_id": "world_31",
+        "requires_boss_clear": false
+      },
+      "building_ids": [
+        "b_32_01",
+        "b_32_02",
+        "b_32_03",
+        "b_32_04",
+        "b_32_05"
+      ],
+      "boss_id": null,
+      "boss_name": null,
+      "themed_symbol_ids": [
+        "symbol_32_light_strip",
+        "symbol_32_transit_pod",
+        "symbol_32_battery"
+      ],
+      "themed_symbol_labels": [
+        "light strip",
+        "transit pod",
+        "battery"
+      ],
+      "enemy_id": "enemy_32_neon_runners",
+      "enemy_label": "neon runners",
+      "placeholder_key": "placeholder/world_32/background",
+      "optional_secret_rule": null,
+      "completion_reward": {
+        "gold": 84705709,
+        "gems": 7,
+        "materials": 14,
+        "xp": 350
+      }
+    },
+    {
+      "id": "world_33",
+      "name": "Robot Kingdom",
+      "chapter": 7,
+      "order": 33,
+      "prerequisite": {
+        "world_id": "world_32",
+        "requires_boss_clear": false
+      },
+      "building_ids": [
+        "b_33_01",
+        "b_33_02",
+        "b_33_03",
+        "b_33_04",
+        "b_33_05"
+      ],
+      "boss_id": null,
+      "boss_name": null,
+      "themed_symbol_ids": [
+        "symbol_33_servo",
+        "symbol_33_circuit",
+        "symbol_33_robot_head"
+      ],
+      "themed_symbol_labels": [
+        "servo",
+        "circuit",
+        "robot head"
+      ],
+      "enemy_id": "enemy_33_machine_legion",
+      "enemy_label": "machine legion",
+      "placeholder_key": "placeholder/world_33/background",
+      "optional_secret_rule": null,
+      "completion_reward": {
+        "gold": 118587993,
+        "gems": 7,
+        "materials": 14,
+        "xp": 350
+      }
+    },
+    {
+      "id": "world_34",
+      "name": "Moon Colony",
+      "chapter": 7,
+      "order": 34,
+      "prerequisite": {
+        "world_id": "world_33",
+        "requires_boss_clear": false
+      },
+      "building_ids": [
+        "b_34_01",
+        "b_34_02",
+        "b_34_03",
+        "b_34_04",
+        "b_34_05"
+      ],
+      "boss_id": null,
+      "boss_name": null,
+      "themed_symbol_ids": [
+        "symbol_34_crater",
+        "symbol_34_rover",
+        "symbol_34_antenna"
+      ],
+      "themed_symbol_labels": [
+        "crater",
+        "rover",
+        "antenna"
+      ],
+      "enemy_id": "enemy_34_lunar_rivals",
+      "enemy_label": "lunar rivals",
+      "placeholder_key": "placeholder/world_34/background",
+      "optional_secret_rule": {
+        "id": "secret_lunar_eclipse",
+        "achievement_id": "world_34_complete",
+        "name": "Lunar Eclipse"
+      },
+      "completion_reward": {
+        "gold": 166023190,
+        "gems": 7,
+        "materials": 14,
+        "xp": 350
+      }
+    },
+    {
+      "id": "world_35",
+      "name": "Mars Colony",
+      "chapter": 7,
+      "order": 35,
+      "prerequisite": {
+        "world_id": "world_34",
+        "requires_boss_clear": false
+      },
+      "building_ids": [
+        "b_35_01",
+        "b_35_02",
+        "b_35_03",
+        "b_35_04",
+        "b_35_05"
+      ],
+      "boss_id": "boss_07",
+      "boss_name": "Machine Emperor",
+      "themed_symbol_ids": [
+        "symbol_35_rover",
+        "symbol_35_crystal",
+        "symbol_35_dome"
+      ],
+      "themed_symbol_labels": [
+        "rover",
+        "crystal",
+        "dome"
+      ],
+      "enemy_id": "enemy_35_red_dust_faction",
+      "enemy_label": "red dust faction",
+      "placeholder_key": "placeholder/world_35/background",
+      "optional_secret_rule": null,
+      "completion_reward": {
+        "gold": 232432467,
+        "gems": 7,
+        "materials": 14,
+        "xp": 350
+      }
+    },
+    {
+      "id": "world_36",
+      "name": "Orbital Space Station",
+      "chapter": 8,
+      "order": 36,
+      "prerequisite": {
+        "world_id": "world_35",
+        "requires_boss_clear": true
+      },
+      "building_ids": [
+        "b_36_01",
+        "b_36_02",
+        "b_36_03",
+        "b_36_04",
+        "b_36_05"
+      ],
+      "boss_id": null,
+      "boss_name": null,
+      "themed_symbol_ids": [
+        "symbol_36_satellite",
+        "symbol_36_module",
+        "symbol_36_solar_panel"
+      ],
+      "themed_symbol_labels": [
+        "satellite",
+        "module",
+        "solar panel"
+      ],
+      "enemy_id": "enemy_36_orbital_raiders",
+      "enemy_label": "orbital raiders",
+      "placeholder_key": "placeholder/world_36/background",
+      "optional_secret_rule": null,
+      "completion_reward": {
+        "gold": 325405453,
+        "gems": 8,
+        "materials": 16,
+        "xp": 400
+      }
+    },
+    {
+      "id": "world_37",
+      "name": "Alien Planet",
+      "chapter": 8,
+      "order": 37,
+      "prerequisite": {
+        "world_id": "world_36",
+        "requires_boss_clear": false
+      },
+      "building_ids": [
+        "b_37_01",
+        "b_37_02",
+        "b_37_03",
+        "b_37_04",
+        "b_37_05"
+      ],
+      "boss_id": null,
+      "boss_name": null,
+      "themed_symbol_ids": [
+        "symbol_37_spore",
+        "symbol_37_orb",
+        "symbol_37_tendril"
+      ],
+      "themed_symbol_labels": [
+        "spore",
+        "orb",
+        "tendril"
+      ],
+      "enemy_id": "enemy_37_xenofauna_guardians",
+      "enemy_label": "xenofauna guardians",
+      "placeholder_key": "placeholder/world_37/background",
+      "optional_secret_rule": null,
+      "completion_reward": {
+        "gold": 455567635,
+        "gems": 8,
+        "materials": 16,
+        "xp": 400
+      }
+    },
+    {
+      "id": "world_38",
+      "name": "Interstellar Empire",
+      "chapter": 8,
+      "order": 38,
+      "prerequisite": {
+        "world_id": "world_37",
+        "requires_boss_clear": false
+      },
+      "building_ids": [
+        "b_38_01",
+        "b_38_02",
+        "b_38_03",
+        "b_38_04",
+        "b_38_05"
+      ],
+      "boss_id": null,
+      "boss_name": null,
+      "themed_symbol_ids": [
+        "symbol_38_starship",
+        "symbol_38_comet",
+        "symbol_38_insignia"
+      ],
+      "themed_symbol_labels": [
+        "starship",
+        "comet",
+        "insignia"
+      ],
+      "enemy_id": "enemy_38_stellar_fleet",
+      "enemy_label": "stellar fleet",
+      "placeholder_key": "placeholder/world_38/background",
+      "optional_secret_rule": null,
+      "completion_reward": {
+        "gold": 637794689,
+        "gems": 8,
+        "materials": 16,
+        "xp": 400
+      }
+    },
+    {
+      "id": "world_39",
+      "name": "Time Traveller's Realm",
+      "chapter": 8,
+      "order": 39,
+      "prerequisite": {
+        "world_id": "world_38",
+        "requires_boss_clear": false
+      },
+      "building_ids": [
+        "b_39_01",
+        "b_39_02",
+        "b_39_03",
+        "b_39_04",
+        "b_39_05"
+      ],
+      "boss_id": null,
+      "boss_name": null,
+      "themed_symbol_ids": [
+        "symbol_39_hourglass",
+        "symbol_39_clock",
+        "symbol_39_portal"
+      ],
+      "themed_symbol_labels": [
+        "hourglass",
+        "clock",
+        "portal"
+      ],
+      "enemy_id": "enemy_39_temporal_guardians",
+      "enemy_label": "temporal guardians",
+      "placeholder_key": "placeholder/world_39/background",
+      "optional_secret_rule": null,
+      "completion_reward": {
+        "gold": 892912565,
+        "gems": 8,
+        "materials": 16,
+        "xp": 400
+      }
+    },
+    {
+      "id": "world_40",
+      "name": "Edge of the Universe",
+      "chapter": 8,
+      "order": 40,
+      "prerequisite": {
+        "world_id": "world_39",
+        "requires_boss_clear": false
+      },
+      "building_ids": [
+        "b_40_01",
+        "b_40_02",
+        "b_40_03",
+        "b_40_04",
+        "b_40_05"
+      ],
+      "boss_id": "boss_08",
+      "boss_name": "Cosmic Architect",
+      "themed_symbol_ids": [
+        "symbol_40_nebula",
+        "symbol_40_galaxy",
+        "symbol_40_singularity"
+      ],
+      "themed_symbol_labels": [
+        "nebula",
+        "galaxy",
+        "singularity"
+      ],
+      "enemy_id": "enemy_40_void_sentinels",
+      "enemy_label": "void sentinels",
+      "placeholder_key": "placeholder/world_40/background",
+      "optional_secret_rule": null,
+      "completion_reward": {
+        "gold": 1250077591,
+        "gems": 8,
+        "materials": 16,
+        "xp": 400
+      }
+    }
+  ]
+}

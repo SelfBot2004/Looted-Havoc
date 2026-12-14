@@ -1,0 +1,631 @@
+{
+  "version": 1,
+  "bosses": [
+    {
+      "id": "boss_01",
+      "name": "Ancient Emperor",
+      "world_id": "world_05",
+      "phases": [
+        {
+          "kind": "armour",
+          "health": 2,
+          "allowed": [
+            "strike",
+            "breach"
+          ],
+          "damage": {
+            "strike": 1,
+            "breach": 2
+          }
+        },
+        {
+          "kind": "shield",
+          "health": 2,
+          "allowed": [
+            "breach",
+            "distract"
+          ],
+          "damage": {
+            "breach": 2,
+            "distract": 1
+          }
+        },
+        {
+          "kind": "weak_point",
+          "health": 3,
+          "allowed": [
+            "strike",
+            "distract"
+          ],
+          "damage": {
+            "strike": 2,
+            "distract": 1
+          }
+        }
+      ],
+      "reward": {
+        "gold": 500,
+        "materials": 5,
+        "xp": 100
+      }
+    },
+    {
+      "id": "boss_02",
+      "name": "Iron King",
+      "world_id": "world_10",
+      "phases": [
+        {
+          "kind": "armour",
+          "health": 2,
+          "allowed": [
+            "strike",
+            "breach"
+          ],
+          "damage": {
+            "strike": 1,
+            "breach": 2
+          }
+        },
+        {
+          "kind": "shield",
+          "health": 2,
+          "allowed": [
+            "breach",
+            "distract"
+          ],
+          "damage": {
+            "breach": 2,
+            "distract": 1
+          }
+        },
+        {
+          "kind": "weak_point",
+          "health": 3,
+          "allowed": [
+            "strike",
+            "distract"
+          ],
+          "damage": {
+            "strike": 2,
+            "distract": 1
+          }
+        }
+      ],
+      "reward": {
+        "gold": 1000,
+        "materials": 10,
+        "xp": 200
+      }
+    },
+    {
+      "id": "boss_03",
+      "name": "Elder Dragon",
+      "world_id": "world_15",
+      "phases": [
+        {
+          "kind": "armour",
+          "health": 2,
+          "allowed": [
+            "strike",
+            "breach"
+          ],
+          "damage": {
+            "strike": 1,
+            "breach": 2
+          }
+        },
+        {
+          "kind": "shield",
+          "health": 2,
+          "allowed": [
+            "breach",
+            "distract"
+          ],
+          "damage": {
+            "breach": 2,
+            "distract": 1
+          }
+        },
+        {
+          "kind": "weak_point",
+          "health": 3,
+          "allowed": [
+            "strike",
+            "distract"
+          ],
+          "damage": {
+            "strike": 2,
+            "distract": 1
+          }
+        }
+      ],
+      "reward": {
+        "gold": 1500,
+        "materials": 15,
+        "xp": 300
+      }
+    },
+    {
+      "id": "boss_04",
+      "name": "Soulkeeper",
+      "world_id": "world_20",
+      "phases": [
+        {
+          "kind": "armour",
+          "health": 2,
+          "allowed": [
+            "strike",
+            "breach"
+          ],
+          "damage": {
+            "strike": 1,
+            "breach": 2
+          }
+        },
+        {
+          "kind": "shield",
+          "health": 2,
+          "allowed": [
+            "breach",
+            "distract"
+          ],
+          "damage": {
+            "breach": 2,
+            "distract": 1
+          }
+        },
+        {
+          "kind": "weak_point",
+          "health": 3,
+          "allowed": [
+            "strike",
+            "distract"
+          ],
+          "damage": {
+            "strike": 2,
+            "distract": 1
+          }
+        }
+      ],
+      "reward": {
+        "gold": 2000,
+        "materials": 20,
+        "xp": 400
+      }
+    },
+    {
+      "id": "boss_05",
+      "name": "Industrial Baron",
+      "world_id": "world_25",
+      "phases": [
+        {
+          "kind": "armour",
+          "health": 2,
+          "allowed": [
+            "strike",
+            "breach"
+          ],
+          "damage": {
+            "strike": 1,
+            "breach": 2
+          }
+        },
+        {
+          "kind": "shield",
+          "health": 2,
+          "allowed": [
+            "breach",
+            "distract"
+          ],
+          "damage": {
+            "breach": 2,
+            "distract": 1
+          }
+        },
+        {
+          "kind": "weak_point",
+          "health": 3,
+          "allowed": [
+            "strike",
+            "distract"
+          ],
+          "damage": {
+            "strike": 2,
+            "distract": 1
+          }
+        }
+      ],
+      "reward": {
+        "gold": 2500,
+        "materials": 25,
+        "xp": 500
+      }
+    },
+    {
+      "id": "boss_06",
+      "name": "Luxury Overlord",
+      "world_id": "world_30",
+      "phases": [
+        {
+          "kind": "armour",
+          "health": 2,
+          "allowed": [
+            "strike",
+            "breach"
+          ],
+          "damage": {
+            "strike": 1,
+            "breach": 2
+          }
+        },
+        {
+          "kind": "shield",
+          "health": 2,
+          "allowed": [
+            "breach",
+            "distract"
+          ],
+          "damage": {
+            "breach": 2,
+            "distract": 1
+          }
+        },
+        {
+          "kind": "weak_point",
+          "health": 3,
+          "allowed": [
+            "strike",
+            "distract"
+          ],
+          "damage": {
+            "strike": 2,
+            "distract": 1
+          }
+        }
+      ],
+      "reward": {
+        "gold": 3000,
+        "materials": 30,
+        "xp": 600
+      }
+    },
+    {
+      "id": "boss_07",
+      "name": "Machine Emperor",
+      "world_id": "world_35",
+      "phases": [
+        {
+          "kind": "armour",
+          "health": 2,
+          "allowed": [
+            "strike",
+            "breach"
+          ],
+          "damage": {
+            "strike": 1,
+            "breach": 2
+          }
+        },
+        {
+          "kind": "shield",
+          "health": 2,
+          "allowed": [
+            "breach",
+            "distract"
+          ],
+          "damage": {
+            "breach": 2,
+            "distract": 1
+          }
+        },
+        {
+          "kind": "weak_point",
+          "health": 3,
+          "allowed": [
+            "strike",
+            "distract"
+          ],
+          "damage": {
+            "strike": 2,
+            "distract": 1
+          }
+        }
+      ],
+      "reward": {
+        "gold": 3500,
+        "materials": 35,
+        "xp": 700
+      }
+    },
+    {
+      "id": "boss_08",
+      "name": "Cosmic Architect",
+      "world_id": "world_40",
+      "phases": [
+        {
+          "kind": "armour",
+          "health": 2,
+          "allowed": [
+            "strike",
+            "breach"
+          ],
+          "damage": {
+            "strike": 1,
+            "breach": 2
+          }
+        },
+        {
+          "kind": "shield",
+          "health": 2,
+          "allowed": [
+            "breach",
+            "distract"
+          ],
+          "damage": {
+            "breach": 2,
+            "distract": 1
+          }
+        },
+        {
+          "kind": "weak_point",
+          "health": 3,
+          "allowed": [
+            "strike",
+            "distract"
+          ],
+          "damage": {
+            "strike": 2,
+            "distract": 1
+          }
+        }
+      ],
+      "reward": {
+        "gold": 4000,
+        "materials": 40,
+        "xp": 800
+      }
+    }
+  ],
+  "enemies": [
+    {
+      "id": "enemy_01",
+      "world_id": "world_01",
+      "name": "Mammoth Clan",
+      "portrait": "placeholder/enemy_01"
+    },
+    {
+      "id": "enemy_02",
+      "world_id": "world_02",
+      "name": "Desert Guardians",
+      "portrait": "placeholder/enemy_02"
+    },
+    {
+      "id": "enemy_03",
+      "world_id": "world_03",
+      "name": "Bronze Champions",
+      "portrait": "placeholder/enemy_03"
+    },
+    {
+      "id": "enemy_04",
+      "world_id": "world_04",
+      "name": "Legion Rivals",
+      "portrait": "placeholder/enemy_04"
+    },
+    {
+      "id": "enemy_05",
+      "world_id": "world_05",
+      "name": "Jaguar Guardians",
+      "portrait": "placeholder/enemy_05"
+    },
+    {
+      "id": "enemy_06",
+      "world_id": "world_06",
+      "name": "Jade Sentinels",
+      "portrait": "placeholder/enemy_06"
+    },
+    {
+      "id": "enemy_07",
+      "world_id": "world_07",
+      "name": "Fjord Raiders",
+      "portrait": "placeholder/enemy_07"
+    },
+    {
+      "id": "enemy_08",
+      "world_id": "world_08",
+      "name": "Iron Knights",
+      "portrait": "placeholder/enemy_08"
+    },
+    {
+      "id": "enemy_09",
+      "world_id": "world_09",
+      "name": "Moon Warriors",
+      "portrait": "placeholder/enemy_09"
+    },
+    {
+      "id": "enemy_10",
+      "world_id": "world_10",
+      "name": "Frontier Bandits",
+      "portrait": "placeholder/enemy_10"
+    },
+    {
+      "id": "enemy_11",
+      "world_id": "world_11",
+      "name": "Thorn Sprites",
+      "portrait": "placeholder/enemy_11"
+    },
+    {
+      "id": "enemy_12",
+      "world_id": "world_12",
+      "name": "Storybook Rogues",
+      "portrait": "placeholder/enemy_12"
+    },
+    {
+      "id": "enemy_13",
+      "world_id": "world_13",
+      "name": "Rogue Mages",
+      "portrait": "placeholder/enemy_13"
+    },
+    {
+      "id": "enemy_14",
+      "world_id": "world_14",
+      "name": "Crystal Golems",
+      "portrait": "placeholder/enemy_14"
+    },
+    {
+      "id": "enemy_15",
+      "world_id": "world_15",
+      "name": "Ember Dragons",
+      "portrait": "placeholder/enemy_15"
+    },
+    {
+      "id": "enemy_16",
+      "world_id": "world_16",
+      "name": "Scrap Goblins",
+      "portrait": "placeholder/enemy_16"
+    },
+    {
+      "id": "enemy_17",
+      "world_id": "world_17",
+      "name": "Mountain Giants",
+      "portrait": "placeholder/enemy_17"
+    },
+    {
+      "id": "enemy_18",
+      "world_id": "world_18",
+      "name": "Cloud Pirates",
+      "portrait": "placeholder/enemy_18"
+    },
+    {
+      "id": "enemy_19",
+      "world_id": "world_19",
+      "name": "Skeleton Guards",
+      "portrait": "placeholder/enemy_19"
+    },
+    {
+      "id": "enemy_20",
+      "world_id": "world_20",
+      "name": "Infernal Wardens",
+      "portrait": "placeholder/enemy_20"
+    },
+    {
+      "id": "enemy_21",
+      "world_id": "world_21",
+      "name": "Steam Barons",
+      "portrait": "placeholder/enemy_21"
+    },
+    {
+      "id": "enemy_22",
+      "world_id": "world_22",
+      "name": "Pier Rivals",
+      "portrait": "placeholder/enemy_22"
+    },
+    {
+      "id": "enemy_23",
+      "world_id": "world_23",
+      "name": "Neighbourhood Rivals",
+      "portrait": "placeholder/enemy_23"
+    },
+    {
+      "id": "enemy_24",
+      "world_id": "world_24",
+      "name": "Studio Rivals",
+      "portrait": "placeholder/enemy_24"
+    },
+    {
+      "id": "enemy_25",
+      "world_id": "world_25",
+      "name": "Corporate Rivals",
+      "portrait": "placeholder/enemy_25"
+    },
+    {
+      "id": "enemy_26",
+      "world_id": "world_26",
+      "name": "Alpine Rivals",
+      "portrait": "placeholder/enemy_26"
+    },
+    {
+      "id": "enemy_27",
+      "world_id": "world_27",
+      "name": "Island Rivals",
+      "portrait": "placeholder/enemy_27"
+    },
+    {
+      "id": "enemy_28",
+      "world_id": "world_28",
+      "name": "Carnival Rivals",
+      "portrait": "placeholder/enemy_28"
+    },
+    {
+      "id": "enemy_29",
+      "world_id": "world_29",
+      "name": "Showtime Rivals",
+      "portrait": "placeholder/enemy_29"
+    },
+    {
+      "id": "enemy_30",
+      "world_id": "world_30",
+      "name": "Luxury Rivals",
+      "portrait": "placeholder/enemy_30"
+    },
+    {
+      "id": "enemy_31",
+      "world_id": "world_31",
+      "name": "Neon Syndicate",
+      "portrait": "placeholder/enemy_31"
+    },
+    {
+      "id": "enemy_32",
+      "world_id": "world_32",
+      "name": "Neon Runners",
+      "portrait": "placeholder/enemy_32"
+    },
+    {
+      "id": "enemy_33",
+      "world_id": "world_33",
+      "name": "Machine Legion",
+      "portrait": "placeholder/enemy_33"
+    },
+    {
+      "id": "enemy_34",
+      "world_id": "world_34",
+      "name": "Lunar Rivals",
+      "portrait": "placeholder/enemy_34"
+    },
+    {
+      "id": "enemy_35",
+      "world_id": "world_35",
+      "name": "Red Dust Faction",
+      "portrait": "placeholder/enemy_35"
+    },
+    {
+      "id": "enemy_36",
+      "world_id": "world_36",
+      "name": "Orbital Raiders",
+      "portrait": "placeholder/enemy_36"
+    },
+    {
+      "id": "enemy_37",
+      "world_id": "world_37",
+      "name": "Xenofauna Guardians",
+      "portrait": "placeholder/enemy_37"
+    },
+    {
+      "id": "enemy_38",
+      "world_id": "world_38",
+      "name": "Stellar Fleet",
+      "portrait": "placeholder/enemy_38"
+    },
+    {
+      "id": "enemy_39",
+      "world_id": "world_39",
+      "name": "Temporal Guardians",
+      "portrait": "placeholder/enemy_39"
+    },
+    {
+      "id": "enemy_40",
+      "world_id": "world_40",
+      "name": "Void Sentinels",
+      "portrait": "placeholder/enemy_40"
+    }
+  ]
+}

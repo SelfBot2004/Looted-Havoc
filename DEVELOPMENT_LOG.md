@@ -8,3 +8,18 @@ Date | agent/task | commit | changed files | status | dependencies/blockers | ne
 - A2 `b558550d777e5f8048006be6256acc47c4c91ddd`: machine configs, slot/economy/bonus/jackpot code, unexecuted simulation source. Companion settlement and app integration outstanding.
 - A3 `fdb49b1fda9f061f50ee3817c61ef3fe40f2c76c`: 40-world, 200-building, 1,000-stage data and research defaults; world commands still in progress at this checkpoint.
 - All other lane handoffs pending at this checkpoint. No finished feature count inferred. Visual development uses readable in-engine placeholders without an external art dependency. No QA, simulation, profiling, playtest or release ran.
+
+## I1 integration snapshot
+
+| Lane | Source commit | Evidence |
+| --- | --- | --- |
+| A1 | [686cf5e](https://github.com/SelfBot2004/Looted-Havoc/commit/686cf5e7d54038f7445edcd2cb8f275e028394a1) | [Source notes](src/core/INTEGRATION.md) |
+| A2 | [d512239](https://github.com/SelfBot2004/Looted-Havoc/commit/d5122397188dd68849ede43a20e744ba5aa73169) | [Source notes](src/domain/economy/slot_commands.gd) |
+| A3 | [fc69933](https://github.com/SelfBot2004/Looted-Havoc/commit/fc699331cc6d980e538d07cdf79de7f7b05bf654) | [Source notes](src/domain/world/README.md) |
+| A4 | [595dff4](https://github.com/SelfBot2004/Looted-Havoc/commit/595dff4649a78d6be629ec6dc7b5e652cbecec94) | [Source notes](src/domain/ai/A4_HANDOFF.md) |
+| A5 | [2ab6e2f](https://github.com/SelfBot2004/Looted-Havoc/commit/2ab6e2fafd33050dfd20d688fa1f59d3caab35ee) | [Source notes](src/domain/collection/HANDOFF.md) |
+| A6 | [a8f7d51](https://github.com/SelfBot2004/Looted-Havoc/commit/a8f7d519c6ced7a5ad02a27b5e632fe35ea4f6c7) | [Source notes](docs/qa/A6_UI_ACCEPTANCE.md) |
+
+Integrated the six source branches through `src/game_bootstrap.gd` and a shared GameStore. Godot 4.7.2 essential compiler-only pass for that composition produced no diagnostics after A2 renamed the native-class collision; this is not QA or a launch check. Formal tests, economy sims, performance checks and playtests: NOT_RUN. Individual paths remain unverified; do not infer complete scope from landed branches.
+
+Open at this snapshot: actual seasonal settlement route (56), safe automation scheduling and more UI wiring, full campaign QA driver vs ledger-only forecast, and the approved-ID implementation audit. Do not start I4 yet.
