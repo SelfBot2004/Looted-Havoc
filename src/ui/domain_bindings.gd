@@ -31,7 +31,10 @@ func render(ui: Control, page: String, state: Dictionary) -> bool:
 func _action(ui: Control, card: VBoxContainer, title: String, command: String,
 		payload: Dictionary = {}, enabled: bool = true) -> void:
 	var callback := Callable(ui, "_submit").bind(command, payload) if enabled else Callable()
-	card.add_child(ui.call("_button", title, callback))
+	var control: Button = ui.call("_button", title, callback)
+	if command in ["Spin", "AdvanceBonus"]:
+		ui.call("_style_primary_action", control)
+	card.add_child(control)
 
 func _box(ui: Control, title: String, caption: String = "") -> VBoxContainer:
 	return ui.call("_card", title, caption)
@@ -44,7 +47,8 @@ func _slots(ui: Control, state: Dictionary) -> bool:
 	var machine := str(selection.get("machine_id", "machine_classic"))
 	var multiplier := int(selection.get("stake_multiplier", 1))
 	var config: Variant = JSON.parse_string(FileAccess.get_file_as_string("res://data/machines/machines_v1.json"))
-	var spin := _box(ui, "Machine", "%s  •  virtual stake ×%d" % [machine, multiplier])
+	ArtQA.home_banner(ui.get("body"), str((state.get("progression", {}) as Dictionary).get("world_id", "world_01")))
+	var spin := _box(ui, "%s machine" % machine.trim_prefix("machine_").capitalize(), "Virtual stake ×%d" % multiplier)
 	var world: Object = modules.get("world")
 	if world != null and world.has_method("world_view"):
 		var current := str((state.get("progression", {}) as Dictionary).get("world_id", "world_01"))
@@ -72,11 +76,12 @@ func _slots(ui: Control, state: Dictionary) -> bool:
 	spin.add_child(ui.call("_button", "Stop auto-spin" if spinning else "Auto-spin (up to 10 turns)", Callable(ui, "_player_stop") if spinning else Callable(ui, "_auto_spin") if bonus.is_empty() else Callable()))
 	if not bonus.is_empty():
 		_action(ui, spin, "Continue free spins", "AdvanceBonus")
-	_action(ui, spin, "Recover gold", "RedeemRecovery")
-	_action(ui, spin, "Recover materials", "RedeemRecovery", {"resource": "materials"})
-	_action(ui, spin, "Upgrade machine", "UpgradeMachine", {"machine_id": machine})
+	var controls := _box(ui, "Machine options", "Change your virtual stake or recover resources.")
+	_action(ui, controls, "Recover gold", "RedeemRecovery")
+	_action(ui, controls, "Recover materials", "RedeemRecovery", {"resource": "materials"})
+	_action(ui, controls, "Upgrade machine", "UpgradeMachine", {"machine_id": machine})
 	for multiplier_option: int in [1, 2, 5, 10]:
-		_action(ui, spin, "Virtual stake ×%d" % multiplier_option, "SelectStake", {"multiplier": multiplier_option}, not spinning and bonus.is_empty())
+		_action(ui, controls, "Virtual stake ×%d" % multiplier_option, "SelectStake", {"multiplier": multiplier_option}, not spinning and bonus.is_empty())
 	var tickets: Variant = machines.get("_jackpot_tickets", [])
 	if tickets is Array:
 		for t: Variant in tickets:
@@ -420,18 +425,7 @@ func _content(ui: Control, page: String, state: Dictionary) -> bool:
 	var view: Dictionary = scripts["content"].call("mission_view", state, int(Time.get_unix_time_from_system())) if page == "Missions" else scripts["content"].call("collection_view", state, filter)
 	var card := _box(ui, page, "Offline · virtual resources only")
 	if page == "Collection":
-		var find := LineEdit.new()
-		find.placeholder_text = "Filter by item name"
-		find.custom_minimum_size.y = 48
-		find.text = str(filter.get("query", ""))
-		card.add_child(find)
-		card.add_child(ui.call("_button", "Apply filter", _set_filter.bind(ui, find)))
-		card.add_child(ui.call("_button", "Clear filter", _clear_filter.bind(ui)))
-		for sort: String in ["name", "rarity", "world", "owned"]:
-			card.add_child(ui.call("_button", "Sort by " + sort, _sort_filter.bind(ui, sort)))
-		card.add_child(ui.call("_button", "Toggle owned only", _toggle_owned.bind(ui)))
-		for type: String in ["", "card", "pet", "hero", "avatar", "decoration", "machine_skin", "title", "trophy"]:
-			card.add_child(ui.call("_button", "All categories" if type.is_empty() else type.capitalize(), _type_filter.bind(ui, type)))
+		_collection_controls(ui, card, filter)
 	if page == "Missions":
 		_action(ui, card, "Start treasure hunt", "StartTreasure", {}, bool(view.get("can_start_treasure", false)))
 		var bulk: Dictionary = view.get("inbox_bulk", {})
@@ -454,6 +448,8 @@ func _content(ui: Control, page: String, state: Dictionary) -> bool:
 		var group: Variant = view[key]
 		var rows: Array = group.values() if group is Dictionary else group if group is Array else []
 		if page == "Collection" and key == "items":
+			if rows.is_empty():
+				_box(ui, "No matching items", "Try a different search or clear the filters.")
 			var offset := clampi(int(ui.get_meta("item_offset", 0)), 0, maxi(0, rows.size() - 1))
 			if rows.size() > 24:
 				var pager := _box(ui, "Items", "%d–%d of %d" % [offset + 1, mini(offset + 24, rows.size()), rows.size()])
@@ -477,7 +473,7 @@ func _content(ui: Control, page: String, state: Dictionary) -> bool:
 			var item := _box(ui, name, info)
 			if page in ["Collection", "Market"] and not id.is_empty():
 				var art_id := "pet_capybara/level_1" if id == "pet_capybara" else id
-				ArtQA.add_id(item, art_id, 104.0 if kind == "card" else 76.0, name)
+				ArtQA.add_id(item, art_id, 140.0 if kind == "card" else 86.0, name)
 			if page == "Missions":
 				match str(key):
 					"missions", "mission_history":
@@ -519,6 +515,63 @@ func _content(ui: Control, page: String, state: Dictionary) -> bool:
 						item.add_child(ui.call("_button", "Review exchange", Callable(ui, "_confirm").bind("Confirm virtual trade", str(row.get("exchange", {})), Callable(ui, "_submit").bind("TradeCard", {"offer_id": id})) if bool(row.get("can_accept", false)) else Callable()))
 	return true
 
+const COLLECTION_TYPES := ["", "card", "pet", "hero", "avatar", "decoration", "machine_skin", "title", "trophy"]
+const COLLECTION_SORTS := ["name", "rarity", "world", "owned"]
+
+func _collection_controls(ui: Control, card: VBoxContainer, filter: Dictionary) -> void:
+	var expanded := bool(ui.get_meta("collection_controls_open", false))
+	var category := str(filter.get("type", "")).capitalize()
+	if category.is_empty():
+		category = "All categories"
+	var summary := "%s · %s" % [category, "Owned only" if filter.get("owned_only", false) else "All items"]
+	if not str(filter.get("query", "")).is_empty():
+		summary += " · “%s”" % str(filter["query"])
+	card.add_child(ui.call("_label", summary, 14, Color("#b6efd3")))
+	card.add_child(ui.call("_button", "Hide filters" if expanded else "Search & filter",
+		_collection_filters_visible.bind(ui, not expanded)))
+	if not expanded:
+		return
+	var find := LineEdit.new()
+	find.placeholder_text = "Search item names"
+	find.custom_minimum_size.y = 72
+	find.add_theme_font_size_override("font_size", roundi(32.0 * float(ui.call("_font_scale"))))
+	find.text = str(filter.get("query", ""))
+	find.text_submitted.connect(func(_value: String) -> void: _set_filter(ui, find))
+	card.add_child(find)
+	card.add_child(ui.call("_button", "Apply filter", _set_filter.bind(ui, find)))
+	card.add_child(ui.call("_label", "Category", 14, Color("#b6efd3")))
+	_add_filter_choice(ui, card, COLLECTION_TYPES, str(filter.get("type", "")), _type_filter, "Category")
+	card.add_child(ui.call("_label", "Sort by", 14, Color("#b6efd3")))
+	_add_filter_choice(ui, card, COLLECTION_SORTS, str(filter.get("sort", "name")), _sort_filter, "Sort by")
+	var owned := CheckButton.new()
+	owned.text = "Owned only"
+	owned.custom_minimum_size.y = 72
+	owned.add_theme_font_size_override("font_size", roundi(32.0 * float(ui.call("_font_scale"))))
+	owned.button_pressed = bool(filter.get("owned_only", false))
+	owned.toggled.connect(func(_value: bool) -> void: _toggle_owned(ui))
+	card.add_child(owned)
+	card.add_child(ui.call("_button", "Clear filters", _clear_filter.bind(ui)))
+
+func _add_filter_choice(ui: Control, parent: VBoxContainer, values: Array, selected: String, apply_choice: Callable, caption: String) -> void:
+	var choice := OptionButton.new()
+	choice.custom_minimum_size.y = 72
+	choice.fit_to_longest_item = false
+	choice.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	var font_size := roundi(32.0 * float(ui.call("_font_scale")))
+	choice.add_theme_font_size_override("font_size", font_size)
+	choice.get_popup().add_theme_font_size_override("font_size", font_size)
+	choice.get_popup().add_theme_constant_override("v_separation", 18)
+	choice.tooltip_text = caption
+	for value: String in values:
+		choice.add_item("All categories" if value.is_empty() else value.capitalize())
+	choice.select(maxi(0, values.find(selected)))
+	choice.item_selected.connect(func(index: int) -> void: apply_choice.call(ui, values[index]))
+	parent.add_child(choice)
+
+func _collection_filters_visible(ui: Control, visible: bool) -> void:
+	ui.set_meta("collection_controls_open", visible)
+	ui.call("_draw")
+
 func _set_filter(ui: Control, input: LineEdit) -> void:
 	var filter: Dictionary = ui.get_meta("collection_filter", {}).duplicate()
 	filter["query"] = input.text.strip_edges()
@@ -530,12 +583,14 @@ func _sort_filter(ui: Control, sort: String) -> void:
 	var filter: Dictionary = ui.get_meta("collection_filter", {}).duplicate()
 	filter["sort"] = sort
 	ui.set_meta("collection_filter", filter)
+	ui.set_meta("item_offset", 0)
 	ui.call("_draw")
 
 func _toggle_owned(ui: Control) -> void:
 	var filter: Dictionary = ui.get_meta("collection_filter", {}).duplicate()
 	filter["owned_only"] = not bool(filter.get("owned_only", false))
 	ui.set_meta("collection_filter", filter)
+	ui.set_meta("item_offset", 0)
 	ui.call("_draw")
 
 func _clear_filter(ui: Control) -> void:

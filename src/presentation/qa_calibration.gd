@@ -23,8 +23,26 @@ static func _path(id: String) -> String:
 
 static func add_id(parent: Control, id: String, px: float, label: String) -> void:
 	var t := tile(_path(id), px, label)
-	if t != null:
+	if t == null:
+		return
+	if not id.begins_with("b_") or not id.contains("/stage_"):
 		parent.add_child(t)
+		return
+	# Keep stage card art grouped, with room for its transparent silhouette.
+	var inset := PanelContainer.new()
+	inset.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var style := StyleBoxFlat.new()
+	style.bg_color = Color("#1b303c")
+	style.border_color = Color("#4a5b53")
+	style.set_border_width_all(1)
+	style.set_corner_radius_all(12)
+	style.content_margin_left = 8
+	style.content_margin_right = 8
+	style.content_margin_top = 8
+	style.content_margin_bottom = 8
+	inset.add_theme_stylebox_override("panel", style)
+	inset.add_child(t)
+	parent.add_child(inset)
 
 static func motifs(parent: Control, ids: PackedStringArray) -> void:
 	var row := HBoxContainer.new()
@@ -101,7 +119,7 @@ static func world(body: Control, world_view: Dictionary) -> bool:
 	board.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	body.add_child(board)
 	_place(board, backdrop, Rect2(0.0, 0.0, 1.0, 1.0), TextureRect.STRETCH_KEEP_ASPECT_COVERED)
-	_place(board, terrain, Rect2(0.08, 0.28, 0.84, 0.65), TextureRect.STRETCH_KEEP_ASPECT_CENTERED)
+	_place(board, terrain, Rect2(0.045, 0.24, 0.91, 0.71), TextureRect.STRETCH_KEEP_ASPECT_CENTERED)
 	var slots := [Vector3(0.321, 0.355, 0.259), Vector3(0.660, 0.355, 0.259),
 		Vector3(69.0/360.0, 139.0/206.0, 78.0/360.0), Vector3(178.0/360.0, 139.0/206.0, 78.0/360.0),
 		Vector3(290.0/360.0, 139.0/206.0, 78.0/360.0)]
@@ -116,6 +134,16 @@ static func world(body: Control, world_view: Dictionary) -> bool:
 				if t != null:
 					_on_plot(terrain, t, slots[index])
 			break
+	# A quiet picture frame closes off the sharp image-to-panel seam.
+	var frame := Panel.new()
+	frame.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var edge := StyleBoxFlat.new()
+	edge.draw_center = false
+	edge.border_color = Color("#795e3c")
+	edge.set_border_width_all(2)
+	frame.add_theme_stylebox_override("panel", edge)
+	board.add_child(frame)
+	frame.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	return true
 
 static func _on_plot(terrain: TextureRect, sprite: TextureRect, slot: Vector3) -> void:
@@ -136,3 +164,36 @@ static func _place(parent: Control, layer: TextureRect, rect: Rect2, behavior: T
 	layer.anchor_right = rect.end.x
 	layer.anchor_bottom = rect.end.y
 	layer.stretch_mode = behavior
+
+
+# Bridge the illustrated concept to a portrait banner using approved textures.
+# Worlds without an approved backdrop retain the normal Machine heading.
+static func home_banner(parent: Control, world_id: String) -> void:
+	var panorama := tile(_path(world_id + "/background"), 0.0, "World backdrop")
+	if panorama == null:
+		return
+	var source := panorama.texture
+	var extent := source.get_size()
+	var horizon := AtlasTexture.new()
+	horizon.atlas = source
+	horizon.region = Rect2(0, roundf(extent.y * 0.12), extent.x, roundf(extent.y * 0.28))
+	horizon.filter_clip = true
+	panorama.texture = horizon
+	var panel := Panel.new()
+	var rim := StyleBoxFlat.new()
+	rim.bg_color = Color("#133354")
+	rim.border_color = Color("#edc778")
+	rim.set_border_width_all(3)
+	rim.set_corner_radius_all(23)
+	panel.add_theme_stylebox_override("panel", rim)
+	panel.clip_contents = true
+	panel.custom_minimum_size.y = 202.0
+	panel.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	parent.add_child(panel)
+	_place(panel, panorama, Rect2(0.012, 0.025, 0.976, 0.95), TextureRect.STRETCH_KEEP_ASPECT_COVERED)
+	var pip := tile(_path("pet_capybara/level_1"), 0.0, "Pip the capybara")
+	if pip != null:
+		_place(panel, pip, Rect2(0.012, 0.06, 0.34, 0.91), TextureRect.STRETCH_KEEP_ASPECT_CENTERED)
+	var emblem := tile(_path("brand/emblem"), 0.0, "Looted: Havoc emblem")
+	if emblem != null:
+		_place(panel, emblem, Rect2(0.80, 0.095, 0.17, 0.58), TextureRect.STRETCH_KEEP_ASPECT_CENTERED)

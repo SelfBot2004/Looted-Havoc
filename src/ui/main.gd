@@ -5,11 +5,18 @@ const ArtQA = preload("res://src/presentation/qa_calibration.gd")
 const PAGES := ["Home", "World", "Rivals", "Collection", "Missions"]
 const MORE := ["Map", "Research", "Boss", "Clans", "Leaderboards", "Market",
 	"Profile", "Settings", "Save and recovery", "Diagnostics", "Help"]
-const INK := Color("#10242e")
-const CARD := Color("#203b48")
+const INK := Color("#182439")
+const CARD := Color("#293b54")
 const MINT := Color("#b6efd3")
 const CREAM := Color("#fff5df")
 const AMBER := Color("#ffd29b")
+const SHELL_RULE := Color("#56647a")
+const NAV_SURFACE := Color("#27374e")
+const NAV_MUTED := Color("#e8e9e6")
+const NAV_SELECTED := Color("#eec77a")
+const NAV_SELECTED_INK := Color("#24334c")
+const NAV_FONT_SIZE := 32.0
+const NAV_TEXT_GUTTER := 20.0
 var store_node: Node
 var domain_bindings: RefCounted
 var viewport_shell: MarginContainer
@@ -19,6 +26,7 @@ var nav: GridContainer
 var balance: Label
 var notice: Label
 var heading: Label
+var brand: Label
 var page := "Home"
 var page_history: Array[String] = []
 var positions: Dictionary = {}
@@ -146,15 +154,20 @@ func _construct() -> void:
 	var layout := VBoxContainer.new()
 	layout.add_theme_constant_override("separation", 10)
 	viewport_shell.add_child(layout)
-	var brand := _label("LOOTED: HAVOC  /  OFFLINE", 17, MINT)
+	brand = _label("LOOTED: HAVOC  /  OFFLINE", 14, AMBER)
 	layout.add_child(brand)
-	heading = _label("Home", 32, CREAM)
+	heading = _label("Home", 31, CREAM)
 	layout.add_child(heading)
-	balance = _label("", 17, CREAM)
+	balance = _label("", 15, CREAM)
 	layout.add_child(balance)
 	notice = _label("", 16, AMBER)
 	notice.visible = false
 	layout.add_child(notice)
+	var divider := ColorRect.new()
+	divider.color = SHELL_RULE
+	divider.custom_minimum_size.y = 2
+	divider.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	layout.add_child(divider)
 	scroll = ScrollContainer.new()
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -165,15 +178,68 @@ func _construct() -> void:
 	scroll.add_child(body)
 	nav = GridContainer.new()
 	nav.columns = 3
-	nav.add_theme_constant_override("h_separation", 6)
-	nav.add_theme_constant_override("v_separation", 6)
+	nav.add_theme_constant_override("h_separation", 8)
+	nav.add_theme_constant_override("v_separation", 8)
 	layout.add_child(nav)
 	for item: String in PAGES + ["More"]:
 		var button := _button(item, _go.bind(item))
 		button.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		button.accessibility_name = item
+		_nav_style(button, false)
 		nav.add_child(button)
+		button.resized.connect(_fit_nav_caption.bind(button))
 	review_dialog = ConfirmationDialog.new()
 	add_child(review_dialog)
+
+func _nav_style(button: Button, selected: bool) -> void:
+	for style: String in ["normal", "hover", "pressed", "disabled", "focus"]:
+		var chip := StyleBoxFlat.new()
+		chip.bg_color = NAV_SELECTED if selected else NAV_SURFACE
+		chip.set_corner_radius_all(26)
+		chip.set_content_margin_all(8.0)
+		if style == "hover":
+			chip.bg_color = chip.bg_color.lightened(0.13)
+		elif style == "pressed":
+			chip.bg_color = chip.bg_color.darkened(0.14)
+		if style == "focus":
+			chip.draw_center = false
+			chip.set_border_width_all(3)
+			chip.border_color = CREAM
+		elif selected:
+			chip.set_border_width_all(2)
+			chip.border_color = Color("#ffe4aa")
+			chip.shadow_color = Color(0.03, 0.08, 0.05, 0.45)
+			chip.shadow_size = 4
+			chip.shadow_offset = Vector2(0, 3)
+		button.add_theme_stylebox_override(style, chip)
+	button.add_theme_color_override("font_color", NAV_SELECTED_INK if selected else NAV_MUTED)
+	button.add_theme_color_override("font_hover_color", NAV_SELECTED_INK if selected else Color.WHITE)
+	button.add_theme_color_override("font_pressed_color", NAV_SELECTED_INK if selected else CREAM)
+	button.add_theme_color_override("font_focus_color", NAV_SELECTED_INK if selected else CREAM)
+	button.accessibility_description = "Current section" if selected else ""
+
+func _fit_nav_caption(button: Button) -> void:
+	var size_px := roundi(NAV_FONT_SIZE * _font_scale())
+	if button.size.x > NAV_TEXT_GUTTER:
+		var font := button.get_theme_font("font")
+		var available := button.size.x - NAV_TEXT_GUTTER
+		var width := font.get_string_size(button.text, HORIZONTAL_ALIGNMENT_LEFT, -1, size_px).x
+		while width > available and size_px > 18:
+			size_px -= 1
+			width = font.get_string_size(button.text, HORIZONTAL_ALIGNMENT_LEFT, -1, size_px).x
+	button.add_theme_font_size_override("font_size", size_px)
+
+func _refresh_shell() -> void:
+	var scale := _font_scale()
+	# Scale the shell labels too; only the fixed-width tabs fit to the available cell.
+	brand.add_theme_font_size_override("font_size", roundi(28.0 * scale))
+	heading.add_theme_font_size_override("font_size", roundi(62.0 * scale))
+	balance.add_theme_font_size_override("font_size", roundi(30.0 * scale))
+	notice.add_theme_font_size_override("font_size", roundi(32.0 * scale))
+	var section := "More" if page in MORE else page
+	for button: Button in nav.get_children():
+		_nav_style(button, button.text == section)
+		_fit_nav_caption(button)
 
 func _apply_safe_area() -> void:
 	var pad := Vector4(14, 12, 14, 12)
@@ -186,6 +252,12 @@ func _apply_safe_area() -> void:
 			pad.y += float(maxi(0, safe.position.y)) * view.y / float(display.y)
 			pad.z += float(maxi(0, display.x - safe.end.x)) * view.x / float(display.x)
 			pad.w += float(maxi(0, display.y - safe.end.y)) * view.y / float(display.y)
+	# Keep the nav usable on small portrait screens where stretch makes
+	# the default 96 logical pixels shorter than 48 in the rendered view.
+	var pixel_scale := get_viewport().get_stretch_transform().get_scale().y
+	if pixel_scale > 0.0:
+		for button: Button in nav.get_children():
+			button.custom_minimum_size.y = maxf(96.0, ceilf(48.0 / pixel_scale))
 	for entry: Array in [["left", pad.x], ["top", pad.y], ["right", pad.z], ["bottom", pad.w]]:
 		viewport_shell.add_theme_constant_override("margin_" + str(entry[0]), roundi(float(entry[1])))
 
@@ -205,10 +277,22 @@ func _button(title: String, handler: Callable = Callable()) -> Button:
 	button.add_theme_font_size_override("font_size", roundi(34.0 * _font_scale()))
 	for style: String in ["normal", "hover", "pressed", "focus", "disabled"]:
 		var frame := StyleBoxFlat.new()
-		frame.bg_color = CARD.lightened(0.13) if style in ["focus", "hover"] else CARD
-		frame.set_corner_radius_all(10)
-		frame.set_border_width_all(2 if style == "focus" else 0)
-		frame.border_color = MINT
+		frame.bg_color = Color("#314861")
+		if style == "hover":
+			frame.bg_color = Color("#4a627c")
+		elif style == "pressed":
+			frame.bg_color = Color("#23354d")
+		elif style == "disabled":
+			frame.bg_color = Color("#25364b")
+		frame.set_corner_radius_all(16)
+		frame.set_content_margin_all(12.0)
+		if style == "focus":
+			frame.draw_center = false
+			frame.set_border_width_all(3)
+			frame.border_color = AMBER
+		elif style != "disabled":
+			frame.set_border_width_all(2)
+			frame.border_color = Color("#708198")
 		button.add_theme_stylebox_override(style, frame)
 	button.disabled = not handler.is_valid()
 	if handler.is_valid():
@@ -219,7 +303,9 @@ func _card(title: String, content: String = "") -> VBoxContainer:
 	var panel := PanelContainer.new()
 	var frame := StyleBoxFlat.new()
 	frame.bg_color = CARD
-	frame.set_corner_radius_all(12)
+	frame.set_corner_radius_all(22)
+	frame.set_border_width_all(2)
+	frame.border_color = Color("#4c6079")
 	for side: int in [SIDE_LEFT, SIDE_TOP, SIDE_RIGHT, SIDE_BOTTOM]:
 		frame.set_content_margin(side, 14.0)
 	panel.add_theme_stylebox_override("panel", frame)
@@ -306,9 +392,7 @@ func _draw() -> void:
 		body.remove_child(node)
 		node.queue_free()
 	heading.text = page
-	heading.add_theme_font_size_override("font_size", roundi(64.0 * _font_scale()))
-	for button: Node in nav.get_children():
-		button.add_theme_font_size_override("font_size", roundi(17.0 * _font_scale()))
+	_refresh_shell()
 	nav.visible = ready_to_play and page not in ["Welcome", "Tutorial", "Checking local progress"]
 	balance.text = "%s gold  ·  %s gems  ·  %s materials" % [
 		wallet.get("gold", 0), wallet.get("gems", 0), wallet.get("materials", 0)]
@@ -602,3 +686,26 @@ func _export_statistics() -> void:
 	if int(picker.call("pick_export", store_node.call("stats_export_json"), "looted-havoc-statistics.json", _export_finished)) != OK:
 		picker_pending = false
 		_status("Could not open the statistics file picker.")
+
+# Strong single primary action; no animated pressure or misleading reward cues.
+func _style_primary_action(button: Button) -> void:
+	for mode: String in ["normal", "hover", "pressed", "disabled"]:
+		var box := StyleBoxFlat.new()
+		box.set_corner_radius_all(34)
+		box.set_content_margin_all(10.0)
+		box.bg_color = Color("#18573f")
+		box.border_color = Color("#f1c87b")
+		if mode == "hover":
+			box.bg_color = Color("#226c4d")
+		elif mode == "pressed":
+			box.bg_color = Color("#104534")
+		elif mode == "disabled":
+			box.bg_color = Color("#293653")
+			box.border_color = Color("#566583")
+		box.set_border_width_all(3)
+		box.set_border_width(SIDE_BOTTOM, 7)
+		button.add_theme_stylebox_override(mode, box)
+	button.add_theme_color_override("font_color", Color("#fff8d9"))
+	button.add_theme_color_override("font_hover_color", Color.WHITE)
+	button.add_theme_color_override("font_pressed_color", Color("#fff8d9"))
+	button.add_theme_font_size_override("font_size", roundi(40.0 * _font_scale()))
