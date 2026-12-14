@@ -165,11 +165,23 @@ static func dispatch(state: Dictionary, command: Dictionary, rng: Object) -> Dic
 				return {"ok":false,"error_code":"JACKPOT_UNAVAILABLE"}
 			events.append(_event(cid, "RewardGranted", summary))
 		"RedeemRecovery":
-			if balance >= base_stake:
-				return {"ok":false,"error_code":"RECOVERY_NOT_NEEDED"}
-			balance += base_stake * 2
-			_credit(wallet, "materials", 3)
-			summary = {"gold":base_stake * 2,"materials":3}
+			var resource := str(p.get("resource", "gold"))
+			if resource == "materials":
+				# Maximum normal campaign stage asks for fewer than 24 materials.
+				# This is a reserve refill, not an unbounded stockpiling route.
+				var stock := int(wallet.get("materials", 0))
+				if stock >= 24:
+					return {"ok":false,"error_code":"RECOVERY_NOT_NEEDED"}
+				_credit(wallet, "materials", 24 - stock)
+				summary = {"gold":0,"materials":24 - stock,"mode":"materials_reserve"}
+			elif resource == "gold":
+				if balance >= base_stake:
+					return {"ok":false,"error_code":"RECOVERY_NOT_NEEDED"}
+				balance += base_stake * 2
+				_credit(wallet, "materials", 3)
+				summary = {"gold":base_stake * 2,"materials":3,"mode":"gold_reserve"}
+			else:
+				return {"ok":false,"error_code":"RECOVERY_RESOURCE_UNKNOWN"}
 			events.append(_event(cid, "RewardGranted", summary))
 		"UpgradeMachine":
 			if not rounds.is_empty():
