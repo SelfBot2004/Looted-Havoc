@@ -61,15 +61,15 @@ static func _award_card(archive: Dictionary, evt: Dictionary) -> void:
 	if evt.get("type", "") != "BuildingUpgraded": return
 	var payload: Dictionary = evt.get("payload", {})
 	var world_id: String = str(payload.get("world_id", ""))
-	var definitions: Dictionary = Catalog.sets()
-	if not definitions.has(world_id): return
+	var definition: Dictionary = Catalog.set_definition(world_id)
+	if definition.is_empty(): return
 	var count_by_world: Dictionary = _ensure(archive, "world_card_steps")
 	var index: int = int(count_by_world.get(world_id, 0)) + 1
 	if index > CARD_THRESHOLDS[-1]: return
 	count_by_world[world_id] = index
 	var slot: int = CARD_THRESHOLDS.find(index)
 	if slot < 0: return
-	var card: String = str(definitions[world_id]["cards"][slot])
+	var card: String = str(definition["cards"][slot])
 	var name: String = str(Catalog.item(card).get("name", card))
 	_record_grant(archive, "first_card:" + card, "Collection reward: " + name, {"items": {card: 1}}, "chest")
 	var progression_grants: Dictionary = {
@@ -317,11 +317,14 @@ static func view(state: Dictionary, supplied_tick: int) -> Dictionary:
 		if cycle != tournament_cycle:
 			var prior_board: Dictionary = archive["tournament_boards"][cycle]
 			tour_history.append({"cycle_id": cycle, "score": prior_board["score"], "claimed": state.get("claim_ledger", {}).has("tournament:" + str(cycle))})
+	var day: int = floori(float(current_tick) / DAY)
+	var next_utc_midnight: int = (day + 1) * DAY
+	var next_monday_utc: int = (day + 7 - posmod(day + 3, 7)) * DAY
 	var hunts: Array[Dictionary] = []
 	for cycle in archive.get("treasure_runs", {}):
 		var run: Dictionary = archive["treasure_runs"][cycle]
 		hunts.append({"cycle_id": cycle, "completed": run["completed"], "gold": run["gold"], "dug": run["vault"].get("picked", []).duplicate(), "remaining": int(run["vault"].get("remaining", 0))})
-	return {"missions": rows, "mission_history": history, "inbox": archive.get("inbox", {}).values().duplicate(true), "seasons": seasons.duplicate(true), "active_season": _season_active(current_tick, seasons), "seen_seasons": archive.get("seen_seasons", {}).duplicate(true), "season_attempts": archive.get("season_attempts", {}).duplicate(true), "tournament": definitions.get("tournament", {}).duplicate(true), "tournament_board": board, "tournament_history": tour_history, "weekly_cycle": tournament_cycle, "treasure_hunts": hunts}
+	return {"missions": rows, "mission_history": history, "inbox": archive.get("inbox", {}).values().duplicate(true), "seasons": seasons.duplicate(true), "active_season": _season_active(current_tick, seasons), "seen_seasons": archive.get("seen_seasons", {}).duplicate(true), "season_attempts": archive.get("season_attempts", {}).duplicate(true), "tournament": definitions.get("tournament", {}).duplicate(true), "tournament_board": board, "tournament_history": tour_history, "weekly_cycle": tournament_cycle, "rotation_clock": "UTC", "daily_reset_utc_s": next_utc_midnight, "weekly_reset_utc_s": next_monday_utc, "treasure_hunts": hunts}
 
 static func seasonal_world_access(state: Dictionary, supplied_tick: int = 0) -> Array[Dictionary]:
 	var tick: int = _tick(state, supplied_tick)

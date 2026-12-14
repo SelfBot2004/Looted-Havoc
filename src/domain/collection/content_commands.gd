@@ -31,3 +31,22 @@ static func companion_effects(state: Dictionary) -> Dictionary:
 
 static func seasonal_world_access(state: Dictionary, supplied_tick: int = 0) -> Array[Dictionary]:
 	return Events.seasonal_world_access(state, supplied_tick)
+
+## At most one deterministic proposal; the caller owns confirmation and dispatch.
+static func next_deterministic_collection_action(state: Dictionary) -> Dictionary:
+	var inventory: Dictionary = state.get("inventory", {})
+	var ledger: Dictionary = state.get("claim_ledger", {})
+	var sets: Dictionary = preload("res://src/domain/collection/content_catalog.gd").sets()
+	var ids: Array = sets.keys()
+	ids.sort()
+	for value in ids:
+		var id: String = str(value)
+		if ledger.has("collection:" + id): continue
+		var complete: bool = true
+		for card in sets[id]["cards"]:
+			if int(inventory.get(card, 0)) <= 0:
+				complete = false
+				break
+		if complete:
+			return {"type": "ClaimCollection", "payload": {"set_id": id}}
+	return {}
