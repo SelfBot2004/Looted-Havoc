@@ -246,22 +246,21 @@ static func disclose(machine_id: String) -> Dictionary:
 	return {"machine_id":machine_id,"version":cfg.version,"provisional":cfg.provisional,"strip_order":machine.strips,"paylines":machine.lines,"multipliers":machine.paytable,"virtual_stakes":machine.stake_multipliers,"bonus_table":choices,"bonus_weight_total":total,"bonus_trigger":"Three scatters, or fill the collection meter on Havoc Royale.","jackpot_table":tiers,"jackpots_eligible":"Paid spins and Jackpot Hunt bonus spins","progressive_pool_percent":cfg.jackpot_contribution_percent,"progressive_pool_cap":cfg.jackpot_pool_cap}
 
 static func _offline_income(state: Dictionary, payload: Dictionary, ctx: Dictionary) -> Dictionary:
-	var draft := state.duplicate(true)
-	var progress: Dictionary = draft.get("progression", {})
-	var active := str(progress.get("current_world_id", progress.get("world_id", draft.get("current_world_id", "world_01"))))
-	var world: Dictionary = draft.get("worlds", {}).get(active, {})
+	var progress: Dictionary = state.get("progression", {})
+	var active := str(progress.get("current_world_id", progress.get("world_id", state.get("current_world_id", "world_01"))))
+	var world: Dictionary = state.get("worlds", {}).get(active, {})
 	var buildings: Variant = world.get("buildings", {})
 	var entries: Array = buildings.values() if buildings is Dictionary else (buildings if buildings is Array else [])
 	var stages := 0
 	for item in entries:
 		if item is Dictionary:
 			stages += clampi(int(item.get("purchased_stage", item.get("stage", 0))), 0, 5)
-	var watermarks: Dictionary = draft.get("clock_watermarks", {})
+	var watermarks: Dictionary = state.get("clock_watermarks", {})
 	var grant := Income.calculate(int(payload.get("elapsed_seconds", 0)), int(watermarks.get("income_carry_s", 0)), stages)
 	watermarks["income_carry_s"] = grant.carry_s
-	draft["clock_watermarks"] = watermarks
-	draft["wallet"] = Income.apply_wallet(draft.get("wallet", {}), grant)
+	state["clock_watermarks"] = watermarks
+	state["wallet"] = Income.apply_wallet(state.get("wallet", {}), grant)
 	var events: Array = []
 	if int(grant.gold) > 0 or int(grant.materials) > 0:
-		events.append(_event(str(ctx.get("command_id", "offline_income")), "RewardGranted", grant))
-	return {"ok":true,"state":draft,"events":events,"display_summary":grant}
+		events.append(_event(str(ctx.get("command_id", "offline_income")) + ":" + str(payload.get("to_tick", 0)), "RewardGranted", grant))
+	return {"ok":true,"events":events,"display_summary":grant}
