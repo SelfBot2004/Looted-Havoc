@@ -5,6 +5,7 @@ const NOTE_FRAMES := 2400
 const SCALES := [[0,2,7,4,9,7,4,2],[0,3,7,5,10,7,3,5],
 	[0,5,7,10,12,7,5,3],[0,4,7,9,12,11,7,4]]
 var world_key := ""
+var cue: AudioStreamPlayer
 
 func configure(id: String, enabled: bool, foreground: bool) -> void:
 	if not enabled or not foreground:
@@ -22,8 +23,23 @@ func configure(id: String, enabled: bool, foreground: bool) -> void:
 			play()
 
 func click() -> void:
-	# Apply haptics and sound independently in the UI; music never conveys state.
-	pass
+	if cue == null:
+		cue = AudioStreamPlayer.new()
+		add_child(cue)
+		cue.volume_db = -25.0
+		var samples := 480
+		var pcm := PackedByteArray()
+		pcm.resize(samples * 2)
+		for i: int in range(samples):
+			var position := float(i) / float(samples)
+			var amplitude := minf(position * 16.0, 1.0) * (1.0 - position)
+			pcm.encode_s16(i * 2, roundi(amplitude * sin(TAU * 480.0 * float(i) / RATE) * 8191.0))
+		var wav := AudioStreamWAV.new()
+		wav.format = AudioStreamWAV.FORMAT_16_BITS
+		wav.mix_rate = RATE
+		wav.data = pcm
+		cue.stream = wav
+	cue.play()
 
 func _score(id: String) -> AudioStreamWAV:
 	var seed := String(id).hash() % 40
