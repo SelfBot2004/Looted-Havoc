@@ -75,7 +75,15 @@ func _slots(ui: Control, state: Dictionary) -> bool:
 	if tickets is Array:
 		for t: Variant in tickets:
 			if t is Dictionary and t.has("id"):
-				_action(ui, spin, "Reveal jackpot", "ResolveJackpot", {"ticket_id": str(t["id"])})
+				var ticket_id := str(t["id"])
+				var puzzle: Dictionary = t.get("puzzle", {})
+				var earned := _box(ui, "%s jackpot" % str(t.get("tier", "Virtual")).capitalize(),
+					"Virtual reward: %s gold. The award is already fixed." % t.get("reward", "—"))
+				if not puzzle.is_empty() and not bool(puzzle.get("ready", false)):
+					earned.add_child(ui.call("_label", "Repeat %s · %s matched" % [" / ".join(PackedStringArray(puzzle.get("pattern", []))), puzzle.get("progress", 0)], 16, Color("#fff5df")))
+					for sigil: String in ["leaf", "moon", "star"]:
+						_action(ui, earned, sigil.capitalize(), "PlayJackpotPuzzle", {"ticket_id": ticket_id, "sigil": sigil})
+				_action(ui, earned, "Skip and collect" if not puzzle.is_empty() and not bool(puzzle.get("ready", false)) else "Collect jackpot", "ResolveJackpot", {"ticket_id": ticket_id})
 	var options: Variant = config.get("machines", []) if config is Dictionary else config
 	var disclosure: Dictionary = scripts["slots"].call("disclose", machine)
 	var odds_card := _box(ui, "Fixed odds and paylines", "These settings do not change based on how you play.")
