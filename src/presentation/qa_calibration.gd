@@ -97,7 +97,7 @@ static func world(body: Control, world_view: Dictionary) -> bool:
 	if not str(world_view.get("secret_world_id", "")).is_empty():
 		return false
 	add_id(body, str(world_view.get("enemy_id", "")), 104.0, str(world_view.get("enemy_label", "Local AI rivals")).capitalize())
-	if id not in ["world_01", "world_02", "world_03"]:
+	if id not in ["world_01", "world_02", "world_03", "world_04"]:
 		return false
 	var backdrop := tile(_path(id + "/background"), 0.0, str(world_view.get("name", "World")))
 	var terrain := tile(_path(id + "/terrain"), 0.0, "Settlement terrain")
@@ -118,8 +118,8 @@ static func world(body: Control, world_view: Dictionary) -> bool:
 	board.clip_contents = true
 	board.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	body.add_child(board)
-	if id == "world_03":
-		# Higher crop retains the Aegean hillside, not only the default sand band.
+	if id in ["world_03", "world_04"]:
+		# Higher crop retains the hillside and water, not only the default sand band.
 		_crop_vertically(backdrop, 0.255, 0.32)
 	_place(board, backdrop, Rect2(0.0, 0.0, 1.0, 1.0), TextureRect.STRETCH_KEEP_ASPECT_COVERED)
 	_place(board, terrain, Rect2(0.045, 0.24, 0.91, 0.71), TextureRect.STRETCH_KEEP_ASPECT_CENTERED)
@@ -135,6 +135,10 @@ static func world(body: Control, world_view: Dictionary) -> bool:
 		slots = [Vector3(0.323, 0.345, 0.255), Vector3(0.653, 0.345, 0.250),
 			Vector3(0.500, 0.645, 0.222), Vector3(0.792, 0.645, 0.222), Vector3(0.202, 0.645, 0.212)]
 		draw_order = [0, 1, 4, 2, 3] # W3 harbour also sits on the left shore.
+	elif id == "world_04":
+		slots = [Vector3(0.659, 0.350, 0.259), Vector3(0.200, 0.677, 0.224),
+			Vector3(0.500, 0.656, 0.216), Vector3(0.807, 0.661, 0.224), Vector3(0.328, 0.336, 0.247)]
+		draw_order = [4, 0, 1, 2, 3] # Palace and Colosseum rear; Aqueduct by the Tiber.
 	for index: int in draw_order:
 		var building_id := "b_%s_%02d" % [id.get_slice("_", 1), index + 1]
 		for row: Dictionary in world_view.get("buildings", []):
