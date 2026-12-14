@@ -1,4 +1,5 @@
 extends Control
+const ArtQA = preload("res://src/presentation/qa_calibration.gd")
 # Presentation only: the UI never changes wallet or game state directly.
 
 const PAGES := ["Home", "World", "Rivals", "Collection", "Missions"]
@@ -346,6 +347,7 @@ func _sync_music(state: Dictionary) -> void:
 	music.call("configure", world_key, ready_to_play and bool(_section(settings, "audio").get("music", true)), app_foreground)
 
 func _welcome() -> void:
+	ArtQA.opening(body)
 	_card("Build your village. Bother the neighbours.", "Gold, gems and materials are earned in-game. Rival players are simulated AI. No accounts, purchases or cash prizes.")
 	body.add_child(_button("Begin tutorial", _open_tutorial))
 	body.add_child(_button("Skip tutorial and play", _start_playing))

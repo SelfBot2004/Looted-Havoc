@@ -1,4 +1,5 @@
 extends RefCounted
+const ArtQA = preload("res://src/presentation/qa_calibration.gd")
 # Presentation composition. Missing modules are explicit during parallel development.
 const PATHS := {
 	"world": "res://src/domain/world/world_progression.gd",
@@ -134,7 +135,12 @@ func _reels(ui: Control, card: VBoxContainer, columns: Array, event_id: String) 
 			var label: Label = ui.call("_label", display, 13, tints.get(symbol, Color("#fff5df")))
 			label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 			label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-			panel.add_child(label)
+			var contents := VBoxContainer.new()
+			panel.add_child(contents)
+			var art := ArtQA.reel(symbol)
+			if art != null:
+				contents.add_child(art)
+			contents.add_child(label)
 		spoken.append("Row %d: %s" % [row+1,", ".join(PackedStringArray(names))])
 	for caption: String in spoken:
 		card.add_child(ui.call("_label", caption, 13, Color("#fff5df")))
@@ -184,6 +190,7 @@ func _world(ui: Control, page: String, state: Dictionary) -> bool:
 		return true
 	var view: Dictionary = domain.call("world_view", state, selection)
 	var world := _box(ui, str(view.get("name", selection)), "Level %s · XP %s" % [progression.get("level", 1), progression.get("xp", 0)])
+	ArtQA.world(world, view)
 	var board_path := "res://src/presentation/settlement_board.gd"
 	if ResourceLoader.exists(board_path):
 		var script: Script = load(board_path)
