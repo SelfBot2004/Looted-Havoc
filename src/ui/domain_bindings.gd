@@ -487,6 +487,7 @@ func _app(ui: Control, page: String, state: Dictionary) -> bool:
 			diagnostic.editable = false
 			diagnostic.custom_minimum_size.y = 120
 			card.add_child(diagnostic)
+			card.add_child(ui.call("_button", "Save diagnostic file", Callable(ui, "_export_diagnostics")))
 	else:
 		var service: Node = ui.get("store_node")
 		var settings: Dictionary = service.call("settings_snapshot")
@@ -508,7 +509,7 @@ func _app(ui: Control, page: String, state: Dictionary) -> bool:
 		_action(ui, card, "Text size: %d%%" % roundi(font * 100.0), "UpdateSettings", {"accessibility": {"font_scale": 1.0 if font >= 1.5 else 1.3 if font >= 1.0 and font < 1.3 else 1.6}})
 		var batch := int(settings.get("auto_spin_batch", 10))
 		_action(ui, card, "Auto-spin limit: %d" % batch, "UpdateSettings", {"auto_spin_batch": 1 if batch >= 10 else 5 if batch < 5 else 10})
-		card.add_child(ui.call("_button", "Replay help", Callable(ui, "_go").bind("Help")))
+		card.add_child(ui.call("_button", "Replay tutorial", Callable(ui, "_open_tutorial")))
 	return true
 
 func _automation_controls(ui: Control, settings: Dictionary) -> void:
