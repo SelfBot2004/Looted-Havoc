@@ -134,6 +134,23 @@ static func dispatch(state: Dictionary, command: Dictionary, rng: Object) -> Dic
 				rounds.pop_front()
 				events.append(_event(cid, "BonusCompleted", {"bonus":round_state.id}))
 			m = mstate.get(machine_id, {"collection_meter":0,"upgrades":0})
+		"PlayJackpotPuzzle":
+			var sigil: Variant = p.get("sigil")
+			if not sigil is String or not ["leaf", "moon", "star"].has(sigil):
+				return {"ok":false,"error_code":"INVALID_JACKPOT_SIGIL"}
+			var index := _ticket_index(tickets, p.get("ticket_id"))
+			if index < 0:
+				return {"ok":false,"error_code":"JACKPOT_UNAVAILABLE"}
+			var ticket: Dictionary = tickets[index]
+			var puzzle: Dictionary = ticket.get("puzzle", _puzzle(str(ticket.tier)))
+			var pattern: Array = puzzle.pattern
+			var position := clampi(int(puzzle.progress), 0, pattern.size())
+			var matched: bool = position < pattern.size() and sigil == pattern[position]
+			puzzle["progress"] = position + (1 if matched else 0)
+			puzzle["ready"] = int(puzzle.progress) >= pattern.size()
+			ticket["puzzle"] = puzzle
+			tickets[index] = ticket
+			summary = {"ticket_id":ticket.id,"puzzle":puzzle.duplicate(true),"matched":matched,"collect_available":true}
 		"ResolveJackpot":
 			var found := false
 			for i in range(tickets.size()):
@@ -212,7 +229,7 @@ static func _jackpot(cfg: Dictionary, pools: Dictionary, tickets: Array, machine
 		roll -= int(tier.weight)
 		if roll < 0:
 			var award := stake * int(tier.multiplier) + (pool if tier.tier == "havoc" else 0)
-			offer = {"id":cid + ":jackpot","tier":tier.tier,"reward":award}
+			offer = {"id":cid + ":jackpot","tier":tier.tier,"reward":award,"puzzle":_puzzle(str(tier.tier))}
 			tickets.append(offer)
 			if tier.tier == "havoc":
 				pool = 0
@@ -221,7 +238,7 @@ static func _jackpot(cfg: Dictionary, pools: Dictionary, tickets: Array, machine
 	return offer
 
 static func register(store: Object) -> void:
-	for kind: String in ["Spin","AdvanceBonus","ResolveJackpot","SelectMachine","SelectStake","RedeemRecovery","UpgradeMachine"]:
+	for kind: String in ["Spin","AdvanceBonus","PlayJackpotPuzzle","ResolveJackpot","SelectMachine","SelectStake","RedeemRecovery","UpgradeMachine"]:
 		store.register_handler(kind, _handle.bind(kind))
 	store.register_offline("income", _offline_income)
 
@@ -243,7 +260,7 @@ static func disclose(machine_id: String) -> Dictionary:
 	var tiers: Array = []
 	for def in cfg.jackpots:
 		tiers.append({"tier":def.tier,"numerator":def.weight,"denominator":cfg.jackpot_denominator,"multiplier":def.multiplier})
-	return {"machine_id":machine_id,"version":cfg.version,"provisional":cfg.provisional,"strip_order":machine.strips,"paylines":machine.lines,"multipliers":machine.paytable,"virtual_stakes":machine.stake_multipliers,"bonus_table":choices,"bonus_weight_total":total,"bonus_trigger":"Three scatters, or fill the collection meter on Havoc Royale.","jackpot_table":tiers,"jackpots_eligible":"Paid spins and Jackpot Hunt bonus spins","progressive_pool_percent":cfg.jackpot_contribution_percent,"progressive_pool_cap":cfg.jackpot_pool_cap}
+	return {"machine_id":machine_id,"version":cfg.version,"provisional":cfg.provisional,"strip_order":machine.strips,"paylines":machine.lines,"multipliers":machine.paytable,"virtual_stakes":machine.stake_multipliers,"bonus_table":choices,"bonus_weight_total":total,"bonus_trigger":"Three scatters, or fill the collection meter on Havoc Royale.","jackpot_table":tiers,"jackpots_eligible":"Paid spins and Jackpot Hunt bonus spins","progressive_pool_percent":cfg.jackpot_contribution_percent,"progressive_pool_cap":cfg.jackpot_pool_cap,"jackpot_reveal":"The exact virtual award is fixed when earned. Match the displayed sigil order or skip and collect the same award without a cost or timer."}
 
 static func _offline_income(state: Dictionary, payload: Dictionary, ctx: Dictionary) -> Dictionary:
 	var progress: Dictionary = state.get("progression", {})
@@ -264,3 +281,21 @@ static func _offline_income(state: Dictionary, payload: Dictionary, ctx: Diction
 	if int(grant.gold) > 0 or int(grant.materials) > 0:
 		events.append(_event(str(ctx.get("command_id", "offline_income")) + ":" + str(payload.get("to_tick", 0)), "RewardGranted", grant))
 	return {"ok":true,"events":events,"display_summary":grant}
+
+## The order is fixed by tier, with no random draws and no effect on award.
+static func _puzzle(tier: String) -> Dictionary:
+	var orders := {
+		"mini":["leaf","moon","star"],
+		"major":["star","leaf","moon"],
+		"mega":["moon","star","leaf"],
+		"havoc":["star","moon","leaf"]
+	}
+	return {"pattern":orders.get(tier, orders.mini),"progress":0,"ready":false}
+
+static func _ticket_index(tickets: Array, key: Variant) -> int:
+	if not key is String or key == "":
+		return -1
+	for i in range(tickets.size()):
+		if str(tickets[i].id) == key:
+			return i
+	return -1
