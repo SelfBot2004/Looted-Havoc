@@ -1,5 +1,5 @@
 {
-  "revision": "world-02-grids",
+  "revision": "chapter-01-collectibles",
   "base": "c26b748939bc7f5e575a8db40daaf15675dac238",
   "date": "2026-12-14",
   "source": "Original OpenAI image generation for Looted Havoc under applicable service terms. No external assets. Crops and alpha normalization derived from masters.",
@@ -4148,7 +4148,2056 @@
         "bytes": 46914,
         "sha256": "2ae825bdea334a11e8f7466f4c0cd0c90502648d3cee0550dce3fef5aea78d03"
       }
+    },
+    {
+      "id": "symbol_03_owl",
+      "type": "themed_symbol",
+      "path": "world_03/symbol_03_owl.png",
+      "status": "REVIEWED",
+      "usage": "decorative skin; functional role mapping reviewed separately",
+      "master": "masters/chapter_icons.png",
+      "source_box": [
+        49,
+        16,
+        309,
+        317
+      ],
+      "reference": [
+        "roles"
+      ],
+      "prompt_id": "chapter_icons",
+      "prompt_path": "review/chapter01/prompts.json",
+      "attempts": 1,
+      "alpha": true,
+      "score": [
+        5,
+        5,
+        4,
+        5,
+        4
+      ],
+      "evidence": "review/chapter01/sheet.png",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "runtime": {
+        "px": [
+          128,
+          128
+        ],
+        "bytes": 24846,
+        "sha256": "79fbddc8e405fccfd56dfa4a79ec9e08aea212ab059d3913e010f0773dc74627"
+      },
+      "1080p": {
+        "px": [
+          192,
+          192
+        ],
+        "bytes": 50691,
+        "sha256": "d4d214841ef2e1a3148c56b4f9c8b9fb5510de17b9acbc98522932b479b0811c"
+      }
+    },
+    {
+      "id": "symbol_03_olive",
+      "type": "themed_symbol",
+      "path": "world_03/symbol_03_olive.png",
+      "status": "REVIEWED",
+      "usage": "decorative skin; functional role mapping reviewed separately",
+      "master": "masters/chapter_icons.png",
+      "source_box": [
+        343,
+        17,
+        633,
+        308
+      ],
+      "reference": [
+        "roles"
+      ],
+      "prompt_id": "chapter_icons",
+      "prompt_path": "review/chapter01/prompts.json",
+      "attempts": 1,
+      "alpha": true,
+      "score": [
+        5,
+        5,
+        4,
+        5,
+        4
+      ],
+      "evidence": "review/chapter01/sheet.png",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "runtime": {
+        "px": [
+          128,
+          128
+        ],
+        "bytes": 20686,
+        "sha256": "eb300a17fff2b0661a88d9cd4018874ce55673656e4e8454a7d7a9b6748ea06a"
+      },
+      "1080p": {
+        "px": [
+          192,
+          192
+        ],
+        "bytes": 40647,
+        "sha256": "b8755c79b2196d35cfdc21df113276496d74e9b1d5c37deb4fb8d81edd9ad788"
+      }
+    },
+    {
+      "id": "symbol_03_amphora",
+      "type": "themed_symbol",
+      "path": "world_03/symbol_03_amphora.png",
+      "status": "REVIEWED",
+      "usage": "decorative skin; functional role mapping reviewed separately",
+      "master": "masters/chapter_icons.png",
+      "source_box": [
+        643,
+        15,
+        921,
+        318
+      ],
+      "reference": [
+        "roles"
+      ],
+      "prompt_id": "chapter_icons",
+      "prompt_path": "review/chapter01/prompts.json",
+      "attempts": 1,
+      "alpha": true,
+      "score": [
+        5,
+        5,
+        4,
+        5,
+        4
+      ],
+      "evidence": "review/chapter01/sheet.png",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "runtime": {
+        "px": [
+          128,
+          128
+        ],
+        "bytes": 21220,
+        "sha256": "f92da0ff00e6fa5a86527549926cc46869a302da504d9ad783976b96ac7b0060"
+      },
+      "1080p": {
+        "px": [
+          192,
+          192
+        ],
+        "bytes": 43029,
+        "sha256": "c2c74bbb95a2b2b09a70195dedbf719cb8151b422b970bc5dd1cae8e2258740a"
+      }
+    },
+    {
+      "id": "symbol_04_laurel",
+      "type": "themed_symbol",
+      "path": "world_04/symbol_04_laurel.png",
+      "status": "REVIEWED",
+      "usage": "decorative skin; functional role mapping reviewed separately",
+      "master": "masters/chapter_icons.png",
+      "source_box": [
+        936,
+        17,
+        1244,
+        324
+      ],
+      "reference": [
+        "roles"
+      ],
+      "prompt_id": "chapter_icons",
+      "prompt_path": "review/chapter01/prompts.json",
+      "attempts": 1,
+      "alpha": true,
+      "score": [
+        5,
+        5,
+        4,
+        5,
+        4
+      ],
+      "evidence": "review/chapter01/sheet.png",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "runtime": {
+        "px": [
+          128,
+          128
+        ],
+        "bytes": 23388,
+        "sha256": "f57c04cf9aa5fa327e699e6e6bed3eb2c2048b47ead01a3e57df9a4c02430745"
+      },
+      "1080p": {
+        "px": [
+          192,
+          192
+        ],
+        "bytes": 46545,
+        "sha256": "3ab73e82a87cf6926d0ff05200d305012c321538b9fd90674f2c7fe90744c112"
+      }
+    },
+    {
+      "id": "symbol_04_shield",
+      "type": "themed_symbol",
+      "path": "world_04/symbol_04_shield.png",
+      "status": "REVIEWED",
+      "usage": "decorative skin; functional role mapping reviewed separately",
+      "master": "masters/chapter_icons.png",
+      "source_box": [
+        56,
+        320,
+        290,
+        612
+      ],
+      "reference": [
+        "roles"
+      ],
+      "prompt_id": "chapter_icons",
+      "prompt_path": "review/chapter01/prompts.json",
+      "attempts": 1,
+      "alpha": true,
+      "score": [
+        5,
+        5,
+        4,
+        5,
+        4
+      ],
+      "evidence": "review/chapter01/sheet.png",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "runtime": {
+        "px": [
+          128,
+          128
+        ],
+        "bytes": 21432,
+        "sha256": "82ef7849acd917ca51ffcabcaac9d0983716b8f5529af54162090396fca32c57"
+      },
+      "1080p": {
+        "px": [
+          192,
+          192
+        ],
+        "bytes": 44508,
+        "sha256": "b0d53af4afda1372135162ce7dcb57838bd64c712286b00439e4ffbbe7fb3be4"
+      }
+    },
+    {
+      "id": "symbol_04_coin",
+      "type": "themed_symbol",
+      "path": "world_04/symbol_04_coin.png",
+      "status": "REVIEWED",
+      "usage": "decorative skin; functional role mapping reviewed separately",
+      "master": "masters/chapter_icons.png",
+      "source_box": [
+        333,
+        324,
+        618,
+        614
+      ],
+      "reference": [
+        "roles"
+      ],
+      "prompt_id": "chapter_icons",
+      "prompt_path": "review/chapter01/prompts.json",
+      "attempts": 1,
+      "alpha": true,
+      "score": [
+        5,
+        5,
+        4,
+        5,
+        4
+      ],
+      "evidence": "review/chapter01/sheet.png",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "runtime": {
+        "px": [
+          128,
+          128
+        ],
+        "bytes": 24115,
+        "sha256": "11357694966c333388d35d532f33609e41f83e96e34b1b731688f242c63d0f4a"
+      },
+      "1080p": {
+        "px": [
+          192,
+          192
+        ],
+        "bytes": 50807,
+        "sha256": "897d3c0b56f1e105783404a0e2130ddf18de2b8c7a861aa961fd9005cb8c331e"
+      }
+    },
+    {
+      "id": "symbol_05_jade",
+      "type": "themed_symbol",
+      "path": "world_05/symbol_05_jade.png",
+      "status": "REVIEWED",
+      "usage": "decorative skin; functional role mapping reviewed separately",
+      "master": "masters/chapter_icons.png",
+      "source_box": [
+        646,
+        340,
+        917,
+        607
+      ],
+      "reference": [
+        "roles"
+      ],
+      "prompt_id": "chapter_icons",
+      "prompt_path": "review/chapter01/prompts.json",
+      "attempts": 1,
+      "alpha": true,
+      "score": [
+        5,
+        5,
+        4,
+        5,
+        4
+      ],
+      "evidence": "review/chapter01/sheet.png",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "runtime": {
+        "px": [
+          128,
+          128
+        ],
+        "bytes": 19996,
+        "sha256": "074f25ca389311e62f2e5300104faaafdbb6a784240b03a821b4bfa58bf31be2"
+      },
+      "1080p": {
+        "px": [
+          192,
+          192
+        ],
+        "bytes": 40201,
+        "sha256": "3b23aad19763f42e285e2d516a473be70c3436ecbc1d269489beb85e3c655e87"
+      }
+    },
+    {
+      "id": "symbol_05_maize",
+      "type": "themed_symbol",
+      "path": "world_05/symbol_05_maize.png",
+      "status": "REVIEWED",
+      "usage": "decorative skin; functional role mapping reviewed separately",
+      "master": "masters/chapter_icons.png",
+      "source_box": [
+        957,
+        320,
+        1243,
+        620
+      ],
+      "reference": [
+        "roles"
+      ],
+      "prompt_id": "chapter_icons",
+      "prompt_path": "review/chapter01/prompts.json",
+      "attempts": 1,
+      "alpha": true,
+      "score": [
+        5,
+        5,
+        4,
+        5,
+        4
+      ],
+      "evidence": "review/chapter01/sheet.png",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "runtime": {
+        "px": [
+          128,
+          128
+        ],
+        "bytes": 20585,
+        "sha256": "84a8cbe60a2f6c2deb877b455679f21baa459d919fba151799962937798b5cca"
+      },
+      "1080p": {
+        "px": [
+          192,
+          192
+        ],
+        "bytes": 41371,
+        "sha256": "b34a9e4d6e8c20192a59155fa44d6dd8c69ee79b29d647aa2613e62c3c4668a6"
+      }
+    },
+    {
+      "id": "symbol_05_feather",
+      "type": "themed_symbol",
+      "path": "world_05/symbol_05_feather.png",
+      "status": "REVIEWED",
+      "usage": "decorative skin; functional role mapping reviewed separately",
+      "master": "masters/chapter_icons.png",
+      "source_box": [
+        20,
+        612,
+        325,
+        898
+      ],
+      "reference": [
+        "roles"
+      ],
+      "prompt_id": "chapter_icons",
+      "prompt_path": "review/chapter01/prompts.json",
+      "attempts": 1,
+      "alpha": true,
+      "score": [
+        5,
+        5,
+        4,
+        5,
+        4
+      ],
+      "evidence": "review/chapter01/sheet.png",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "runtime": {
+        "px": [
+          128,
+          128
+        ],
+        "bytes": 20241,
+        "sha256": "71604f918d79edee68fd1a65f9b044ddd03ac1a8e959c8811bda7c5a8b80b033"
+      },
+      "1080p": {
+        "px": [
+          192,
+          192
+        ],
+        "bytes": 41544,
+        "sha256": "19bab0796c1aaccd8ff17342de44296c65a37bc6de8a73dadc379f904766cc43"
+      }
+    },
+    {
+      "id": "pet_xp",
+      "type": "upgrade_resource",
+      "path": "items/pet_xp.png",
+      "status": "REVIEWED",
+      "key": "item.pet_xp",
+      "name": "Pet XP",
+      "template_allowed": true,
+      "master": "masters/chapter_icons.png",
+      "source_box": [
+        336,
+        620,
+        607,
+        894
+      ],
+      "reference": [
+        "roles"
+      ],
+      "prompt_id": "chapter_icons",
+      "prompt_path": "review/chapter01/prompts.json",
+      "attempts": 1,
+      "alpha": true,
+      "score": [
+        5,
+        5,
+        4,
+        5,
+        4
+      ],
+      "evidence": "review/chapter01/sheet.png",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "runtime": {
+        "px": [
+          128,
+          128
+        ],
+        "bytes": 20694,
+        "sha256": "51db430a81e0160e579650574ebfc2cb48b0a2196a291e60b1ff38d1af636dc1"
+      },
+      "1080p": {
+        "px": [
+          192,
+          192
+        ],
+        "bytes": 41904,
+        "sha256": "8367b36fc5b709b51e4d4065ebfc40f0e1eb0a1e52414c40cfb974a045d9fb5f"
+      }
+    },
+    {
+      "id": "hero_shards",
+      "type": "upgrade_resource",
+      "path": "items/hero_shards.png",
+      "status": "REVIEWED",
+      "key": "item.hero_shards",
+      "name": "Hero Shards",
+      "template_allowed": true,
+      "master": "masters/chapter_icons.png",
+      "source_box": [
+        638,
+        615,
+        905,
+        897
+      ],
+      "reference": [
+        "roles"
+      ],
+      "prompt_id": "chapter_icons",
+      "prompt_path": "review/chapter01/prompts.json",
+      "attempts": 1,
+      "alpha": true,
+      "score": [
+        5,
+        5,
+        4,
+        5,
+        4
+      ],
+      "evidence": "review/chapter01/sheet.png",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "runtime": {
+        "px": [
+          128,
+          128
+        ],
+        "bytes": 20421,
+        "sha256": "d88152239296cf8751b01e5df58f210c4ae605d811a26f9a2f425a482e7f8cfa"
+      },
+      "1080p": {
+        "px": [
+          192,
+          192
+        ],
+        "bytes": 41261,
+        "sha256": "cf5888697522567053db1fa920dcd6e14dbbde7327542e023b53a09623e15be1"
+      }
+    },
+    {
+      "id": "title_neighbour",
+      "type": "title",
+      "path": "items/title_neighbour.png",
+      "status": "REVIEWED",
+      "key": "cosmetic.title",
+      "name": "Good Neighbour",
+      "template_allowed": true,
+      "master": "masters/chapter_icons.png",
+      "source_box": [
+        937,
+        612,
+        1234,
+        902
+      ],
+      "reference": [
+        "roles"
+      ],
+      "prompt_id": "chapter_icons",
+      "prompt_path": "review/chapter01/prompts.json",
+      "attempts": 1,
+      "alpha": true,
+      "score": [
+        5,
+        5,
+        4,
+        5,
+        4
+      ],
+      "evidence": "review/chapter01/sheet.png",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "runtime": {
+        "px": [
+          128,
+          128
+        ],
+        "bytes": 24763,
+        "sha256": "78e349e099d01c7bf5409097fdbf09ae774fc3df29aafa4e4dc0776672b3e72f"
+      },
+      "1080p": {
+        "px": [
+          192,
+          192
+        ],
+        "bytes": 50337,
+        "sha256": "3a09241c142ac9fef9160a888262459b868dff0e64d643b8f2aba000c8695d10"
+      }
+    },
+    {
+      "id": "title_founder",
+      "type": "title",
+      "path": "items/title_founder.png",
+      "status": "REVIEWED",
+      "key": "cosmetic.title",
+      "name": "Founder",
+      "template_allowed": true,
+      "master": "masters/chapter_icons.png",
+      "source_box": [
+        27,
+        901,
+        311,
+        1241
+      ],
+      "reference": [
+        "roles"
+      ],
+      "prompt_id": "chapter_icons",
+      "prompt_path": "review/chapter01/prompts.json",
+      "attempts": 1,
+      "alpha": true,
+      "score": [
+        5,
+        5,
+        4,
+        5,
+        4
+      ],
+      "evidence": "review/chapter01/sheet.png",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "runtime": {
+        "px": [
+          128,
+          128
+        ],
+        "bytes": 23730,
+        "sha256": "e1ca056cc519407fe16446f16d5f06493a6717e263d1c8156695b8d07e7c4562"
+      },
+      "1080p": {
+        "px": [
+          192,
+          192
+        ],
+        "bytes": 48578,
+        "sha256": "0506f256961abc8588e2e0ff945db28974e339e94942c81065dbe82713224bff"
+      }
+    },
+    {
+      "id": "title_explorer",
+      "type": "title",
+      "path": "items/title_explorer.png",
+      "status": "REVIEWED",
+      "key": "cosmetic.title",
+      "name": "World Explorer",
+      "template_allowed": true,
+      "master": "masters/chapter_icons.png",
+      "source_box": [
+        326,
+        901,
+        616,
+        1241
+      ],
+      "reference": [
+        "roles"
+      ],
+      "prompt_id": "chapter_icons",
+      "prompt_path": "review/chapter01/prompts.json",
+      "attempts": 1,
+      "alpha": true,
+      "score": [
+        5,
+        5,
+        4,
+        5,
+        4
+      ],
+      "evidence": "review/chapter01/sheet.png",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "runtime": {
+        "px": [
+          128,
+          128
+        ],
+        "bytes": 25942,
+        "sha256": "20ca8550973ea3d7525d8922762a3c79d6af962f8674f14ce47b6b38f1d4c405"
+      },
+      "1080p": {
+        "px": [
+          192,
+          192
+        ],
+        "bytes": 52977,
+        "sha256": "df46fb750b5c3cd2663e6d0842f60678d1ca204db59fa5ca8c1e8a41363f881e"
+      }
+    },
+    {
+      "id": "title_vault",
+      "type": "title",
+      "path": "items/title_vault.png",
+      "status": "REVIEWED",
+      "key": "cosmetic.title",
+      "name": "Vault Scout",
+      "template_allowed": true,
+      "master": "masters/chapter_icons.png",
+      "source_box": [
+        631,
+        901,
+        921,
+        1240
+      ],
+      "reference": [
+        "roles"
+      ],
+      "prompt_id": "chapter_icons",
+      "prompt_path": "review/chapter01/prompts.json",
+      "attempts": 1,
+      "alpha": true,
+      "score": [
+        5,
+        5,
+        4,
+        5,
+        4
+      ],
+      "evidence": "review/chapter01/sheet.png",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "runtime": {
+        "px": [
+          128,
+          128
+        ],
+        "bytes": 25773,
+        "sha256": "6cc0eff751583b0c82758709ba60360f52510f380d0ec346bb23c8652d7b6290"
+      },
+      "1080p": {
+        "px": [
+          192,
+          192
+        ],
+        "bytes": 52407,
+        "sha256": "d670dafd7d70b4d2f72324afc21e5388a4a1cc52015e8f607c3c2cae1201b5b9"
+      }
+    },
+    {
+      "id": "title_historian",
+      "type": "title",
+      "path": "items/title_historian.png",
+      "status": "REVIEWED",
+      "key": "cosmetic.title",
+      "name": "Havoc Historian",
+      "template_allowed": true,
+      "master": "masters/chapter_icons.png",
+      "source_box": [
+        936,
+        902,
+        1229,
+        1240
+      ],
+      "reference": [
+        "roles"
+      ],
+      "prompt_id": "chapter_icons",
+      "prompt_path": "review/chapter01/prompts.json",
+      "attempts": 1,
+      "alpha": true,
+      "score": [
+        5,
+        5,
+        4,
+        5,
+        4
+      ],
+      "evidence": "review/chapter01/sheet.png",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "runtime": {
+        "px": [
+          128,
+          128
+        ],
+        "bytes": 23976,
+        "sha256": "d8ffcad4cdc0e7d5a4ac64246ae1e47d4eb60eb81b6c19843d0353c17a7d7de2"
+      },
+      "1080p": {
+        "px": [
+          192,
+          192
+        ],
+        "bytes": 48784,
+        "sha256": "d67368afd04b263d9adc6123c5c247b4a7025959429aae49db0b03a090f189e0"
+      }
+    },
+    {
+      "id": "trophy_set_01",
+      "type": "trophy",
+      "path": "items/trophy_set_01.png",
+      "status": "REVIEWED",
+      "key": "cosmetic.trophy",
+      "name": "Prehistoric Wilderness Curator",
+      "template_allowed": true,
+      "master": "masters/chapter_prizes.png",
+      "source_box": [
+        43,
+        11,
+        323,
+        328
+      ],
+      "reference": [
+        "roles",
+        "pip"
+      ],
+      "prompt_id": "chapter_prizes",
+      "prompt_path": "review/chapter01/prompts.json",
+      "attempts": 1,
+      "alpha": true,
+      "score": [
+        5,
+        5,
+        4,
+        5,
+        4
+      ],
+      "evidence": "review/chapter01/sheet.png",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "runtime": {
+        "px": [
+          128,
+          128
+        ],
+        "bytes": 23203,
+        "sha256": "84d0f2cfcbd8000cf13f0568603ff8e6831a9a63b4f9dc1e5dd9aa463d29696d"
+      },
+      "1080p": {
+        "px": [
+          192,
+          192
+        ],
+        "bytes": 46210,
+        "sha256": "3f2f1250e95dbe68b2250cc81dbc2ad2ad233a681d487686f56acc32aec8b955"
+      }
+    },
+    {
+      "id": "trophy_set_02",
+      "type": "trophy",
+      "path": "items/trophy_set_02.png",
+      "status": "REVIEWED",
+      "key": "cosmetic.trophy",
+      "name": "Ancient Egypt Curator",
+      "template_allowed": true,
+      "master": "masters/chapter_prizes.png",
+      "source_box": [
+        388,
+        13,
+        696,
+        328
+      ],
+      "reference": [
+        "roles",
+        "pip"
+      ],
+      "prompt_id": "chapter_prizes",
+      "prompt_path": "review/chapter01/prompts.json",
+      "attempts": 1,
+      "alpha": true,
+      "score": [
+        5,
+        5,
+        4,
+        5,
+        4
+      ],
+      "evidence": "review/chapter01/sheet.png",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "runtime": {
+        "px": [
+          128,
+          128
+        ],
+        "bytes": 19524,
+        "sha256": "c559833ac3e8e5c5512bf27ad1ceefaecc4962836453def29bc6ca1ad768530f"
+      },
+      "1080p": {
+        "px": [
+          192,
+          192
+        ],
+        "bytes": 39034,
+        "sha256": "4dbb8c389c399a97c7324daca761125d5adff61b136d0b0a3a8e5b9ef2139875"
+      }
+    },
+    {
+      "id": "trophy_set_03",
+      "type": "trophy",
+      "path": "items/trophy_set_03.png",
+      "status": "REVIEWED",
+      "key": "cosmetic.trophy",
+      "name": "Ancient Greece Curator",
+      "template_allowed": true,
+      "master": "masters/chapter_prizes.png",
+      "source_box": [
+        770,
+        11,
+        1035,
+        328
+      ],
+      "reference": [
+        "roles",
+        "pip"
+      ],
+      "prompt_id": "chapter_prizes",
+      "prompt_path": "review/chapter01/prompts.json",
+      "attempts": 1,
+      "alpha": true,
+      "score": [
+        5,
+        5,
+        4,
+        5,
+        4
+      ],
+      "evidence": "review/chapter01/sheet.png",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "runtime": {
+        "px": [
+          128,
+          128
+        ],
+        "bytes": 20301,
+        "sha256": "e574b1d17891931f6a1e7aac10a7e24d26fd675600cd4980b1050ee2ae4124f7"
+      },
+      "1080p": {
+        "px": [
+          192,
+          192
+        ],
+        "bytes": 40399,
+        "sha256": "82fc2831e84f16bf847b0f148096188bdb69db694261cf25e9537e73905e0985"
+      }
+    },
+    {
+      "id": "trophy_set_04",
+      "type": "trophy",
+      "path": "items/trophy_set_04.png",
+      "status": "REVIEWED",
+      "key": "cosmetic.trophy",
+      "name": "Roman Empire Curator",
+      "template_allowed": true,
+      "master": "masters/chapter_prizes.png",
+      "source_box": [
+        1131,
+        10,
+        1404,
+        328
+      ],
+      "reference": [
+        "roles",
+        "pip"
+      ],
+      "prompt_id": "chapter_prizes",
+      "prompt_path": "review/chapter01/prompts.json",
+      "attempts": 1,
+      "alpha": true,
+      "score": [
+        5,
+        5,
+        4,
+        5,
+        4
+      ],
+      "evidence": "review/chapter01/sheet.png",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "runtime": {
+        "px": [
+          128,
+          128
+        ],
+        "bytes": 22792,
+        "sha256": "59edf95ac4491c7307ed175960ffac1502e3423ec016bba122a4d25840d33547"
+      },
+      "1080p": {
+        "px": [
+          192,
+          192
+        ],
+        "bytes": 45358,
+        "sha256": "2c1f34844d1e63f678be28558497afe26eb2a220d47d85e79af682a74405c46b"
+      }
+    },
+    {
+      "id": "trophy_set_05",
+      "type": "trophy",
+      "path": "items/trophy_set_05.png",
+      "status": "REVIEWED",
+      "key": "cosmetic.trophy",
+      "name": "Aztec Empire Curator",
+      "template_allowed": true,
+      "master": "masters/chapter_prizes.png",
+      "source_box": [
+        35,
+        369,
+        328,
+        676
+      ],
+      "reference": [
+        "roles",
+        "pip"
+      ],
+      "prompt_id": "chapter_prizes",
+      "prompt_path": "review/chapter01/prompts.json",
+      "attempts": 1,
+      "alpha": true,
+      "score": [
+        5,
+        5,
+        4,
+        5,
+        4
+      ],
+      "evidence": "review/chapter01/sheet.png",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "runtime": {
+        "px": [
+          128,
+          128
+        ],
+        "bytes": 20959,
+        "sha256": "a3458a0dd308c9ca95ca56a56c70a47c2388d8f7059eca3cfef68ed2615424b0"
+      },
+      "1080p": {
+        "px": [
+          192,
+          192
+        ],
+        "bytes": 41324,
+        "sha256": "0b9cf5465cdf914c0a1b7e7143bbede2f2fd0e4c486ab26f8be4f3478d9d7ffc"
+      }
+    },
+    {
+      "id": "trophy_first_upgrade",
+      "type": "trophy",
+      "path": "items/trophy_first_upgrade.png",
+      "status": "REVIEWED",
+      "key": "cosmetic.trophy",
+      "name": "First Foundations",
+      "template_allowed": true,
+      "master": "masters/chapter_prizes.png",
+      "source_box": [
+        413,
+        361,
+        674,
+        677
+      ],
+      "reference": [
+        "roles",
+        "pip"
+      ],
+      "prompt_id": "chapter_prizes",
+      "prompt_path": "review/chapter01/prompts.json",
+      "attempts": 1,
+      "alpha": true,
+      "score": [
+        5,
+        5,
+        4,
+        5,
+        4
+      ],
+      "evidence": "review/chapter01/sheet.png",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "runtime": {
+        "px": [
+          128,
+          128
+        ],
+        "bytes": 19661,
+        "sha256": "8809f8e91c7b3819a1a09ae455335384af99f62d20bc4306fccf815e861edda0"
+      },
+      "1080p": {
+        "px": [
+          192,
+          192
+        ],
+        "bytes": 39319,
+        "sha256": "e196cdfd008c6de28a8bf3a3ea04abed9abceaf13b9cc18eb50bd82e1babf2ef"
+      }
+    },
+    {
+      "id": "trophy_world_builder",
+      "type": "trophy",
+      "path": "items/trophy_world_builder.png",
+      "status": "REVIEWED",
+      "key": "cosmetic.trophy",
+      "name": "World Builder",
+      "template_allowed": true,
+      "master": "masters/chapter_prizes.png",
+      "source_box": [
+        774,
+        349,
+        1035,
+        677
+      ],
+      "reference": [
+        "roles",
+        "pip"
+      ],
+      "prompt_id": "chapter_prizes",
+      "prompt_path": "review/chapter01/prompts.json",
+      "attempts": 1,
+      "alpha": true,
+      "score": [
+        5,
+        5,
+        4,
+        5,
+        4
+      ],
+      "evidence": "review/chapter01/sheet.png",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "runtime": {
+        "px": [
+          128,
+          128
+        ],
+        "bytes": 21693,
+        "sha256": "cbac828d672d515e9c1f9f0687931d9f287a036a1c53087fb90899d446f91d7b"
+      },
+      "1080p": {
+        "px": [
+          192,
+          192
+        ],
+        "bytes": 43330,
+        "sha256": "e433d54e56052c1e849f7d5f3b61c71537960d90b5135aa03a14a44723289929"
+      }
+    },
+    {
+      "id": "trophy_rival_raid",
+      "type": "trophy",
+      "path": "items/trophy_rival_raid.png",
+      "status": "REVIEWED",
+      "key": "cosmetic.trophy",
+      "name": "Rival Ransacker",
+      "template_allowed": true,
+      "master": "masters/chapter_prizes.png",
+      "source_box": [
+        1122,
+        356,
+        1403,
+        677
+      ],
+      "reference": [
+        "roles",
+        "pip"
+      ],
+      "prompt_id": "chapter_prizes",
+      "prompt_path": "review/chapter01/prompts.json",
+      "attempts": 1,
+      "alpha": true,
+      "score": [
+        5,
+        5,
+        4,
+        5,
+        4
+      ],
+      "evidence": "review/chapter01/sheet.png",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "runtime": {
+        "px": [
+          128,
+          128
+        ],
+        "bytes": 21639,
+        "sha256": "6778f5cb7947b9b2d262b3ff84f29fbc89ae4419ff2aa3ab65325d576248cf6a"
+      },
+      "1080p": {
+        "px": [
+          192,
+          192
+        ],
+        "bytes": 42903,
+        "sha256": "500e9835ebd081bcac016bb2a408948429979cfcbf07b35e682223bf632275fb"
+      }
+    },
+    {
+      "id": "trophy_campaign",
+      "type": "trophy",
+      "path": "items/trophy_campaign.png",
+      "status": "REVIEWED",
+      "key": "cosmetic.trophy",
+      "name": "Havoc Historian",
+      "template_allowed": true,
+      "master": "masters/chapter_prizes.png",
+      "source_box": [
+        32,
+        712,
+        331,
+        1047
+      ],
+      "reference": [
+        "roles",
+        "pip"
+      ],
+      "prompt_id": "chapter_prizes",
+      "prompt_path": "review/chapter01/prompts.json",
+      "attempts": 1,
+      "alpha": true,
+      "score": [
+        5,
+        5,
+        4,
+        5,
+        4
+      ],
+      "evidence": "review/chapter01/sheet.png",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "runtime": {
+        "px": [
+          128,
+          128
+        ],
+        "bytes": 24127,
+        "sha256": "546bfe8502eb3b9f94c51901884f0a169ccf35bde3b0355744ce90a00e575bd0"
+      },
+      "1080p": {
+        "px": [
+          192,
+          192
+        ],
+        "bytes": 47397,
+        "sha256": "e32f4de66a6a9360c4ce39bb84d95c4291c1847d996eb0add71278734064ff95"
+      }
+    },
+    {
+      "id": "decoration_pinwheel",
+      "type": "decoration",
+      "path": "items/decoration_pinwheel.png",
+      "status": "REVIEWED",
+      "key": "cosmetic.decoration",
+      "name": "Village Pinwheel",
+      "template_allowed": true,
+      "master": "masters/chapter_prizes.png",
+      "source_box": [
+        402,
+        703,
+        688,
+        1046
+      ],
+      "reference": [
+        "roles",
+        "pip"
+      ],
+      "prompt_id": "chapter_prizes",
+      "prompt_path": "review/chapter01/prompts.json",
+      "attempts": 1,
+      "alpha": true,
+      "score": [
+        5,
+        5,
+        4,
+        5,
+        4
+      ],
+      "evidence": "review/chapter01/sheet.png",
+      "pivot": [
+        0.5,
+        1
+      ],
+      "runtime": {
+        "px": [
+          208,
+          208
+        ],
+        "bytes": 38471,
+        "sha256": "4303a015f6c7cef3cbb4d258d240451ce1c184dc9bd8cfcd4d56679bee6c9821"
+      },
+      "1080p": {
+        "px": [
+          312,
+          312
+        ],
+        "bytes": 78125,
+        "sha256": "469c3d737ef1e10bea239d0e41792613064d0511f959061087feb52ac17dad9c"
+      }
+    },
+    {
+      "id": "decoration_fountain",
+      "type": "decoration",
+      "path": "items/decoration_fountain.png",
+      "status": "REVIEWED",
+      "key": "cosmetic.decoration",
+      "name": "Market Fountain",
+      "template_allowed": true,
+      "master": "masters/chapter_prizes.png",
+      "source_box": [
+        754,
+        700,
+        1052,
+        1042
+      ],
+      "reference": [
+        "roles",
+        "pip"
+      ],
+      "prompt_id": "chapter_prizes",
+      "prompt_path": "review/chapter01/prompts.json",
+      "attempts": 1,
+      "alpha": true,
+      "score": [
+        5,
+        5,
+        4,
+        5,
+        4
+      ],
+      "evidence": "review/chapter01/sheet.png",
+      "pivot": [
+        0.5,
+        1
+      ],
+      "runtime": {
+        "px": [
+          208,
+          208
+        ],
+        "bytes": 51447,
+        "sha256": "dec85c173f89e12b7ecceec8c5e68f1f79abfba853551237d91dc2fb70cfe22d"
+      },
+      "1080p": {
+        "px": [
+          312,
+          312
+        ],
+        "bytes": 105053,
+        "sha256": "4aae410d3a11f8d7903b9e1efed6b6c1d538886cfb7df7963daeaa130b9f3c51"
+      }
+    },
+    {
+      "id": "avatar_fox",
+      "type": "avatar",
+      "path": "items/avatar_fox.png",
+      "status": "REVIEWED",
+      "key": "cosmetic.avatar",
+      "name": "Fox Scout",
+      "template_allowed": true,
+      "master": "masters/chapter_prizes.png",
+      "source_box": [
+        1118,
+        709,
+        1415,
+        1048
+      ],
+      "reference": [
+        "roles",
+        "pip"
+      ],
+      "prompt_id": "chapter_prizes",
+      "prompt_path": "review/chapter01/prompts.json",
+      "attempts": 1,
+      "alpha": true,
+      "score": [
+        5,
+        5,
+        4,
+        5,
+        4
+      ],
+      "evidence": "review/chapter01/sheet.png",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "runtime": {
+        "px": [
+          208,
+          208
+        ],
+        "bytes": 56717,
+        "sha256": "2d86b6dcc089d3da4635f770da3631443fc2812224befd549855f63eb0f8f96a"
+      },
+      "1080p": {
+        "px": [
+          312,
+          312
+        ],
+        "bytes": 115760,
+        "sha256": "b96ea865a1be2a4c14a8c1626550c32c7cb4cf0b354234c88eae612d718647b2"
+      }
+    },
+    {
+      "id": "card_02_01",
+      "type": "card",
+      "path": "items/card_02_01.png",
+      "status": "REVIEWED",
+      "key": "item.card_02_01",
+      "name": "Scarab",
+      "template_allowed": false,
+      "master": "masters/egypt_cards.png",
+      "source_box": [
+        2,
+        54,
+        338,
+        558
+      ],
+      "reference": [
+        "pyramid",
+        "sphinx",
+        "palace",
+        "harbour"
+      ],
+      "prompt_id": "egypt_cards",
+      "prompt_path": "review/chapter01/prompts.json",
+      "attempts": 1,
+      "alpha": false,
+      "score": [
+        5,
+        5,
+        4,
+        5,
+        4
+      ],
+      "evidence": "review/chapter01/sheet.png",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "runtime": {
+        "px": [
+          256,
+          384
+        ],
+        "bytes": 196091,
+        "sha256": "bd50fe5d3e3e28e341e445f2b50f9c9b9328b2db5baeef72d43883d34b3a217a"
+      },
+      "1080p": {
+        "px": [
+          336,
+          504
+        ],
+        "bytes": 318373,
+        "sha256": "e194a9bba72ddeb9cdffa31bd3ecb71529231630f4966a417d38afff5fbd6029"
+      }
+    },
+    {
+      "id": "card_02_02",
+      "type": "card",
+      "path": "items/card_02_02.png",
+      "status": "REVIEWED",
+      "key": "item.card_02_02",
+      "name": "Lotus",
+      "template_allowed": false,
+      "master": "masters/egypt_cards.png",
+      "source_box": [
+        344,
+        54,
+        680,
+        558
+      ],
+      "reference": [
+        "pyramid",
+        "sphinx",
+        "palace",
+        "harbour"
+      ],
+      "prompt_id": "egypt_cards",
+      "prompt_path": "review/chapter01/prompts.json",
+      "attempts": 1,
+      "alpha": false,
+      "score": [
+        5,
+        5,
+        4,
+        5,
+        4
+      ],
+      "evidence": "review/chapter01/sheet.png",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "runtime": {
+        "px": [
+          256,
+          384
+        ],
+        "bytes": 199039,
+        "sha256": "6483cfb0400f8871395c1583236dd24f778988b87225707f056caec8aed33288"
+      },
+      "1080p": {
+        "px": [
+          336,
+          504
+        ],
+        "bytes": 322732,
+        "sha256": "8c1ff2c9b41e78f1ecf197c78bf8bae726d2266352a7aea2763ce7ea5ca20db5"
+      }
+    },
+    {
+      "id": "card_02_03",
+      "type": "card",
+      "path": "items/card_02_03.png",
+      "status": "REVIEWED",
+      "key": "item.card_02_03",
+      "name": "Sun",
+      "template_allowed": false,
+      "master": "masters/egypt_cards.png",
+      "source_box": [
+        685,
+        54,
+        1021,
+        558
+      ],
+      "reference": [
+        "pyramid",
+        "sphinx",
+        "palace",
+        "harbour"
+      ],
+      "prompt_id": "egypt_cards",
+      "prompt_path": "review/chapter01/prompts.json",
+      "attempts": 1,
+      "alpha": false,
+      "score": [
+        5,
+        5,
+        4,
+        5,
+        4
+      ],
+      "evidence": "review/chapter01/sheet.png",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "runtime": {
+        "px": [
+          256,
+          384
+        ],
+        "bytes": 156266,
+        "sha256": "086b226da8b694f3f538d845d4dede7e4c2c2d21e2df0026cbcf8ef6ecf379b1"
+      },
+      "1080p": {
+        "px": [
+          336,
+          504
+        ],
+        "bytes": 252832,
+        "sha256": "7ccf9eaee49eebe84103238b31005cea163ea669d79c74362fd1777fd95ff6e6"
+      }
+    },
+    {
+      "id": "card_02_04",
+      "type": "card",
+      "path": "items/card_02_04.png",
+      "status": "REVIEWED",
+      "key": "item.card_02_04",
+      "name": "Pyramid",
+      "template_allowed": false,
+      "master": "masters/egypt_cards.png",
+      "source_box": [
+        2,
+        876,
+        338,
+        1380
+      ],
+      "reference": [
+        "pyramid",
+        "sphinx",
+        "palace",
+        "harbour"
+      ],
+      "prompt_id": "egypt_cards",
+      "prompt_path": "review/chapter01/prompts.json",
+      "attempts": 1,
+      "alpha": false,
+      "score": [
+        5,
+        5,
+        4,
+        5,
+        4
+      ],
+      "evidence": "review/chapter01/sheet.png",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "runtime": {
+        "px": [
+          256,
+          384
+        ],
+        "bytes": 199158,
+        "sha256": "ba8fffdc59058828cf64dd7fd6e37b0d1a1980b30f2f2b199e83d8f6a786f058"
+      },
+      "1080p": {
+        "px": [
+          336,
+          504
+        ],
+        "bytes": 324739,
+        "sha256": "bedf8ad207ea66285988faa5972fdd3990160ab021911d82da3733244d653845"
+      }
+    },
+    {
+      "id": "card_02_05",
+      "type": "card",
+      "path": "items/card_02_05.png",
+      "status": "REVIEWED",
+      "key": "item.card_02_05",
+      "name": "Palace",
+      "template_allowed": false,
+      "master": "masters/egypt_cards.png",
+      "source_box": [
+        344,
+        876,
+        680,
+        1380
+      ],
+      "reference": [
+        "pyramid",
+        "sphinx",
+        "palace",
+        "harbour"
+      ],
+      "prompt_id": "egypt_cards",
+      "prompt_path": "review/chapter01/prompts.json",
+      "attempts": 1,
+      "alpha": false,
+      "score": [
+        5,
+        5,
+        4,
+        5,
+        4
+      ],
+      "evidence": "review/chapter01/sheet.png",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "runtime": {
+        "px": [
+          256,
+          384
+        ],
+        "bytes": 200633,
+        "sha256": "9c8f72b26613adaf9e1e87371c39a07ff394930ff4d7e18914ecb7ae1ae4136b"
+      },
+      "1080p": {
+        "px": [
+          336,
+          504
+        ],
+        "bytes": 325265,
+        "sha256": "341868c965c53b5355cdaafadfaa532f3fd9913b6dabb61f17061765e3c25b77"
+      }
+    },
+    {
+      "id": "card_02_06",
+      "type": "card",
+      "path": "items/card_02_06.png",
+      "status": "REVIEWED",
+      "key": "item.card_02_06",
+      "name": "Nile harbour",
+      "template_allowed": false,
+      "master": "masters/egypt_cards.png",
+      "source_box": [
+        685,
+        876,
+        1021,
+        1380
+      ],
+      "reference": [
+        "pyramid",
+        "sphinx",
+        "palace",
+        "harbour"
+      ],
+      "prompt_id": "egypt_cards",
+      "prompt_path": "review/chapter01/prompts.json",
+      "attempts": 1,
+      "alpha": false,
+      "score": [
+        5,
+        5,
+        4,
+        5,
+        4
+      ],
+      "evidence": "review/chapter01/sheet.png",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "runtime": {
+        "px": [
+          256,
+          384
+        ],
+        "bytes": 196643,
+        "sha256": "e3d800fe6d10fdca06c705b450881b51faefefdd1e73222b897334f1aecb7da5"
+      },
+      "1080p": {
+        "px": [
+          336,
+          504
+        ],
+        "bytes": 320191,
+        "sha256": "1126b4a6fc6468a4f8dae8dac8e7170aa9882979d7756d293bce8eeaea9c110c"
+      }
+    },
+    {
+      "id": "enemy_03_bronze_champions",
+      "type": "enemy",
+      "path": "world_03/enemy.png",
+      "status": "REVIEWED",
+      "aliases": [
+        "enemy_03"
+      ],
+      "master": "masters/chapter_rivals.png",
+      "source_box": [
+        56,
+        8,
+        474,
+        506
+      ],
+      "reference": [
+        "temple",
+        "harbour"
+      ],
+      "prompt_id": "chapter_rivals",
+      "prompt_path": "review/chapter01/prompts.json",
+      "attempts": 1,
+      "alpha": true,
+      "score": [
+        5,
+        5,
+        4,
+        5,
+        4
+      ],
+      "evidence": "review/chapter01/sheet.png",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "runtime": {
+        "px": [
+          320,
+          320
+        ],
+        "bytes": 125876,
+        "sha256": "e4878df2c1f2d7f6c36efcfa7be5aaba12a7df083970de9a52971b6ed1251d36"
+      },
+      "1080p": {
+        "px": [
+          480,
+          480
+        ],
+        "bytes": 259964,
+        "sha256": "7db463b671d5c02442d095f7b42216743b9aeab7bbcd6ab48a6253ac4dbb53ce"
+      }
+    },
+    {
+      "id": "enemy_04_legion_rivals",
+      "type": "enemy",
+      "path": "world_04/enemy.png",
+      "status": "REVIEWED",
+      "aliases": [
+        "enemy_04"
+      ],
+      "master": "masters/chapter_rivals.png",
+      "source_box": [
+        545,
+        6,
+        977,
+        508
+      ],
+      "reference": [
+        "temple",
+        "harbour"
+      ],
+      "prompt_id": "chapter_rivals",
+      "prompt_path": "review/chapter01/prompts.json",
+      "attempts": 1,
+      "alpha": true,
+      "score": [
+        5,
+        5,
+        4,
+        5,
+        4
+      ],
+      "evidence": "review/chapter01/sheet.png",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "runtime": {
+        "px": [
+          320,
+          320
+        ],
+        "bytes": 128945,
+        "sha256": "7f92ae1c1808a3e358870864b91ea9528946470dc94e716ff476f7f02f8ed5c2"
+      },
+      "1080p": {
+        "px": [
+          480,
+          480
+        ],
+        "bytes": 266451,
+        "sha256": "4ee6d32bf5f8bb9c730bbd1879023c38021da1584f6ea65c88b583f71d8ec87d"
+      }
+    },
+    {
+      "id": "enemy_05_jaguar_guardians",
+      "type": "enemy",
+      "path": "world_05/enemy.png",
+      "status": "REVIEWED",
+      "aliases": [
+        "enemy_05"
+      ],
+      "master": "masters/chapter_rivals.png",
+      "source_box": [
+        1050,
+        41,
+        1470,
+        504
+      ],
+      "reference": [
+        "temple",
+        "harbour"
+      ],
+      "prompt_id": "chapter_rivals",
+      "prompt_path": "review/chapter01/prompts.json",
+      "attempts": 1,
+      "alpha": true,
+      "score": [
+        5,
+        5,
+        4,
+        5,
+        4
+      ],
+      "evidence": "review/chapter01/sheet.png",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "runtime": {
+        "px": [
+          320,
+          320
+        ],
+        "bytes": 139015,
+        "sha256": "301e8b7d1e6df212297f4c0a7d5c813dfc0b047b1ea3d907503a7888eaed2bbe"
+      },
+      "1080p": {
+        "px": [
+          480,
+          480
+        ],
+        "bytes": 288044,
+        "sha256": "c076f4931f1e62f96dc530c1697d242fa7bf4132a3c1e03fda9d01de55217c1b"
+      }
+    },
+    {
+      "id": "world_03/map",
+      "type": "map",
+      "path": "world_03/map.png",
+      "status": "REVIEWED",
+      "master": "masters/chapter_rivals.png",
+      "source_box": [
+        39,
+        526,
+        494,
+        996
+      ],
+      "reference": [
+        "temple",
+        "harbour"
+      ],
+      "prompt_id": "chapter_rivals",
+      "prompt_path": "review/chapter01/prompts.json",
+      "attempts": 1,
+      "alpha": true,
+      "score": [
+        5,
+        5,
+        4,
+        5,
+        4
+      ],
+      "evidence": "review/chapter01/sheet.png",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "runtime": {
+        "px": [
+          128,
+          128
+        ],
+        "bytes": 31110,
+        "sha256": "0f1c08da440b4d57041b17ce2d3408e153d69b4f329836e302b723700424e5f6"
+      },
+      "1080p": {
+        "px": [
+          192,
+          192
+        ],
+        "bytes": 64094,
+        "sha256": "8121117bfd6788ade45146ea9568688b5cf2f327f8b04a7894f9a4ea1b759894"
+      }
+    },
+    {
+      "id": "world_04/map",
+      "type": "map",
+      "path": "world_04/map.png",
+      "status": "REVIEWED",
+      "master": "masters/chapter_rivals.png",
+      "source_box": [
+        536,
+        526,
+        991,
+        996
+      ],
+      "reference": [
+        "temple",
+        "harbour"
+      ],
+      "prompt_id": "chapter_rivals",
+      "prompt_path": "review/chapter01/prompts.json",
+      "attempts": 1,
+      "alpha": true,
+      "score": [
+        5,
+        5,
+        4,
+        5,
+        4
+      ],
+      "evidence": "review/chapter01/sheet.png",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "runtime": {
+        "px": [
+          128,
+          128
+        ],
+        "bytes": 31033,
+        "sha256": "42cd031e28f607ea6dcb2e657ca8da246d577c6a8c5ee75fbc4e85f4062ecaa2"
+      },
+      "1080p": {
+        "px": [
+          192,
+          192
+        ],
+        "bytes": 63994,
+        "sha256": "d50ee98c7b6171b86a0a857fc35b72f124b4c7ff2620a35d8311a47869b63ccd"
+      }
+    },
+    {
+      "id": "world_05/map",
+      "type": "map",
+      "path": "world_05/map.png",
+      "status": "REVIEWED",
+      "master": "masters/chapter_rivals.png",
+      "source_box": [
+        1034,
+        526,
+        1490,
+        996
+      ],
+      "reference": [
+        "temple",
+        "harbour"
+      ],
+      "prompt_id": "chapter_rivals",
+      "prompt_path": "review/chapter01/prompts.json",
+      "attempts": 1,
+      "alpha": true,
+      "score": [
+        5,
+        5,
+        4,
+        5,
+        4
+      ],
+      "evidence": "review/chapter01/sheet.png",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "runtime": {
+        "px": [
+          128,
+          128
+        ],
+        "bytes": 31505,
+        "sha256": "d4371a04266a29c9bcc8038f0bdda7447c70b427b8480d8ec862a0b114ccf3bc"
+      },
+      "1080p": {
+        "px": [
+          192,
+          192
+        ],
+        "bytes": 65293,
+        "sha256": "51f4f78622ca55b4dfb24b63b6e2e1de9ecf7b688b5063d3ba04dddd65e3b5ad"
+      }
     }
   ],
-  "latest_review": "review/world02/QA.md"
+  "latest_review": "review/chapter01/QA.md"
 }
