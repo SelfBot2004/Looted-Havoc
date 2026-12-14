@@ -92,11 +92,15 @@ func _world(ui: Control, page: String, state: Dictionary) -> bool:
 	var world_id := str(state.get("active_world_id", "world_01"))
 	var selection: String = ui.get_meta("world_id", world_id)
 	if page == "Map":
-		for row: Variant in progression.get("map", []):
+		var destinations: Array = (progression.get("map", []) as Array).duplicate()
+		destinations.append_array(progression.get("seasonal_worlds", []))
+		for row: Variant in destinations:
 			if row is Dictionary:
 				var id := str(row.get("world_id", row.get("id", "")))
 				var card := _box(ui, str(row.get("name", id)), "Unlocked" if row.get("unlocked", false) else "Locked")
 				card.add_child(ui.call("_button", "Inspect", _inspect_world.bind(ui, id)))
+				if bool(row.get("can_visit", false)):
+					_action(ui, card, "Open seasonal world", "UnlockWorld", {"world_id": id})
 		return true
 	if page == "Research":
 		for row: Variant in progression.get("research", []):
@@ -202,13 +206,19 @@ func _content(ui: Control, page: String, state: Dictionary) -> bool:
 		var find := LineEdit.new()
 		find.placeholder_text = "Filter by item name"
 		find.custom_minimum_size.y = 48
-		find.text = str(filter.get("search", ""))
+		find.text = str(filter.get("query", ""))
 		card.add_child(find)
 		card.add_child(ui.call("_button", "Apply filter", _set_filter.bind(ui, find)))
 		card.add_child(ui.call("_button", "Clear filter", _clear_filter.bind(ui)))
+	if page == "Missions":
+		_action(ui, card, "Start treasure hunt", "StartTreasure")
 	if view.is_empty():
 		card.add_child(ui.call("_label", "Nothing to show yet.", 17, Color("#fff5df")))
 	for key: Variant in view:
+		if page == "Market" and key != "market":
+			continue
+		if page == "Collection" and key not in ["items", "sets", "trade_offers"]:
+			continue
 		var group: Variant = view[key]
 		var rows: Array = group.values() if group is Dictionary else group if group is Array else []
 		var visible_rows := 0
@@ -216,8 +226,8 @@ func _content(ui: Control, page: String, state: Dictionary) -> bool:
 			if not row is Dictionary:
 				continue
 			var id := str(row.get("item_id", row.get("id", "")))
-			var name := str(row.get("name", id))
-			if page == "Collection" and not name.to_lower().contains(str(filter.get("search", "")).to_lower()):
+			var name := str(row.get("name", row.get("title", row.get("cycle_id", id))))
+			if page == "Collection" and not name.to_lower().contains(str(filter.get("query", "")).to_lower()):
 				continue
 			if name.is_empty() or visible_rows >= 40:
 				continue
@@ -226,10 +236,26 @@ func _content(ui: Control, page: String, state: Dictionary) -> bool:
 			var owned := int(row.get("quantity", row.get("count", row.get("owned", 0))))
 			var kind := str(row.get("type", key)).to_lower()
 			var item := _box(ui, name, info)
-			if page == "Missions" and row.has("cycle_id") and bool(row.get("claimable", false)):
-				_action(ui, item, "Claim", "ClaimMission", {"id": id, "cycle_id": row["cycle_id"]})
-			elif page == "Market" and row.has("price"):
-				_action(ui, item, "Buy · %s virtual" % str(row["price"]), "BuyVirtualItem", {"item_id": id})
+			if page == "Missions":
+				match str(key):
+					"missions", "mission_history":
+						item.add_child(ui.call("_label", "%s / %s" % [row.get("progress", 0), row.get("target", 0)], 16, Color("#fff5df")))
+						if row.has("cycle_id") and not bool(row.get("claimed", false)) and int(row.get("progress", 0)) >= int(row.get("target", 1)):
+							_action(ui, item, "Claim", "ClaimMission", {"id": id, "cycle_id": row["cycle_id"]})
+					"inbox":
+						_action(ui, item, "Claim reward", "ClaimReward", {"id": id})
+					"seasons":
+						_action(ui, item, "Begin seasonal challenge", "StartSeason", {"id": id})
+					"season_attempts":
+						_action(ui, item, "Claim seasonal reward", "ClaimSeason", {"id": row.get("season_id", id), "attempt_id": row.get("attempt_id", id)})
+					"tournament_history":
+						_action(ui, item, "Claim tournament award", "ClaimTournament", {"cycle_id": row.get("cycle_id", "")}, not bool(row.get("claimed", false)))
+					"treasure_hunts":
+						for spot in range(6):
+							_action(ui, item, "Dig spot %d" % (spot + 1), "DigTreasure", {"cycle_id": row.get("cycle_id", ""), "spot": spot}, int(row.get("remaining", 0)) > 0 and not (row.get("dug", []) as Array).has(spot))
+						_action(ui, item, "Claim treasure", "ClaimTreasure", {}, bool(row.get("completed", false)))
+			elif page == "Market" and row.has("cost"):
+				_action(ui, item, "Buy · %s %s" % [row["cost"], row.get("currency", "gold")], "BuyVirtualItem", {"item_id": id}, bool(row.get("affordable", false)))
 			elif page == "Collection":
 				match kind:
 					"pet", "pets":
@@ -243,14 +269,14 @@ func _content(ui: Control, page: String, state: Dictionary) -> bool:
 					"avatar", "decoration", "skin", "title", "trophy", "cosmetics":
 						_action(ui, item, "Equip", "EquipCosmetic", {"item_id": id}, owned > 0)
 					"sets", "card_sets":
-						_action(ui, item, "Claim set reward", "ClaimCollection", {"set_id": id}, bool(row.get("claimable", false)))
+						_action(ui, item, "Claim set reward", "ClaimCollection", {"set_id": id}, not bool(row.get("claimed", false)) and int(row.get("owned", 0)) == (row.get("cards", []) as Array).size())
 					"trade_offers":
 						item.add_child(ui.call("_label", str(row.get("exchange", row.get("terms", ""))), 16, Color("#fff5df")))
 						_action(ui, item, "Accept offer", "TradeCard", {"offer_id": id})
 	return true
 
 func _set_filter(ui: Control, input: LineEdit) -> void:
-	ui.set_meta("collection_filter", {"search": input.text.strip_edges()})
+	ui.set_meta("collection_filter", {"query": input.text.strip_edges()})
 	ui.call("_draw")
 
 func _clear_filter(ui: Control) -> void:
