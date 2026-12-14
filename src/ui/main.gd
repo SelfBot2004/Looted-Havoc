@@ -154,16 +154,16 @@ func _label(value: String, font_size: int, tint: Color) -> Label:
 	var label := Label.new()
 	label.text = value
 	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	label.add_theme_font_size_override("font_size", roundi(float(font_size) * _font_scale()))
+	label.add_theme_font_size_override("font_size", roundi(2.0 * float(font_size) * _font_scale()))
 	label.add_theme_color_override("font_color", tint)
 	return label
 
 func _button(title: String, handler: Callable = Callable()) -> Button:
 	var button := Button.new()
 	button.text = title
-	button.custom_minimum_size.y = 50.0
+	button.custom_minimum_size.y = 96.0
 	button.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-	button.add_theme_font_size_override("font_size", roundi(17.0 * _font_scale()))
+	button.add_theme_font_size_override("font_size", roundi(34.0 * _font_scale()))
 	for style: String in ["normal", "hover", "pressed", "focus", "disabled"]:
 		var frame := StyleBoxFlat.new()
 		frame.bg_color = CARD.lightened(0.13) if style in ["focus", "hover"] else CARD
@@ -197,7 +197,7 @@ func _font_scale() -> float:
 	if store_node == null or not store_node.has_method("settings_snapshot"):
 		return 1.0
 	var configured: Dictionary = store_node.call("settings_snapshot")
-	return clampf(float(configured.get("font_scale", 1.0)), 1.0, 1.45)
+	return clampf(float(_section(configured, "accessibility").get("font_scale", 1.0)), 0.85, 1.8)
 
 func _status(message: String) -> void:
 	notice.text = message
@@ -255,7 +255,7 @@ func _draw() -> void:
 		body.remove_child(node)
 		node.queue_free()
 	heading.text = page
-	heading.add_theme_font_size_override("font_size", roundi(32.0 * _font_scale()))
+	heading.add_theme_font_size_override("font_size", roundi(64.0 * _font_scale()))
 	for button: Node in nav.get_children():
 		button.add_theme_font_size_override("font_size", roundi(17.0 * _font_scale()))
 	nav.visible = ready_to_play and page not in ["Welcome", "Checking local progress"]
@@ -284,7 +284,12 @@ func _draw() -> void:
 func _welcome() -> void:
 	_card("Build your village. Bother the neighbours.", "Gold, gems and materials are earned in-game. Rival players are simulated AI. No accounts, purchases or cash prizes.")
 	body.add_child(_button("How to play", _go.bind("Help")))
-	body.add_child(_button("Start playing", _go.bind("Home")))
+	body.add_child(_button("Start playing", _start_playing))
+
+func _start_playing() -> void:
+	var result := _submit("UpdateSettings", {"tutorial": {"completed": true}})
+	if bool(result.get("ok", false)):
+		_go("Home")
 
 func _help() -> void:
 	_card("The village loop", "Use a virtual stake, inspect the published odds, then use the resources or optional actions in your village. Shields and repairs protect progress.")
@@ -298,6 +303,10 @@ func _recovery() -> void:
 	_card(title, subtitle)
 	if store_node == null:
 		return
+	var picker_path := "res://src/core/document_picker.gd"
+	if ResourceLoader.exists(picker_path):
+		body.add_child(_button("Save backup file", _pick_export))
+		body.add_child(_button("Open backup file", _pick_import))
 	body.add_child(_button("Export save text", _export))
 	var input := TextEdit.new()
 	input.custom_minimum_size.y = 130.0
@@ -305,6 +314,33 @@ func _recovery() -> void:
 	body.add_child(input)
 	body.add_child(_button("Preview import", _preview_import.bind(input)))
 	body.add_child(_button("Start new game", _confirm_reset))
+
+func _pick_export() -> void:
+	var result: Dictionary = store_node.call("export_save")
+	var json_text := str(result.get("json", ""))
+	if not bool(result.get("ok", false)) or json_text.is_empty():
+		_status("No valid progress to export.")
+		return
+	var picker: Script = load("res://src/core/document_picker.gd")
+	if int(picker.call("pick_export", json_text, "looted-havoc-save.json", _export_finished)) != OK:
+		_status("File picker unavailable. Use the text backup instead.")
+
+func _export_finished(result: Dictionary) -> void:
+	if bool(result.get("ok", false)):
+		_status("Backup saved.")
+	elif str(result.get("error_code", "")) != "CANCELLED":
+		_status("Could not write the backup. Your in-game save was not changed.")
+
+func _pick_import() -> void:
+	var picker: Script = load("res://src/core/document_picker.gd")
+	if int(picker.call("pick_import", _import_picked)) != OK:
+		_status("File picker unavailable. Paste an exported save instead.")
+
+func _import_picked(result: Dictionary) -> void:
+	if bool(result.get("ok", false)):
+		_preview_raw(str(result.get("json", "")))
+	elif str(result.get("error_code", "")) != "CANCELLED":
+		_status("Could not open that backup. Your current progress was not changed.")
 
 func _export() -> void:
 	var result: Dictionary = store_node.call("export_save")
@@ -320,7 +356,9 @@ func _export() -> void:
 	_status("Select and copy the exported save text.")
 
 func _preview_import(input: TextEdit) -> void:
-	var raw := input.text
+	_preview_raw(input.text)
+
+func _preview_raw(raw: String) -> void:
 	var preview: Dictionary = store_node.call("preview_import", raw)
 	if not bool(preview.get("ok", false)):
 		_status("Save could not be read. Your progress was not changed.")
