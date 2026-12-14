@@ -210,8 +210,10 @@ func _world(ui: Control, page: String, state: Dictionary) -> bool:
 	var selection: String = ui.get_meta("world_id", world_id)
 	if page == "Map":
 		var destinations: Array = (progression.get("map", []) as Array).duplicate()
+		var campaign_count := destinations.size()
 		destinations.append_array(progression.get("seasonal_worlds", []))
-		for row: Variant in destinations:
+		for row_index: int in range(destinations.size()):
+			var row: Variant = destinations[row_index]
 			if row is Dictionary:
 				var id := str(row.get("world_id", row.get("id", "")))
 				var unlocked := bool(row.get("unlocked", false))
@@ -225,6 +227,8 @@ func _world(ui: Control, page: String, state: Dictionary) -> bool:
 				pictures.add_theme_constant_override("separation", 12)
 				card.add_child(pictures)
 				var thumb := ArtQA.art_tile(id + "/map", 62.0, str(row.get("name", id)))
+				if thumb == null and row_index < campaign_count:
+					thumb = _fallback_world_emblem(id)
 				if thumb != null:
 					thumb.custom_minimum_size.x = 62.0
 					pictures.add_child(thumb)
@@ -298,6 +302,26 @@ func _world(ui: Control, page: String, state: Dictionary) -> bool:
 			if damage > 0:
 				_action(ui, card, "Repair · %s gold" % building.get("repair_gold", 0), "RepairBuilding", payload)
 	return true
+
+## Decorative Map fallback only. Seasonal rows never call this helper.
+func _fallback_world_emblem(id: String) -> TextureRect:
+	var number := int(id.get_slice("_", 1))
+	if number < 6 or number > 40 or id != "world_%02d" % number:
+		return null
+	var path := "res://assets/ui/world-emblems/%s.png" % id
+	if not ResourceLoader.exists(path, "Texture2D"):
+		return null
+	var image := ResourceLoader.load(path, "Texture2D") as Texture2D
+	if image == null:
+		return null
+	var thumb := TextureRect.new()
+	thumb.texture = image
+	thumb.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	thumb.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	thumb.custom_minimum_size = Vector2(62, 62)
+	thumb.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	thumb.set_meta("map_fallback_world_id", id)
+	return thumb
 
 func _inspect_world(ui: Control, id: String) -> void:
 	ui.set_meta("world_id", id)
