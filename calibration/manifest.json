@@ -1,0 +1,987 @@
+{
+  "revision": "calibration-1",
+  "base": "c26b748939bc7f5e575a8db40daaf15675dac238",
+  "date": "2026-12-14",
+  "source": "Original OpenAI image generation for Looted Havoc under applicable service terms. No external assets. Crops and alpha normalization derived from masters.",
+  "rubric": [
+    "style",
+    "craft",
+    "clarity",
+    "continuity",
+    "technical"
+  ],
+  "prompts": "review/prompts.json",
+  "records": [
+    {
+      "id": "world_01/background",
+      "type": "background",
+      "path": "world_01/bg.webp",
+      "status": "REVIEWED",
+      "key": "placeholder/world_01/background",
+      "pixels": [
+        720,
+        1280
+      ],
+      "master": "masters/valley.png",
+      "source_box": null,
+      "reference": "pip",
+      "attempts": 1,
+      "alpha": false,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "runtime": {
+        "px": [
+          720,
+          1280
+        ],
+        "bytes": 194420,
+        "sha256": "2e966a9ed076da9009c6a116e786ab081d445e1097e941c9e3fd6a422cf20036"
+      },
+      "1080p": {
+        "px": [
+          1080,
+          1920
+        ],
+        "bytes": 350600,
+        "sha256": "8cc329562277a4d5b7d23a46c32c35f89ad5c6ed574bb4dd4bfc77d4c334c60e"
+      },
+      "score": [
+        5,
+        5,
+        5,
+        5,
+        4
+      ],
+      "prompt_id": "valley",
+      "evidence": "review/plots.webp"
+    },
+    {
+      "id": "world_01/terrain",
+      "type": "terrain",
+      "path": "world_01/terrain.png",
+      "status": "REVIEWED",
+      "pivot": [
+        0.5,
+        1
+      ],
+      "master": "masters/board.png",
+      "source_box": [
+        10,
+        79,
+        1526,
+        938
+      ],
+      "reference": "valley",
+      "attempts": 1,
+      "alpha": true,
+      "runtime": {
+        "px": [
+          720,
+          411
+        ],
+        "bytes": 452062,
+        "sha256": "cb52a0a3026ffedc38c5afc31c80068d8fc8ca560f85eabc152aa8f896fa8ee4"
+      },
+      "1080p": {
+        "px": [
+          1080,
+          617
+        ],
+        "bytes": 963611,
+        "sha256": "6db7f28f06f37df5b87e51091d0e4ac90d5057dddb8e6083151c26faa2d0dd00"
+      },
+      "score": [
+        5,
+        5,
+        5,
+        5,
+        4
+      ],
+      "prompt_id": "board",
+      "evidence": "review/plots.webp"
+    },
+    {
+      "id": "b_01_01/stage_1",
+      "type": "building",
+      "path": "world_01/b_01_01/s01.png",
+      "status": "REVIEWED",
+      "key": "placeholder/b_01_01/stage_1",
+      "stage": 1,
+      "pivot": [
+        0.5,
+        1
+      ],
+      "pixels": [
+        384,
+        384
+      ],
+      "master": "masters/huts.png",
+      "source_box": [
+        92,
+        154,
+        449,
+        442
+      ],
+      "reference": "board",
+      "attempts": 1,
+      "alpha": true,
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 85595,
+        "sha256": "2bc3a39076235f7e4e96b7176ba24dbcfa1eda3f87f445566d281390ebfc0677"
+      },
+      "1080p": {
+        "px": [
+          512,
+          512
+        ],
+        "bytes": 181097,
+        "sha256": "db8b1ed0666ab525c897821661b786fde51bdb79e8c22645c88de8bacc32cd18"
+      },
+      "score": [
+        5,
+        5,
+        5,
+        5,
+        4
+      ],
+      "prompt_id": "huts",
+      "evidence": "review/plots.webp"
+    },
+    {
+      "id": "b_01_01/stage_2",
+      "type": "building",
+      "path": "world_01/b_01_01/s02.png",
+      "status": "REVIEWED",
+      "key": "placeholder/b_01_01/stage_2",
+      "stage": 2,
+      "pivot": [
+        0.5,
+        1
+      ],
+      "pixels": [
+        384,
+        384
+      ],
+      "master": "masters/huts.png",
+      "source_box": [
+        563,
+        62,
+        934,
+        450
+      ],
+      "reference": "board",
+      "attempts": 1,
+      "alpha": true,
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 132882,
+        "sha256": "cd67380d5082256e60e3a4c3b471a14651f2843bf86af470b7323b8a826d8fcd"
+      },
+      "1080p": {
+        "px": [
+          512,
+          512
+        ],
+        "bytes": 261833,
+        "sha256": "a678b8e82bde5377de72b911b1b9121de8ee4d05f92e9e9be71845c55624c273"
+      },
+      "score": [
+        5,
+        5,
+        5,
+        5,
+        4
+      ],
+      "prompt_id": "huts",
+      "evidence": "review/plots.webp"
+    },
+    {
+      "id": "b_01_01/stage_3",
+      "type": "building",
+      "path": "world_01/b_01_01/s03.png",
+      "status": "REVIEWED",
+      "key": "placeholder/b_01_01/stage_3",
+      "stage": 3,
+      "pivot": [
+        0.5,
+        1
+      ],
+      "pixels": [
+        384,
+        384
+      ],
+      "master": "masters/huts.png",
+      "source_box": [
+        1049,
+        41,
+        1503,
+        475
+      ],
+      "reference": "board",
+      "attempts": 1,
+      "alpha": true,
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 169196,
+        "sha256": "78a12830b4540a61f3984dac518c6eb8471ec89e35b47a3906a562df6cfb6616"
+      },
+      "1080p": {
+        "px": [
+          512,
+          512
+        ],
+        "bytes": 344679,
+        "sha256": "14af29c6a62e0b73881029ebdbe3fa1e030e571a23f077cb3038e95d1b9bdc98"
+      },
+      "score": [
+        5,
+        5,
+        5,
+        5,
+        4
+      ],
+      "prompt_id": "huts",
+      "evidence": "review/plots.webp"
+    },
+    {
+      "id": "b_01_01/stage_4",
+      "type": "building",
+      "path": "world_01/b_01_01/s04.png",
+      "status": "REVIEWED",
+      "key": "placeholder/b_01_01/stage_4",
+      "stage": 4,
+      "pivot": [
+        0.5,
+        1
+      ],
+      "pixels": [
+        384,
+        384
+      ],
+      "master": "masters/huts.png",
+      "source_box": [
+        34,
+        577,
+        508,
+        982
+      ],
+      "reference": "board",
+      "attempts": 1,
+      "alpha": true,
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 175240,
+        "sha256": "aeeb05160c38be038c844899e8dc3340e5f3a988c6ca42d9fecb4360e4c1c457"
+      },
+      "1080p": {
+        "px": [
+          512,
+          512
+        ],
+        "bytes": 347266,
+        "sha256": "298acd4d625328c98f0b0bc385131c7938bb4fdd47a3291c95346986c84fc56b"
+      },
+      "score": [
+        5,
+        5,
+        5,
+        5,
+        4
+      ],
+      "prompt_id": "huts",
+      "evidence": "review/plots.webp"
+    },
+    {
+      "id": "b_01_01/stage_5",
+      "type": "building",
+      "path": "world_01/b_01_01/s05.png",
+      "status": "REVIEWED",
+      "key": "placeholder/b_01_01/stage_5",
+      "stage": 5,
+      "pivot": [
+        0.5,
+        1
+      ],
+      "pixels": [
+        384,
+        384
+      ],
+      "master": "masters/huts.png",
+      "source_box": [
+        522,
+        524,
+        1032,
+        991
+      ],
+      "reference": "board",
+      "attempts": 1,
+      "alpha": true,
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 209964,
+        "sha256": "acc57b7bd74df783e7274bd2dffd97052a924a288b590e945132b80e92ad0e23"
+      },
+      "1080p": {
+        "px": [
+          512,
+          512
+        ],
+        "bytes": 420671,
+        "sha256": "567a1dc3e0f8b6f7944256c16ab14ec470757bd9fc9661862a0097350b92e6ac"
+      },
+      "score": [
+        5,
+        5,
+        5,
+        5,
+        4
+      ],
+      "prompt_id": "huts",
+      "evidence": "review/plots.webp"
+    },
+    {
+      "id": "avatar_chick",
+      "type": "avatar",
+      "path": "items/avatar_chick.png",
+      "status": "REVIEWED",
+      "key": "cosmetic.avatar",
+      "name": "Village Chick",
+      "template_allowed": true,
+      "master": "masters/duo.png",
+      "source_box": [
+        969,
+        44,
+        1688,
+        850
+      ],
+      "reference": "pip",
+      "attempts": 1,
+      "alpha": true,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "runtime": {
+        "px": [
+          256,
+          256
+        ],
+        "bytes": 69075,
+        "sha256": "ba24c31ae7b314cb2f4b182cba9ca1a27533aa72924c570000d6d7c5c971030f"
+      },
+      "1080p": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 144828,
+        "sha256": "fdda69bd72ec09e898f65320dd237d43a837fc389732f78c8abb477ef7466393"
+      },
+      "score": [
+        5,
+        5,
+        5,
+        5,
+        4
+      ],
+      "prompt_id": "duo",
+      "evidence": "review/phone.png"
+    },
+    {
+      "id": "pet_capybara/level_1",
+      "type": "pet",
+      "path": "companions/pet_capybara/s01.png",
+      "status": "REVIEWED",
+      "key": "companion.capybara",
+      "stage": 1,
+      "pivot": [
+        0.5,
+        1
+      ],
+      "master": "masters/pip.png",
+      "source_box": [
+        144,
+        67,
+        1065,
+        1189
+      ],
+      "reference": null,
+      "attempts": 1,
+      "alpha": true,
+      "runtime": {
+        "px": [
+          512,
+          512
+        ],
+        "bytes": 253308,
+        "sha256": "eea643fc95d113632a746cc5ef0a28c58d8d1f151a44a047946fa3c77256d494"
+      },
+      "1080p": {
+        "px": [
+          768,
+          768
+        ],
+        "bytes": 554064,
+        "sha256": "aecfba4b8bf4205332821f46caef19a084e530224224d7a22cf3dda556d051d7"
+      },
+      "score": [
+        5,
+        5,
+        5,
+        4,
+        4
+      ],
+      "prompt_id": "pip",
+      "evidence": "review/phone.png"
+    },
+    {
+      "id": "pet_capybara/portrait",
+      "type": "portrait",
+      "path": "companions/pet_capybara/portrait.png",
+      "status": "REVIEWED",
+      "master": "masters/pip.png",
+      "source_box": [
+        245,
+        -20,
+        1145,
+        880
+      ],
+      "reference": null,
+      "attempts": 0,
+      "alpha": true,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "runtime": {
+        "px": [
+          256,
+          256
+        ],
+        "bytes": 81414,
+        "sha256": "39af3bdeddef2120709de0fcd1cf4086802b44ec776af2963b42672995db754b"
+      },
+      "1080p": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 171253,
+        "sha256": "e48645178a70c2a8cff6eb497b2d8a40d5f9637bbc24ebf2e7f6fd830c0cc3ec"
+      },
+      "score": [
+        5,
+        5,
+        5,
+        5,
+        4
+      ],
+      "prompt_id": "pip",
+      "evidence": "review/phone.png"
+    },
+    {
+      "id": "role/attack",
+      "type": "functional_symbol",
+      "path": "shared/symbols/attack.png",
+      "status": "REVIEWED",
+      "pixels": [
+        128,
+        128
+      ],
+      "master": "masters/roles.png",
+      "source_box": [
+        846,
+        442,
+        1231,
+        787
+      ],
+      "reference": "duo",
+      "attempts": 1,
+      "alpha": true,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "runtime": {
+        "px": [
+          128,
+          128
+        ],
+        "bytes": 23086,
+        "sha256": "46cdacbc3e4f563b98ea6b774284d490110f9b2a90a11f86d72c72cab90a6c9a"
+      },
+      "1080p": {
+        "px": [
+          192,
+          192
+        ],
+        "bytes": 45339,
+        "sha256": "1391b6c3cbbe960114fc51b9beebb361846da9231cfc5b8a4e41ae72d45a832f"
+      },
+      "score": [
+        5,
+        5,
+        5,
+        4,
+        4
+      ],
+      "prompt_id": "roles",
+      "evidence": "review/phone.png"
+    },
+    {
+      "id": "role/common",
+      "type": "functional_symbol",
+      "path": "shared/symbols/common.png",
+      "status": "REVIEWED",
+      "pixels": [
+        128,
+        128
+      ],
+      "master": "masters/roles.png",
+      "source_box": [
+        42,
+        36,
+        377,
+        398
+      ],
+      "reference": "duo",
+      "attempts": 1,
+      "alpha": true,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "runtime": {
+        "px": [
+          128,
+          128
+        ],
+        "bytes": 23940,
+        "sha256": "f1ab611affb643561fc5526316047862dc6ddb24a4b1acb3d0b075cd119dc479"
+      },
+      "1080p": {
+        "px": [
+          192,
+          192
+        ],
+        "bytes": 48710,
+        "sha256": "392caa942a5e83810d31c78c9c49f84933b43b962d1103fef955ef266afa8033"
+      },
+      "score": [
+        5,
+        5,
+        5,
+        4,
+        4
+      ],
+      "prompt_id": "roles",
+      "evidence": "review/phone.png"
+    },
+    {
+      "id": "role/meter",
+      "type": "functional_symbol",
+      "path": "shared/symbols/meter.png",
+      "status": "REVIEWED",
+      "pixels": [
+        128,
+        128
+      ],
+      "master": "masters/roles.png",
+      "source_box": [
+        827,
+        848,
+        1240,
+        1188
+      ],
+      "reference": "duo",
+      "attempts": 1,
+      "alpha": true,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "runtime": {
+        "px": [
+          128,
+          128
+        ],
+        "bytes": 18729,
+        "sha256": "cfe927e3ea6fcff1af6fda7b410800e61c8690f50f2db80a2b2a6ea8c9b2ae82"
+      },
+      "1080p": {
+        "px": [
+          192,
+          192
+        ],
+        "bytes": 36864,
+        "sha256": "a0a5bccc9d859d2043e594bbb9800679380c53aacc3f1f88a2876dbe5a979a91"
+      },
+      "score": [
+        5,
+        5,
+        5,
+        4,
+        4
+      ],
+      "prompt_id": "roles",
+      "evidence": "review/phone.png"
+    },
+    {
+      "id": "role/premium",
+      "type": "functional_symbol",
+      "path": "shared/symbols/premium.png",
+      "status": "REVIEWED",
+      "pixels": [
+        128,
+        128
+      ],
+      "master": "masters/roles.png",
+      "source_box": [
+        30,
+        444,
+        405,
+        787
+      ],
+      "reference": "duo",
+      "attempts": 1,
+      "alpha": true,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "runtime": {
+        "px": [
+          128,
+          128
+        ],
+        "bytes": 20960,
+        "sha256": "a8030b4d2cd842b0ecdbf0541d5bbcdc6a5fb6c3012d8e3fa193c67082da7766"
+      },
+      "1080p": {
+        "px": [
+          192,
+          192
+        ],
+        "bytes": 41602,
+        "sha256": "87b48efa805055e62926a31b30e68720f6f329d12c9a3fce443fe78bcd1302e3"
+      },
+      "score": [
+        5,
+        5,
+        5,
+        4,
+        4
+      ],
+      "prompt_id": "roles",
+      "evidence": "review/phone.png"
+    },
+    {
+      "id": "role/raid",
+      "type": "functional_symbol",
+      "path": "shared/symbols/raid.png",
+      "status": "REVIEWED",
+      "pixels": [
+        128,
+        128
+      ],
+      "master": "masters/roles.png",
+      "source_box": [
+        40,
+        827,
+        381,
+        1209
+      ],
+      "reference": "duo",
+      "attempts": 1,
+      "alpha": true,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "runtime": {
+        "px": [
+          128,
+          128
+        ],
+        "bytes": 21794,
+        "sha256": "ae6d8d216f530805a34041506077ec33ca6a1ff930a0417e52ef73065577eda5"
+      },
+      "1080p": {
+        "px": [
+          192,
+          192
+        ],
+        "bytes": 43129,
+        "sha256": "3d89becd0bb00c067d6d3e263cb3d113931d72f1d1195ed256d31d8b026b16b7"
+      },
+      "score": [
+        5,
+        5,
+        5,
+        4,
+        4
+      ],
+      "prompt_id": "roles",
+      "evidence": "review/phone.png"
+    },
+    {
+      "id": "role/rare",
+      "type": "functional_symbol",
+      "path": "shared/symbols/rare.png",
+      "status": "REVIEWED",
+      "pixels": [
+        128,
+        128
+      ],
+      "master": "masters/roles.png",
+      "source_box": [
+        849,
+        47,
+        1219,
+        386
+      ],
+      "reference": "duo",
+      "attempts": 1,
+      "alpha": true,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "runtime": {
+        "px": [
+          128,
+          128
+        ],
+        "bytes": 23468,
+        "sha256": "14b1ee4d47cf4713d6c179583f679787a1e4aa9cf45d12b4328a1471e4367bb7"
+      },
+      "1080p": {
+        "px": [
+          192,
+          192
+        ],
+        "bytes": 47133,
+        "sha256": "052ceb3a983da2fb6538b0274fdf852907e274b1689a07046de51f5aac17263a"
+      },
+      "score": [
+        5,
+        5,
+        5,
+        4,
+        4
+      ],
+      "prompt_id": "roles",
+      "evidence": "review/phone.png"
+    },
+    {
+      "id": "role/scatter",
+      "type": "functional_symbol",
+      "path": "shared/symbols/scatter.png",
+      "status": "REVIEWED",
+      "pixels": [
+        128,
+        128
+      ],
+      "master": "masters/roles.png",
+      "source_box": [
+        429,
+        436,
+        810,
+        797
+      ],
+      "reference": "duo",
+      "attempts": 1,
+      "alpha": true,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "runtime": {
+        "px": [
+          128,
+          128
+        ],
+        "bytes": 24649,
+        "sha256": "4ef65ef87c1bf954ddcbf679a12ef3be9d16a052753f6847fc38fc05f63c0248"
+      },
+      "1080p": {
+        "px": [
+          192,
+          192
+        ],
+        "bytes": 49314,
+        "sha256": "caff6cb0574315a5d371a89b572cc8a9f7c92972fff05e830a67fc87aeab48d3"
+      },
+      "score": [
+        5,
+        5,
+        5,
+        4,
+        4
+      ],
+      "prompt_id": "roles",
+      "evidence": "review/phone.png"
+    },
+    {
+      "id": "role/uncommon",
+      "type": "functional_symbol",
+      "path": "shared/symbols/uncommon.png",
+      "status": "REVIEWED",
+      "pixels": [
+        128,
+        128
+      ],
+      "master": "masters/roles.png",
+      "source_box": [
+        434,
+        55,
+        815,
+        379
+      ],
+      "reference": "duo",
+      "attempts": 1,
+      "alpha": true,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "runtime": {
+        "px": [
+          128,
+          128
+        ],
+        "bytes": 23855,
+        "sha256": "ff3e21e88c993dda7554f5bb1eba4e66379119b71feba06f88fec969f26c5603"
+      },
+      "1080p": {
+        "px": [
+          192,
+          192
+        ],
+        "bytes": 48074,
+        "sha256": "41cc8a1ca283cb198e8c5274ae99859f7c2a3c78b1d72f9a9fd771aeecb4f4f7"
+      },
+      "score": [
+        5,
+        5,
+        5,
+        4,
+        4
+      ],
+      "prompt_id": "roles",
+      "evidence": "review/phone.png"
+    },
+    {
+      "id": "role/wild",
+      "type": "functional_symbol",
+      "path": "shared/symbols/wild.png",
+      "status": "REVIEWED",
+      "pixels": [
+        128,
+        128
+      ],
+      "master": "masters/roles.png",
+      "source_box": [
+        473,
+        838,
+        768,
+        1209
+      ],
+      "reference": "duo",
+      "attempts": 1,
+      "alpha": true,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "runtime": {
+        "px": [
+          128,
+          128
+        ],
+        "bytes": 17199,
+        "sha256": "ed4f4475c0ee4bf86c82967134aee1ed7f8da34831db9e5d636767386019b9a1"
+      },
+      "1080p": {
+        "px": [
+          192,
+          192
+        ],
+        "bytes": 34299,
+        "sha256": "371af660b5a6e65ce8611ce568a5b7c8910303065bb863212bad8cd7d58cb2a9"
+      },
+      "score": [
+        5,
+        5,
+        5,
+        4,
+        4
+      ],
+      "prompt_id": "roles",
+      "evidence": "review/phone.png"
+    },
+    {
+      "id": "brand/emblem",
+      "type": "brand",
+      "path": "brand/emblem.png",
+      "status": "REVIEWED",
+      "master": "masters/duo.png",
+      "source_box": [
+        136,
+        60,
+        754,
+        828
+      ],
+      "reference": "pip",
+      "attempts": 1,
+      "alpha": true,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "runtime": {
+        "px": [
+          256,
+          256
+        ],
+        "bytes": 65527,
+        "sha256": "fd8e0ad914c19b6d114191f5162948d6ce5b0ae10a4806a77f90d7c4661e479f"
+      },
+      "1080p": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 139150,
+        "sha256": "2512e873345ff0b1eecee2b29216a6524bbf1c6746e4d41da40c04c899d03311"
+      },
+      "score": [
+        5,
+        5,
+        4,
+        4,
+        4
+      ],
+      "prompt_id": "duo",
+      "evidence": "review/phone.png"
+    }
+  ]
+}
