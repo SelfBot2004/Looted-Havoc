@@ -62,3 +62,6 @@ Source branches updated: [1574518](https://github.com/SelfBot2004/Looted-Havoc/c
 
 ### I4 combined fixes and first regressions
 Placeholder-only tests started from 79e1e15. Integrated the Android export setting, quiet corruption recovery, event reward/RNG/batching fixes, world boundaries, headless audio fix and six lane QA fixtures. Ten short scripts, three recovery processes and the packaged UI and collections reruns passed. See [QA evidence](docs/qa/I4_2026-12-14.md). Full combined campaign and large simulations still running at this checkpoint; no Android install/device performance verified.
+
+### I4 first six-lane QA pass finished
+All combined short regressions, actual funded campaign and four-million seeded virtual spins finished. Signed ARM64 debug package and extracted-resource smoke verified. [QA report](docs/qa/I4_2026-12-14.md) lists fixes, actual evidence and open gates: progression balance, host turn/save latency, physical Android and per-feature visual/device acceptance. No final art generated; no release.

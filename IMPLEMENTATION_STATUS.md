@@ -185,5 +185,7 @@ Source branches updated: [1574518](https://github.com/SelfBot2004/Looted-Havoc/c
 - Main was not changed. Do not publish. Programmatic art/feedback only; no generated final assets or new dependencies.
 - Next: run the I4 checks in the QA plan once proceeding with verification. Fixtures and simulations are authored but unexecuted. Begin with save/command/Android basics and the isolated funded 40-world fixture, then natural economy balance and platform checks. Capture actual evidence, fix defects, and only then assess release readiness.
 
-## I4 in progress
+## I4 first pass complete; not a release
 The I3 table is the source baseline; do not promote individual features based on aggregate suites. See [actual I4 test results and open gates](docs/qa/I4_2026-12-14.md).
+
+Funded campaign and simulation retests completed. Device, normal economy, and individual acceptance remain open; the feature table remains a source baseline.
