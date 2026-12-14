@@ -43,7 +43,7 @@ func _run() -> void:
 		var texture := load("res://calibration/runtime/" + str(row["path"])) as Texture2D
 		if texture == null or texture.get_width() != int(row["runtime"]["px"][0]) or texture.get_height() != int(row["runtime"]["px"][1]):
 			art_failures += 1
-	_expect(manifest.get("records", []).size() == 262 and art_failures == 0, "262 reviewed art files resolve in Godot with manifest dimensions")
+	_expect(manifest.get("records", []).size() == 300 and art_failures == 0, "300 reviewed art files resolve in Godot with manifest dimensions")
 	var entry := load("res://src/ui/main.tscn") as PackedScene
 	view = entry.instantiate()
 	root.add_child(view)

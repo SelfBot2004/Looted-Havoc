@@ -1,5 +1,5 @@
 {
-  "revision": "world-06-integrated",
+  "revision": "world-07-integrated",
   "base": "c26b748939bc7f5e575a8db40daaf15675dac238",
   "date": "2026-12-14",
   "source": "Original OpenAI image generation for Looted Havoc under applicable service terms. No external assets. Crops and alpha normalization derived from masters.",
@@ -10126,6 +10126,807 @@
         "sha256": "f1b0a3cab74d9ddf5a6f766d2c0921ee005598629ef7c3d48b19f82f35b9b930"
       },
       "master_sha256": "4ec95c65dd8d4578af6e5f6544545fdb760cd42d90ec04571fb752d90e8cdc5c"
+    },
+    {
+      "id": "b_07_01/stage_1",
+      "type": "building",
+      "path": "world_07/b_07_01/s01.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1.0
+      ],
+      "source": "Original Looted: Havoc World 7 artist-reviewed submission; docs/qa/WORLD_07_ART.md",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 42151,
+        "sha256": "43532bee847df99d3f11a0bdf482315ed18802fb29ab8f7c7d37c0779772ace1"
+      },
+      "master_sha256": "a1c830038efc04182b7c0bdfebc3f05f59732cbc2837eb07d53c487cad5f076a"
+    },
+    {
+      "id": "b_07_01/stage_2",
+      "type": "building",
+      "path": "world_07/b_07_01/s02.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1.0
+      ],
+      "source": "Original Looted: Havoc World 7 artist-reviewed submission; docs/qa/WORLD_07_ART.md",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 61497,
+        "sha256": "bb89293ca4e590951f2c83587591abf6ce78523b158a2c1f3c6238cf21264dd1"
+      },
+      "master_sha256": "a1c830038efc04182b7c0bdfebc3f05f59732cbc2837eb07d53c487cad5f076a"
+    },
+    {
+      "id": "b_07_01/stage_3",
+      "type": "building",
+      "path": "world_07/b_07_01/s03.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1.0
+      ],
+      "source": "Original Looted: Havoc World 7 artist-reviewed submission; docs/qa/WORLD_07_ART.md",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 77318,
+        "sha256": "7406813e7763cfe1ac5b644f2c7d3a6074ac844da93a77c3df6929669bdaaa6a"
+      },
+      "master_sha256": "a1c830038efc04182b7c0bdfebc3f05f59732cbc2837eb07d53c487cad5f076a"
+    },
+    {
+      "id": "b_07_01/stage_4",
+      "type": "building",
+      "path": "world_07/b_07_01/s04.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1.0
+      ],
+      "source": "Original Looted: Havoc World 7 artist-reviewed submission; docs/qa/WORLD_07_ART.md",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 94959,
+        "sha256": "10d95508636d2eb674b7cfa68a2abda1eccd14cadd5e17d0338c8b18794c2963"
+      },
+      "master_sha256": "a1c830038efc04182b7c0bdfebc3f05f59732cbc2837eb07d53c487cad5f076a"
+    },
+    {
+      "id": "b_07_01/stage_5",
+      "type": "building",
+      "path": "world_07/b_07_01/s05.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1.0
+      ],
+      "source": "Original Looted: Havoc World 7 artist-reviewed submission; docs/qa/WORLD_07_ART.md",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 111261,
+        "sha256": "07f0f0463bc530c19c1800079b4c00c1318d4a269757650880ae8b9b6b0fabd0"
+      },
+      "master_sha256": "a1c830038efc04182b7c0bdfebc3f05f59732cbc2837eb07d53c487cad5f076a"
+    },
+    {
+      "id": "b_07_02/stage_1",
+      "type": "building",
+      "path": "world_07/b_07_02/s01.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1.0
+      ],
+      "source": "Original Looted: Havoc World 7 artist-reviewed submission; docs/qa/WORLD_07_ART.md",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 51689,
+        "sha256": "bbb04e710e77217ced307c8bee280fb7271bf331dfffd7d37fec8928cf7af6af"
+      },
+      "master_sha256": "a1c830038efc04182b7c0bdfebc3f05f59732cbc2837eb07d53c487cad5f076a"
+    },
+    {
+      "id": "b_07_02/stage_2",
+      "type": "building",
+      "path": "world_07/b_07_02/s02.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1.0
+      ],
+      "source": "Original Looted: Havoc World 7 artist-reviewed submission; docs/qa/WORLD_07_ART.md",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 59276,
+        "sha256": "216e888b31144865e632d3a961cdc1d86aa3cc1ec27742f89cffc916310a4e29"
+      },
+      "master_sha256": "a1c830038efc04182b7c0bdfebc3f05f59732cbc2837eb07d53c487cad5f076a"
+    },
+    {
+      "id": "b_07_02/stage_3",
+      "type": "building",
+      "path": "world_07/b_07_02/s03.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1.0
+      ],
+      "source": "Original Looted: Havoc World 7 artist-reviewed submission; docs/qa/WORLD_07_ART.md",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 71530,
+        "sha256": "227d4d20f92fd22d58f4e22030a501e92349de67e7ab8c147c61a7c7cc8870de"
+      },
+      "master_sha256": "a1c830038efc04182b7c0bdfebc3f05f59732cbc2837eb07d53c487cad5f076a"
+    },
+    {
+      "id": "b_07_02/stage_4",
+      "type": "building",
+      "path": "world_07/b_07_02/s04.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1.0
+      ],
+      "source": "Original Looted: Havoc World 7 artist-reviewed submission; docs/qa/WORLD_07_ART.md",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 79664,
+        "sha256": "f6600d289104caa645a61481825892147098512885adccff9e5891f6c3b23166"
+      },
+      "master_sha256": "a1c830038efc04182b7c0bdfebc3f05f59732cbc2837eb07d53c487cad5f076a"
+    },
+    {
+      "id": "b_07_02/stage_5",
+      "type": "building",
+      "path": "world_07/b_07_02/s05.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1.0
+      ],
+      "source": "Original Looted: Havoc World 7 artist-reviewed submission; docs/qa/WORLD_07_ART.md",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 99295,
+        "sha256": "e1b7470df457a30ee62f99d11c78954284a92b4a99839997e9ef4386e12a6fbb"
+      },
+      "master_sha256": "a1c830038efc04182b7c0bdfebc3f05f59732cbc2837eb07d53c487cad5f076a"
+    },
+    {
+      "id": "b_07_03/stage_1",
+      "type": "building",
+      "path": "world_07/b_07_03/s01.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1.0
+      ],
+      "source": "Original Looted: Havoc World 7 artist-reviewed submission; docs/qa/WORLD_07_ART.md",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 64987,
+        "sha256": "4440c68fdeec6cd02a4b329c6765ccc15f3f58f085f9e659b3fca8f84697ce33"
+      },
+      "master_sha256": "dea4bcf2407675e3c7879ce32091457f106e366d64c3059eeaed8af65edbc432"
+    },
+    {
+      "id": "b_07_03/stage_2",
+      "type": "building",
+      "path": "world_07/b_07_03/s02.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1.0
+      ],
+      "source": "Original Looted: Havoc World 7 artist-reviewed submission; docs/qa/WORLD_07_ART.md",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 101861,
+        "sha256": "b8ddc63b838c68491793f95c2606348ed0b69f085a6aa07ae94fd6ac5ca7356c"
+      },
+      "master_sha256": "dea4bcf2407675e3c7879ce32091457f106e366d64c3059eeaed8af65edbc432"
+    },
+    {
+      "id": "b_07_03/stage_3",
+      "type": "building",
+      "path": "world_07/b_07_03/s03.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1.0
+      ],
+      "source": "Original Looted: Havoc World 7 artist-reviewed submission; docs/qa/WORLD_07_ART.md",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 125377,
+        "sha256": "3e1d1978052b60b2d609988876f0a94d96d3c9b01c7efaf84a95ac5029513cd0"
+      },
+      "master_sha256": "dea4bcf2407675e3c7879ce32091457f106e366d64c3059eeaed8af65edbc432"
+    },
+    {
+      "id": "b_07_03/stage_4",
+      "type": "building",
+      "path": "world_07/b_07_03/s04.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1.0
+      ],
+      "source": "Original Looted: Havoc World 7 artist-reviewed submission; docs/qa/WORLD_07_ART.md",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 176113,
+        "sha256": "28e9612d96ef42952cf031af34f18c4ce30638b9a476d7b81c11c1cf1920e1bd"
+      },
+      "master_sha256": "dea4bcf2407675e3c7879ce32091457f106e366d64c3059eeaed8af65edbc432"
+    },
+    {
+      "id": "b_07_03/stage_5",
+      "type": "building",
+      "path": "world_07/b_07_03/s05.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1.0
+      ],
+      "source": "Original Looted: Havoc World 7 artist-reviewed submission; docs/qa/WORLD_07_ART.md",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 216251,
+        "sha256": "65ebbdae40ef4252347bafc4586a6c38f3360fb226cb9b7838a86656fea7d030"
+      },
+      "master_sha256": "dea4bcf2407675e3c7879ce32091457f106e366d64c3059eeaed8af65edbc432"
+    },
+    {
+      "id": "b_07_04/stage_1",
+      "type": "building",
+      "path": "world_07/b_07_04/s01.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1.0
+      ],
+      "source": "Original Looted: Havoc World 7 artist-reviewed submission; docs/qa/WORLD_07_ART.md",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 42244,
+        "sha256": "db53952aaaebea6d86c4c010075fddabc005481da5a7a3de24b2530f9f821434"
+      },
+      "master_sha256": "dea4bcf2407675e3c7879ce32091457f106e366d64c3059eeaed8af65edbc432"
+    },
+    {
+      "id": "b_07_04/stage_2",
+      "type": "building",
+      "path": "world_07/b_07_04/s02.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1.0
+      ],
+      "source": "Original Looted: Havoc World 7 artist-reviewed submission; docs/qa/WORLD_07_ART.md",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 57919,
+        "sha256": "a673973c55447a65ffbb1185518affa8ad87a7d8b1372324d39b8f09acacb364"
+      },
+      "master_sha256": "dea4bcf2407675e3c7879ce32091457f106e366d64c3059eeaed8af65edbc432"
+    },
+    {
+      "id": "b_07_04/stage_3",
+      "type": "building",
+      "path": "world_07/b_07_04/s03.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1.0
+      ],
+      "source": "Original Looted: Havoc World 7 artist-reviewed submission; docs/qa/WORLD_07_ART.md",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 75736,
+        "sha256": "da153e1b8898915d9d710e06deceebf0a6cc52d51dc9b48bd1ab81004ec89527"
+      },
+      "master_sha256": "dea4bcf2407675e3c7879ce32091457f106e366d64c3059eeaed8af65edbc432"
+    },
+    {
+      "id": "b_07_04/stage_4",
+      "type": "building",
+      "path": "world_07/b_07_04/s04.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1.0
+      ],
+      "source": "Original Looted: Havoc World 7 artist-reviewed submission; docs/qa/WORLD_07_ART.md",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 107559,
+        "sha256": "658e83d4a14a5f972fafb157b5e6be05fb50ad9bb5af6627c479d9a43f18b871"
+      },
+      "master_sha256": "dea4bcf2407675e3c7879ce32091457f106e366d64c3059eeaed8af65edbc432"
+    },
+    {
+      "id": "b_07_04/stage_5",
+      "type": "building",
+      "path": "world_07/b_07_04/s05.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1.0
+      ],
+      "source": "Original Looted: Havoc World 7 artist-reviewed submission; docs/qa/WORLD_07_ART.md",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 147017,
+        "sha256": "b48410f73cc1ece1917e2a91abd0644169cec538de9d70d07dd8bcf6224bffc2"
+      },
+      "master_sha256": "dea4bcf2407675e3c7879ce32091457f106e366d64c3059eeaed8af65edbc432"
+    },
+    {
+      "id": "b_07_05/stage_1",
+      "type": "building",
+      "path": "world_07/b_07_05/s01.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1.0
+      ],
+      "source": "Original Looted: Havoc World 7 artist-reviewed submission; docs/qa/WORLD_07_ART.md",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 65536,
+        "sha256": "3197a60670262360a7fe598c9397cb62f6636c5e4d4f4d1f191b996f5c189450"
+      },
+      "master_sha256": "acc0efd925631165aba560cf21de7884075243cf2b7ba47744903b3f6ab08fd5"
+    },
+    {
+      "id": "b_07_05/stage_2",
+      "type": "building",
+      "path": "world_07/b_07_05/s02.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1.0
+      ],
+      "source": "Original Looted: Havoc World 7 artist-reviewed submission; docs/qa/WORLD_07_ART.md",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 85283,
+        "sha256": "c53a7d5cea8c6ae7061f2124e9935c6e796d8ea66dadb652a971ca2edf0aa7a4"
+      },
+      "master_sha256": "acc0efd925631165aba560cf21de7884075243cf2b7ba47744903b3f6ab08fd5"
+    },
+    {
+      "id": "b_07_05/stage_3",
+      "type": "building",
+      "path": "world_07/b_07_05/s03.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1.0
+      ],
+      "source": "Original Looted: Havoc World 7 artist-reviewed submission; docs/qa/WORLD_07_ART.md",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 96239,
+        "sha256": "778eb6f0f72cfd34804eac1744d374ab20ab5d5be8e9d04edcaa09cd58a64d2e"
+      },
+      "master_sha256": "acc0efd925631165aba560cf21de7884075243cf2b7ba47744903b3f6ab08fd5"
+    },
+    {
+      "id": "b_07_05/stage_4",
+      "type": "building",
+      "path": "world_07/b_07_05/s04.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1.0
+      ],
+      "source": "Original Looted: Havoc World 7 artist-reviewed submission; docs/qa/WORLD_07_ART.md",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 118068,
+        "sha256": "c4189390b056534539ea25b6d41ea164f88d7c209224add486f148ed8c56bb63"
+      },
+      "master_sha256": "acc0efd925631165aba560cf21de7884075243cf2b7ba47744903b3f6ab08fd5"
+    },
+    {
+      "id": "b_07_05/stage_5",
+      "type": "building",
+      "path": "world_07/b_07_05/s05.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1.0
+      ],
+      "source": "Original Looted: Havoc World 7 artist-reviewed submission; docs/qa/WORLD_07_ART.md",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 153180,
+        "sha256": "e5a7f4ce1ec65655aedbd88c3f7ddee1c2a6caea1aaa92e34faea420d6803d83"
+      },
+      "master_sha256": "acc0efd925631165aba560cf21de7884075243cf2b7ba47744903b3f6ab08fd5"
+    },
+    {
+      "id": "card_07_01",
+      "type": "card",
+      "path": "items/card_07_01.png",
+      "status": "REVIEWED",
+      "alpha": false,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "source": "Original Looted: Havoc World 7 artist-reviewed submission; docs/qa/WORLD_07_ART.md",
+      "runtime": {
+        "px": [
+          256,
+          384
+        ],
+        "bytes": 217425,
+        "sha256": "0376cab22f9c7bc9620322e9edafff96a8264e5834c457c8c7d27ed593d003c3"
+      },
+      "master_sha256": "b668262a6da80321d75d4bf16567895bbb9b51a5750a027aa50660c033258e1c"
+    },
+    {
+      "id": "card_07_02",
+      "type": "card",
+      "path": "items/card_07_02.png",
+      "status": "REVIEWED",
+      "alpha": false,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "source": "Original Looted: Havoc World 7 artist-reviewed submission; docs/qa/WORLD_07_ART.md",
+      "runtime": {
+        "px": [
+          256,
+          384
+        ],
+        "bytes": 197491,
+        "sha256": "880afe87298f0bd0885e5b05d88679040cc55801d64504a93e6c4b575168acb8"
+      },
+      "master_sha256": "b668262a6da80321d75d4bf16567895bbb9b51a5750a027aa50660c033258e1c"
+    },
+    {
+      "id": "card_07_03",
+      "type": "card",
+      "path": "items/card_07_03.png",
+      "status": "REVIEWED",
+      "alpha": false,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "source": "Original Looted: Havoc World 7 artist-reviewed submission; docs/qa/WORLD_07_ART.md",
+      "runtime": {
+        "px": [
+          256,
+          384
+        ],
+        "bytes": 201172,
+        "sha256": "405e8f135b1a8d8306dead805625149fc7733d1a51b9d10262738f17041399d0"
+      },
+      "master_sha256": "b668262a6da80321d75d4bf16567895bbb9b51a5750a027aa50660c033258e1c"
+    },
+    {
+      "id": "card_07_04",
+      "type": "card",
+      "path": "items/card_07_04.png",
+      "status": "REVIEWED",
+      "alpha": false,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "source": "Original Looted: Havoc World 7 artist-reviewed submission; docs/qa/WORLD_07_ART.md",
+      "runtime": {
+        "px": [
+          256,
+          384
+        ],
+        "bytes": 201478,
+        "sha256": "6b8b625668074fabfbc31d651dc64641f01a5743e527b3ba018f5640e2ca5685"
+      },
+      "master_sha256": "b668262a6da80321d75d4bf16567895bbb9b51a5750a027aa50660c033258e1c"
+    },
+    {
+      "id": "card_07_05",
+      "type": "card",
+      "path": "items/card_07_05.png",
+      "status": "REVIEWED",
+      "alpha": false,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "source": "Original Looted: Havoc World 7 artist-reviewed submission; docs/qa/WORLD_07_ART.md",
+      "runtime": {
+        "px": [
+          256,
+          384
+        ],
+        "bytes": 200545,
+        "sha256": "d5d94cdc86950fa4e31fab91f1c10ac258eb519b5214e32fffade8a2c28583e3"
+      },
+      "master_sha256": "b668262a6da80321d75d4bf16567895bbb9b51a5750a027aa50660c033258e1c"
+    },
+    {
+      "id": "card_07_06",
+      "type": "card",
+      "path": "items/card_07_06.png",
+      "status": "REVIEWED",
+      "alpha": false,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "source": "Original Looted: Havoc World 7 artist-reviewed submission; docs/qa/WORLD_07_ART.md",
+      "runtime": {
+        "px": [
+          256,
+          384
+        ],
+        "bytes": 206755,
+        "sha256": "e18a10ebbe1bf1da5623981602fd410d316995da2a4edec60625ee427e39267f"
+      },
+      "master_sha256": "b668262a6da80321d75d4bf16567895bbb9b51a5750a027aa50660c033258e1c"
+    },
+    {
+      "id": "world_07/background",
+      "type": "background",
+      "path": "world_07/bg.webp",
+      "status": "REVIEWED",
+      "alpha": false,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "source": "Original Looted: Havoc World 7 artist-reviewed submission; docs/qa/WORLD_07_ART.md",
+      "runtime": {
+        "px": [
+          720,
+          1280
+        ],
+        "bytes": 194236,
+        "sha256": "4b886fa5d607b091eb0dd0d1fb8492568b1cdd20ae5825271be3053a9a2f3009"
+      },
+      "master_sha256": "35e54e7f5f151dc4f84d87a23da08e94a58c199550df60b6154631d64220d08a"
+    },
+    {
+      "id": "world_07/terrain",
+      "type": "terrain",
+      "path": "world_07/terrain.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "source": "Original Looted: Havoc World 7 artist-reviewed submission; docs/qa/WORLD_07_ART.md",
+      "runtime": {
+        "px": [
+          720,
+          408
+        ],
+        "bytes": 523748,
+        "sha256": "4c60735b0563b354d462ac7f57bb8e2e0a3c06d5e7a309699eadcaf687df47db"
+      },
+      "master_sha256": "b05aa9bcd815d54d1fd19a5b90c9503bd7d7e85a806f7f8398d93341b8a6fcb7"
+    },
+    {
+      "id": "world_07/map",
+      "type": "map",
+      "path": "world_07/map.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "source": "Original Looted: Havoc World 7 artist-reviewed submission; docs/qa/WORLD_07_ART.md",
+      "runtime": {
+        "px": [
+          96,
+          96
+        ],
+        "bytes": 19066,
+        "sha256": "dc32c1055d3eecc38a181238b1851706b3b900f5ff46fbd229e0c1649d723d12"
+      },
+      "master_sha256": "dc32c1055d3eecc38a181238b1851706b3b900f5ff46fbd229e0c1649d723d12"
+    },
+    {
+      "id": "symbol_07_rune",
+      "type": "themed_symbol",
+      "path": "world_07/symbol_07_rune.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "source": "Original Looted: Havoc World 7 artist-reviewed submission; docs/qa/WORLD_07_ART.md",
+      "runtime": {
+        "px": [
+          192,
+          192
+        ],
+        "bytes": 48847,
+        "sha256": "6b1a46ce8372fec2c4c4e8fbb8e124bffe4bde53b3706d6b94dc2bad1648a825"
+      },
+      "master_sha256": "8d67803229318d2d32b2e308fdd2d950f110f222102bc0a932a76c05c7f052e7"
+    },
+    {
+      "id": "symbol_07_horn",
+      "type": "themed_symbol",
+      "path": "world_07/symbol_07_horn.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "source": "Original Looted: Havoc World 7 artist-reviewed submission; docs/qa/WORLD_07_ART.md",
+      "runtime": {
+        "px": [
+          192,
+          192
+        ],
+        "bytes": 29614,
+        "sha256": "b8f25369092f51d77b6d959c59adf2d172465bd11a7d3f075bf17fa3b7c76974"
+      },
+      "master_sha256": "8d67803229318d2d32b2e308fdd2d950f110f222102bc0a932a76c05c7f052e7"
+    },
+    {
+      "id": "symbol_07_axe",
+      "type": "themed_symbol",
+      "path": "world_07/symbol_07_axe.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "source": "Original Looted: Havoc World 7 artist-reviewed submission; docs/qa/WORLD_07_ART.md",
+      "runtime": {
+        "px": [
+          192,
+          192
+        ],
+        "bytes": 18627,
+        "sha256": "f3ca3ea54e0e52ac447b5e2a7128c210b922850b256b538f6de13cbdaca72338"
+      },
+      "master_sha256": "8d67803229318d2d32b2e308fdd2d950f110f222102bc0a932a76c05c7f052e7"
+    },
+    {
+      "id": "enemy_07_fjord_raiders",
+      "type": "enemy",
+      "path": "world_07/enemy.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "source": "Original Looted: Havoc World 7 artist-reviewed submission; docs/qa/WORLD_07_ART.md",
+      "runtime": {
+        "px": [
+          256,
+          256
+        ],
+        "bytes": 89698,
+        "sha256": "7cf81f34364c81e419565bd2848e1fb7e3c3a7c6335e2d98148488d485791517"
+      },
+      "master_sha256": "8d67803229318d2d32b2e308fdd2d950f110f222102bc0a932a76c05c7f052e7",
+      "aliases": [
+        "enemy_07"
+      ]
     }
   ],
   "latest_review": "review/chapter01/QA.md"
