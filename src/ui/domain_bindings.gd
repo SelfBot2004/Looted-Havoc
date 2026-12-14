@@ -1,0 +1,197 @@
+extends RefCounted
+# Presentation composition. Missing modules are explicit during parallel development.
+const PATHS := {
+	"world": "res://src/domain/world/world_progression.gd",
+	"rivals": "res://src/domain/combat/rival_combat.gd",
+	"content": "res://src/domain/collection/content_commands.gd",
+	"slots": "res://src/domain/slots/slot_commands.gd"}
+static var modules: Dictionary = {}
+
+static func install(store_node: Node) -> void:
+	for key: String in PATHS:
+		if not ResourceLoader.exists(PATHS[key]):
+			continue
+		var script: Script = load(PATHS[key])
+		if script == null or not script.can_instantiate():
+			continue
+		var service: Object = script.new()
+		modules[key] = service
+		if service.has_method("register_with"):
+			service.call("register_with", store_node)
+		elif service.has_method("register"):
+			service.call("register", store_node)
+
+static func render(ui: Control, page: String, state: Dictionary) -> bool:
+	match page:
+		"Home": return _slots(ui, state)
+		"World", "Map", "Research": return _world(ui, page, state)
+		"Rivals", "Boss", "Clans", "Leaderboards": return _rivals(ui, page, state)
+		"Collection", "Missions", "Market": return _content(ui, page, state)
+		"Settings", "Profile", "Diagnostics": return _app(ui, page, state)
+	return false
+
+static func _action(ui: Control, card: VBoxContainer, title: String, command: String,
+		payload: Dictionary = {}, enabled: bool = true) -> void:
+	var callback := Callable(ui, "_submit").bind(command, payload) if enabled else Callable()
+	card.add_child(ui.call("_button", title, callback))
+
+static func _box(ui: Control, title: String, caption: String = "") -> VBoxContainer:
+	return ui.call("_card", title, caption)
+
+static func _slots(ui: Control, state: Dictionary) -> bool:
+	if not modules.has("slots"):
+		return false
+	var machine := str(state.get("selected_machine", "machine_classic"))
+	var multiplier := int(state.get("selected_stake", 1))
+	var config: Variant = JSON.parse_string(FileAccess.get_file_as_string("res://data/machines/machines_v1.json"))
+	var spin := _box(ui, "Machine", "%s  •  virtual stake ×%d" % [machine, multiplier])
+	var result: Dictionary = ui.get("last_result")
+	for event: Variant in result.get("events", []):
+		if event is Dictionary and str(event.get("type", "")) in ["SpinResolved", "BonusAdvanced", "JackpotResolved"]:
+			var item: Dictionary = event.get("payload", {})
+			spin.add_child(ui.call("_label", "Stake %s · Gross %s · Net %s" % [item.get("stake", "—"),
+				item.get("gross", "—"), item.get("net", "—")], 18, Color("#fff5df")))
+			var grid: Variant = item.get("grid", [])
+			if grid is Array and not grid.is_empty():
+				spin.add_child(ui.call("_label", str(grid), 18, Color("#fff5df")))
+	var bonus: Array = state.get("bonus_queue", [])
+	_action(ui, spin, "Spin", "Spin", {}, bonus.is_empty())
+	if not bonus.is_empty():
+		_action(ui, spin, "Continue free spins", "AdvanceBonus")
+	_action(ui, spin, "Recovery task", "RedeemRecovery")
+	_action(ui, spin, "Upgrade machine", "UpgradeMachine", {"machine_id": machine})
+	for multiplier_option: int in [1, 2, 5, 10]:
+		_action(ui, spin, "Virtual stake ×%d" % multiplier_option, "SelectStake", {"multiplier": multiplier_option})
+	var tickets: Variant = state.get("jackpot_tickets", [])
+	if tickets is Array:
+		for t: Variant in tickets:
+			if t is Dictionary and t.has("id"):
+				_action(ui, spin, "Reveal jackpot", "ResolveJackpot", {"ticket_id": str(t["id"])})
+	var options: Variant = config.get("machines", []) if config is Dictionary else config
+	var details := _box(ui, "Machines and fixed odds", "The result is committed independently of its presentation.")
+	var list: Array = options.values() if options is Dictionary else options if options is Array else []
+	for item: Variant in list:
+		if item is Dictionary and item.has("id"):
+			_action(ui, details, str(item.get("name", item["id"])), "SelectMachine", {"machine_id": str(item["id"])})
+			if str(item["id"]) == machine:
+				var odds := _box(ui, "Paytable", JSON.stringify(item.get("paytable", config.get("paytable", {}) if config is Dictionary else {}), " "))
+				odds.add_child(ui.call("_label", "Fixed jackpot weights: %s" % str(item.get("jackpot", item.get("jackpot_config", "Not present in this machine record"))), 16, Color("#fff5df")))
+	return true
+
+static func _world(ui: Control, page: String, state: Dictionary) -> bool:
+	var domain: Object = modules.get("world")
+	if domain == null or not domain.has_method("world_view"):
+		return false
+	var progression: Dictionary = domain.call("progression_view", state)
+	var world_id := str(state.get("active_world_id", "world_01"))
+	var selection: String = ui.get_meta("world_id", world_id)
+	if page == "Map":
+		for row: Variant in progression.get("map", []):
+			if row is Dictionary:
+				var id := str(row.get("world_id", row.get("id", "")))
+				var card := _box(ui, str(row.get("name", id)), "Unlocked" if row.get("unlocked", false) else "Locked")
+				card.add_child(ui.call("_button", "Inspect", _inspect_world.bind(ui, id)))
+		return true
+	if page == "Research":
+		for row: Variant in progression.get("research", []):
+			if row is Dictionary:
+				var id := str(row.get("id", ""))
+				var card := _box(ui, str(row.get("name", id)), str(row.get("description", row)))
+				_action(ui, card, "Select", "SelectResearch", {"node_id": id})
+				_action(ui, card, "Complete", "CompleteResearch", {"node_id": id})
+		return true
+	var view: Dictionary = domain.call("world_view", state, selection)
+	var world := _box(ui, str(view.get("name", selection)), "Level %s · XP %s" % [progression.get("level", 1), progression.get("xp", 0)])
+	_action(ui, world, "Unlock world", "UnlockWorld", {"world_id": selection}, bool(view.get("can_unlock", false)))
+	if view.get("completed_once", false) and not view.get("completion_claimed", false):
+		_action(ui, world, "Claim completion reward", "ClaimWorldCompletion", {"world_id": selection})
+	for building: Variant in view.get("buildings", []):
+		if building is Dictionary:
+			var payload := {"world_id": selection, "building_id": str(building["id"])}
+			var stage := int(building.get("purchased_stage", 0))
+			var damage := int(building.get("damage", 0))
+			var card := _box(ui, str(building["name"]), "%s · Stage %d/5 · Damage %d/2" % ["■".repeat(stage) + "□".repeat(5-stage), stage, damage])
+			_action(ui, card, "Upgrade · %s gold / %s materials" % [building.get("next_gold", 0), building.get("next_materials", 0)], "UpgradeBuilding", payload, stage < 5 and bool(view.get("unlocked", false)))
+			if damage > 0:
+				_action(ui, card, "Repair · %s gold" % building.get("repair_gold", 0), "RepairBuilding", payload)
+	return true
+
+static func _inspect_world(ui: Control, id: String) -> void:
+	ui.set_meta("world_id", id)
+	ui.call("_go", "World")
+
+static func _rivals(ui: Control, page: String, state: Dictionary) -> bool:
+	if not modules.has("rivals"):
+		return false
+	var rivals: Dictionary = state.get("bot_world", {})
+	var profiles: Dictionary = rivals.get("profiles", {})
+	if page == "Boss":
+		_box(ui, "Boss encounters", "Boss actions appear after campaign prerequisites are met; this panel still needs the boss read model.")
+		return true
+	if page == "Clans":
+		for row: Variant in (rivals.get("clans", {}) as Dictionary).values():
+			if row is Dictionary:
+				var id := str(row.get("id", ""))
+				_action(ui, _box(ui, str(row.get("name", id)), "Simulated clan"), "Join", "JoinClan", {"clan_id": id})
+		return true
+	if page == "Leaderboards":
+		var rival: Object = modules.get("rivals")
+		var card := _box(ui, "Local leaderboard", "All rivals are simulated AI.")
+		for row: Variant in (rival.call("leaderboard", state) as Array).slice(0, 30):
+			card.add_child(ui.call("_label", "%s · AI · Level %s" % [row.get("name", "Rival"), row.get("level", 0)], 17, Color("#fff5df")))
+		return true
+	var offset := int(ui.get_meta("rival_offset", 0))
+	var ids := profiles.keys()
+	if ids.is_empty():
+		_box(ui, "No rivals yet", "Rivals are locally simulated AI.")
+		return true
+	var pager := _box(ui, "AI rivals", "Showing %d–%d of %d" % [offset + 1, mini(offset + 12, ids.size()), ids.size()])
+	pager.add_child(ui.call("_button", "Previous", _rival_page.bind(ui, maxi(offset-12, 0)) if offset > 0 else Callable()))
+	pager.add_child(ui.call("_button", "Next", _rival_page.bind(ui, offset + 12) if offset+12 < ids.size() else Callable()))
+	for id: Variant in ids.slice(offset, offset+12):
+		var row: Dictionary = profiles[id]
+		var card := _box(ui, "%s · AI" % row.get("name", id), "%s · Level %s · Shields %s" % [row.get("settlement", ""), row.get("level", 0), row.get("shields", 0)])
+		_action(ui, card, "Offer alliance", "AcceptAlliance", {"bot_id": str(id)})
+	return true
+
+static func _rival_page(ui: Control, offset: int) -> void:
+	ui.set_meta("rival_offset", offset)
+	ui.call("_draw")
+
+static func _content(ui: Control, page: String, state: Dictionary) -> bool:
+	var module: Object = modules.get("content")
+	if module == null:
+		return false
+	var view: Dictionary = module.call("mission_view", state, int(state.get("tick", 0))) if page == "Missions" else module.call("collection_view", state)
+	var card := _box(ui, page, "Offline · virtual resources only")
+	if view.is_empty():
+		card.add_child(ui.call("_label", "Nothing to show yet.", 17, Color("#fff5df")))
+	for key: Variant in view:
+		var group: Variant = view[key]
+		if not group is Array:
+			continue
+		for row: Variant in (group as Array).slice(0, 30):
+			if not row is Dictionary:
+				continue
+			var item := _box(ui, str(row.get("name", row.get("id", key))), str(row.get("description", "")))
+			if page == "Missions" and row.has("cycle_id") and bool(row.get("claimable", false)):
+				_action(ui, item, "Claim", "ClaimMission", {"id": row.get("id"), "cycle_id": row["cycle_id"]})
+			elif page == "Market" and row.has("price"):
+				_action(ui, item, "Buy · %s virtual" % str(row["price"]), "BuyVirtualItem", {"item_id": row.get("id")})
+	return true
+
+static func _app(ui: Control, page: String, state: Dictionary) -> bool:
+	var card := _box(ui, page, "Local only. No accounts or telemetry.")
+	if page == "Profile":
+		var profile: Dictionary = state.get("profile", {})
+		card.add_child(ui.call("_label", str(profile.get("display_name", "Local player")), 20, Color("#fff5df")))
+	elif page == "Diagnostics":
+		card.add_child(ui.call("_label", "Revision %s · QA execution deferred" % state.get("revision", 0), 17, Color("#fff5df")))
+	else:
+		var service: Node = ui.get("store_node")
+		var settings: Dictionary = service.call("settings_snapshot")
+		for row: Array in [["quick_spin", "Quick spin"],["reduced_motion","Reduced motion"],["haptics","Vibration"]]:
+			var item: String = row[0]
+			var before := bool(settings.get(item, false))
+			_action(ui, card, "%s: %s" % [row[1], "On" if before else "Off"], "UpdateSettings", {item: not before})
+	return true
