@@ -16,3 +16,5 @@
 3. Approve one additional building or a small batch using those measurements, then use that accepted layout throughout. Do not pay to generate the full catalogue until these are settled. Budget/generation reserve rules from the asset plan still apply.
 
 No APK was built from this QA-only overlay; current main and development are not changed by it.
+
+A separate debug Web export of the QA scene also succeeded, but the browser could not reach the local test server. No in-game portrait screenshot or device acceptance was obtained from that export.
