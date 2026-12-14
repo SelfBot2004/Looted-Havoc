@@ -71,8 +71,7 @@ func _slots(ui: Control, state: Dictionary) -> bool:
 	for event: Variant in result.get("events", []):
 		if event is Dictionary and str(event.get("type", "")) in ["SpinResolved", "BonusAdvanced", "JackpotResolved"]:
 			var item: Dictionary = event.get("payload", {})
-			spin.add_child(ui.call("_label", "Stake %s · Gross %s · Net %s" % [item.get("stake", "—"),
-				item.get("gross", "—"), item.get("net", "—")], 18, Color("#fff5df")))
+			_result_summary(ui, spin, item, decorative)
 			var grid: Variant = item.get("grid", [])
 			if grid is Array and not grid.is_empty():
 				_reels(ui, spin, grid, str(event.get("id", "")))
@@ -119,6 +118,40 @@ func _slots(ui: Control, state: Dictionary) -> bool:
 				label += " · unlocks in world %d" % gate
 			_action(ui, details, label, "SelectMachine", {"machine_id": id}, not spinning and bonus.is_empty() and gate <= world_num)
 	return true
+
+func _result_summary(ui: Control, card: VBoxContainer, item: Dictionary, compact_art: bool) -> void:
+	var stake: Variant = item.get("stake", "—")
+	var gross: Variant = item.get("gross", "—")
+	var net: Variant = item.get("net", "—")
+	if not compact_art:
+		card.add_child(ui.call("_label", "Stake %s · Gross %s · Net %s" % [stake, gross, net], 18, Color("#fff5df")))
+		return
+	var line := HFlowContainer.new()
+	line.add_theme_constant_override("h_separation", 8)
+	line.add_theme_constant_override("v_separation", 6)
+	card.add_child(line)
+	var sign := 0
+	if net is int or net is float:
+		sign = 1 if net > 0 else -1 if net < 0 else 0
+	var net_icon := "net-up" if sign > 0 else "net-down" if sign < 0 else "net-neutral"
+	for result: Array in [["Stake", stake, "stake"], ["Gross", gross, "gross-payout"], ["Net", net, net_icon]]:
+		var contents := HBoxContainer.new()
+		contents.add_theme_constant_override("separation", 6)
+		var chip := PanelContainer.new()
+		var surface := StyleBoxFlat.new()
+		surface.bg_color = Color("#20344a")
+		surface.set_corner_radius_all(11)
+		surface.set_content_margin_all(5)
+		chip.add_theme_stylebox_override("panel", surface)
+		chip.add_child(contents)
+		var icon := Kit.marker("stat-cues/" + result[2], 44.0, "machine-stat-" + result[2])
+		if icon != null:
+			contents.add_child(icon)
+		var label: Label = ui.call("_label", "%s %s" % [result[0], result[1]], 15, Color("#fff5df"))
+		label.autowrap_mode = TextServer.AUTOWRAP_OFF
+		label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		contents.add_child(label)
+		line.add_child(chip)
 
 func _reels(ui: Control, card: VBoxContainer, columns: Array, event_id: String) -> void:
 	var grid := GridContainer.new()
@@ -208,7 +241,12 @@ func _world(ui: Control, page: String, state: Dictionary) -> bool:
 		return false
 	var progression: Dictionary = domain.call("progression_view", state)
 	var world_id := str(progression.get("world_id", "world_01"))
-	var selection: String = ui.get_meta("world_id", world_id)
+	var active_id := str(progression.get("seasonal_world_id", ""))
+	if active_id.is_empty():
+		active_id = str((state.get("progression", {}) as Dictionary).get("secret_world_id", ""))
+	if active_id.is_empty():
+		active_id = world_id
+	var selection: String = ui.get_meta("world_id", active_id)
 	if page == "Map":
 		var destinations: Array = (progression.get("map", []) as Array).duplicate()
 		var campaign_count := destinations.size()
@@ -220,28 +258,85 @@ func _world(ui: Control, page: String, state: Dictionary) -> bool:
 				var unlocked := bool(row.get("unlocked", false))
 				var done := bool(row.get("completed", false))
 				var current := id == world_id
-				var state_label := "Current world · Complete" if current and done else "Current world" if current else "Complete" if done else "Unlocked" if unlocked else str(row.get("unlock_reason", "Locked"))
-				var card := _box(ui, str(row.get("name", id)), state_label)
-				var icon_name := "map_pin_current" if current else "map_world_complete" if done else "map_pin_unselected" if unlocked else "map_pin_locked"
-				var pictures := HBoxContainer.new()
-				pictures.alignment = BoxContainer.ALIGNMENT_CENTER
-				pictures.add_theme_constant_override("separation", 12)
-				card.add_child(pictures)
-				var thumb := ArtQA.art_tile(id + "/map", 62.0, str(row.get("name", id)))
-				if thumb == null and row_index < campaign_count:
+				var state_label := tr("Current world · Complete") if current and done else tr("Current world") if current else tr("Complete") if done else tr("Unlocked") if unlocked else tr(str(row.get("unlock_reason", "Locked")))
+				var title := tr(str(row.get("name", id)))
+				var is_campaign := row_index < campaign_count
+				if not is_campaign:
+					state_label = tr("Seasonal · %s") % state_label
+				var panel := PanelContainer.new()
+				panel.set_meta("map_row_world_id", id)
+				panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+				var base_style := StyleBoxFlat.new()
+				base_style.bg_color = Color("#33465b") if current else Color("#293d50")
+				base_style.border_color = Color("#c49d66") if current else Color("#52606b")
+				base_style.set_corner_radius_all(15)
+				base_style.set_border_width_all(2)
+				base_style.set_content_margin_all(14)
+				panel.add_theme_stylebox_override("panel", base_style)
+				var map_body: VBoxContainer = ui.get("body")
+				map_body.add_child(panel)
+				var inside := VBoxContainer.new()
+				panel.add_child(inside)
+				var row_content := HBoxContainer.new()
+				row_content.add_theme_constant_override("separation", 14)
+				inside.add_child(row_content)
+				var thumb := ArtQA.art_tile(id + "/map", 62.0, title)
+				if thumb == null and is_campaign:
 					thumb = _fallback_world_emblem(id)
 				if thumb != null:
 					thumb.custom_minimum_size.x = 62.0
-					pictures.add_child(thumb)
-				var state_pin := Kit.marker("world-map/" + icon_name, 52.0, icon_name)
+					thumb.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+					row_content.add_child(thumb)
+				var words := VBoxContainer.new()
+				words.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+				words.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+				words.add_theme_constant_override("separation", 3)
+				row_content.add_child(words)
+				var name_label: Label = ui.call("_label", title, 20, Color("#fff1d5"))
+				words.add_child(name_label)
+				var live := HBoxContainer.new()
+				live.add_theme_constant_override("separation", 8)
+				words.add_child(live)
+				var icon_name := "map_pin_current" if current else "map_world_complete" if done else "map_pin_unselected" if unlocked else "map_pin_locked"
+				var state_pin := Kit.marker("world-map/" + icon_name, 32.0, icon_name)
 				if state_pin != null:
-					pictures.add_child(state_pin)
-				if pictures.get_child_count() == 0:
-					card.remove_child(pictures)
-					pictures.free()
-				card.add_child(ui.call("_button", "Inspect", _inspect_world.bind(ui, id)))
+					state_pin.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+					live.add_child(state_pin)
+				var caption: Label = ui.call("_label", state_label, 14, Color("#d1d8d1"))
+				caption.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+				live.add_child(caption)
+				var inspect: Button = ui.call("_button", tr("Inspect"), _inspect_world.bind(ui, id))
+				inspect.accessibility_name = tr("Inspect %s") % title
+				inspect.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+				inspect.add_theme_constant_override("outline_size", 0)
+				var pixel_scale := ui.get_viewport().get_stretch_transform().get_scale()
+				if pixel_scale.y > 0.0 and pixel_scale.x > 0.0:
+					inspect.custom_minimum_size.y = maxf(96.0, ceilf(48.0 / pixel_scale.y))
+					inspect.custom_minimum_size.x = maxf(ceilf(48.0 / pixel_scale.x),
+						inspect.get_theme_font("font").get_string_size(inspect.text, HORIZONTAL_ALIGNMENT_LEFT, -1, inspect.get_theme_font_size("font_size")).x + 24.0)
+				for style: String in ["normal", "hover", "pressed", "focus"]:
+					var matte := StyleBoxFlat.new()
+					matte.bg_color = Color("#47545a") if style == "hover" else Color("#29333e") if style == "pressed" else Color("#38464e")
+					matte.border_color = Color("#f6d99a") if style == "focus" else Color("#7d817c")
+					matte.set_border_width_all(3 if style == "focus" else 2)
+					matte.set_corner_radius_all(12)
+					matte.set_content_margin_all(10)
+					if style == "focus":
+						matte.draw_center = false
+					inspect.add_theme_stylebox_override(style, matte)
+				for style: String in ["font_color", "font_focus_color", "font_hover_color", "font_pressed_color"]:
+					inspect.add_theme_color_override(style, Color("#fff2d8"))
+				if float(ui.call("_font_scale")) >= 1.45:
+					inside.add_theme_constant_override("separation", 8)
+					inspect.size_flags_horizontal = Control.SIZE_SHRINK_END
+					inside.add_child(inspect)
+				else:
+					row_content.add_child(inspect)
 				if bool(row.get("can_visit", false)):
-					_action(ui, card, "Open seasonal world", "UnlockWorld", {"world_id": id})
+					_action(ui, inside, "Open seasonal world", "UnlockWorld", {"world_id": id})
+					var visit := inside.get_child(inside.get_child_count() - 1) as Button
+					if visit != null and pixel_scale.y > 0.0:
+						visit.custom_minimum_size.y = maxf(96.0, ceilf(48.0 / pixel_scale.y))
 		return true
 	if page == "Research":
 		var research: Dictionary = progression.get("research", {})
@@ -261,7 +356,74 @@ func _world(ui: Control, page: String, state: Dictionary) -> bool:
 					_action(ui, card, "Buy research", "CompleteResearch", {"node_id": id}, bool(row.get("unlocked", false)))
 		return true
 	var view: Dictionary = domain.call("world_view", state, selection)
-	var world := _box(ui, str(view.get("name", selection)), "Level %s · XP %s" % [progression.get("level", 1), progression.get("xp", 0)])
+	var raw_title := str(view.get("name", selection))
+	var world_title := tr(raw_title)
+	var world := _box(ui, world_title, tr("Level %s · XP %s") % [progression.get("level", 1), progression.get("xp", 0)])
+	if selection != active_id:
+		var status := str(view.get("unlock_reason", ""))
+		if status.is_empty():
+			status = tr("Previewing this world.") if view.get("can_unlock", false) else tr("This world is not available yet.")
+		world.add_child(ui.call("_label", tr(status), 16, Color("#fff5df")))
+		world.add_child(ui.call("_button", tr("Back to current world"), _show_current_world.bind(ui)))
+	var header_specs := {
+		"world_01": [Color("#fff5dd"), "symbol_01_flint", Rect2(14,38,43,43), "symbol_01_amber", Rect2(263,39,43,43)],
+		"world_02": [Color("#402820"), "symbol_02_scarab", Rect2(26,36,48,48), "symbol_02_lotus", Rect2(249,42,40,40)],
+		"world_03": [Color("#fff7da"), "symbol_03_owl", Rect2(21,37,46,46), "symbol_03_olive", Rect2(257,39,45,45)],
+		"world_04": [Color("#fff3d5"), "symbol_04_shield", Rect2(21,35,49,49), "symbol_04_laurel", Rect2(252,39,45,45)]
+	}
+	# Non-decorative title remains native on large text, alternate translations
+	# and special worlds. The established board art and actions still render.
+	if header_specs.has(selection) and world_title == raw_title and float(ui.call("_font_scale")) < 1.45 and str(view.get("secret_world_id", "")).is_empty() and str(view.get("world_id","")) == selection:
+		var backing := Kit.marker("world-headers/" + selection, 0.0, "world-heading-" + selection)
+		if backing != null:
+			var spec: Array = header_specs[selection]
+			var native_title := world.get_child(0) as Label
+			world.remove_child(native_title)
+			var plate := Control.new()
+			plate.set_meta("native_world_heading", selection)
+			plate.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			plate.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			plate.custom_minimum_size.y = 136.0
+			world.add_child(plate)
+			world.move_child(plate, 0)
+			plate.add_child(backing)
+			backing.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+			plate.add_child(native_title)
+			native_title.text = world_title.replacen(" ", "
+") if world_title.count(" ") <= 1 else world_title
+			native_title.accessibility_name = world_title
+			native_title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+			native_title.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+			native_title.add_theme_color_override("font_color", spec[0])
+			native_title.mouse_filter = Control.MOUSE_FILTER_IGNORE
+			native_title.anchor_left = 0.23
+			native_title.anchor_right = 0.77
+			native_title.anchor_top = 0.12
+			native_title.anchor_bottom = 0.89
+			native_title.offset_left = 0
+			native_title.offset_right = 0
+			native_title.offset_top = 0
+			native_title.offset_bottom = 0
+			for n: int in [1, 3]:
+				var motif := ArtQA.art_tile(str(spec[n]), 0.0, "")
+				if motif == null:
+					continue
+				var place: Rect2 = spec[n + 1]
+				plate.add_child(motif)
+				motif.anchor_left = place.position.x / 320.0
+				motif.anchor_top = place.position.y / 104.0
+				motif.anchor_right = place.end.x / 320.0
+				motif.anchor_bottom = place.end.y / 104.0
+				motif.offset_left = 0
+				motif.offset_right = 0
+				motif.offset_top = 0
+				motif.offset_bottom = 0
+			var fit_header := func() -> void:
+				var header_scale := maxf(0.85, float(ui.call("_font_scale")))
+				plate.custom_minimum_size.y = maxf(136.0, floorf(world.size.x * 104.0 / 320.0))
+				native_title.add_theme_font_size_override("font_size", roundi(clampf(0.078 * world.size.x * header_scale, 36.0, 63.0)))
+			world.resized.connect(fit_header)
+			fit_header.call()
 	var illustrated_board := ArtQA.world(world, view)
 	var board_path := "res://src/presentation/settlement_board.gd"
 	if not illustrated_board and ResourceLoader.exists(board_path):
@@ -276,7 +438,9 @@ func _world(ui: Control, page: String, state: Dictionary) -> bool:
 					recent = event
 			world.add_child(board)
 			board.call("configure", view, recent, bool((settings.get("motion", {}) as Dictionary).get("reduced", false)))
-	_action(ui, world, "Unlock world", "UnlockWorld", {"world_id": selection}, bool(view.get("can_unlock", false)))
+	if selection != active_id:
+		var entry_label := tr("Visit world") if view.get("unlocked", false) else tr("Unlock world")
+		_action(ui, world, entry_label, "UnlockWorld", {"world_id": selection}, bool(view.get("can_unlock", false)))
 	if view.get("completed_once", false) and not view.get("completion_claimed", false):
 		_action(ui, world, "Claim completion reward", "ClaimWorldCompletion", {"world_id": selection})
 	if scripts.has("rivals"):
@@ -326,7 +490,15 @@ func _fallback_world_emblem(id: String) -> TextureRect:
 
 func _inspect_world(ui: Control, id: String) -> void:
 	ui.set_meta("world_id", id)
+	var page_positions: Dictionary = ui.get("positions")
+	page_positions["World"] = 0
 	ui.call("_go", "World")
+
+func _show_current_world(ui: Control) -> void:
+	ui.remove_meta("world_id")
+	var page_positions: Dictionary = ui.get("positions")
+	page_positions["World"] = 0
+	ui.call("_draw")
 
 func _rivals(ui: Control, page: String, state: Dictionary) -> bool:
 	if not modules.has("rivals"):
@@ -475,18 +647,21 @@ func _content(ui: Control, page: String, state: Dictionary) -> bool:
 	var filter: Dictionary = ui.get_meta("collection_filter", {})
 	var query := str(filter.get("query", "")).strip_edges().to_lower()
 	var view: Dictionary = scripts["content"].call("mission_view", state, int(Time.get_unix_time_from_system())) if page == "Missions" else scripts["content"].call("collection_view", state, filter)
-	var card := _box(ui, page, "Offline · virtual resources only")
+	var card := _box(ui, "Mission log" if page == "Missions" else page, "Offline · virtual resources only")
 	if page == "Collection":
 		_collection_controls(ui, card, filter)
 	if page == "Missions":
+		_mission_cue(card, "task_medallion")
 		_action(ui, card, "Start treasure hunt", "StartTreasure", {}, bool(view.get("can_start_treasure", false)))
 		var bulk: Dictionary = view.get("inbox_bulk", {})
 		if bool(bulk.get("claimable", false)):
 			var grant := _box(ui, "Banked rewards", "%s ready · total %s" % [bulk.get("count", 0), bulk.get("reward", {})])
+			_mission_cue(grant, "banked_reward_cue")
 			_action(ui, grant, "Claim all deterministic grants", "ClaimReward", {"all": true})
 		var tournament: Dictionary = view.get("tournament_board", {})
 		if not tournament.is_empty():
 			var board := _box(ui, "Weekly local tournament", "Objective score %s / %s · window %s" % [tournament.get("score", 0), tournament.get("target", 0), tournament.get("cycle_id", "")])
+			_mission_cue(board, "local_leaderboard_medallion")
 			_action(ui, board, "Claim tournament award", "ClaimTournament", {"cycle_id": tournament.get("cycle_id", "")}, bool(tournament.get("claimable", false)))
 			for row: Dictionary in (tournament.get("rankings", []) as Array).slice(0, 12):
 				board.add_child(ui.call("_label", "%s%s · %s" % [row.get("id", ""), " · AI" if row.get("ai", false) else "", row.get("score", 0)], 15, Color("#fff5df")))
@@ -546,6 +721,7 @@ func _content(ui: Control, page: String, state: Dictionary) -> bool:
 					"tournament_history":
 						_action(ui, item, "Claim tournament award", "ClaimTournament", {"cycle_id": row.get("cycle_id", "")}, bool(row.get("claimable", false)))
 					"treasure_hunts":
+						_mission_cue(item, "treasure_hunt_pin")
 						for spot in range(6):
 							_action(ui, item, "Dig spot %d" % (spot + 1), "DigTreasure", {"cycle_id": row.get("cycle_id", ""), "spot": spot}, int(row.get("remaining", 0)) > 0 and not (row.get("dug", []) as Array).has(spot))
 						_action(ui, item, "Claim treasure", "ClaimTreasure", {"cycle_id": row.get("cycle_id", "")}, bool(row.get("claimable", false)))
@@ -606,7 +782,8 @@ func _collection_controls(ui: Control, card: VBoxContainer, filter: Dictionary) 
 	find.placeholder_text = "Search item names"
 	find.custom_minimum_size.y = 72
 	find.add_theme_font_size_override("font_size", roundi(32.0 * float(ui.call("_font_scale"))))
-	find.text = str(filter.get("query", ""))
+	find.text = str(ui.get_meta("collection_query_draft", filter.get("query", "")))
+	find.text_changed.connect(func(value: String) -> void: ui.set_meta("collection_query_draft", value))
 	find.text_submitted.connect(func(_value: String) -> void: _set_filter(ui, find))
 	card.add_child(find)
 	card.add_child(ui.call("_button", "Apply filter", _set_filter.bind(ui, find)))
@@ -646,6 +823,7 @@ func _collection_filters_visible(ui: Control, visible: bool) -> void:
 func _set_filter(ui: Control, input: LineEdit) -> void:
 	var filter: Dictionary = ui.get_meta("collection_filter", {}).duplicate()
 	filter["query"] = input.text.strip_edges()
+	ui.set_meta("collection_query_draft", filter["query"])
 	ui.set_meta("collection_filter", filter)
 	ui.set_meta("item_offset", 0)
 	ui.call("_draw")
@@ -665,12 +843,36 @@ func _toggle_owned(ui: Control) -> void:
 	ui.call("_draw")
 
 func _clear_filter(ui: Control) -> void:
+	if ui.has_meta("collection_query_draft"):
+		ui.remove_meta("collection_query_draft")
 	ui.set_meta("collection_filter", {})
 	ui.set_meta("item_offset", 0)
 	ui.call("_draw")
 
+func _mission_cue(card: VBoxContainer, cue: String) -> void:
+	var image := Kit.texture("mission-cues/" + cue)
+	if image == null or card.get_child_count() == 0 or not card.get_child(0) is Label:
+		return
+	var label: Label = card.get_child(0)
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 13)
+	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	card.add_child(row)
+	card.move_child(row, 0)
+	var icon := TextureRect.new()
+	icon.texture = image
+	icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	icon.custom_minimum_size = Vector2(48,48)
+	icon.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	icon.set_meta("mission_cue", cue)
+	row.add_child(icon)
+	label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	label.reparent(row, false)
+
 func _app(ui: Control, page: String, state: Dictionary) -> bool:
-	var card := _box(ui, page, "Local only. No accounts or telemetry.")
+	var card := _box(ui, "Display and readability" if page == "Settings" else page, "Local only. No accounts or telemetry.")
 	if page == "Profile":
 		var profile: Dictionary = state.get("profile", {})
 		var service: Node = ui.get("store_node")
@@ -685,7 +887,10 @@ func _app(ui: Control, page: String, state: Dictionary) -> bool:
 					stats.add_child(ui.call("_label", "%s: %s" % [key.capitalize(), metrics.get(key, 0)], 16, Color("#fff5df")))
 			if bool(metrics.get("ledger_capped", false)):
 				card.add_child(ui.call("_label", "One or more totals reached their storage cap.", 16, Color("#fff5df")))
-			card.add_child(ui.call("_button", "Export lifetime statistics", Callable(ui, "_export_statistics")))
+			var export_stats: Button = ui.call("_button", "Export stats", Callable(ui, "_export_statistics"))
+			export_stats.accessibility_name = "Export lifetime statistics"
+			export_stats.tooltip_text = "Export lifetime statistics"
+			card.add_child(export_stats)
 		var equipment: Dictionary = (state.get("collections", {}) as Dictionary).get("equipped", {})
 		var picked := _box(ui, "Equipped appearance")
 		for slot: Variant in equipment:
@@ -722,44 +927,71 @@ func _app(ui: Control, page: String, state: Dictionary) -> bool:
 		var motion: Dictionary = settings.get("motion", {})
 		var access: Dictionary = settings.get("accessibility", {})
 		var font := float(access.get("font_scale", 1.0))
-		_action(ui, card, "Text size: %d%%" % roundi(font * 100.0), "UpdateSettings", {"accessibility": {"font_scale": 1.0 if font >= 1.5 else 1.3 if font >= 1.0 and font < 1.3 else 1.6}})
+		_settings_command(ui, card, "Text size: %d%%" % roundi(font * 100.0), {"accessibility": {"font_scale": 1.0 if font >= 1.5 else 1.3 if font >= 1.0 and font < 1.3 else 1.6}})
 		card.add_child(ui.call("_label", "Typeface", 17, Color("#fff5df")))
 		var font_menu := OptionButton.new()
 		font_menu.accessibility_name = "Typeface"
 		font_menu.fit_to_longest_item = false
 		font_menu.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-		font_menu.custom_minimum_size.y = 112.0
+		font_menu.custom_minimum_size.y = _settings_target(ui, 112.0)
 		font_menu.add_theme_font_size_override("font_size", roundi(31.0 * font))
+		var arrow := Kit.texture("selectors/dropdown_chevron")
+		if arrow != null:
+			font_menu.add_theme_icon_override("arrow", arrow)
+		var titles := ["Game default", "Nunito", "Figtree", "Atkinson Next"]
 		for index: int in range(Typefaces.PACKS.size()):
 			var pack: Dictionary = Typefaces.PACKS[index]
-			font_menu.add_item(str(pack["title"]))
+			font_menu.add_item(titles[index])
 			font_menu.set_item_metadata(index, pack["id"])
+			font_menu.get_popup().set_item_tooltip(index, str(pack["title"]))
 			if pack["id"] == access.get("font_pack", "default"):
 				font_menu.select(index)
+				font_menu.accessibility_description = "Selected: " + str(pack["title"])
+				font_menu.tooltip_text = font_menu.accessibility_description
 		font_menu.item_selected.connect(func(index: int) -> void:
 			ui.call("_submit", "UpdateSettings", {"accessibility":{"font_pack":str(font_menu.get_item_metadata(index))}}))
 		card.add_child(font_menu)
+		var preferences := _box(ui, "Sound and interaction")
 		for row: Array in [["quick_spin", "Quick spin"], ["haptics", "Vibration"]]:
 			var item: String = row[0]
 			var before := bool(settings.get(item, false))
-			_setting_toggle(ui, card, str(row[1]), before, {item: not before})
+			_setting_toggle(ui, preferences, str(row[1]), before, {item: not before})
 		for item: String in ["sound", "music"]:
 			var enabled := bool(audio.get(item, true))
-			_setting_toggle(ui, card, item.capitalize(), enabled, {"audio": {item: not enabled}})
+			_setting_toggle(ui, preferences, item.capitalize(), enabled, {"audio": {item: not enabled}})
 		var reduced := bool(motion.get("reduced", false))
-		_setting_toggle(ui, card, "Reduced motion", reduced, {"motion": {"reduced": not reduced}})
+		_setting_toggle(ui, preferences, "Reduced motion", reduced, {"motion": {"reduced": not reduced}})
+		var performance := _box(ui, "Performance")
 		var fps := int(settings.get("fps", 60))
-		_action(ui, card, "Frame cap: %d FPS" % fps, "UpdateSettings", {"fps": 30 if fps == 60 else 60})
+		_settings_command(ui, performance, "Frame cap: %d FPS" % fps, {"fps": 30 if fps == 60 else 60})
 		var batch := int(settings.get("auto_spin_batch", 10))
-		_action(ui, card, "Auto-spin limit: %d" % batch, "UpdateSettings", {"auto_spin_batch": 1 if batch >= 10 else 5 if batch < 5 else 10})
-		card.add_child(ui.call("_button", "Replay tutorial", Callable(ui, "_open_tutorial")))
+		_settings_command(ui, performance, "Auto-spin limit: %d" % batch, {"auto_spin_batch": 1 if batch >= 10 else 5 if batch < 5 else 10})
+		var replay: Button = ui.call("_button", "Replay tutorial", Callable(ui, "_open_tutorial"))
+		_settings_row(ui, replay)
+		performance.add_child(replay)
 	return true
+
+func _settings_target(ui: Control, logical_minimum: float = 96.0) -> float:
+	var pixel_scale := ui.get_viewport().get_stretch_transform().get_scale().y
+	return maxf(logical_minimum, ceilf(48.0 / pixel_scale)) if pixel_scale > 0.0 else logical_minimum
+
+func _settings_row(ui: Control, control: Button) -> void:
+	control.alignment = HORIZONTAL_ALIGNMENT_LEFT
+	control.custom_minimum_size.y = _settings_target(ui)
+	control.add_theme_constant_override("h_separation", 14)
+	control.accessibility_name = control.text
+
+func _settings_command(ui: Control, card: VBoxContainer, title: String, change: Dictionary) -> void:
+	var control: Button = ui.call("_button", title, Callable(ui, "_submit").bind("UpdateSettings", change))
+	_settings_row(ui, control)
+	card.add_child(control)
 
 func _setting_toggle(ui: Control, card: VBoxContainer, label: String, active: bool, change: Dictionary) -> void:
 	var control: Button = ui.call("_button", "%s: %s" % [label, "On" if active else "Off"], Callable(ui, "_submit").bind("UpdateSettings", change))
 	control.icon = Kit.texture("settings/toggle_on" if active else "settings/toggle_off")
-	control.add_theme_constant_override("icon_max_width", 57)
-	control.accessibility_name = control.text
+	control.icon_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	control.add_theme_constant_override("icon_max_width", 50)
+	_settings_row(ui, control)
 	card.add_child(control)
 
 func _automation_controls(ui: Control, settings: Dictionary) -> void:

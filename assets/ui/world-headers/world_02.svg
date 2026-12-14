@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="320" height="104" viewBox="0 0 320 104"><title>Ancient Egypt title treatment</title><defs><linearGradient id="face" x2="0" y2="1"><stop stop-color="#FFF1CB"/><stop offset=".55" stop-color="#EAC88D"/><stop offset="1" stop-color="#CB9655"/></linearGradient>
+ <linearGradient id="rim" x2="0" y2="1"><stop stop-color="#FFF0AB"/><stop offset="1" stop-color="#9F5E36"/></linearGradient></defs><path d="M22 30h52l11-10h48l27-9 27 9h48l11 10h52v50h-44l-15 12H81L66 80H22Z" transform="translate(0 5)" fill="#261C2E" opacity=".91"/>
+<path d="M22 30h52l11-10h48l27-9 27 9h48l11 10h52v50h-44l-15 12H81L66 80H22Z" fill="url(#rim)" stroke="#694132" stroke-width="2" stroke-linejoin="round"/>
+<path d="M31 36h46l12-10h46l25-8 25 8h46l12 10h46v37h-38l-15 12H84L69 73H31Z" fill="url(#face)" stroke="#AD7140" stroke-width="1"/>
+<path d="M32 36h45l12-10m142 0 12 10h45m-256 36h37l15 12h26m100 0h26l15-12h37" fill="none" stroke="#FDF2CE" stroke-width="1.7" stroke-linecap="round"/>
+<path d="M31 39h42l-7 4H31Zm216 0h42v4h-35ZM31 64h38l8 5H31Zm220 0h38v5h-46Z" fill="#37707A" opacity=".92"/></svg>

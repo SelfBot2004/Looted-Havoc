@@ -42,6 +42,7 @@ var ready_to_play := false
 var sequence := 0
 var session_nonce := ""
 var review_dialog: ConfirmationDialog
+var _confirm_previous_focus: WeakRef
 var last_result: Dictionary = {}
 var auto_remaining := 0
 var auto_generation := 0
@@ -202,7 +203,10 @@ func _construct() -> void:
 		nav.add_child(button)
 		button.resized.connect(_fit_nav_caption.bind(button))
 	review_dialog = ConfirmationDialog.new()
+	review_dialog.borderless = true
 	add_child(review_dialog)
+	review_dialog.canceled.connect(_cancel_confirm)
+	review_dialog.close_requested.connect(_cancel_confirm)
 
 func _nav_style(button: Button, selected: bool) -> void:
 	for style: String in ["normal", "hover", "pressed", "disabled", "focus"]:
@@ -267,14 +271,25 @@ func _apply_safe_area() -> void:
 			pad.y += float(maxi(0, safe.position.y)) * view.y / float(display.y)
 			pad.z += float(maxi(0, display.x - safe.end.x)) * view.x / float(display.x)
 			pad.w += float(maxi(0, display.y - safe.end.y)) * view.y / float(display.y)
-	# Keep the nav usable on small portrait screens where stretch makes
-	# the default 96 logical pixels shorter than 48 in the rendered view.
-	var pixel_scale := get_viewport().get_stretch_transform().get_scale().y
-	if pixel_scale > 0.0:
-		for button: Button in nav.get_children():
-			button.custom_minimum_size.y = maxf(96.0, ceilf(48.0 / pixel_scale))
+	# A viewport resize can leave already-mounted controls without a redraw.
+	_refresh_touch_sizes(nav)
+	_refresh_touch_sizes(body)
+	if review_dialog != null and review_dialog.visible:
+		_size_confirmation_actions()
 	for entry: Array in [["left", pad.x], ["top", pad.y], ["right", pad.z], ["bottom", pad.w]]:
 		viewport_shell.add_theme_constant_override("margin_" + str(entry[0]), roundi(float(entry[1])))
+
+func _touch_height() -> float:
+	var pixel_scale := get_viewport().get_stretch_transform().get_scale().y
+	return maxf(96.0, ceilf(48.0 / pixel_scale)) if pixel_scale > 0.0 else 96.0
+
+func _refresh_touch_sizes(branch: Node) -> void:
+	if branch == null:
+		return
+	for child: Node in branch.get_children():
+		if child is Button and (branch == nav or child.get_meta("physical_touch_minimum", false)):
+			child.custom_minimum_size.y = _touch_height()
+		_refresh_touch_sizes(child)
 
 func _label(value: String, font_size: int, tint: Color) -> Label:
 	var label := Label.new()
@@ -287,7 +302,8 @@ func _label(value: String, font_size: int, tint: Color) -> Label:
 func _button(title: String, handler: Callable = Callable()) -> Button:
 	var button := Button.new()
 	button.text = title
-	button.custom_minimum_size.y = 96.0
+	button.custom_minimum_size.y = _touch_height()
+	button.set_meta("physical_touch_minimum", true)
 	button.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
 	button.add_theme_font_size_override("font_size", roundi(34.0 * _font_scale()))
 	for style: String in ["normal", "hover", "pressed", "focus", "disabled"]:
@@ -413,7 +429,7 @@ func _back() -> void:
 		_pause_catch_up()
 		return
 	if review_dialog.visible:
-		review_dialog.hide()
+		_cancel_confirm()
 	elif not page_history.is_empty():
 		positions[page] = scroll.scroll_vertical
 		_stop_auto()
@@ -616,26 +632,64 @@ func _finish_load(result: Dictionary) -> void:
 	else:
 		_status("Could not change saves. Your current progress was not replaced.")
 
+func _cancel_confirm() -> void:
+	# An Android Back or Escape must not leave an actionable save callback.
+	for connection: Dictionary in review_dialog.confirmed.get_connections():
+		review_dialog.confirmed.disconnect(connection["callable"])
+	review_dialog.hide()
+	_restore_confirm_focus.call_deferred()
+
+func _restore_confirm_focus() -> void:
+	if review_dialog.visible or _confirm_previous_focus == null:
+		return
+	var opener: Variant = _confirm_previous_focus.get_ref()
+	_confirm_previous_focus = null
+	if opener is Control and opener.is_visible_in_tree():
+		opener.grab_focus()
+
+func _size_confirmation_actions() -> void:
+	var target := _touch_height()
+	for action_button: Button in [review_dialog.get_ok_button(), review_dialog.get_cancel_button()]:
+		action_button.custom_minimum_size.y = target
+		# AcceptDialog uses the theme's internal action-row measurements when it
+		# lays its children out. Give the normal frame its own physical floor.
+		var font := action_button.get_theme_font("font")
+		var face := action_button.get_theme_font_size("font_size")
+		var pad := ceilf(maxf(8.0, (target - font.get_height(face)) / 2.0))
+		for state: String in ["normal", "hover", "pressed", "disabled"]:
+			var frame := action_button.get_theme_stylebox(state).duplicate() as StyleBox
+			frame.set_content_margin(SIDE_TOP, pad)
+			frame.set_content_margin(SIDE_BOTTOM, pad)
+			action_button.add_theme_stylebox_override(state, frame)
+
 func _confirm(title: String, message: String, action: Callable) -> void:
+	if not review_dialog.visible:
+		var opener := get_viewport().gui_get_focus_owner()
+		_confirm_previous_focus = weakref(opener) if opener != null else null
 	for connection: Dictionary in review_dialog.confirmed.get_connections():
 		review_dialog.confirmed.disconnect(connection["callable"])
 	review_dialog.title = title
 	review_dialog.dialog_autowrap = true
-	review_dialog.dialog_text = message
-	var backdrop := Kit.skin("panels/collector_indigo", Vector2(26,27), Vector2(21,17))
+	review_dialog.dialog_text = title + "\n\n" + message
+	var backdrop := Kit.skin("panels/parchment", Vector2(26,28), Vector2(24,22))
 	if backdrop != null:
 		review_dialog.add_theme_stylebox_override("panel", backdrop)
 	var message_label := review_dialog.get_label()
-	message_label.add_theme_color_override("font_color", CREAM)
-	message_label.add_theme_font_size_override("font_size", roundi(29.0 * _font_scale()))
+	message_label.add_theme_color_override("font_color", Color("#3e261b"))
+	message_label.add_theme_font_size_override("font_size", roundi(27.0 * _font_scale()))
 	var ok := review_dialog.get_ok_button()
 	var cancel := review_dialog.get_cancel_button()
-	ok.text = "Start new game" if title == "Start new game" else "Continue"
+	var destructive := title == "Start new game" or title == "Import save"
+	ok.text = title if destructive else "Continue"
 	for control: Button in [ok, cancel]:
-		control.custom_minimum_size = Vector2(220.0 if control == ok else 148.0, 96.0)
+		control.custom_minimum_size = Vector2(132.0, _touch_height())
 		control.add_theme_font_size_override("font_size", roundi(28.0 * minf(_font_scale(), 1.35)))
-		Kit.button(control, "red" if control == ok and title == "Start new game" else "indigo")
-	review_dialog.confirmed.connect(action, CONNECT_ONE_SHOT)
+		Kit.button(control, "red" if control == ok and destructive else "indigo" if control == ok else "parchment")
+	_size_confirmation_actions()
+	review_dialog.confirmed.connect(func() -> void:
+		action.call()
+		_restore_confirm_focus.call_deferred()
+	, CONNECT_ONE_SHOT)
 	var dialog_width := clampi(roundi(get_viewport_rect().size.x) - 62, 460, 605)
 	review_dialog.popup_centered(Vector2i(dialog_width, 242))
 	cancel.grab_focus()
