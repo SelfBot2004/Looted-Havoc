@@ -44,6 +44,14 @@ func _slots(ui: Control, state: Dictionary) -> bool:
 	var multiplier := int(selection.get("stake_multiplier", 1))
 	var config: Variant = JSON.parse_string(FileAccess.get_file_as_string("res://data/machines/machines_v1.json"))
 	var spin := _box(ui, "Machine", "%s  •  virtual stake ×%d" % [machine, multiplier])
+	var world: Object = modules.get("world")
+	if world != null and world.has_method("world_view"):
+		var current := str((state.get("progression", {}) as Dictionary).get("world_id", "world_01"))
+		var skin: Dictionary = world.call("world_view", state, current)
+		var motifs := PackedStringArray(skin.get("themed_symbol_ids", []))
+		if not motifs.is_empty():
+			spin.add_child(ui.call("_label", "%s palette · %s" % [skin.get("name", current), " / ".join(motifs).replace("_", " ")], 14, Color("#b6efd3")))
+		spin.set_meta("motifs", motifs)
 	var result: Dictionary = ui.get("last_result")
 	for event: Variant in result.get("events", []):
 		if event is Dictionary and str(event.get("type", "")) in ["SpinResolved", "BonusAdvanced", "JackpotResolved"]:
@@ -108,7 +116,13 @@ func _reels(ui: Control, card: VBoxContainer, columns: Array, event_id: String) 
 			panel.custom_minimum_size = Vector2(0, 68)
 			panel.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 			grid.add_child(panel)
-			var label: Label = ui.call("_label", symbol.capitalize(), 13, tints.get(symbol, Color("#fff5df")))
+			var display := symbol.capitalize()
+			var themes: PackedStringArray = card.get_meta("motifs", PackedStringArray())
+			var tier := ["common", "uncommon", "rare"].find(symbol)
+			if tier >= 0 and tier < themes.size():
+				var caption := themes[tier].replace("_", " ").capitalize()
+				display += "\n" + caption
+			var label: Label = ui.call("_label", display, 13, tints.get(symbol, Color("#fff5df")))
 			label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 			label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 			panel.add_child(label)
