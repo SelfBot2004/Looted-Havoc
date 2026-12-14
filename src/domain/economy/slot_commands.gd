@@ -4,7 +4,7 @@ const Engine = preload("res://src/domain/slots/slot_engine.gd")
 const CAP := 1000000000000
 const CHOICES := [1, 2, 5, 10]
 
-static func dispatch(state: Dictionary, command: Dictionary, rng: RandomNumberGenerator) -> Dictionary:
+static func dispatch(state: Dictionary, command: Dictionary, rng: Object) -> Dictionary:
 	var draft: Dictionary = state.duplicate(true)
 	var cfg := Engine.read_config()
 	if cfg.is_empty():
@@ -15,20 +15,21 @@ static func dispatch(state: Dictionary, command: Dictionary, rng: RandomNumberGe
 	var progress: Dictionary = draft.get("progression", {})
 	var world_num := clampi(int(str(progress.get("current_world_id", progress.get("world_id", "world_01"))).get_slice("_", 1)), 1, 40)
 	var world_id := "world_%02d" % world_num
-	var current := str(draft.get("selected_machine", "machine_classic"))
+	var mstate: Dictionary = draft.get("machines", {})
+	var selection: Dictionary = mstate.get("_selection", {})
+	var current := str(selection.get("machine_id", "machine_classic"))
 	var machine_id := str(p.get("machine_id", current))
 	if not machines.has(machine_id) or world_num < int(machines[machine_id].unlock_world):
 		return {"ok":false,"error_code":"MACHINE_LOCKED"}
 	var machine: Dictionary = machines[machine_id]
-	var stake_choice := int(draft.get("selected_stake", 1))
+	var stake_choice := int(selection.get("stake_multiplier", 1))
 	var base_stake := 100 * (1 + (world_num - 1) / 5)
 	var wallet: Dictionary = draft.get("wallet", {})
 	var balance := int(wallet.get("gold", 10000))
 	var rounds: Array = draft.get("bonus_queue", [])
 	var actions: Array = draft.get("action_queue", [])
 	var pools: Dictionary = draft.get("jackpot_pools", {})
-	var tickets: Array = draft.get("jackpot_tickets", [])
-	var mstate: Dictionary = draft.get("machines", {})
+	var tickets: Array = mstate.get("_jackpot_tickets", [])
 	var m: Dictionary = mstate.get(machine_id, {"collection_meter":0,"upgrades":0})
 	var events: Array = []
 	var summary: Dictionary = {}
@@ -44,8 +45,8 @@ static func dispatch(state: Dictionary, command: Dictionary, rng: RandomNumberGe
 			var stake := int(base_stake * stake_choice)
 			if kind != "SelectMachine" and balance < stake:
 				return {"ok":false,"error_code":"INSUFFICIENT_GOLD"}
-			draft["selected_machine"] = machine_id
-			draft["selected_stake"] = stake_choice
+			selection["machine_id"] = machine_id
+			selection["stake_multiplier"] = stake_choice
 			if kind == "Spin":
 				summary = Engine.spin(machine, stake, rng)
 				var symbols: Dictionary = summary.symbols
@@ -152,7 +153,8 @@ static func dispatch(state: Dictionary, command: Dictionary, rng: RandomNumberGe
 	draft["bonus_queue"] = rounds
 	draft["action_queue"] = actions
 	draft["jackpot_pools"] = pools
-	draft["jackpot_tickets"] = tickets
+	mstate["_jackpot_tickets"] = tickets
+	mstate["_selection"] = selection
 	return {"ok":true,"state":draft,"events":events,"display_summary":summary}
 
 static func _event(cid: String, type: String, data: Dictionary) -> Dictionary:
@@ -169,7 +171,7 @@ static func _tokens(actions: Array, counts: Dictionary, cid: String, world_id: S
 		if int(counts[type]) >= 3:
 			_token(actions, cid + ":" + type, type, world_id)
 
-static func _select_bonus(cfg: Dictionary, machine: Dictionary, rng: RandomNumberGenerator) -> Dictionary:
+static func _select_bonus(cfg: Dictionary, machine: Dictionary, rng: Object) -> Dictionary:
 	var sum := 0
 	for weight in machine.bonus_weights:
 		sum += int(weight)
@@ -180,7 +182,7 @@ static func _select_bonus(cfg: Dictionary, machine: Dictionary, rng: RandomNumbe
 			return cfg.bonuses[i]
 	return cfg.bonuses[0]
 
-static func _jackpot(cfg: Dictionary, pools: Dictionary, tickets: Array, machine_id: String, stake: int, cid: String, rng: RandomNumberGenerator, paid: bool) -> void:
+static func _jackpot(cfg: Dictionary, pools: Dictionary, tickets: Array, machine_id: String, stake: int, cid: String, rng: Object, paid: bool) -> void:
 	var pool := int(pools.get(machine_id, 0))
 	if paid:
 		pool = mini(int(cfg.jackpot_pool_cap), pool + (stake * int(cfg.jackpot_contribution_percent)) / 100)
@@ -194,3 +196,10 @@ static func _jackpot(cfg: Dictionary, pools: Dictionary, tickets: Array, machine
 				pool = 0
 			break
 	pools[machine_id] = pool
+
+static func register(store: Object) -> void:
+	for kind: String in ["Spin","AdvanceBonus","ResolveJackpot","SelectMachine","SelectStake","RedeemRecovery","UpgradeMachine"]:
+		store.register_handler(kind, _handle.bind(kind))
+
+static func _handle(state: Dictionary, payload: Dictionary, ctx: Dictionary, kind: String) -> Dictionary:
+	return dispatch(state, {"id":ctx.command_id,"type":kind,"payload":payload}, ctx.rng)
