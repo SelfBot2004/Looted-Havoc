@@ -256,7 +256,8 @@ static func _treasure_command(type: String, state: Dictionary, archive: Dictiona
 			var rng: Variant = ctx.get("rng")
 			if not rng is Object: return Collections.fail("INVALID_CONFIG")
 			var progress: Dictionary = state.get("progression", {})
-			var w: int = int(progress.get("current_world_index", 1))
+			var world_id: String = str(progress.get("world_id", "world_01"))
+			var w: int = world_id.trim_prefix("world_").to_int()
 			var vault: Dictionary = script.call("begin", "treasure:" + cycle, clampi(w, 1, 40), rng)
 			if vault.is_empty(): return Collections.fail("INVALID_CONFIG")
 			runs[cycle] = {"vault": vault, "gold": 0, "completed": false}
@@ -319,5 +320,5 @@ static func view(state: Dictionary, supplied_tick: int) -> Dictionary:
 	var hunts: Array[Dictionary] = []
 	for cycle in archive.get("treasure_runs", {}):
 		var run: Dictionary = archive["treasure_runs"][cycle]
-		hunts.append({"cycle_id": cycle, "completed": run["completed"], "gold": run["gold"], "dug": run["vault"].get("dug", []).duplicate()})
+		hunts.append({"cycle_id": cycle, "completed": run["completed"], "gold": run["gold"], "dug": run["vault"].get("picked", []).duplicate(), "remaining": int(run["vault"].get("remaining", 0))})
 	return {"missions": rows, "mission_history": history, "inbox": archive.get("inbox", {}).values().duplicate(true), "seasons": seasons.duplicate(true), "active_season": _season_active(current_tick, seasons), "seen_seasons": archive.get("seen_seasons", {}).duplicate(true), "season_attempts": archive.get("season_attempts", {}).duplicate(true), "tournament": definitions.get("tournament", {}).duplicate(true), "tournament_board": board, "tournament_history": tour_history, "weekly_cycle": tournament_cycle, "treasure_hunts": hunts}
