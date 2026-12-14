@@ -499,6 +499,19 @@ func _app(ui: Control, page: String, state: Dictionary) -> bool:
 	var card := _box(ui, page, "Local only. No accounts or telemetry.")
 	if page == "Profile":
 		var profile: Dictionary = state.get("profile", {})
+		var service: Node = ui.get("store_node")
+		if service.has_method("stats_snapshot"):
+			var metrics: Dictionary = service.call("stats_snapshot")
+			for group: Array in [
+				["Machine totals", ["paid_spins", "bonus_turns", "gold_staked", "spin_gold_gross", "spin_gold_net", "jackpots_claimed", "jackpot_gold"]],
+				["Settlement totals", ["buildings_upgraded", "buildings_repaired", "worlds_completed", "seasonal_worlds_completed", "boss_clears", "prestiges"]],
+				["Rivals and rewards", ["attacks", "sabotages", "raids_completed", "raid_gold", "offline_gold", "offline_materials", "missions_completed", "cards_traded"]]]:
+				var stats := _box(ui, group[0], "Lifetime committed totals")
+				for key: String in group[1]:
+					stats.add_child(ui.call("_label", "%s: %s" % [key.capitalize(), metrics.get(key, 0)], 16, Color("#fff5df")))
+			if bool(metrics.get("ledger_capped", false)):
+				card.add_child(ui.call("_label", "One or more totals reached their storage cap.", 16, Color("#fff5df")))
+			card.add_child(ui.call("_button", "Export lifetime statistics", Callable(ui, "_export_statistics")))
 		var equipment: Dictionary = (state.get("collections", {}) as Dictionary).get("equipped", {})
 		var picked := _box(ui, "Equipped appearance")
 		for slot: Variant in equipment:
