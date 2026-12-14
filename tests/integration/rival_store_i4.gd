@@ -20,9 +20,11 @@ class RivalControls:
 	extends Control
 	var send_command: Callable
 	var last_reply := {}
-	func _card(title: String, _description: String = "") -> VBoxContainer:
+	func _card(title: String, description: String = "") -> VBoxContainer:
 		var card := VBoxContainer.new()
 		card.add_child(_label(title, 18, Color.WHITE))
+		if not description.is_empty():
+			card.add_child(_label(description, 14, Color.WHITE))
 		add_child(card)
 		return card
 	func _label(title: String, _size: int, _color: Color) -> Label:
@@ -44,6 +46,13 @@ class RivalControls:
 				if item is Button and item.text.begins_with(prefix):
 					return item
 		return null
+
+	func has_label(exact: String) -> bool:
+		for card: Node in get_children():
+			for item: Node in card.get_children():
+				if item is Label and item.text == exact:
+					return true
+		return false
 
 func _rival_controls(snapshot: Dictionary) -> RivalControls:
 	var screen := RivalControls.new()
@@ -184,6 +193,7 @@ func _checks() -> void:
 	screen.free()
 	screen = _rival_controls(store.snapshot())
 	_expect(screen.find_button("Open raid vault") == null and screen.find_button("Dig spot 1") != null, "active vault offers digs instead of busy raid launch")
+	_expect(screen.has_label("Remaining digs: 3. No additional stake.") and not screen.has_label("Raid complete"), "active raid keeps exact remaining count and no final result")
 	screen.free()
 	_expect(not Combat.vault_view(store.snapshot()).has("cells"), "unrevealed vault stays private")
 	_must("RaidDig", {"spot":0})
@@ -199,6 +209,10 @@ func _checks() -> void:
 	var final_state: Dictionary = store.snapshot()
 	var finished := Combat.vault_view(final_state)
 	_expect(finished["picked"] == [0,1,2] and int(finished["earned"]) > 0 and finished["cells"].size() == 6, "final reveal and guaranteed nonzero reward")
+	screen = _rival_controls(final_state)
+	_expect(screen.has_label("Raid complete") and screen.has_label("Vault total: %d gold." % int(finished["earned"])), "finished raid shows the saved vault total")
+	_expect(screen.find_button("Dig spot") == null, "finished raid shows no dead dig controls")
+	screen.free()
 	var sabotage: Array = []
 	for token: Dictionary in final_state["action_queue"]:
 		if token["type"] == "sabotage" and not token["claimed"]:
@@ -220,3 +234,9 @@ func _checks() -> void:
 	_expect(one_less["shields"] == int(guarded["shields"]) - 1, "sabotage removes exactly one shield charge")
 	state = store.snapshot()
 	_expect(not _issue("Sabotage", sabotage_params)["ok"] and store.snapshot() == state, "sabotage token cannot replay")
+	store.free()
+	_expect(_open().get("ok", false) and store.snapshot() == state, "completed raid save reopens exactly")
+	screen = _rival_controls(store.snapshot())
+	_expect(screen.has_label("Raid complete") and screen.has_label("Vault total: %d gold." % int(finished["earned"])), "reopened Rivals retains the completed vault total")
+	_expect(screen.find_button("Dig spot") == null, "no dead dig controls after reload")
+	screen.free()

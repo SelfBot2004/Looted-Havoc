@@ -66,17 +66,13 @@ static func execute(type: String, state: Dictionary, payload: Dictionary, ctx: D
 			return ok("CardCrafted", {"item_id": id, "craft_credit_cost": craft_cost}, {"items": {id: 1}})
 		"UpgradePet", "UpgradeHero":
 			var expected: String = "pet" if type == "UpgradePet" else "hero"
-			if item_type != expected or _count(inv, id) == 0:
-				return fail("INVALID_TARGET")
+			var quote := _companion_upgrade_quote(state, item, expected)
+			if not str(quote["error_code"]).is_empty():
+				return fail(quote["error_code"])
 			var levels: Dictionary = _ensure(companions, "levels")
-			var level: int = clampi(int(levels.get(id, 1)), 1, 5)
-			if level == 5:
-				return fail("LOCKED_CONTENT")
-			var costs: Array = item["upgrade_costs"]
-			var cost: int = int(costs[level - 1])
-			var resource: String = "pet_xp" if expected == "pet" else "hero_shards"
-			if _count(inv, resource) < cost:
-				return fail("INSUFFICIENT_RESOURCES")
+			var level: int = quote["level"]
+			var cost: int = quote["cost"]
+			var resource: String = quote["resource"]
 			_subtract(inv, resource, cost)
 			levels[id] = level + 1
 			return ok("CompanionUpgraded", {"item_id": id, "level": level + 1, "resource": resource, "cost": cost})
@@ -118,6 +114,21 @@ static func execute(type: String, state: Dictionary, payload: Dictionary, ctx: D
 			reward["items"] = {str(definition["mark"]): 1}
 			return ok("CollectionClaimed", {"set_id": set_id}, reward)
 	return fail("INVALID_COMMAND")
+
+## The collection preview and execution use the same owned/level/resource checks.
+static func _companion_upgrade_quote(state: Dictionary, item: Dictionary, expected: String) -> Dictionary:
+	var inventory: Dictionary = state.get("inventory", {})
+	var id := str(item.get("id", ""))
+	if item.get("type", "") != expected or _count(inventory, id) == 0:
+		return {"error_code":"INVALID_TARGET"}
+	var level := clampi(int(state.get("companions", {}).get("levels", {}).get(id, 1)), 1, 5)
+	if level == 5:
+		return {"level":level, "error_code":"LOCKED_CONTENT"}
+	var resource := "pet_xp" if expected == "pet" else "hero_shards"
+	var cost := int(item["upgrade_costs"][level - 1])
+	var available := _count(inventory, resource)
+	return {"level":level, "cost":cost, "available":available, "resource":resource,
+		"error_code":"INSUFFICIENT_RESOURCES" if available < cost else ""}
 
 static func _world_accessible(state: Dictionary, world_id: String) -> bool:
 	var world: Dictionary = state.get("worlds", {}).get(world_id, {})
@@ -201,6 +212,8 @@ static func view(state: Dictionary, filter: Dictionary = {}) -> Dictionary:
 		item = item.duplicate(true)
 		item["quantity"] = count
 		item["duplicates"] = maxi(0, count - 1) if item["type"] == "card" else 0
+		if item["type"] in ["pet", "hero"]:
+			item["upgrade_quote"] = _companion_upgrade_quote(state, item, str(item["type"]))
 		rows.append(item)
 	rows.sort_custom(func(a: Dictionary, b: Dictionary) -> bool:
 		match sort_key:

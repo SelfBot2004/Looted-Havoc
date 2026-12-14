@@ -100,3 +100,4 @@ Candidate slices: guard catch-up against synchronous re-entry; present machine d
 - [Batch 02](IMPROVEMENT_BATCH_02.md): reserve eligibility copy and Prestige preparation reset; verified targeted and 90-second QA.
 - [Batch 03](IMPROVEMENT_BATCH_03.md): real odds and Rival filter taps, seasonal selection, and truthful companion copy.
 - [Batch 04](IMPROVEMENT_BATCH_04.md): save encoding, actual reward credits, complete motif names, and additional persistence tests. These are slices across the checklist, not sign-off on all 78 tasks.
+- [Batch 05](IMPROVEMENT_BATCH_05.md): fixes for onboarding Back, world claims, companion requirements, raids and wallet caps. Includes reproducible frame pacing and reset interruption findings.

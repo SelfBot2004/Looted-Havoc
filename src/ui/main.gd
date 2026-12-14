@@ -603,7 +603,17 @@ func _tutorial_next() -> void:
 
 func _start_playing() -> void:
 	var result := _submit("UpdateSettings", {"tutorial": {"completed": true}})
-	if bool(result.get("ok", false)):
+	if not bool(result.get("ok", false)):
+		return
+	if page in ["Welcome", "Tutorial"]:
+		# Completed onboarding is a one-way transition. Do not push the
+		# welcome/tutorial screens into Home's ordinary Back history.
+		page_history.clear()
+		positions.erase("Welcome")
+		positions.erase("Tutorial")
+		page = "Home"
+		_draw()
+	else:
 		_go("Home")
 
 func _help() -> void:
@@ -843,6 +853,8 @@ func _submit(command_type: String, payload: Dictionary = {}) -> Dictionary:
 			var jackpot_gold_after := int(_section(_snapshot(), "wallet").get("gold", 0))
 			var credited := maxi(0, jackpot_gold_after - jackpot_gold_before)
 			_status(tr("Jackpot collected: %d gold added.") % credited if credited > 0 else tr("Jackpot collected: no gold added."), "success")
+		elif command_type == "ClaimWorldCompletion":
+			_status(tr("Completion reward claimed."), "success")
 		else:
 			_status(summary if summary is String else "")
 		if not automation_pending and auto_remaining == 0:

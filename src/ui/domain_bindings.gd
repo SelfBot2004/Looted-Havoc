@@ -87,11 +87,16 @@ func _slots(ui: Control, state: Dictionary) -> bool:
 		else:
 			_action(ui, spin, "Spin", "Spin")
 	var reel_rows := PackedStringArray()
+	var cap_note := ""
 	var result: Dictionary = ui.get("last_result")
 	for event: Variant in result.get("events", []):
 		if event is Dictionary and str(event.get("type", "")) in ["SpinResolved", "BonusAdvanced", "JackpotResolved"]:
 			var item: Dictionary = event.get("payload", {})
 			_result_summary(ui, spin, item, decorative)
+			# Older receipts don't record this delta. Don't infer it from today's balance.
+			if event.get("type") == "SpinResolved" and item.get("wallet_gold_delta") is int:
+				var credited := int(item.wallet_gold_delta)
+				cap_note = tr("Wallet limit: %d gold added.") % credited if credited > 0 else tr("Wallet limit: no gold added.")
 			var grid: Variant = item.get("grid", [])
 			if grid is Array and not grid.is_empty():
 				reel_rows.append_array(_reels(ui, spin, grid, str(event.get("id", ""))))
@@ -101,6 +106,9 @@ func _slots(ui: Control, state: Dictionary) -> bool:
 		spin.add_child(ui.call("_button", "Stop auto-spin" if spinning else "Auto-spin (up to 10 turns)", Callable(ui, "_player_stop") if spinning else Callable(ui, "_auto_spin") if bonus.is_empty() else Callable()))
 	if decorative and not bonus.is_empty():
 		_action(ui, spin, "Continue free spins", "AdvanceBonus")
+	# Keep result detail below the next action, even when the wallet hit its cap.
+	if not cap_note.is_empty():
+		spin.add_child(ui.call("_label", cap_note, 15, Color("#fff5df")))
 	# Keep the full readable transcript, but don't put it ahead of the next action.
 	for caption: String in reel_rows:
 		spin.add_child(ui.call("_label", caption, 13, Color("#fff5df")))
@@ -740,10 +748,13 @@ func _rivals(ui: Control, page: String, state: Dictionary) -> bool:
 	var vault: Dictionary = scripts["rivals"].call("vault_view", state)
 	var raid_busy := int(vault.get("remaining", 0)) > 0
 	var tokens := _rival_action_tokens(state.get("action_queue", []), world)
-	if not vault.is_empty():
-		var vault_card := _box(ui, "Raid vault", "Remaining digs: %s. No additional stake." % vault.get("remaining", vault.get("remaining_digs", "—")))
+	if raid_busy:
+		var vault_card := _box(ui, "Raid vault", "Remaining digs: %d. No additional stake." % int(vault["remaining"]))
 		for spot: int in range(6):
-			_action(ui, vault_card, "Dig spot %d" % (spot + 1), "RaidDig", {"spot": spot}, int(vault.get("remaining", 0)) > 0 and not (vault.get("picked", []) as Array).has(spot))
+			_action(ui, vault_card, "Dig spot %d" % (spot + 1), "RaidDig", {"spot": spot}, not (vault.get("picked", []) as Array).has(spot))
+	elif not vault.is_empty():
+		# This is the vault outcome, not a claim about wallet credit at its cap.
+		_box(ui, tr("Raid complete"), tr("Vault total: %d gold.") % int(vault["earned"]))
 	var offset := int(ui.get_meta("rival_offset", 0))
 	var filter: Dictionary = ui.get_meta("rival_filter", {})
 	var filter_key := str(filter.get("key", ""))
@@ -948,12 +959,8 @@ func _content(ui: Control, page: String, state: Dictionary) -> bool:
 				_action(ui, item, "Buy · %s %s" % [row["cost"], row.get("currency", "gold")], "BuyVirtualItem", {"item_id": id}, bool(row.get("affordable", false)))
 			elif page == "Collection":
 				match kind:
-					"pet", "pets":
-						_action(ui, item, "Equip pet", "EquipPet", {"item_id": id}, owned > 0)
-						_action(ui, item, "Upgrade pet", "UpgradePet", {"item_id": id}, owned > 0)
-					"hero", "heroes":
-						_action(ui, item, "Equip hero", "EquipHero", {"item_id": id}, owned > 0)
-						_action(ui, item, "Upgrade hero", "UpgradeHero", {"item_id": id}, owned > 0)
+					"pet", "hero":
+						_companion_actions(ui, item, id, kind, owned, row.get("upgrade_quote", {}))
 					"card", "cards":
 						_action(ui, item, "Recycle one duplicate", "RecycleCard", {"item_id": id, "quantity": 1}, owned > 1)
 					"avatar", "decoration", "machine_skin", "title", "cosmetics":
@@ -964,6 +971,20 @@ func _content(ui: Control, page: String, state: Dictionary) -> bool:
 						item.add_child(ui.call("_label", str(row.get("exchange", row.get("terms", ""))), 16, Color("#fff5df")))
 						item.add_child(ui.call("_button", "Review exchange", Callable(ui, "_confirm").bind("Confirm virtual trade", str(row.get("exchange", {})), Callable(ui, "_submit").bind("TradeCard", {"offer_id": id})) if bool(row.get("can_accept", false)) else Callable()))
 	return true
+
+func _companion_actions(ui: Control, card: VBoxContainer, id: String, kind: String, owned: int, quote: Dictionary) -> void:
+	var is_pet := kind == "pet"
+	var status := tr("Not owned")
+	if owned > 0:
+		var level := int(quote.get("level", 1))
+		if quote.get("error_code") == "LOCKED_CONTENT":
+			status = tr("Level %s · Max level") % level
+		elif quote.has("cost"):
+			var resource := tr("Pet XP") if is_pet else tr("Hero shards")
+			status = tr("Level %s · %s/%s %s") % [level, quote["available"], quote["cost"], resource]
+	card.add_child(ui.call("_label", status, 15, Color("#fff5df")))
+	_action(ui, card, tr("Equip pet") if is_pet else tr("Equip hero"), "EquipPet" if is_pet else "EquipHero", {"item_id":id}, owned > 0)
+	_action(ui, card, tr("Upgrade pet") if is_pet else tr("Upgrade hero"), "UpgradePet" if is_pet else "UpgradeHero", {"item_id":id}, str(quote.get("error_code", "INVALID_TARGET")).is_empty())
 
 const COLLECTION_TYPES := ["", "card", "pet", "hero", "avatar", "decoration", "machine_skin", "title", "trophy"]
 const COLLECTION_SORTS := ["name", "rarity", "world", "owned"]

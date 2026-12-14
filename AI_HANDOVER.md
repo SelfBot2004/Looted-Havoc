@@ -88,3 +88,6 @@ All combined short regressions, actual funded campaign and four-million seeded v
 
 ### Havoc improvement Batch 04
 Continue approved stabilisation from `qa/havoc-improvement-batch-04` after checking its exact [verification receipt](docs/qa/IMPROVEMENT_BATCH_04.md). The [78-item programme](docs/qa/IMPROVEMENT_PROGRAMME.md) is not complete. Keep authored artwork capped at World 25, existing save compatibility, no release, and physical Android and organic balance gates separate. Prioritise verified existing mechanics and documented defects rather than new features.
+
+### Havoc audit and Batch 05
+Use the [Batch 05 receipt](docs/qa/IMPROVEMENT_BATCH_05.md). Prioritise reset interruption recovery and separating verified-save work from presentation in a dedicated performance prototype; do not weaken save durability or retune the economy. Desktop profiling confirms real input hitches. Android emulator acceptance and Galaxy A15 performance are separate, still open gates.

@@ -119,6 +119,12 @@ PY
       godot_step "jackpot-claim-$claim" "jackpot-claim-$claim" native tests/calibration/jackpot_claim_pointer.gd "$claim"
     done
     godot_step world-motif-names world-motif-names native tests/calibration/world_motif_names.gd 320 780
+    for onboarding in skip finish; do
+      godot_step "onboarding-back-$onboarding" "onboarding-back-$onboarding" native tests/calibration/onboarding_back_pointer.gd "$onboarding"
+    done
+    godot_step world-completion-confirmation world-completion-confirmation native tests/calibration/world_completion_notice_native.gd 320 1.8
+    godot_step companion-upgrade-prerequisites companion-upgrade-prerequisites native tests/calibration/companion_upgrade_prerequisites.gd
+    godot_step paid-spin-wallet-cap paid-spin-wallet-cap native tests/calibration/paid_spin_wallet_cap_native.gd 320 1.8
     godot_step update-fixtures update-fixtures headless tests/calibration/github_update_qa.gd
   }
   full_audit() {

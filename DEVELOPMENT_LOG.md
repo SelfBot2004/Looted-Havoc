@@ -86,3 +86,6 @@ All combined short regressions, actual funded campaign and four-million seeded v
 ### 2026-12-14 — Havoc improvement Batch 04
 - Faster byte-compatible save encoding with existing durability protections; material reserve and jackpot feedback now state the actual credited amounts. Complete motif names render without changing artwork or game rules.
 - Added isolated save, collection and offline-rival coverage. Exact outcomes, commands and remaining gates: [Batch 04 QA](docs/qa/IMPROVEMENT_BATCH_04.md).
+
+### 2026-12-14 — Havoc improvement Batch 05
+- Fixed five reproducible navigation, progress feedback and amount-display defects. [Batch 05 receipt](docs/qa/IMPROVEMENT_BATCH_05.md) records targeted and combined QA plus the still-open reset recovery and frame pacing issues.

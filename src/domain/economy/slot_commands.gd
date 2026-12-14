@@ -64,7 +64,11 @@ static func dispatch(state: Dictionary, command: Dictionary, rng: Object, fixed_
 				summary["machine_id"] = machine_id
 				summary["config_version"] = cfg.version
 				var symbols: Dictionary = summary.symbols
+				var gold_before := balance
 				balance = clampi(balance + int(summary.net), 0, CAP)
+				# Preserve stake/gross/net math while recording the actual change if capped.
+				if balance - gold_before != int(summary.net):
+					summary["wallet_gold_delta"] = balance - gold_before
 				_tokens(actions, symbols, cid, world_id)
 				var target := int(machine.meter_target)
 				var meter := int(m.collection_meter) + int(symbols.meter)
