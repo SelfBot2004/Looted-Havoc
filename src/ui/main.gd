@@ -28,6 +28,8 @@ var nav: GridContainer
 var balance: Label
 var hud: HFlowContainer
 var notice: Label
+var notice_row: HBoxContainer
+var notice_icon: TextureRect
 var heading: Label
 var brand: Label
 var _font_id := ""
@@ -174,9 +176,22 @@ func _construct() -> void:
 	hud.add_theme_constant_override("h_separation", 8)
 	hud.add_theme_constant_override("v_separation", 5)
 	layout.add_child(hud)
+	notice_row = HBoxContainer.new()
+	notice_row.add_theme_constant_override("separation", 8)
+	notice_row.visible = false
+	layout.add_child(notice_row)
+	notice_icon = TextureRect.new()
+	notice_icon.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	notice_icon.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_CENTERED
+	notice_icon.custom_minimum_size = Vector2(38.0, 38.0)
+	notice_icon.size_flags_vertical = Control.SIZE_SHRINK_BEGIN
+	notice_icon.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	notice_icon.visible = false
+	notice_row.add_child(notice_icon)
 	notice = _label("", 16, AMBER)
+	notice.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	notice.visible = false
-	layout.add_child(notice)
+	notice_row.add_child(notice)
 	var divider := ColorRect.new()
 	divider.color = SHELL_RULE
 	divider.custom_minimum_size.y = 2
@@ -387,9 +402,13 @@ func _font_scale() -> float:
 	var configured: Dictionary = store_node.call("settings_snapshot")
 	return clampf(float(_section(configured, "accessibility").get("font_scale", 1.0)), 0.85, 1.8)
 
-func _status(message: String) -> void:
+func _status(message: String, feedback: String = "") -> void:
 	notice.text = message
 	notice.visible = not message.is_empty()
+	notice_row.visible = notice.visible
+	# The existing readable message is the source of truth; glyph is redundant.
+	notice_icon.texture = Kit.texture("status/" + feedback) if notice.visible and feedback in ["info", "success", "warning"] else null
+	notice_icon.visible = notice_icon.texture != null
 
 func _go(next: String) -> void:
 	if page == next:
@@ -433,7 +452,10 @@ func _back() -> void:
 	elif not page_history.is_empty():
 		positions[page] = scroll.scroll_vertical
 		_stop_auto()
+		var leaving_recovery := page == "Save and recovery"
 		page = page_history.pop_back()
+		if leaving_recovery:
+			_status("")
 		_draw()
 	elif page != "Home":
 		_go("Home")
@@ -582,47 +604,47 @@ func _pick_export() -> void:
 	var result: Dictionary = store_node.call("export_save")
 	var json_text := str(result.get("json", ""))
 	if not bool(result.get("ok", false)) or json_text.is_empty():
-		_status("No valid progress to export.")
+		_status("No valid progress to export.", "warning")
 		return
 	var picker: Script = load("res://src/core/document_picker.gd")
 	picker_pending = true
 	if int(picker.call("pick_export", json_text, "looted-havoc-save.json", _export_finished)) != OK:
 		picker_pending = false
-		_status("File picker unavailable. Use the text backup instead.")
+		_status("File picker unavailable. Use the text backup instead.", "info")
 
 func _export_finished(result: Dictionary) -> void:
 	picker_pending = false
 	if bool(result.get("ok", false)):
-		_status("Backup saved.")
+		_status("Backup saved.", "success")
 	elif str(result.get("error_code", "")) != "CANCELLED":
-		_status("Could not write the backup. Your in-game save was not changed.")
+		_status("Could not write the backup. Your in-game save was not changed.", "warning")
 
 func _pick_import() -> void:
 	var picker: Script = load("res://src/core/document_picker.gd")
 	picker_pending = true
 	if int(picker.call("pick_import", _import_picked)) != OK:
 		picker_pending = false
-		_status("File picker unavailable. Paste an exported save instead.")
+		_status("File picker unavailable. Paste an exported save instead.", "info")
 
 func _import_picked(result: Dictionary) -> void:
 	picker_pending = false
 	if bool(result.get("ok", false)):
 		_preview_raw(str(result.get("json", "")))
 	elif str(result.get("error_code", "")) != "CANCELLED":
-		_status("Could not open that backup. Your current progress was not changed.")
+		_status("Could not open that backup. Your current progress was not changed.", "warning")
 
 func _export() -> void:
 	var result: Dictionary = store_node.call("export_save")
 	var value: String = str(result.get("json", result.get("text", "")))
 	if not bool(result.get("ok", false)) or value.is_empty():
-		_status("Save could not be exported.")
+		_status("Save could not be exported.", "warning")
 		return
 	var field := TextEdit.new()
 	field.text = value
 	field.editable = false
 	field.custom_minimum_size.y = 150.0
 	body.add_child(field)
-	_status("Select and copy the exported save text.")
+	_status("Select and copy the exported save text.", "info")
 
 func _preview_import(input: TextEdit) -> void:
 	_preview_raw(input.text)
@@ -630,7 +652,7 @@ func _preview_import(input: TextEdit) -> void:
 func _preview_raw(raw: String) -> void:
 	var preview: Dictionary = store_node.call("preview_import", raw)
 	if not bool(preview.get("ok", false)):
-		_status("Save could not be read. Your progress was not changed.")
+		_status("Save could not be read. Your progress was not changed.", "warning")
 		return
 	var tick := int(preview.get("save_tick", 0))
 	var date := Time.get_datetime_string_from_unix_time(tick, true) + " UTC" if tick > 0 else "Unknown date"
@@ -651,7 +673,7 @@ func _finish_load(result: Dictionary) -> void:
 		ready_to_play = true
 		_go("Welcome")
 	else:
-		_status("Could not change saves. Your current progress was not replaced.")
+		_status("Could not change saves. Your current progress was not replaced.", "warning")
 
 func _cancel_confirm() -> void:
 	# An Android Back or Escape must not leave an actionable save callback.

@@ -713,7 +713,13 @@ func _content(ui: Control, page: String, state: Dictionary) -> bool:
 		var rows: Array = group.values() if group is Dictionary else group if group is Array else []
 		if page == "Collection" and key == "items":
 			if rows.is_empty():
-				_box(ui, "No matching items", "Try a different search or clear the filters.")
+				var empty := _box(ui, "No matching items", "Try a different search or clear the filters.")
+				if not bool(ui.get_meta("collection_controls_open", false)):
+					empty.add_child(ui.call("_button", "Clear filters", _clear_filter.bind(ui)))
+				var sketch := Kit.marker("collection/no_matches", 98.0, "collection-no-matches")
+				if sketch != null:
+					sketch.custom_minimum_size.y = 78.0 if float(ui.call("_font_scale")) >= 1.55 else 98.0
+					empty.add_child(sketch)
 			var offset := clampi(int(ui.get_meta("item_offset", 0)), 0, maxi(0, rows.size() - 1))
 			if rows.size() > 24:
 				_collection_pager(ui, offset, rows.size())

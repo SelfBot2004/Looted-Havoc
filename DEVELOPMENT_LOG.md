@@ -70,3 +70,7 @@ All combined short regressions, actual funded campaign and four-million seeded v
 - Preserved the reusable World art layout registry and scoped manifest IDs. Integrated World 5 art and Ancient Emperor entry, then World 6 art. Individual QA branches retain the reviewed art without merging to main or publishing an APK.
 - Desktop portrait QA: World 5, 206 graphical checks; World 6, 553 graphical checks. Funded campaign test: 20 worlds, 500 upgrades and four bosses; graphics coverage is only through World 6.
 - Shared UI: 11 More route icons, seven new; high-text reel action moved above the result summary without altering spin logic. Added a regression for the large-text free-spin action at 320 px. No physical handset checks.
+
+### 2026-12-14 — Campaign art through World 9 and later reference work
+- Added reviewed Viking Kingdom, Medieval England, and Feudal Japan assets and exact runtime placement. World 7's staged fortress sequence was corrected before approval. All three worlds passed rendered portrait checks; cumulative Godot art smoke includes 374 manifest records.
+- Shared changes add a search-empty illustration and direct Clear filters action, plus accessible recovery status cues. The four reference-based ideas are tracked separately in docs/qa/LATER_VISUAL_REFERENCE_BACKLOG.md. Do not infer that those features are already implemented.

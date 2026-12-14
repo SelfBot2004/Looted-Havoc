@@ -4,7 +4,7 @@
 
 Current target: complete the integrated, illustrated campaign through World 20 first. Five workers each own a different world through asset generation, runtime integration and QA; the sixth owns reusable UI and other shared assets. Do not regenerate already approved art. Record canonical IDs, asset hashes, mergeable manifest/layout data and on-screen evidence. Release and physical-device verification are separate.
 
-Worlds 1–6 now have reviewed art in the QA branch chain. World 5 includes the Ancient Emperor fight and handoff to World 6; World 6 includes all five buildings and associated art. A funded desktop regression passed 500 upgrades across Worlds 1–20 and four bosses; this does not establish art completeness beyond World 6, balance, or handset behavior. Worlds 7–11 are the next parallel lanes. Earlier first-pass records below are historical.
+Worlds 1–9 now have reviewed art in the QA branch chain. World 5 includes the Ancient Emperor fight and handoff to World 6; World 6 includes all five buildings and associated art. A funded desktop regression passed 500 upgrades across Worlds 1–20 and four bosses; this does not establish art completeness beyond World 9, balance, or handset behavior. Worlds 10–14 are the next parallel lanes. Earlier first-pass records below are historical.
 
 
 ## Current checkpoint: I4 first six-lane pass finished; device and balance gates still open
