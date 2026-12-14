@@ -33,10 +33,16 @@ var started := false
 var catchup_cancelled := false
 var automation_pending := false
 var app_foreground := true
+var catchup_in_progress := false
+var picker_pending := false
+var music: AudioStreamPlayer
+const WorldMotif = preload("res://src/ui/world_motif.gd")
 
 func _ready() -> void:
 	session_nonce = "%d-%d" % [Time.get_ticks_usec(), randi()]
 	_construct()
+	music = WorldMotif.new()
+	add_child(music)
 	get_viewport().size_changed.connect(_apply_safe_area)
 	_apply_safe_area()
 	store_node = get_node_or_null("/root/GameStore")
@@ -88,6 +94,20 @@ func _catch_up() -> void:
 			return
 		previous_remaining = remaining
 		_status("Checking local progress: %d hours remaining" % ceili(remaining / 3600.0))
+
+func _resume_catch_up() -> void:
+	if not started or not ready_to_play or not app_foreground or catchup_in_progress or picker_pending or review_dialog.visible:
+		return
+	catchup_in_progress = true
+	catchup_cancelled = false
+	var prior_page := page
+	positions[page] = scroll.scroll_vertical
+	page = "Checking local progress"
+	_draw()
+	await _catch_up()
+	page = prior_page
+	catchup_in_progress = false
+	_draw()
 
 func _pause_catch_up() -> void:
 	catchup_cancelled = true
@@ -225,8 +245,13 @@ func _notification(what: int) -> void:
 	if what == NOTIFICATION_APPLICATION_PAUSED or what == NOTIFICATION_APPLICATION_FOCUS_OUT:
 		app_foreground = false
 		_stop_auto()
+		if music != null:
+			music.stream_paused = true
 	elif what == NOTIFICATION_APPLICATION_RESUMED or what == NOTIFICATION_APPLICATION_FOCUS_IN:
 		app_foreground = true
+		_sync_music(_snapshot())
+		if what == NOTIFICATION_APPLICATION_RESUMED:
+			_resume_catch_up.call_deferred()
 	elif what == NOTIFICATION_WM_GO_BACK_REQUEST:
 		_back()
 
@@ -258,6 +283,7 @@ func _section(state: Dictionary, key: String) -> Dictionary:
 func _draw() -> void:
 	var state := _snapshot()
 	var wallet := _section(state, "wallet")
+	_sync_music(state)
 	for node: Node in body.get_children():
 		body.remove_child(node)
 		node.queue_free()
@@ -287,6 +313,16 @@ func _draw() -> void:
 	else:
 		_domain_page(state)
 	scroll.set_deferred("scroll_vertical", int(positions.get(page, 0)))
+
+func _sync_music(state: Dictionary) -> void:
+	if music == null or store_node == null:
+		return
+	var settings: Dictionary = store_node.call("settings_snapshot")
+	var progression := _section(state, "progression")
+	var world_key := str(progression.get("seasonal_world_id", ""))
+	if world_key.is_empty():
+		world_key = str(progression.get("world_id", "world_01"))
+	music.call("configure", world_key, ready_to_play and bool(_section(settings, "audio").get("music", true)), app_foreground)
 
 func _welcome() -> void:
 	_card("Build your village. Bother the neighbours.", "Gold, gems and materials are earned in-game. Rival players are simulated AI. No accounts, purchases or cash prizes.")
@@ -329,10 +365,13 @@ func _pick_export() -> void:
 		_status("No valid progress to export.")
 		return
 	var picker: Script = load("res://src/core/document_picker.gd")
+	picker_pending = true
 	if int(picker.call("pick_export", json_text, "looted-havoc-save.json", _export_finished)) != OK:
+		picker_pending = false
 		_status("File picker unavailable. Use the text backup instead.")
 
 func _export_finished(result: Dictionary) -> void:
+	picker_pending = false
 	if bool(result.get("ok", false)):
 		_status("Backup saved.")
 	elif str(result.get("error_code", "")) != "CANCELLED":
@@ -340,10 +379,13 @@ func _export_finished(result: Dictionary) -> void:
 
 func _pick_import() -> void:
 	var picker: Script = load("res://src/core/document_picker.gd")
+	picker_pending = true
 	if int(picker.call("pick_import", _import_picked)) != OK:
+		picker_pending = false
 		_status("File picker unavailable. Paste an exported save instead.")
 
 func _import_picked(result: Dictionary) -> void:
+	picker_pending = false
 	if bool(result.get("ok", false)):
 		_preview_raw(str(result.get("json", "")))
 	elif str(result.get("error_code", "")) != "CANCELLED":
@@ -370,7 +412,10 @@ func _preview_raw(raw: String) -> void:
 	if not bool(preview.get("ok", false)):
 		_status("Save could not be read. Your progress was not changed.")
 		return
-	_confirm("Import save", "This replaces active progress. Imported revision: %s" % preview.get("revision", "unknown"), _import_save.bind(raw))
+	var tick := int(preview.get("save_tick", 0))
+	var date := Time.get_datetime_string_from_unix_time(tick, true) + " UTC" if tick > 0 else "Unknown date"
+	var summary := "%s · %s · revision %s · %s" % [preview.get("profile", "Local player"), preview.get("world_id", ""), preview.get("revision", "unknown"), date]
+	_confirm("Import save", "This replaces active progress.\n" + summary, _import_save.bind(raw))
 
 func _import_save(raw: String) -> void:
 	_finish_load(store_node.call("import_save", raw, true))
@@ -402,7 +447,7 @@ func _domain_page(state: Dictionary) -> void:
 	_card("Not available yet", "This screen will use committed local game data when its domain is connected.")
 
 func _schedule_automation(result: Dictionary) -> void:
-	if not started or not app_foreground or automation_pending or auto_remaining > 0 or not bool(result.get("ok", false)):
+	if not started or not app_foreground or catchup_in_progress or automation_pending or auto_remaining > 0 or not bool(result.get("ok", false)):
 		return
 	automation_pending = true
 	_run_automation.call_deferred()
