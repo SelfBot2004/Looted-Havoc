@@ -1,5 +1,5 @@
 {
-  "revision": "world-19-integrated",
+  "revision": "world-20-integrated",
   "base": "c26b748939bc7f5e575a8db40daaf15675dac238",
   "date": "2026-12-14",
   "source": "Original OpenAI image generation for Looted Havoc under applicable service terms. No external assets. Crops and alpha normalization derived from masters.",
@@ -24317,6 +24317,1338 @@
         "bytes": 425020
       },
       "source": "Original reference-guided game illustration; see WORLD_19_ART.md."
+    },
+    {
+      "id": "b_20_01/stage_1",
+      "source_box": [
+        22,
+        115,
+        351,
+        366
+      ],
+      "source_component_px": [
+        327,
+        249
+      ],
+      "path": "world_20/b_20_01/s01.png",
+      "status": "REVIEWED",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 57552,
+        "sha256": "c930b99f63e3dfbec32c9232d085c933844d982bd82518395ec9ca8c98ff5f27",
+        "footline_alpha128": 379
+      },
+      "type": "building",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1.0
+      ],
+      "revision": "world20-isolated",
+      "source": {
+        "master": "ab/master.png",
+        "master_sha256": "c968645b6c84c7d0fb5caf585e77a7a4d345fcb8c1934e1fbb8a2a7742478e66",
+        "prompt": "ab/prompt.txt",
+        "runtime_path": "world_20/b_20_01/s01.png"
+      }
+    },
+    {
+      "id": "b_20_01/stage_2",
+      "source_box": [
+        394,
+        108,
+        733,
+        363
+      ],
+      "source_component_px": [
+        337,
+        253
+      ],
+      "path": "world_20/b_20_01/s02.png",
+      "status": "REVIEWED",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 102559,
+        "sha256": "f61ff640612c1fe451a630bb3e882c8c2d511e0a4621ba3aff4da5d3c0df2a03",
+        "footline_alpha128": 379
+      },
+      "type": "building",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1.0
+      ],
+      "revision": "world20-isolated",
+      "source": {
+        "master": "ab/master.png",
+        "master_sha256": "c968645b6c84c7d0fb5caf585e77a7a4d345fcb8c1934e1fbb8a2a7742478e66",
+        "prompt": "ab/prompt.txt",
+        "runtime_path": "world_20/b_20_01/s02.png"
+      }
+    },
+    {
+      "id": "b_20_01/stage_3",
+      "source_box": [
+        782,
+        78,
+        1145,
+        367
+      ],
+      "source_component_px": [
+        361,
+        287
+      ],
+      "path": "world_20/b_20_01/s03.png",
+      "status": "REVIEWED",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 142865,
+        "sha256": "d8ebc22bcb810e16edc7adbb43bb6123d2b3442418fb0d3399964aecfc1e4e97",
+        "footline_alpha128": 379
+      },
+      "type": "building",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1.0
+      ],
+      "revision": "world20-isolated",
+      "source": {
+        "master": "ab/master.png",
+        "master_sha256": "c968645b6c84c7d0fb5caf585e77a7a4d345fcb8c1934e1fbb8a2a7742478e66",
+        "prompt": "ab/prompt.txt",
+        "runtime_path": "world_20/b_20_01/s03.png"
+      }
+    },
+    {
+      "id": "b_20_01/stage_4",
+      "source_box": [
+        1194,
+        54,
+        1548,
+        369
+      ],
+      "source_component_px": [
+        352,
+        313
+      ],
+      "path": "world_20/b_20_01/s04.png",
+      "status": "REVIEWED",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 188114,
+        "sha256": "d2dd81f81281ae0cfbee061dd339929e36b004b83e8394afca3d5b340160b56d",
+        "footline_alpha128": 379
+      },
+      "type": "building",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1.0
+      ],
+      "revision": "world20-isolated",
+      "source": {
+        "master": "ab/master.png",
+        "master_sha256": "c968645b6c84c7d0fb5caf585e77a7a4d345fcb8c1934e1fbb8a2a7742478e66",
+        "prompt": "ab/prompt.txt",
+        "runtime_path": "world_20/b_20_01/s04.png"
+      }
+    },
+    {
+      "id": "b_20_01/stage_5",
+      "source_box": [
+        1582,
+        0,
+        1977,
+        370
+      ],
+      "source_component_px": [
+        393,
+        368
+      ],
+      "path": "world_20/b_20_01/s05.png",
+      "status": "REVIEWED",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 226122,
+        "sha256": "40a0968f44fd3e4c94daff3fc9082198f7d94b29ec1f5abbb46aecb21417dc58",
+        "footline_alpha128": 379
+      },
+      "type": "building",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1.0
+      ],
+      "revision": "world20-isolated",
+      "source": {
+        "master": "ab/master.png",
+        "master_sha256": "c968645b6c84c7d0fb5caf585e77a7a4d345fcb8c1934e1fbb8a2a7742478e66",
+        "prompt": "ab/prompt.txt",
+        "runtime_path": "world_20/b_20_01/s05.png"
+      }
+    },
+    {
+      "id": "b_20_02/stage_1",
+      "source_box": [
+        2,
+        520,
+        314,
+        761
+      ],
+      "source_component_px": [
+        310,
+        239
+      ],
+      "path": "world_20/b_20_02/s01.png",
+      "status": "REVIEWED",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 66452,
+        "sha256": "6668fc4789b09d0e134d08040c3a37cbae2e0c713c039034986f766ac790d10c",
+        "footline_alpha128": 379
+      },
+      "type": "building",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1.0
+      ],
+      "revision": "world20-isolated",
+      "source": {
+        "master": "ab/master.png",
+        "master_sha256": "c968645b6c84c7d0fb5caf585e77a7a4d345fcb8c1934e1fbb8a2a7742478e66",
+        "prompt": "ab/prompt.txt",
+        "runtime_path": "world_20/b_20_02/s01.png"
+      }
+    },
+    {
+      "id": "b_20_02/stage_2",
+      "source_box": [
+        332,
+        449,
+        654,
+        762
+      ],
+      "source_component_px": [
+        320,
+        311
+      ],
+      "path": "world_20/b_20_02/s02.png",
+      "status": "REVIEWED",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 112302,
+        "sha256": "db048e1b85df6083036e50ecbeb7c6c5cc8c22224647cead23eb7f82caa8447e",
+        "footline_alpha128": 379
+      },
+      "type": "building",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1.0
+      ],
+      "revision": "world20-isolated",
+      "source": {
+        "master": "ab/master.png",
+        "master_sha256": "c968645b6c84c7d0fb5caf585e77a7a4d345fcb8c1934e1fbb8a2a7742478e66",
+        "prompt": "ab/prompt.txt",
+        "runtime_path": "world_20/b_20_02/s02.png"
+      }
+    },
+    {
+      "id": "b_20_02/stage_3",
+      "source_box": [
+        673,
+        435,
+        1053,
+        762
+      ],
+      "source_component_px": [
+        377,
+        324
+      ],
+      "path": "world_20/b_20_02/s03.png",
+      "status": "REVIEWED",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 132137,
+        "sha256": "3f3a9b73a00f5bb9f01355911530559bfd9338d8a9007c7710849815c5f7e7aa",
+        "footline_alpha128": 379
+      },
+      "type": "building",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1.0
+      ],
+      "revision": "world20-isolated",
+      "source": {
+        "master": "ab/master.png",
+        "master_sha256": "c968645b6c84c7d0fb5caf585e77a7a4d345fcb8c1934e1fbb8a2a7742478e66",
+        "prompt": "ab/prompt.txt",
+        "runtime_path": "world_20/b_20_02/s03.png"
+      }
+    },
+    {
+      "id": "b_20_02/stage_4",
+      "source_box": [
+        1067,
+        424,
+        1454,
+        762
+      ],
+      "source_component_px": [
+        384,
+        336
+      ],
+      "path": "world_20/b_20_02/s04.png",
+      "status": "REVIEWED",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 170429,
+        "sha256": "230c0d3b58ae794bd5c1780e7ac2228a51fa841f3666601a2ecb8174545aff7b",
+        "footline_alpha128": 379
+      },
+      "type": "building",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1.0
+      ],
+      "revision": "world20-isolated",
+      "source": {
+        "master": "ab/master.png",
+        "master_sha256": "c968645b6c84c7d0fb5caf585e77a7a4d345fcb8c1934e1fbb8a2a7742478e66",
+        "prompt": "ab/prompt.txt",
+        "runtime_path": "world_20/b_20_02/s04.png"
+      }
+    },
+    {
+      "id": "b_20_02/stage_5",
+      "source_box": [
+        1463,
+        419,
+        1983,
+        764
+      ],
+      "source_component_px": [
+        518,
+        342
+      ],
+      "path": "world_20/b_20_02/s05.png",
+      "status": "REVIEWED",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 158993,
+        "sha256": "27af9fa7e0ea67204f351f6dbb7850b0821f6ad095c160329e9e23d0bd6e1cd3",
+        "footline_alpha128": 379
+      },
+      "type": "building",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1.0
+      ],
+      "revision": "world20-isolated",
+      "source": {
+        "master": "ab/master.png",
+        "master_sha256": "c968645b6c84c7d0fb5caf585e77a7a4d345fcb8c1934e1fbb8a2a7742478e66",
+        "prompt": "ab/prompt.txt",
+        "runtime_path": "world_20/b_20_02/s05.png"
+      }
+    },
+    {
+      "id": "b_20_03/stage_1",
+      "source_box": [
+        10,
+        166,
+        336,
+        327
+      ],
+      "source_component_px": [
+        324,
+        159
+      ],
+      "path": "world_20/b_20_03/s01.png",
+      "status": "REVIEWED",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 41726,
+        "sha256": "f2f787754e656410a9cc6332d7950dcfda01f1b6dd5134ed74de926775e39c4f",
+        "footline_alpha128": 379
+      },
+      "type": "building",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1.0
+      ],
+      "revision": "world20-isolated",
+      "source": {
+        "master": "cd/master.png",
+        "master_sha256": "d07be664cc8a137ad87459972ba6d877616a5ed5bd5eccb68130734385518383",
+        "prompt": "cd/prompt.txt",
+        "runtime_path": "world_20/b_20_03/s01.png"
+      }
+    },
+    {
+      "id": "b_20_03/stage_2",
+      "source_box": [
+        351,
+        134,
+        714,
+        328
+      ],
+      "source_component_px": [
+        361,
+        191
+      ],
+      "path": "world_20/b_20_03/s02.png",
+      "status": "REVIEWED",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 64903,
+        "sha256": "ceebf5abfa5cedbd6e97d5472f06fc84a6d394a273134a488d7ced523c656762",
+        "footline_alpha128": 379
+      },
+      "type": "building",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1.0
+      ],
+      "revision": "world20-isolated",
+      "source": {
+        "master": "cd/master.png",
+        "master_sha256": "d07be664cc8a137ad87459972ba6d877616a5ed5bd5eccb68130734385518383",
+        "prompt": "cd/prompt.txt",
+        "runtime_path": "world_20/b_20_03/s02.png"
+      }
+    },
+    {
+      "id": "b_20_03/stage_3",
+      "source_box": [
+        726,
+        114,
+        1088,
+        329
+      ],
+      "source_component_px": [
+        359,
+        213
+      ],
+      "path": "world_20/b_20_03/s03.png",
+      "status": "REVIEWED",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 101781,
+        "sha256": "98e093eba5915ad5503242a84c67cb388501fef3d853dcd6d488f1cbef5ab591",
+        "footline_alpha128": 379
+      },
+      "type": "building",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1.0
+      ],
+      "revision": "world20-isolated",
+      "source": {
+        "master": "cd/master.png",
+        "master_sha256": "d07be664cc8a137ad87459972ba6d877616a5ed5bd5eccb68130734385518383",
+        "prompt": "cd/prompt.txt",
+        "runtime_path": "world_20/b_20_03/s03.png"
+      }
+    },
+    {
+      "id": "b_20_03/stage_4",
+      "source_box": [
+        1101,
+        82,
+        1508,
+        326
+      ],
+      "source_component_px": [
+        404,
+        242
+      ],
+      "path": "world_20/b_20_03/s04.png",
+      "status": "REVIEWED",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 130530,
+        "sha256": "67f558e51a30443e5ed39a6b2ff79c5745b5154462e2a728ca5f2e910b6b922f",
+        "footline_alpha128": 379
+      },
+      "type": "building",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1.0
+      ],
+      "revision": "world20-isolated",
+      "source": {
+        "master": "cd/master.png",
+        "master_sha256": "d07be664cc8a137ad87459972ba6d877616a5ed5bd5eccb68130734385518383",
+        "prompt": "cd/prompt.txt",
+        "runtime_path": "world_20/b_20_03/s04.png"
+      }
+    },
+    {
+      "id": "b_20_03/stage_5",
+      "source_box": [
+        1522,
+        37,
+        1983,
+        325
+      ],
+      "source_component_px": [
+        459,
+        285
+      ],
+      "path": "world_20/b_20_03/s05.png",
+      "status": "REVIEWED",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 161454,
+        "sha256": "85fc4b67f9c047828d661c19d6fb395880f6639af5a34c2504108bb22ae1619f",
+        "footline_alpha128": 379
+      },
+      "type": "building",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1.0
+      ],
+      "revision": "world20-isolated",
+      "source": {
+        "master": "cd/master.png",
+        "master_sha256": "d07be664cc8a137ad87459972ba6d877616a5ed5bd5eccb68130734385518383",
+        "prompt": "cd/prompt.txt",
+        "runtime_path": "world_20/b_20_03/s05.png"
+      }
+    },
+    {
+      "id": "b_20_04/stage_1",
+      "source_box": [
+        17,
+        517,
+        328,
+        754
+      ],
+      "source_component_px": [
+        308,
+        234
+      ],
+      "path": "world_20/b_20_04/s01.png",
+      "status": "REVIEWED",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 68972,
+        "sha256": "35ef3c4616d61e384e5428f584bfebee792f21f99301275e47d4279fdd5d9af7",
+        "footline_alpha128": 379
+      },
+      "type": "building",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1.0
+      ],
+      "revision": "world20-isolated",
+      "source": {
+        "master": "cd/master.png",
+        "master_sha256": "d07be664cc8a137ad87459972ba6d877616a5ed5bd5eccb68130734385518383",
+        "prompt": "cd/prompt.txt",
+        "runtime_path": "world_20/b_20_04/s01.png"
+      }
+    },
+    {
+      "id": "b_20_04/stage_2",
+      "source_box": [
+        346,
+        465,
+        711,
+        755
+      ],
+      "source_component_px": [
+        362,
+        288
+      ],
+      "path": "world_20/b_20_04/s02.png",
+      "status": "REVIEWED",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 113924,
+        "sha256": "b7a467b45d056e440bb5c1fe6b17b4209692be7c94c8ef93f1da321c7ed8f0aa",
+        "footline_alpha128": 379
+      },
+      "type": "building",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1.0
+      ],
+      "revision": "world20-isolated",
+      "source": {
+        "master": "cd/master.png",
+        "master_sha256": "d07be664cc8a137ad87459972ba6d877616a5ed5bd5eccb68130734385518383",
+        "prompt": "cd/prompt.txt",
+        "runtime_path": "world_20/b_20_04/s02.png"
+      }
+    },
+    {
+      "id": "b_20_04/stage_3",
+      "source_box": [
+        725,
+        410,
+        1102,
+        755
+      ],
+      "source_component_px": [
+        374,
+        343
+      ],
+      "path": "world_20/b_20_04/s03.png",
+      "status": "REVIEWED",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 164558,
+        "sha256": "0f946518d0cefdcfd1bf6d1d1fc60114aeeebebd2d92cbc1e78c585fa3fff451",
+        "footline_alpha128": 379
+      },
+      "type": "building",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1.0
+      ],
+      "revision": "world20-isolated",
+      "source": {
+        "master": "cd/master.png",
+        "master_sha256": "d07be664cc8a137ad87459972ba6d877616a5ed5bd5eccb68130734385518383",
+        "prompt": "cd/prompt.txt",
+        "runtime_path": "world_20/b_20_04/s03.png"
+      }
+    },
+    {
+      "id": "b_20_04/stage_4",
+      "source_box": [
+        1109,
+        370,
+        1515,
+        755
+      ],
+      "source_component_px": [
+        402,
+        383
+      ],
+      "path": "world_20/b_20_04/s04.png",
+      "status": "REVIEWED",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 202408,
+        "sha256": "784eaf13c5c8fdf4fd0177aa8ea5e08b43b387f5236c42f0dd2aba31e530af5a",
+        "footline_alpha128": 379
+      },
+      "type": "building",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1.0
+      ],
+      "revision": "world20-isolated",
+      "source": {
+        "master": "cd/master.png",
+        "master_sha256": "d07be664cc8a137ad87459972ba6d877616a5ed5bd5eccb68130734385518383",
+        "prompt": "cd/prompt.txt",
+        "runtime_path": "world_20/b_20_04/s04.png"
+      }
+    },
+    {
+      "id": "b_20_04/stage_5",
+      "source_box": [
+        1523,
+        355,
+        1974,
+        755
+      ],
+      "source_component_px": [
+        449,
+        398
+      ],
+      "path": "world_20/b_20_04/s05.png",
+      "status": "REVIEWED",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 225405,
+        "sha256": "4e2f679368c51b68cc3aef79975a4de4345ee6724c360c440b33eaef1f18f7a2",
+        "footline_alpha128": 379
+      },
+      "type": "building",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1.0
+      ],
+      "revision": "world20-isolated",
+      "source": {
+        "master": "cd/master.png",
+        "master_sha256": "d07be664cc8a137ad87459972ba6d877616a5ed5bd5eccb68130734385518383",
+        "prompt": "cd/prompt.txt",
+        "runtime_path": "world_20/b_20_04/s05.png"
+      }
+    },
+    {
+      "id": "b_20_05/stage_1",
+      "type": "building",
+      "path": "world_20/b_20_05/s01.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "source_box": [
+        24,
+        78,
+        304,
+        378
+      ],
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 82752,
+        "sha256": "947c0c65fbcdb2769dc6faaa7461e69a9aa02fdd16b056db752e8a8bc7ad8d83"
+      },
+      "pivot": [
+        0.5,
+        1.0
+      ],
+      "revision": "world20-isolated",
+      "source": {
+        "master": "e/master.png",
+        "master_sha256": "f68481cadc01475582ff4100c73f2d2351a81877be61944eda80cc4e2e990472",
+        "prompt": "e/prompt.txt",
+        "runtime_path": "world_20/b_20_05/s01.png"
+      }
+    },
+    {
+      "id": "b_20_05/stage_2",
+      "type": "building",
+      "path": "world_20/b_20_05/s02.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "source_box": [
+        359,
+        42,
+        677,
+        378
+      ],
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 113241,
+        "sha256": "5f22800fad3f78c65e420014a55ba2c71456f4d9327610807ee9c98859f2257f"
+      },
+      "pivot": [
+        0.5,
+        1.0
+      ],
+      "revision": "world20-isolated",
+      "source": {
+        "master": "e/master.png",
+        "master_sha256": "f68481cadc01475582ff4100c73f2d2351a81877be61944eda80cc4e2e990472",
+        "prompt": "e/prompt.txt",
+        "runtime_path": "world_20/b_20_05/s02.png"
+      }
+    },
+    {
+      "id": "b_20_05/stage_3",
+      "type": "building",
+      "path": "world_20/b_20_05/s03.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "source_box": [
+        713,
+        37,
+        1117,
+        379
+      ],
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 132012,
+        "sha256": "78846fbff675128f2a2c5e7ae78084a24e197fb135e095d92c66082e881754c9"
+      },
+      "pivot": [
+        0.5,
+        1.0
+      ],
+      "revision": "world20-isolated",
+      "source": {
+        "master": "e/master.png",
+        "master_sha256": "f68481cadc01475582ff4100c73f2d2351a81877be61944eda80cc4e2e990472",
+        "prompt": "e/prompt.txt",
+        "runtime_path": "world_20/b_20_05/s03.png"
+      }
+    },
+    {
+      "id": "b_20_05/stage_4",
+      "type": "building",
+      "path": "world_20/b_20_05/s04.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "source_box": [
+        1145,
+        12,
+        1541,
+        379
+      ],
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 173475,
+        "sha256": "3d5d7a2239831b57fe400fa333aae9009606c18f1d47657cd188d3de885df309"
+      },
+      "pivot": [
+        0.5,
+        1.0
+      ],
+      "revision": "world20-isolated",
+      "source": {
+        "master": "e/master.png",
+        "master_sha256": "f68481cadc01475582ff4100c73f2d2351a81877be61944eda80cc4e2e990472",
+        "prompt": "e/prompt.txt",
+        "runtime_path": "world_20/b_20_05/s04.png"
+      }
+    },
+    {
+      "id": "b_20_05/stage_5",
+      "type": "building",
+      "path": "world_20/b_20_05/s05.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "source_box": [
+        1562,
+        12,
+        1970,
+        379
+      ],
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 203847,
+        "sha256": "434f80ddc66142ed6a187017981c6c91798e1630d67b2681303f9d369a590cf2"
+      },
+      "pivot": [
+        0.5,
+        1.0
+      ],
+      "revision": "world20-isolated",
+      "source": {
+        "master": "e/master.png",
+        "master_sha256": "f68481cadc01475582ff4100c73f2d2351a81877be61944eda80cc4e2e990472",
+        "prompt": "e/prompt.txt",
+        "runtime_path": "world_20/b_20_05/s05.png"
+      }
+    },
+    {
+      "id": "symbol_20_ember",
+      "type": "themed_symbol",
+      "path": "world_20/symbol_20_ember.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "source_box": [
+        57,
+        427,
+        305,
+        754
+      ],
+      "runtime": {
+        "px": [
+          128,
+          128
+        ],
+        "bytes": 19673,
+        "sha256": "cda643d1f75f6bfb426fb8cddeb8aed0eeb10cf079e17d36190085329937b766"
+      },
+      "revision": "world20-isolated",
+      "source": {
+        "master": "e/master.png",
+        "master_sha256": "f68481cadc01475582ff4100c73f2d2351a81877be61944eda80cc4e2e990472",
+        "prompt": "e/prompt.txt",
+        "runtime_path": "world_20/symbol_20_ember.png"
+      }
+    },
+    {
+      "id": "symbol_20_obsidian",
+      "type": "themed_symbol",
+      "path": "world_20/symbol_20_obsidian.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "source_box": [
+        436,
+        440,
+        689,
+        758
+      ],
+      "runtime": {
+        "px": [
+          128,
+          128
+        ],
+        "bytes": 24646,
+        "sha256": "1de86e6bf2a7b60b7531e3dab3c984271059357698eb371bdc922d656ccf85f8"
+      },
+      "revision": "world20-isolated",
+      "source": {
+        "master": "e/master.png",
+        "master_sha256": "f68481cadc01475582ff4100c73f2d2351a81877be61944eda80cc4e2e990472",
+        "prompt": "e/prompt.txt",
+        "runtime_path": "world_20/symbol_20_obsidian.png"
+      }
+    },
+    {
+      "id": "symbol_20_chain",
+      "type": "themed_symbol",
+      "path": "world_20/symbol_20_chain.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "source_box": [
+        805,
+        439,
+        1103,
+        758
+      ],
+      "runtime": {
+        "px": [
+          128,
+          128
+        ],
+        "bytes": 23984,
+        "sha256": "4f8a0947bb3ef6622f3b31d78edc6d8638a1315bf216d370d004e508668c0595"
+      },
+      "revision": "world20-isolated",
+      "source": {
+        "master": "e/master.png",
+        "master_sha256": "f68481cadc01475582ff4100c73f2d2351a81877be61944eda80cc4e2e990472",
+        "prompt": "e/prompt.txt",
+        "runtime_path": "world_20/symbol_20_chain.png"
+      }
+    },
+    {
+      "id": "enemy_20_infernal_wardens",
+      "type": "enemy",
+      "path": "world_20/enemy.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "source_box": [
+        1155,
+        407,
+        1539,
+        776
+      ],
+      "runtime": {
+        "px": [
+          256,
+          256
+        ],
+        "bytes": 96032,
+        "sha256": "d2986e8a97f8de852ebdea146a60ded19a7a17709f59baac30f5e6bfb2c7007a"
+      },
+      "aliases": [
+        "enemy_20"
+      ],
+      "revision": "world20-isolated",
+      "source": {
+        "master": "e/master.png",
+        "master_sha256": "f68481cadc01475582ff4100c73f2d2351a81877be61944eda80cc4e2e990472",
+        "prompt": "e/prompt.txt",
+        "runtime_path": "world_20/enemy.png"
+      }
+    },
+    {
+      "id": "card_20_01",
+      "type": "card",
+      "path": "items/card_20_01.png",
+      "status": "REVIEWED",
+      "alpha": false,
+      "source_box": [
+        0,
+        0,
+        341,
+        768
+      ],
+      "runtime": {
+        "px": [
+          256,
+          384
+        ],
+        "bytes": 175547,
+        "sha256": "682d5a66e599c722e7bb136ff3c3c3193b57850c87515c1ddc49f6e64a59657a"
+      },
+      "revision": "world20-isolated",
+      "source": {
+        "master": "cards/master.png",
+        "master_sha256": "17ce8e0691884091f98cc830094d7d78ff3a2a854a2c97ccc1325da2cf828b68",
+        "prompt": "cards/prompt.txt",
+        "runtime_path": "items/card_20_01.png"
+      }
+    },
+    {
+      "id": "card_20_02",
+      "type": "card",
+      "path": "items/card_20_02.png",
+      "status": "REVIEWED",
+      "alpha": false,
+      "source_box": [
+        341,
+        0,
+        683,
+        768
+      ],
+      "runtime": {
+        "px": [
+          256,
+          384
+        ],
+        "bytes": 189739,
+        "sha256": "b356aa42793de1bb875abf973f883ee63e992d206ad6b512e87c2f718edbc435"
+      },
+      "revision": "world20-isolated",
+      "source": {
+        "master": "cards/master.png",
+        "master_sha256": "17ce8e0691884091f98cc830094d7d78ff3a2a854a2c97ccc1325da2cf828b68",
+        "prompt": "cards/prompt.txt",
+        "runtime_path": "items/card_20_02.png"
+      }
+    },
+    {
+      "id": "card_20_03",
+      "type": "card",
+      "path": "items/card_20_03.png",
+      "status": "REVIEWED",
+      "alpha": false,
+      "source_box": [
+        683,
+        0,
+        1024,
+        768
+      ],
+      "runtime": {
+        "px": [
+          256,
+          384
+        ],
+        "bytes": 179642,
+        "sha256": "ec0adcdf1db085c8d9663f80df99cabf1c64b8edaa296974fdb83dc994099e5f"
+      },
+      "revision": "world20-isolated",
+      "source": {
+        "master": "cards/master.png",
+        "master_sha256": "17ce8e0691884091f98cc830094d7d78ff3a2a854a2c97ccc1325da2cf828b68",
+        "prompt": "cards/prompt.txt",
+        "runtime_path": "items/card_20_03.png"
+      }
+    },
+    {
+      "id": "card_20_04",
+      "type": "card",
+      "path": "items/card_20_04.png",
+      "status": "REVIEWED",
+      "alpha": false,
+      "source_box": [
+        0,
+        768,
+        341,
+        1536
+      ],
+      "runtime": {
+        "px": [
+          256,
+          384
+        ],
+        "bytes": 195425,
+        "sha256": "48f77ed61865b8c52d85320aba51fb75d268d7a0f429e115c3b3adf2821b6b54"
+      },
+      "revision": "world20-isolated",
+      "source": {
+        "master": "cards/master.png",
+        "master_sha256": "17ce8e0691884091f98cc830094d7d78ff3a2a854a2c97ccc1325da2cf828b68",
+        "prompt": "cards/prompt.txt",
+        "runtime_path": "items/card_20_04.png"
+      }
+    },
+    {
+      "id": "card_20_05",
+      "type": "card",
+      "path": "items/card_20_05.png",
+      "status": "REVIEWED",
+      "alpha": false,
+      "source_box": [
+        341,
+        768,
+        683,
+        1536
+      ],
+      "runtime": {
+        "px": [
+          256,
+          384
+        ],
+        "bytes": 181692,
+        "sha256": "7a1a0887260b8ba530780404711297fc41e937afce8a1ecfdeeef602a1e43f1c"
+      },
+      "revision": "world20-isolated",
+      "source": {
+        "master": "cards/master.png",
+        "master_sha256": "17ce8e0691884091f98cc830094d7d78ff3a2a854a2c97ccc1325da2cf828b68",
+        "prompt": "cards/prompt.txt",
+        "runtime_path": "items/card_20_05.png"
+      }
+    },
+    {
+      "id": "card_20_06",
+      "type": "card",
+      "path": "items/card_20_06.png",
+      "status": "REVIEWED",
+      "alpha": false,
+      "source_box": [
+        683,
+        768,
+        1024,
+        1536
+      ],
+      "runtime": {
+        "px": [
+          256,
+          384
+        ],
+        "bytes": 185497,
+        "sha256": "96e516c8a06038db66e70eccf1c187b78ec99486dccb581795463767d659486c"
+      },
+      "revision": "world20-isolated",
+      "source": {
+        "master": "cards/master.png",
+        "master_sha256": "17ce8e0691884091f98cc830094d7d78ff3a2a854a2c97ccc1325da2cf828b68",
+        "prompt": "cards/prompt.txt",
+        "runtime_path": "items/card_20_06.png"
+      }
+    },
+    {
+      "id": "boss_04/portrait",
+      "type": "boss",
+      "path": "world_20/boss_04/portrait.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "source_box": [
+        9,
+        4,
+        877,
+        874
+      ],
+      "alpha_threshold_subject": 96,
+      "runtime": {
+        "px": [
+          256,
+          256
+        ],
+        "sha256": "b973531aef0e9dea5d8acde0d00821cef6a7daeed40a1c4d097cc5e15832ca6d",
+        "bytes": 112117
+      },
+      "revision": "world20-isolated",
+      "source": {
+        "master": "boss/master.png",
+        "master_sha256": "c50b23fefddd9d3c4599241620a9dbf3dadc76d0761f2b2cb304fd22ad33b741",
+        "prompt": "boss/prompt.txt",
+        "runtime_path": "world_20/boss_04/portrait.png"
+      }
+    },
+    {
+      "id": "boss_04/full_body",
+      "type": "boss",
+      "path": "world_20/boss_04/full_body.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "source_box": [
+        1040,
+        6,
+        1548,
+        881
+      ],
+      "alpha_threshold_subject": 96,
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "sha256": "223a36976060ced4fa68e2fd0e16d42b85d38112d4854fd16966c0d222db5646",
+        "bytes": 145577
+      },
+      "revision": "world20-isolated",
+      "source": {
+        "master": "boss/master.png",
+        "master_sha256": "c50b23fefddd9d3c4599241620a9dbf3dadc76d0761f2b2cb304fd22ad33b741",
+        "prompt": "boss/prompt.txt",
+        "runtime_path": "world_20/boss_04/full_body.png"
+      }
+    },
+    {
+      "id": "world_20/background",
+      "type": "background",
+      "path": "world_20/bg.webp",
+      "key": "placeholder/world_20/background",
+      "alpha": false,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "source_box": [
+        0,
+        0,
+        940,
+        1672
+      ],
+      "native_master_px": [
+        941,
+        1672
+      ],
+      "native_crop_px": [
+        940,
+        1672
+      ],
+      "master_sha256": "9c3851e2f0d2992652cbb3144a7ea4bf1cc4ad8d9012cb2b3890818e222b626a",
+      "attempts": 1,
+      "runtime": {
+        "px": [
+          720,
+          1280
+        ],
+        "bytes": 158584,
+        "sha256": "a6b8a73e5b9bd6f6afd3cab1c8302fb0425c16af7cf953de029d6b28a9c5441c",
+        "resampled": false
+      },
+      "status": "REVIEWED",
+      "revision": "world20-isolated",
+      "source": {
+        "master": "land/master.png",
+        "master_sha256": "9c3851e2f0d2992652cbb3144a7ea4bf1cc4ad8d9012cb2b3890818e222b626a",
+        "prompt": "land/prompt.txt",
+        "runtime_path": "world_20/bg.webp"
+      }
+    },
+    {
+      "id": "world_20/terrain",
+      "path": "world_20/terrain.png",
+      "master": "master.png",
+      "master_px": [
+        1680,
+        936
+      ],
+      "source_box": [
+        2,
+        15,
+        1674,
+        921
+      ],
+      "alpha_channel": true,
+      "trim_alpha_1_to_3_pixels": 8547,
+      "pivot": [
+        0.5,
+        1.0
+      ],
+      "runtime": {
+        "px": [
+          720,
+          412
+        ],
+        "bytes": 485490,
+        "sha256": "24cac2c4793ead44199ae39188143944cc7196e8975799adaf1b39ae3e66994e",
+        "alpha_bbox": [
+          6,
+          14,
+          714,
+          398
+        ],
+        "pad_px": 6
+      },
+      "source_master_sha256": "ad23fa9efac1dddf55251fdaa588433dfd4e37145eec4d6286b0fe8498c3f3bd",
+      "status": "REVIEWED",
+      "type": "terrain",
+      "alpha": true,
+      "revision": "world20-isolated",
+      "source": {
+        "master": "terrain/master.png",
+        "master_sha256": "ad23fa9efac1dddf55251fdaa588433dfd4e37145eec4d6286b0fe8498c3f3bd",
+        "prompt": "terrain/prompt.txt",
+        "runtime_path": "world_20/terrain.png"
+      }
     }
   ],
   "latest_review": "review/chapter01/QA.md"
