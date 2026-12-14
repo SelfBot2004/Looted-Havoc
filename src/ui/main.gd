@@ -589,6 +589,7 @@ func _tutorial() -> void:
 	var row: Array = steps[tutorial_step]
 	if tutorial_step == 0:
 		ArtQA.add_id(body, "pet_capybara/level_1", 120.0, "Pip the capybara")
+		body.add_child(_label("Pip · Your guide", 18, Color("#fff5df")))
 	_card(row[0], row[1])
 	body.add_child(_button("Finish tutorial" if tutorial_step == 2 else "Next", _tutorial_next))
 	body.add_child(_button("Skip and play", _start_playing))
@@ -846,6 +847,11 @@ func _submit(command_type: String, payload: Dictionary = {}) -> Dictionary:
 			"INVALID_TARGET": "That target is no longer available.", "DUPLICATE_CLAIM": "This reward was already claimed."}
 		_status(str(labels.get(code, "Action could not be completed (%s)." % code)))
 	positions[page] = scroll.scroll_vertical
+	if command_type == "UnlockWorld" and bool(result.get("ok", false)):
+		# An explicit visit replaces the previous read-only Map inspection.
+		# Follow the Store's active world, including seasonal destinations.
+		remove_meta("world_id")
+		positions["World"] = 0
 	_draw()
 	return result
 

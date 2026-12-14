@@ -84,6 +84,9 @@ PY
     godot_step native-control-flow native-control-flow native tests/calibration/native_flow_recheck.gd "$run/native"
     godot_step portrait-nav-360 portrait-nav native tests/calibration/portrait_navigation_layout.gd 360 780
     godot_step active-claim-360 active-claim-360 native tests/calibration/world_full_bleed_native.gd "$run/claim360" 360 1.0
+    godot_step machine-rules-pointer machine-rules-pointer native tests/calibration/machine_rules_pointer.gd 360 1.0 "$run/machine-rules-360.png"
+    mkdir -p "$run/rivals-filter-320" || stop_incomplete "Cannot create rival capture directory"
+    godot_step rivals-filter-pointer rivals-filter-pointer native tests/calibration/rivals_filter_pointer.gd 320 1.8 "$run/rivals-filter-320" after
   }
   optional() {
     local label=$1 script=$2

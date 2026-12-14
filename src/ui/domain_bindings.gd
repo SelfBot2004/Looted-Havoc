@@ -149,6 +149,7 @@ func _machine_rules(ui: Control, disclosure: Dictionary, machine: String) -> voi
 	var title_closed := tr("Show rules and odds")
 	var expanded := str(ui.get_meta("open_machine_rules", "")) == machine
 	var toggle: Button = ui.call("_button", title_open if expanded else title_closed, Callable())
+	toggle.disabled = false
 	toggle.custom_minimum_size.y = _settings_target(ui)
 	card.add_child(toggle)
 	var listing := VBoxContainer.new()
@@ -751,19 +752,37 @@ func _rivals(ui: Control, page: String, state: Dictionary) -> bool:
 			query[filter_key] = filter.get("value", "")
 		source_rows = scripts["rivals"].call("rival_profiles", state, query)
 
-	var filters := _box(ui, "Rival filters", "Players in this list are always AI.")
-	filters.add_child(ui.call("_button", "All rivals", _filter_rivals.bind(ui, "", "")))
-	filters.add_child(ui.call("_button", "Current world", _filter_rivals.bind(ui, "world_id", world)))
-	if can_query:
-		filters.add_child(ui.call("_button", "My allies", _filter_rivals.bind(ui, "ally_only", true)))
-		filters.add_child(ui.call("_button", "Recent attackers", _filter_rivals.bind(ui, "revenge_only", true)))
-		filters.add_child(ui.call("_button", "Levels 1 to 10", _filter_rivals.bind(ui, "max_level", 10)))
-		var own_clan := str(rivals.get("player_clan_id", ""))
-		if not own_clan.is_empty():
-			filters.add_child(ui.call("_button", "My clan", _filter_rivals.bind(ui, "clan_id", own_clan)))
-	filters.add_child(ui.call("_button", "Faction map", Callable(ui, "_go").bind("Faction map")))
+	var filter_names := {"world_id": "Current world", "ally_only": "My allies",
+		"revenge_only": "Recent attackers", "max_level": "Levels 1 to 10", "clan_id": "My clan",
+		"faction_id": "Selected faction"}
+	var filters := _box(ui, tr("Find AI rivals"), tr("Showing: %s") % tr(str(filter_names.get(filter_key, "All rivals"))))
+	var toggle: Button = ui.call("_button", tr("Filter rivals"), Callable())
+	toggle.disabled = false
+	toggle.custom_minimum_size.y = _settings_target(ui)
+	filters.add_child(toggle)
+	var choices := VBoxContainer.new()
+	choices.visible = false
+	choices.add_theme_constant_override("separation", 10)
+	filters.add_child(choices)
+	toggle.pressed.connect(func() -> void:
+		choices.visible = not choices.visible
+		toggle.text = tr("Hide rival filters") if choices.visible else tr("Filter rivals")
+		toggle.accessibility_name = toggle.text)
+	choices.add_child(ui.call("_button", tr("All rivals"), _filter_rivals.bind(ui, "", "")))
+	choices.add_child(ui.call("_button", tr("Current world"), _filter_rivals.bind(ui, "world_id", world)))
+	choices.add_child(ui.call("_button", tr("My allies"), _filter_rivals.bind(ui, "ally_only", true)))
+	choices.add_child(ui.call("_button", tr("Recent attackers"), _filter_rivals.bind(ui, "revenge_only", true)))
+	choices.add_child(ui.call("_button", tr("Levels 1 to 10"), _filter_rivals.bind(ui, "max_level", 10)))
+	var own_clan := str(rivals.get("player_clan_id", ""))
+	if not own_clan.is_empty():
+		choices.add_child(ui.call("_button", tr("My clan"), _filter_rivals.bind(ui, "clan_id", own_clan)))
+	choices.add_child(ui.call("_button", tr("Faction map"), Callable(ui, "_go").bind("Faction map")))
 	if source_rows.is_empty():
-		_box(ui, "No rivals yet", "Rivals are locally simulated AI.")
+		if filter_key.is_empty():
+			_box(ui, tr("No rivals yet"), tr("Rivals are locally simulated AI."))
+		else:
+			var empty := _box(ui, tr("No AI rivals match"), tr("Choose a different filter or show everyone."))
+			empty.add_child(ui.call("_button", tr("Show all rivals"), _filter_rivals.bind(ui, "", "")))
 		return true
 	var pager := _box(ui, "AI rivals", "Showing %d–%d of %d" % [offset + 1, mini(offset + 12, source_rows.size()), source_rows.size()])
 	pager.add_child(ui.call("_button", "Previous", _rival_page.bind(ui, maxi(offset-12, 0)) if offset > 0 else Callable()))
@@ -886,6 +905,8 @@ func _content(ui: Control, page: String, state: Dictionary) -> bool:
 				continue
 			visible_rows += 1
 			var info := str(row.get("description", row.get("rarity", "")))
+			if page == "Collection" and id == "pet_robot":
+				info = "Rare pet · Materials bonus not active in this build."
 			var owned := int(row.get("quantity", row.get("count", row.get("owned", 0))))
 			var kind := str(row.get("type", key)).to_lower()
 			var item := _box(ui, name, info)
@@ -1241,6 +1262,8 @@ func _filter_rivals(ui: Control, key: String, value: Variant) -> void:
 	ui.set_meta("rival_filter", {"key": key, "value": value})
 	ui.set_meta("rival_offset", 0)
 	if str(ui.get("page")) == "Rivals":
+		var positions: Dictionary = ui.get("positions")
+		positions["Rivals"] = 0
 		ui.call("_draw")
 	else:
 		ui.call("_go", "Rivals")
