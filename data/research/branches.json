@@ -1,0 +1,206 @@
+{
+  "version": 1,
+  "branches": [
+    {
+      "id": "economy",
+      "name": "Economy",
+      "nodes": [
+        {
+          "id": "economy_1",
+          "name": "Thrifty Repairs",
+          "prerequisite": null,
+          "minimum_world": 1,
+          "gold": 1000,
+          "materials": 5,
+          "effect": "repair_discount_bp",
+          "strength": 300
+        },
+        {
+          "id": "economy_2",
+          "name": "Timber Ledger",
+          "prerequisite": "economy_1",
+          "minimum_world": 6,
+          "gold": 4000,
+          "materials": 10,
+          "effect": "repair_discount_bp",
+          "strength": 300
+        },
+        {
+          "id": "economy_3",
+          "name": "Builder’s Ledger",
+          "prerequisite": "economy_2",
+          "minimum_world": 11,
+          "gold": 9000,
+          "materials": 15,
+          "effect": "construction_discount_bp",
+          "strength": 300
+        },
+        {
+          "id": "economy_4",
+          "name": "Resource Salvage",
+          "prerequisite": "economy_3",
+          "minimum_world": 16,
+          "gold": 16000,
+          "materials": 20,
+          "effect": "construction_discount_bp",
+          "strength": 300
+        },
+        {
+          "id": "economy_5",
+          "name": "Chief Surveyor",
+          "prerequisite": "economy_4",
+          "minimum_world": 21,
+          "gold": 25000,
+          "materials": 25,
+          "effect": "construction_discount_bp",
+          "strength": 300
+        }
+      ]
+    },
+    {
+      "id": "defence",
+      "name": "Defence",
+      "nodes": [
+        {
+          "id": "defence_1",
+          "name": "Shield Rack",
+          "prerequisite": null,
+          "minimum_world": 1,
+          "gold": 1000,
+          "materials": 5,
+          "effect": "shield_capacity",
+          "strength": 1
+        },
+        {
+          "id": "defence_2",
+          "name": "Sturdy Gate",
+          "prerequisite": "defence_1",
+          "minimum_world": 6,
+          "gold": 4000,
+          "materials": 10,
+          "effect": "repair_discount_bp",
+          "strength": 300
+        },
+        {
+          "id": "defence_3",
+          "name": "Wallwright",
+          "prerequisite": "defence_2",
+          "minimum_world": 11,
+          "gold": 9000,
+          "materials": 15,
+          "effect": "shield_capacity",
+          "strength": 1
+        },
+        {
+          "id": "defence_4",
+          "name": "Defence Council",
+          "prerequisite": "defence_3",
+          "minimum_world": 16,
+          "gold": 16000,
+          "materials": 20,
+          "effect": "repair_discount_bp",
+          "strength": 300
+        },
+        {
+          "id": "defence_5",
+          "name": "Fortification",
+          "prerequisite": "defence_4",
+          "minimum_world": 21,
+          "gold": 25000,
+          "materials": 25,
+          "effect": "shield_capacity",
+          "strength": 1
+        }
+      ]
+    },
+    {
+      "id": "exploration",
+      "name": "Exploration",
+      "nodes": [
+        {
+          "id": "exploration_1",
+          "name": "Field Satchel",
+          "prerequisite": null,
+          "minimum_world": 1,
+          "gold": 1000,
+          "materials": 5,
+          "effect": "expedition_capacity",
+          "strength": 1
+        },
+        {
+          "id": "exploration_2",
+          "name": "Trail Markers",
+          "prerequisite": "exploration_1",
+          "minimum_world": 6,
+          "gold": 4000,
+          "materials": 10,
+          "effect": "collection_conversion_bp",
+          "strength": 300
+        },
+        {
+          "id": "exploration_3",
+          "name": "Expedition Cart",
+          "prerequisite": "exploration_2",
+          "minimum_world": 11,
+          "gold": 9000,
+          "materials": 15,
+          "effect": "expedition_capacity",
+          "strength": 1
+        },
+        {
+          "id": "exploration_4",
+          "name": "Explorer’s Almanac",
+          "prerequisite": "exploration_3",
+          "minimum_world": 16,
+          "gold": 16000,
+          "materials": 20,
+          "effect": "collection_conversion_bp",
+          "strength": 300
+        },
+        {
+          "id": "exploration_5",
+          "name": "Frontier Guide",
+          "prerequisite": "exploration_4",
+          "minimum_world": 21,
+          "gold": 25000,
+          "materials": 25,
+          "effect": "expedition_capacity",
+          "strength": 1
+        }
+      ]
+    }
+  ],
+  "caps": {
+    "repair_discount_bp": 3000,
+    "construction_discount_bp": 2000,
+    "shield_capacity": 4,
+    "expedition_capacity": 5,
+    "collection_conversion_bp": 3000
+  },
+  "skills": [
+    {
+      "id": "shield_keeper",
+      "level": 4,
+      "effect": "shield_capacity",
+      "strength": 1
+    },
+    {
+      "id": "repair_hand",
+      "level": 8,
+      "effect": "repair_discount_bp",
+      "strength": 500
+    },
+    {
+      "id": "curator",
+      "level": 12,
+      "effect": "collection_conversion_bp",
+      "strength": 500
+    },
+    {
+      "id": "trailblazer",
+      "level": 16,
+      "effect": "expedition_capacity",
+      "strength": 1
+    }
+  ]
+}
