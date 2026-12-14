@@ -8,6 +8,9 @@ var world_key := ""
 var cue: AudioStreamPlayer
 
 func configure(id: String, enabled: bool, foreground: bool) -> void:
+	# Headless QA has no audible output; avoid creating dummy playback.
+	if DisplayServer.get_name() == "headless":
+		return
 	if not enabled or not foreground:
 		stream_paused = true
 		return
@@ -23,6 +26,8 @@ func configure(id: String, enabled: bool, foreground: bool) -> void:
 			play()
 
 func click() -> void:
+	if DisplayServer.get_name() == "headless":
+		return
 	if cue == null:
 		cue = AudioStreamPlayer.new()
 		add_child(cue)
@@ -64,3 +69,10 @@ func _score(id: String) -> AudioStreamWAV:
 	wav.loop_end = samples
 	wav.data = pcm
 	return wav
+
+func _exit_tree() -> void:
+	if cue != null:
+		cue.stop()
+		cue.stream = null
+	stop()
+	stream = null
