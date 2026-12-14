@@ -9,6 +9,22 @@ const ENCOUNTERS_PATH := "res://data/enemies/encounters.json"
 const MAX_TRADE_OFFERS := 25
 
 static var _encounters: Dictionary = {}
+static var _modifier_source: Callable
+
+static func register_modifier_source(provider: Callable) -> void:
+	_modifier_source = provider
+
+static func _modifier(game: Dictionary, key: String, maximum: int) -> int:
+	if not _modifier_source.is_valid():
+		return 0
+	var effects: Variant = _modifier_source.call(game)
+	return clampi(int(effects.get(key, 0)), 0, maximum) if effects is Dictionary else 0
+
+static func shield_view(game: Dictionary) -> Dictionary:
+	var stored: Dictionary = game.get("bot_world", {}).get("shields", {"capacity":1, "charges":0})
+	var purchased := clampi(int(stored["capacity"]), 1, 5)
+	var total := mini(5, purchased + _modifier(game, "shield_capacity", 4))
+	return {"capacity":total, "purchased_capacity":purchased, "charges":mini(total, int(stored["charges"]))}
 
 static func register_with(core: Object) -> void:
 	core.register_handler("Attack", attack)
@@ -163,8 +179,17 @@ static func raid_dig(game: Dictionary, payload: Dictionary, ctx: Dictionary) -> 
 		vault = Vault.begin(str(ctx["command_id"]), BotWorld.world_number(world_id), ctx["rng"])
 		vault["bot_id"] = target["bot"]["id"]
 		vault["world_id"] = world_id
+		var clue_count := _modifier(game, "vault_clues", 2)
+		var clue_spots: Array = []
+		var cells: Array = vault["cells"]
+		for i: int in range(cells.size()):
+			if clue_spots.size() >= clue_count:
+				break
+			if int(cells[i]) > 0:
+				clue_spots.append(i)
+		vault["clue_spots"] = clue_spots
 		data["vault"] = vault
-		return _ok({"remaining":3, "vault_id":vault["id"], "picked":[]}, [_event("RaidStarted", {"bot_id":vault["bot_id"], "world_id":world_id})])
+		return _ok({"remaining":3, "vault_id":vault["id"], "picked":[], "clue_spots":clue_spots.duplicate()}, [_event("RaidStarted", {"bot_id":vault["bot_id"], "world_id":world_id})])
 	if vault.is_empty() or not (payload["spot"] is int or payload["spot"] is float) or float(payload["spot"]) != floorf(float(payload["spot"])):
 		return _fail("INVALID_TARGET")
 	var result := Vault.dig(vault, int(payload["spot"]))
@@ -297,14 +322,16 @@ static func replenish_shield(game: Dictionary, _payload: Dictionary, ctx: Dictio
 	if data.is_empty():
 		return _fail("INVALID_CONFIG")
 	var shields: Dictionary = data["shields"]
-	if int(shields["charges"]) >= int(shields["capacity"]):
+	var limits := shield_view(game)
+	if int(limits["charges"]) >= int(limits["capacity"]):
 		return _fail("INVALID_TARGET")
 	var wallet: Dictionary = game["wallet"]
 	if int(wallet["materials"]) < 2:
 		return _fail("INSUFFICIENT_RESOURCES")
 	wallet["materials"] = int(wallet["materials"]) - 2
 	shields["charges"] += 1
-	return _ok(shields.duplicate(true), [_event("ShieldReplenished", shields.duplicate(true))])
+	var info := shield_view(game)
+	return _ok(info, [_event("ShieldReplenished", info)])
 
 static func refresh_trade_offers(game: Dictionary, _payload: Dictionary, ctx: Dictionary) -> Dictionary:
 	var data := BotWorld.initialize(game, int(ctx["tick"]))
@@ -376,6 +403,9 @@ static func offline(game: Dictionary, payload: Dictionary, ctx: Dictionary) -> D
 	var ran := BotWorld.advance(data, from_tick, to_tick, ctx["rng"])
 	var summary := {"bot_steps":ran["steps"], "offline_damage":0, "shield_absorbed":false}
 	var events := _bot_events(ran)
+	var return_id := int(payload.get("interval_end_tick", to_tick))
+	if return_id <= int(data.get("last_threat_interval_end_tick", -1)):
+		return _ok(summary, events)
 	var aggressor := str(ran["aggressor"])
 	var active_id := _latest_world(game)
 	var bot: Dictionary = data["profiles"].get(aggressor, {})
@@ -398,8 +428,9 @@ static func offline(game: Dictionary, payload: Dictionary, ctx: Dictionary) -> D
 	if int(bot_resources["gold"]) < 5:
 		return _ok(summary, events)
 	var info := {"kind":"offline_attack", "bot_id":aggressor, "world_id":active_id, "tick":to_tick, "is_ai":true}
-	if int(shields["charges"]) > 0:
-		shields["charges"] -= 1
+	var effective_shields := shield_view(game)
+	if int(effective_shields["charges"]) > 0:
+		shields["charges"] = int(effective_shields["charges"]) - 1
 		summary["shield_absorbed"] = true
 	else:
 		var start: int = ctx["rng"].range_int(0, candidates.size() - 1, "ai")
@@ -416,6 +447,7 @@ static func offline(game: Dictionary, payload: Dictionary, ctx: Dictionary) -> D
 		if int(summary["offline_damage"]) == 0:
 			return _ok(summary, events)
 	bot_resources["gold"] -= 5
+	data["last_threat_interval_end_tick"] = return_id
 	info.merge(summary, true)
 	_record(data, info)
 	BotWorld.add_history(bot, to_tick, "offline_attack", info)
