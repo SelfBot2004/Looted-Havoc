@@ -1,6 +1,6 @@
 extends RefCounted
 ## Pure candidate-state command reducer. Core persists candidate and RNG atomically.
-const Engine = preload("res://src/domain/slots/slot_engine.gd")
+const SlotEngine = preload("res://src/domain/slots/slot_engine.gd")
 const CAP := 1000000000000
 const CHOICES := [1, 2, 5, 10]
 const Income = preload("res://src/domain/economy/offline_income.gd")
@@ -8,7 +8,7 @@ const TOKEN_CAP := 1000
 
 static func dispatch(state: Dictionary, command: Dictionary, rng: Object) -> Dictionary:
 	var draft: Dictionary = state.duplicate(true)
-	var cfg := Engine.read_config()
+	var cfg := SlotEngine.read_config()
 	if cfg.is_empty():
 		return {"ok":false,"error_code":"MACHINE_CONFIG_UNAVAILABLE"}
 	var machines: Dictionary = cfg.machines
@@ -59,7 +59,7 @@ static func dispatch(state: Dictionary, command: Dictionary, rng: Object) -> Dic
 			selection["machine_id"] = machine_id
 			selection["stake_multiplier"] = stake_choice
 			if kind == "Spin":
-				summary = Engine.spin(machine, stake, rng)
+				summary = SlotEngine.spin(machine, stake, rng)
 				summary["machine_id"] = machine_id
 				summary["config_version"] = cfg.version
 				var symbols: Dictionary = summary.symbols
@@ -87,7 +87,7 @@ static func dispatch(state: Dictionary, command: Dictionary, rng: Object) -> Dic
 			var styles := ["sticky","expanding","walking"]
 			var style: String = styles[index % 3] if mode == "wild_havoc" else ("walking" if mode == "mega_havoc" else "")
 			var bonus_stake := int(round_state.stake)
-			summary = Engine.spin(bonus_machine, bonus_stake, rng, style, round_state.holds)
+			summary = SlotEngine.spin(bonus_machine, bonus_stake, rng, style, round_state.holds)
 			round_state.holds = summary.wilds
 			round_state.index = index + 1
 			round_state.remaining -= 1
@@ -195,7 +195,7 @@ static func _select_bonus(cfg: Dictionary, machine: Dictionary, rng: Object) -> 
 	var sum := 0
 	for weight in machine.bonus_weights:
 		sum += int(weight)
-	var rolled := Engine.bounded(rng, sum)
+	var rolled := SlotEngine.bounded(rng, sum)
 	for i in range(machine.bonus_weights.size()):
 		rolled -= int(machine.bonus_weights[i])
 		if rolled < 0:
@@ -207,7 +207,7 @@ static func _jackpot(cfg: Dictionary, pools: Dictionary, tickets: Array, machine
 	if paid:
 		pool = mini(int(cfg.jackpot_pool_cap), pool + (stake * int(cfg.jackpot_contribution_percent)) / 100)
 	var offer: Dictionary = {}
-	var roll := Engine.bounded(rng, int(cfg.jackpot_denominator))
+	var roll := SlotEngine.bounded(rng, int(cfg.jackpot_denominator))
 	for tier in cfg.jackpots:
 		roll -= int(tier.weight)
 		if roll < 0:
@@ -230,7 +230,7 @@ static func _handle(state: Dictionary, payload: Dictionary, ctx: Dictionary, kin
 
 ## Read-only disclosure for the in-game help screen; zeros are kept explicit.
 static func disclose(machine_id: String) -> Dictionary:
-	var cfg := Engine.read_config()
+	var cfg := SlotEngine.read_config()
 	if cfg.is_empty() or not cfg.machines.has(machine_id):
 		return {}
 	var machine: Dictionary = cfg.machines[machine_id]
