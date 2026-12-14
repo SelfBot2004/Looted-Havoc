@@ -16,7 +16,7 @@ static func dispatch(state: Dictionary, command: Dictionary, rng: Object, fixed_
 	var p: Dictionary = command.get("payload", {})
 	var kind := str(command.get("type", ""))
 	var progress: Dictionary = draft.get("progression", {})
-	var world_num := clampi(int(str(progress.get("current_world_id", progress.get("world_id", "world_01"))).get_slice("_", 1)), 1, 40)
+	var world_num := _active_world_number(progress)
 	var world_id := "world_%02d" % world_num
 	var mstate: Dictionary = draft.get("machines", {})
 	var selection: Dictionary = mstate.get("_selection", {})
@@ -26,7 +26,7 @@ static func dispatch(state: Dictionary, command: Dictionary, rng: Object, fixed_
 		return {"ok":false,"error_code":"MACHINE_LOCKED"}
 	var machine: Dictionary = machines[machine_id]
 	var stake_choice := int(selection.get("stake_multiplier", 1))
-	var base_stake := 100 * (1 + (world_num - 1) / 5)
+	var base_stake := _base_stake(world_num)
 	var wallet: Dictionary = draft.get("wallet", {})
 	var balance := int(wallet.get("gold", 10000))
 	var rounds: Array = draft.get("bonus_queue", [])
@@ -176,11 +176,12 @@ static func dispatch(state: Dictionary, command: Dictionary, rng: Object, fixed_
 				_credit(wallet, "materials", 24 - stock)
 				summary = {"gold":0,"materials":24 - stock,"mode":"materials_reserve"}
 			elif resource == "gold":
-				if balance >= base_stake:
+				var reserve := _gold_reserve(base_stake, balance)
+				if not reserve.available:
 					return {"ok":false,"error_code":"RECOVERY_NOT_NEEDED"}
-				balance += base_stake * 2
-				_credit(wallet, "materials", 3)
-				summary = {"gold":base_stake * 2,"materials":3,"mode":"gold_reserve"}
+				balance += int(reserve.gold)
+				_credit(wallet, "materials", int(reserve.materials))
+				summary = {"gold":reserve.gold,"materials":reserve.materials,"mode":"gold_reserve"}
 			else:
 				return {"ok":false,"error_code":"RECOVERY_RESOURCE_UNKNOWN"}
 			events.append(_event(cid, "RewardGranted", summary))
@@ -206,6 +207,23 @@ static func dispatch(state: Dictionary, command: Dictionary, rng: Object, fixed_
 	mstate["_jackpot_tickets"] = tickets
 	mstate["_selection"] = selection
 	return {"ok":true,"state":draft,"events":events,"display_summary":summary}
+
+## Slot controls can state the threshold and grant without duplicating either.
+static func gold_recovery_view(state: Dictionary) -> Dictionary:
+	var progress: Dictionary = state.get("progression", {})
+	var base_stake := _base_stake(_active_world_number(progress))
+	var balance := int(state.get("wallet", {}).get("gold", 10000))
+	return _gold_reserve(base_stake, balance)
+
+static func _active_world_number(progress: Dictionary) -> int:
+	return clampi(int(str(progress.get("current_world_id", progress.get("world_id", "world_01"))).get_slice("_", 1)), 1, 40)
+
+static func _base_stake(world_num: int) -> int:
+	@warning_ignore("integer_division")
+	return 100 * (1 + (world_num - 1) / 5)
+
+static func _gold_reserve(base_stake: int, balance: int) -> Dictionary:
+	return {"threshold_gold":base_stake, "gold":base_stake * 2, "materials":3, "available":balance < base_stake}
 
 static func _event(cid: String, type: String, data: Dictionary) -> Dictionary:
 	return {"id":cid + ":" + type,"type":type,"payload":data}

@@ -270,6 +270,11 @@ func _prestige(state: Dictionary, payload: Dictionary, context: Dictionary) -> D
 	state["wallet"]["materials"] = 50
 	state["wallet"]["prestige_points"] = prestige_points + 1
 	state["action_queue"] = []
+	# A prepared boss phase is temporary campaign state, just like its discarded attack tokens.
+	# Keep everything else in the local rivals simulation.
+	var rivals: Variant = state.get("bot_world")
+	if rivals is Dictionary and rivals.get("boss_ready") is Dictionary:
+		rivals["boss_ready"].clear()
 	return _success(context, "PrestigeCompleted", {"prestige": count + 1, "world_id":"world_01", "appearances":_prestige_appearances(count + 1)})
 
 static func _prestige_appearances(rank: int) -> Array[String]:
@@ -448,7 +453,7 @@ func progression_view(snapshot: Dictionary) -> Dictionary:
 			"active_appearance":progression.get("prestige_appearance", "classic"),
 			"preview":_prestige_preview(snapshot),
 			"retains":["gems","xp","research","collections","pets","heroes","cosmetics","trophies","titles","stats","achievements"],
-			"resets":["gold","materials","worlds","action_queue"]},
+			"resets":["gold","materials","worlds","action_queue","boss preparation"]},
 		"secret_worlds":secret_worlds, "modifiers":modifiers(snapshot)
 	}
 

@@ -100,7 +100,12 @@ func _slots(ui: Control, state: Dictionary) -> bool:
 	for caption: String in reel_rows:
 		spin.add_child(ui.call("_label", caption, 13, Color("#fff5df")))
 	var controls := _box(ui, "Machine options", "Change your virtual stake or recover resources.")
-	_action(ui, controls, "Recover gold", "RedeemRecovery")
+	var reserve: Dictionary = scripts["slots"].call("gold_recovery_view", state)
+	_action(ui, controls, "Spin reserve", "RedeemRecovery")
+	controls.add_child(ui.call("_label",
+		"Under %d gold? Claim %d gold and %d materials at no cost. This restores your base stake, not necessarily enough to build." % [
+			reserve.threshold_gold, reserve.gold, reserve.materials,
+		], 16, Color("#fff5df")))
 	_action(ui, controls, "Recover materials", "RedeemRecovery", {"resource": "materials"})
 	_action(ui, controls, "Upgrade machine", "UpgradeMachine", {"machine_id": machine})
 	for multiplier_option: int in [1, 2, 5, 10]:
