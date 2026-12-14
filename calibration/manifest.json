@@ -1,5 +1,5 @@
 {
-  "revision": "world-10-integrated",
+  "revision": "world-11-integrated",
   "base": "c26b748939bc7f5e575a8db40daaf15675dac238",
   "date": "2026-12-14",
   "source": "Original OpenAI image generation for Looted Havoc under applicable service terms. No external assets. Crops and alpha normalization derived from masters.",
@@ -14606,6 +14606,960 @@
         "bytes": 104063,
         "sha256": "1ebd07a631d86ad7cad06fb1a608dfe84af8bd2b20ba3f8dd5ec14da8f313bbe"
       }
+    },
+    {
+      "id": "world_11/background",
+      "type": "background",
+      "path": "world_11/bg.webp",
+      "status": "REVIEWED",
+      "alpha": false,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "source": "Original project art; see World 11 asset receipts.",
+      "runtime": {
+        "px": [
+          720,
+          1280
+        ],
+        "bytes": 250826,
+        "sha256": "29a6c93884bac7798446852258041a31f98bb46c910aa6cf0db2c78a41f946bc"
+      },
+      "master_sha256": "f1c9e0a61294a74c878957e8f5ce2b5bab6a504c0c31a1c456e484d73fd1fa31"
+    },
+    {
+      "id": "world_11/terrain",
+      "type": "terrain",
+      "path": "world_11/terrain.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1
+      ],
+      "source": "Original project art; see World 11 asset receipts.",
+      "runtime": {
+        "px": [
+          720,
+          396
+        ],
+        "bytes": 476817,
+        "sha256": "dc0f8afff6a584e6f28c6f34ba1faf97fb2abd8b5916865f389fe2d34e1e0881"
+      },
+      "master_sha256": "51e9ac7bfade7b1e1f03830fda9f653be1c251ef9e3cce8ed7a8f66b012b02b3",
+      "source_box": [
+        0,
+        11,
+        1655,
+        922
+      ]
+    },
+    {
+      "id": "b_11_01/stage_1",
+      "type": "building",
+      "path": "world_11/b_11_01/s01.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        0.956
+      ],
+      "source": "Original project art; see World 11 asset receipts.",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 61305,
+        "sha256": "191853b88f83a1f37625f031d8cba9bf0c8469d1f9f11529f22bde26294f9c4c"
+      },
+      "master_sha256": "ebd117ea27cd33a7dffb51d7f662aa84840c740b6bdc39d9a0370d24b4a27ac2",
+      "source_box": [
+        116,
+        151,
+        302,
+        351
+      ]
+    },
+    {
+      "id": "b_11_01/stage_2",
+      "type": "building",
+      "path": "world_11/b_11_01/s02.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        0.956
+      ],
+      "source": "Original project art; see World 11 asset receipts.",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 109126,
+        "sha256": "9af52a04b9cf46fd7cb317830e2f8180de11e7b9d1144fba7c46812eb1f0098c"
+      },
+      "master_sha256": "ebd117ea27cd33a7dffb51d7f662aa84840c740b6bdc39d9a0370d24b4a27ac2",
+      "source_box": [
+        461,
+        91,
+        710,
+        375
+      ]
+    },
+    {
+      "id": "b_11_01/stage_3",
+      "type": "building",
+      "path": "world_11/b_11_01/s03.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        0.956
+      ],
+      "source": "Original project art; see World 11 asset receipts.",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 148303,
+        "sha256": "fd382a28304e98ba581c138c3690f56b7b85353b2a1406a76c6961d6aec315f9"
+      },
+      "master_sha256": "ebd117ea27cd33a7dffb51d7f662aa84840c740b6bdc39d9a0370d24b4a27ac2",
+      "source_box": [
+        818,
+        62,
+        1118,
+        372
+      ]
+    },
+    {
+      "id": "b_11_01/stage_4",
+      "type": "building",
+      "path": "world_11/b_11_01/s04.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        0.956
+      ],
+      "source": "Original project art; see World 11 asset receipts.",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 176700,
+        "sha256": "1b46fd53f14941df29f245ac4bff99e583546f0f9527511b10cc10b74c4c0e8b"
+      },
+      "master_sha256": "ebd117ea27cd33a7dffb51d7f662aa84840c740b6bdc39d9a0370d24b4a27ac2",
+      "source_box": [
+        1193,
+        36,
+        1531,
+        376
+      ]
+    },
+    {
+      "id": "b_11_01/stage_5",
+      "type": "building",
+      "path": "world_11/b_11_01/s05.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        0.956
+      ],
+      "source": "Original project art; see World 11 asset receipts.",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 207753,
+        "sha256": "e0769dca52f3f72f558156b5183b5dfe7e7d81dfcefc649798af3b890ca6a7fc"
+      },
+      "master_sha256": "ebd117ea27cd33a7dffb51d7f662aa84840c740b6bdc39d9a0370d24b4a27ac2",
+      "source_box": [
+        1590,
+        20,
+        1952,
+        380
+      ]
+    },
+    {
+      "id": "b_11_02/stage_1",
+      "type": "building",
+      "path": "world_11/b_11_02/s01.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        0.956
+      ],
+      "source": "Original project art; see World 11 asset receipts.",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 38380,
+        "sha256": "79f864a23543c76a7fbcc5578bbd666d2831d9187c7f57083210c95db19f9e26"
+      },
+      "master_sha256": "ebd117ea27cd33a7dffb51d7f662aa84840c740b6bdc39d9a0370d24b4a27ac2",
+      "source_box": [
+        124,
+        591,
+        305,
+        708
+      ]
+    },
+    {
+      "id": "b_11_02/stage_2",
+      "type": "building",
+      "path": "world_11/b_11_02/s02.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        0.956
+      ],
+      "source": "Original project art; see World 11 asset receipts.",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 76748,
+        "sha256": "27cfbf4756e461ad22b38ed9c4194920c684fd1923f5e439fb13d45eca01345b"
+      },
+      "master_sha256": "ebd117ea27cd33a7dffb51d7f662aa84840c740b6bdc39d9a0370d24b4a27ac2",
+      "source_box": [
+        482,
+        544,
+        723,
+        721
+      ]
+    },
+    {
+      "id": "b_11_02/stage_3",
+      "type": "building",
+      "path": "world_11/b_11_02/s03.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        0.956
+      ],
+      "source": "Original project art; see World 11 asset receipts.",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 120053,
+        "sha256": "6ee05edd909917b5dcddf309adb42fad7549becba50e6bcebfedaf2717453a61"
+      },
+      "master_sha256": "ebd117ea27cd33a7dffb51d7f662aa84840c740b6bdc39d9a0370d24b4a27ac2",
+      "source_box": [
+        834,
+        499,
+        1128,
+        730
+      ]
+    },
+    {
+      "id": "b_11_02/stage_4",
+      "type": "building",
+      "path": "world_11/b_11_02/s04.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        0.956
+      ],
+      "source": "Original project art; see World 11 asset receipts.",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 160221,
+        "sha256": "283b2ad4503a8334718c693fd9868efe30b27c0e273bd932627eae148faca522"
+      },
+      "master_sha256": "ebd117ea27cd33a7dffb51d7f662aa84840c740b6bdc39d9a0370d24b4a27ac2",
+      "source_box": [
+        1226,
+        454,
+        1535,
+        735
+      ]
+    },
+    {
+      "id": "b_11_02/stage_5",
+      "type": "building",
+      "path": "world_11/b_11_02/s05.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        0.956
+      ],
+      "source": "Original project art; see World 11 asset receipts.",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 202663,
+        "sha256": "63f9a4c610b5410dffdbbb56841e838b5e393269664b905cb732b693977ecdec"
+      },
+      "master_sha256": "ebd117ea27cd33a7dffb51d7f662aa84840c740b6bdc39d9a0370d24b4a27ac2",
+      "source_box": [
+        1604,
+        411,
+        1946,
+        742
+      ]
+    },
+    {
+      "id": "b_11_03/stage_1",
+      "type": "building",
+      "path": "world_11/b_11_03/s01.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        0.956
+      ],
+      "source": "Original project art; see World 11 asset receipts.",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 44059,
+        "sha256": "0444de0ea78d9692c1e91c0f0258b2da7ce9e4bd9a21d39983c7eebcaddb8ebd"
+      },
+      "master_sha256": "b71a941ffe6ed2299dc52b0dedf5f425764e11a5112e06aec90cb92c77613698",
+      "source_box": [
+        100,
+        177,
+        255,
+        339
+      ]
+    },
+    {
+      "id": "b_11_03/stage_2",
+      "type": "building",
+      "path": "world_11/b_11_03/s02.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        0.956
+      ],
+      "source": "Original project art; see World 11 asset receipts.",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 95331,
+        "sha256": "9c5a1203c576421bb2c7916b6a455296bd868e106a8da3cd26a6e23fac4ac426"
+      },
+      "master_sha256": "b71a941ffe6ed2299dc52b0dedf5f425764e11a5112e06aec90cb92c77613698",
+      "source_box": [
+        432,
+        116,
+        672,
+        348
+      ]
+    },
+    {
+      "id": "b_11_03/stage_3",
+      "type": "building",
+      "path": "world_11/b_11_03/s03.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        0.956
+      ],
+      "source": "Original project art; see World 11 asset receipts.",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 129044,
+        "sha256": "05cfc60f05d43c0e2b82d5efa67edcacadb33dd957f2320e62f93f4e4d55e5af"
+      },
+      "master_sha256": "b71a941ffe6ed2299dc52b0dedf5f425764e11a5112e06aec90cb92c77613698",
+      "source_box": [
+        767,
+        71,
+        1102,
+        357
+      ]
+    },
+    {
+      "id": "b_11_03/stage_4",
+      "type": "building",
+      "path": "world_11/b_11_03/s04.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        0.956
+      ],
+      "source": "Original project art; see World 11 asset receipts.",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 163993,
+        "sha256": "dfd8b152c3e111d217be20c4d67d9339914b6d504444f5baf7c21e5dd58a9190"
+      },
+      "master_sha256": "b71a941ffe6ed2299dc52b0dedf5f425764e11a5112e06aec90cb92c77613698",
+      "source_box": [
+        1163,
+        46,
+        1524,
+        361
+      ]
+    },
+    {
+      "id": "b_11_03/stage_5",
+      "type": "building",
+      "path": "world_11/b_11_03/s05.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        0.956
+      ],
+      "source": "Original project art; see World 11 asset receipts.",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 192355,
+        "sha256": "ec5f2c33db9953a226946779474434eb59e162cb53788d7241a52e3f13913caa"
+      },
+      "master_sha256": "b71a941ffe6ed2299dc52b0dedf5f425764e11a5112e06aec90cb92c77613698",
+      "source_box": [
+        1559,
+        18,
+        1965,
+        369
+      ]
+    },
+    {
+      "id": "b_11_04/stage_1",
+      "type": "building",
+      "path": "world_11/b_11_04/s01.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        0.956
+      ],
+      "source": "Original project art; see World 11 asset receipts.",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 61287,
+        "sha256": "d065a4edf0c75cd46ca927be66881760b775f5efd35c69bbe4aabb61ff03ebfc"
+      },
+      "master_sha256": "b71a941ffe6ed2299dc52b0dedf5f425764e11a5112e06aec90cb92c77613698",
+      "source_box": [
+        59,
+        538,
+        269,
+        696
+      ]
+    },
+    {
+      "id": "b_11_04/stage_2",
+      "type": "building",
+      "path": "world_11/b_11_04/s02.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        0.956
+      ],
+      "source": "Original project art; see World 11 asset receipts.",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 97734,
+        "sha256": "51ad9c0023c0ffbdfdc1f12ef8f0a33482a75cdbe241c626294d753e816ebadd"
+      },
+      "master_sha256": "b71a941ffe6ed2299dc52b0dedf5f425764e11a5112e06aec90cb92c77613698",
+      "source_box": [
+        393,
+        513,
+        671,
+        703
+      ]
+    },
+    {
+      "id": "b_11_04/stage_3",
+      "type": "building",
+      "path": "world_11/b_11_04/s03.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        0.956
+      ],
+      "source": "Original project art; see World 11 asset receipts.",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 109182,
+        "sha256": "4061b1309403f737a327e17e9bf5d2c1c1b74e570477d8af6b10a92b7920cda5"
+      },
+      "master_sha256": "b71a941ffe6ed2299dc52b0dedf5f425764e11a5112e06aec90cb92c77613698",
+      "source_box": [
+        750,
+        488,
+        1085,
+        713
+      ]
+    },
+    {
+      "id": "b_11_04/stage_4",
+      "type": "building",
+      "path": "world_11/b_11_04/s04.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        0.956
+      ],
+      "source": "Original project art; see World 11 asset receipts.",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 134560,
+        "sha256": "6035969652b39ab70c614de0b4208d54663267ce81f4dd0a831ea4d89f98dfa9"
+      },
+      "master_sha256": "b71a941ffe6ed2299dc52b0dedf5f425764e11a5112e06aec90cb92c77613698",
+      "source_box": [
+        1150,
+        464,
+        1517,
+        715
+      ]
+    },
+    {
+      "id": "b_11_04/stage_5",
+      "type": "building",
+      "path": "world_11/b_11_04/s05.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        0.956
+      ],
+      "source": "Original project art; see World 11 asset receipts.",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 161507,
+        "sha256": "a6aa436faf7eaece88e9e7cd8dad67daec0fb2de6f8026bc4ddd03d5838b48d3"
+      },
+      "master_sha256": "b71a941ffe6ed2299dc52b0dedf5f425764e11a5112e06aec90cb92c77613698",
+      "source_box": [
+        1564,
+        427,
+        1966,
+        721
+      ]
+    },
+    {
+      "id": "b_11_05/stage_1",
+      "type": "building",
+      "path": "world_11/b_11_05/s01.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        0.956
+      ],
+      "source": "Original project art; see World 11 asset receipts.",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 81699,
+        "sha256": "4aceb17c5cf3ed06ec2061ff70132864165ffbfd6e55ca97e04baee5cd17a3d7"
+      },
+      "master_sha256": "70bd6a237e068b83adf4dbfb8855e24aedacca9eb8df8c22b814dc7d6fd462f1",
+      "source_box": [
+        81,
+        317,
+        309,
+        517
+      ]
+    },
+    {
+      "id": "b_11_05/stage_2",
+      "type": "building",
+      "path": "world_11/b_11_05/s02.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        0.956
+      ],
+      "source": "Original project art; see World 11 asset receipts.",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 107332,
+        "sha256": "7deeaada17e080025b23dc378055d08328c14b5970db8c78a0da22bf85b3fee5"
+      },
+      "master_sha256": "70bd6a237e068b83adf4dbfb8855e24aedacca9eb8df8c22b814dc7d6fd462f1",
+      "source_box": [
+        443,
+        276,
+        760,
+        521
+      ]
+    },
+    {
+      "id": "b_11_05/stage_3",
+      "type": "building",
+      "path": "world_11/b_11_05/s03.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        0.956
+      ],
+      "source": "Original project art; see World 11 asset receipts.",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 127200,
+        "sha256": "b4150f075919a6d2112242cb86a5cfe02579e3836e271bfe773c333be28b154a"
+      },
+      "master_sha256": "70bd6a237e068b83adf4dbfb8855e24aedacca9eb8df8c22b814dc7d6fd462f1",
+      "source_box": [
+        841,
+        233,
+        1210,
+        535
+      ]
+    },
+    {
+      "id": "b_11_05/stage_4",
+      "type": "building",
+      "path": "world_11/b_11_05/s04.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        0.956
+      ],
+      "source": "Original project art; see World 11 asset receipts.",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 163478,
+        "sha256": "c514c24c0e4e5ce3ac0e48e3eb0f83448d8d8aad9fcee7925d8b2520e0767ddd"
+      },
+      "master_sha256": "70bd6a237e068b83adf4dbfb8855e24aedacca9eb8df8c22b814dc7d6fd462f1",
+      "source_box": [
+        1280,
+        209,
+        1655,
+        538
+      ]
+    },
+    {
+      "id": "b_11_05/stage_5",
+      "type": "building",
+      "path": "world_11/b_11_05/s05.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        0.956
+      ],
+      "source": "Original project art; see World 11 asset receipts.",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 197258,
+        "sha256": "bf0307d7ee3ff510cb2c2f6d30b2fcbdf0c111a7e2a43772f15bed0e828d33d7"
+      },
+      "master_sha256": "70bd6a237e068b83adf4dbfb8855e24aedacca9eb8df8c22b814dc7d6fd462f1",
+      "source_box": [
+        1715,
+        141,
+        2133,
+        547
+      ]
+    },
+    {
+      "id": "card_11_01",
+      "type": "card",
+      "path": "items/card_11_01.png",
+      "status": "REVIEWED",
+      "alpha": false,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "source": "Original project art; see World 11 asset receipts.",
+      "runtime": {
+        "px": [
+          256,
+          384
+        ],
+        "bytes": 202270,
+        "sha256": "d54206e3c3dc433e6e75cf71d023836d1f2c99eda9ef8235031de05fec8e9e00"
+      },
+      "master_sha256": "77be7f0e8c156dff93fa61ff507c3130788132b9fd92211ecf3f0ff7a0da11c8"
+    },
+    {
+      "id": "card_11_02",
+      "type": "card",
+      "path": "items/card_11_02.png",
+      "status": "REVIEWED",
+      "alpha": false,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "source": "Original project art; see World 11 asset receipts.",
+      "runtime": {
+        "px": [
+          256,
+          384
+        ],
+        "bytes": 193448,
+        "sha256": "69ff8830c1eced01eeb87df9c1c094c96fcef7f4eb0b77cea226a380b284b00d"
+      },
+      "master_sha256": "77be7f0e8c156dff93fa61ff507c3130788132b9fd92211ecf3f0ff7a0da11c8"
+    },
+    {
+      "id": "card_11_03",
+      "type": "card",
+      "path": "items/card_11_03.png",
+      "status": "REVIEWED",
+      "alpha": false,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "source": "Original project art; see World 11 asset receipts.",
+      "runtime": {
+        "px": [
+          256,
+          384
+        ],
+        "bytes": 205540,
+        "sha256": "6ee54df96b0018b33ae1b6470c2e295cd307e63eee2e3d66146a968f69452856"
+      },
+      "master_sha256": "77be7f0e8c156dff93fa61ff507c3130788132b9fd92211ecf3f0ff7a0da11c8"
+    },
+    {
+      "id": "card_11_04",
+      "type": "card",
+      "path": "items/card_11_04.png",
+      "status": "REVIEWED",
+      "alpha": false,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "source": "Original project art; see World 11 asset receipts.",
+      "runtime": {
+        "px": [
+          256,
+          384
+        ],
+        "bytes": 227259,
+        "sha256": "e84cfc7a9e555ac0e930ee93ad55660c8e8e54566b4b59d8ed7e85255cfa0aac"
+      },
+      "master_sha256": "77be7f0e8c156dff93fa61ff507c3130788132b9fd92211ecf3f0ff7a0da11c8"
+    },
+    {
+      "id": "card_11_05",
+      "type": "card",
+      "path": "items/card_11_05.png",
+      "status": "REVIEWED",
+      "alpha": false,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "source": "Original project art; see World 11 asset receipts.",
+      "runtime": {
+        "px": [
+          256,
+          384
+        ],
+        "bytes": 237272,
+        "sha256": "6c1cd7cf2127a66cca64e596d5c9be9c63217ccc696a6d2fa37696d665bdeb75"
+      },
+      "master_sha256": "77be7f0e8c156dff93fa61ff507c3130788132b9fd92211ecf3f0ff7a0da11c8"
+    },
+    {
+      "id": "card_11_06",
+      "type": "card",
+      "path": "items/card_11_06.png",
+      "status": "REVIEWED",
+      "alpha": false,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "source": "Original project art; see World 11 asset receipts.",
+      "runtime": {
+        "px": [
+          256,
+          384
+        ],
+        "bytes": 238306,
+        "sha256": "54e5fd79836fddb252a187193830aec4db4f242efa3799efe4da446fbe45c575"
+      },
+      "master_sha256": "77be7f0e8c156dff93fa61ff507c3130788132b9fd92211ecf3f0ff7a0da11c8"
+    },
+    {
+      "id": "symbol_11_leaf",
+      "type": "themed_symbol",
+      "path": "world_11/symbol_11_leaf.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "source": "Original project art; see World 11 asset receipts.",
+      "runtime": {
+        "px": [
+          128,
+          128
+        ],
+        "bytes": 21445,
+        "sha256": "9443f1b96360ef1cb19bf51904ff37993923451aa30860f806bfe73d58f69576"
+      },
+      "master_sha256": "0bb9f1b19ff269ef182867b43fb9d9ed525bfe28bfad456a30c63bca97d640e0"
+    },
+    {
+      "id": "symbol_11_acorn",
+      "type": "themed_symbol",
+      "path": "world_11/symbol_11_acorn.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "source": "Original project art; see World 11 asset receipts.",
+      "runtime": {
+        "px": [
+          128,
+          128
+        ],
+        "bytes": 19619,
+        "sha256": "bd964ffbe05bc2713e96848caf8eee3094a0138b1cc313c17dc5144461ed52f7"
+      },
+      "master_sha256": "0bb9f1b19ff269ef182867b43fb9d9ed525bfe28bfad456a30c63bca97d640e0"
+    },
+    {
+      "id": "symbol_11_mushroom",
+      "type": "themed_symbol",
+      "path": "world_11/symbol_11_mushroom.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "source": "Original project art; see World 11 asset receipts.",
+      "runtime": {
+        "px": [
+          128,
+          128
+        ],
+        "bytes": 21473,
+        "sha256": "d990f3241df9b18c6634023c3c9bafb6fc39ce3ff05bdf4533021135ce9ebab2"
+      },
+      "master_sha256": "0bb9f1b19ff269ef182867b43fb9d9ed525bfe28bfad456a30c63bca97d640e0"
+    },
+    {
+      "id": "enemy_11_thorn_sprites",
+      "type": "enemy",
+      "path": "world_11/enemy.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "source": "Original project art; see World 11 asset receipts.",
+      "runtime": {
+        "px": [
+          320,
+          320
+        ],
+        "bytes": 119685,
+        "sha256": "98ae46019f2234e226f01c00dc560c2fbc1a1af47349a6c8254599172dcd8af6"
+      },
+      "master_sha256": "0bb9f1b19ff269ef182867b43fb9d9ed525bfe28bfad456a30c63bca97d640e0"
+    },
+    {
+      "id": "world_11/map",
+      "type": "map",
+      "path": "world_11/map.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "source": "Original project art; see World 11 asset receipts.",
+      "runtime": {
+        "px": [
+          192,
+          192
+        ],
+        "bytes": 57738,
+        "sha256": "cb38f91deb6d1de50d2835a866087a8ed146b43f5a4c1f4d521ef91e5285efa7"
+      },
+      "master_sha256": "0bb9f1b19ff269ef182867b43fb9d9ed525bfe28bfad456a30c63bca97d640e0"
     }
   ],
   "latest_review": "review/chapter01/QA.md"
