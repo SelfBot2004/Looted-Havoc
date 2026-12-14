@@ -10,6 +10,7 @@ const MINT := Color("#b6efd3")
 const CREAM := Color("#fff5df")
 const AMBER := Color("#ffd29b")
 var store_node: Node
+var domain_bindings: RefCounted
 var viewport_shell: MarginContainer
 var body: VBoxContainer
 var scroll: ScrollContainer
@@ -58,8 +59,9 @@ func _register_domains() -> void:
 	var bridge: String = "res://src/ui/domain_bindings.gd"
 	if ResourceLoader.exists(bridge):
 		var bindings: Script = load(bridge)
-		if bindings != null and bindings.has_method("install"):
-			bindings.call("install", store_node)
+		if bindings != null and bindings.can_instantiate():
+			domain_bindings = bindings.new()
+			domain_bindings.call("install", store_node)
 
 func _construct() -> void:
 	var bg := ColorRect.new()
@@ -306,11 +308,8 @@ func _confirm(title: String, message: String, action: Callable) -> void:
 	review_dialog.popup_centered()
 
 func _domain_page(state: Dictionary) -> void:
-	var path := "res://src/ui/domain_bindings.gd"
-	if ResourceLoader.exists(path):
-		var bindings: Script = load(path)
-		if bindings != null and bindings.has_method("render") and bindings.call("render", self, page, state):
-			return
+	if domain_bindings != null and domain_bindings.call("render", self, page, state):
+		return
 	_card("Not available yet", "This screen will use committed local game data when its domain is connected.")
 
 func _submit(command_type: String, payload: Dictionary = {}) -> Dictionary:
