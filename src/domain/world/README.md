@@ -8,7 +8,7 @@ Instantiate `res://src/domain/world/world_progression.gd` with `.new()` and call
 | --- | --- |
 | UpgradeBuilding, RepairBuilding | `{world_id, building_id}` |
 | UnlockWorld, ClaimWorldCompletion | `{world_id}`; an unlocked valid secret ID chooses a cosmetic variant sharing its original settlement |
-| SelectResearch, CompleteResearch | `{node_id}`; first sets priority; second buys instantly |
+| SelectResearch, CompleteResearch | `{node_id}`; first sets priority; optional cancel:true removes from queue at no cost; second buys instantly |
 | ConfigureAutomation | Partial `{repairs, collection, research, gold_floor, materials_floor}` |
 | Prestige | `{confirmed:true}` after the final boss |
 | EquipPrestigeAppearance | `{appearance_id}`; cosmetic-only, rank-gated keys for placeholder presentation |

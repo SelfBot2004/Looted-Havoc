@@ -199,6 +199,9 @@ func _select_research(state: Dictionary, payload: Dictionary, context: Dictionar
 	if research["completed"].has(node_id):
 		return _error("DUPLICATE_CLAIM")
 	var queue: Array = research["queue"]
+	if payload.get("cancel", false) == true:
+		queue.erase(node_id)
+		return _success(context, "ResearchPriorityCancelled", {"node_id":node_id})
 	queue.erase(node_id)
 	queue.push_front(node_id)
 	return _success(context, "ResearchPrioritized", {"node_id": node_id})
@@ -388,6 +391,7 @@ func world_view(snapshot: Dictionary, world_id: String) -> Dictionary:
 	return {
 		"world_id":world_id, "name":secret.get("name",def["name"]), "secret_world_id":secret.get("id",""), "unlocked":unlocked, "can_unlock":_can_unlock(snapshot, world_id),
 		"completed_once":world["completed_once"], "completion_claimed":world["completion_claimed"],
+		"unlock_reason":_unlock_reason(snapshot, world_id),
 		"buildings":display, "boss_id":def["boss_id"], "boss_state":world["boss_state"].duplicate(true),
 		"completion_reward":def["completion_reward"].duplicate(true),
 		"enemy_id":def["enemy_id"], "enemy_label":def["enemy_label"],
@@ -410,7 +414,7 @@ func progression_view(snapshot: Dictionary) -> Dictionary:
 		map.append({
 			"id": id, "name":def["name"], "chapter":def["chapter"], "boss_id":def["boss_id"],
 			"unlocked":saved.get("unlocked", false), "completed":saved.get("completed_once", false),
-			"can_unlock":_can_unlock(snapshot, id), "boss_cleared":saved.get("boss_state", {}).get("cleared", false)
+			"can_unlock":_can_unlock(snapshot, id), "unlock_reason":_unlock_reason(snapshot, id), "boss_cleared":saved.get("boss_state", {}).get("cleared", false)
 		})
 		var secret: Variant = def["optional_secret_rule"]
 		if secret is Dictionary:
@@ -437,6 +441,7 @@ func progression_view(snapshot: Dictionary) -> Dictionary:
 		"prestige":{"count":int(progression.get("prestige", 0)), "available":final_world.get("completed_once", false) and final_world.get("boss_state", {}).get("cleared", false),
 			"appearances":_prestige_appearances(int(progression.get("prestige", 0))),
 			"active_appearance":progression.get("prestige_appearance", "classic"),
+			"preview":_prestige_preview(snapshot),
 			"retains":["gems","xp","research","collections","pets","heroes","cosmetics","trophies","titles","stats","achievements"],
 			"resets":["gold","materials","worlds","action_queue"]},
 		"secret_worlds":secret_worlds, "modifiers":modifiers(snapshot)
@@ -598,6 +603,38 @@ func _can_unlock(state: Dictionary, id: String) -> bool:
 	return prior.get("completed_once", false) and (
 		not prerequisite["requires_boss_clear"] or prior.get("boss_state", {}).get("cleared", false)
 	)
+
+func _unlock_reason(state: Dictionary, id: String) -> String:
+	if _can_unlock(state, id):
+		return ""
+	var definition: Dictionary = _defs.get(id, {})
+	var req: Variant = definition.get("prerequisite")
+	if not req is Dictionary:
+		return "Unavailable."
+	var prior: Dictionary = _saved_world(state, req["world_id"])
+	var prior_definition: Dictionary = _defs[req["world_id"]]
+	if not prior.get("completed_once", false):
+		return "Finish %s first." % prior_definition["name"]
+	if req.get("requires_boss_clear", false):
+		return "Defeat %s first." % prior_definition["boss_name"]
+	return "Unavailable."
+
+static func _prestige_preview(state: Dictionary) -> Dictionary:
+	var wallet: Dictionary = state.get("wallet", {})
+	var campaign_worlds := 0
+	var seasonal_worlds := 0
+	for id: String in state.get("worlds", {}):
+		if id.begins_with("event_world_"):
+			seasonal_worlds += 1
+		else:
+			campaign_worlds += 1
+	return {
+		"gold_before":int(wallet.get("gold",0)), "gold_after":10_000,
+		"materials_before":int(wallet.get("materials",0)), "materials_after":50,
+		"gems_retained":int(wallet.get("gems",0)), "action_tokens_reset":state.get("action_queue",[]).size(),
+		"campaign_worlds_before":campaign_worlds, "campaign_worlds_after":1,
+		"seasonal_worlds_retained":seasonal_worlds
+	}
 
 func _building_price(state: Dictionary, id: String, stage: int, damage: int, repair: bool, seasonal: bool = false) -> Dictionary:
 	var def: Dictionary = _buildings.get(id, {})
