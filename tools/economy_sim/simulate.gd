@@ -16,7 +16,14 @@ func _run() -> void:
 		push_error("Machine config is not available")
 		quit(2)
 		return
+	var machine_filter := str(args[2]) if args.size() > 2 else ""
+	if machine_filter != "" and not cfg.machines.has(machine_filter):
+		push_error("Unknown study machine: " + machine_filter)
+		quit(2)
+		return
 	for machine_id in cfg.machines:
+		if machine_filter != "" and machine_id != machine_filter:
+			continue
 		var machine: Dictionary = cfg.machines[machine_id]
 		var world := "world_%02d" % int(machine.unlock_world)
 		var totals := {"spins":0,"gross":0,"stake":0,"bonus_payout":0,"bonus_rounds":0,"positive_net":0,"zero_gross":0,"below_stake":0,"break_even":0,"max_single_paid_payout":0,"jackpots":{},"jackpot_payout":0,"jackpot_trials":0,"paid_net_histogram":{},"max_single_round_liability":0}
@@ -27,7 +34,7 @@ func _run() -> void:
 			var count: int = spins / seeds + (1 if run_seed < spins % seeds else 0)
 			for i in range(count):
 				var cid := "s%d_%d" % [run_seed,i]
-				var paid := Economy.dispatch(draft, {"id":cid,"type":"Spin","payload":{}}, rng)
+				var paid := Economy.dispatch(draft, {"id":cid,"type":"Spin","payload":{}}, rng, cfg)
 				if not paid.ok:
 					push_error("Reducer failed: " + str(paid))
 					quit(3)
@@ -57,7 +64,7 @@ func _run() -> void:
 							break
 						if str(draft.bonus_queue[0].modifier) == "jackpot_hunt":
 							totals.jackpot_trials += 1
-						var bonus := Economy.dispatch(draft, {"id":cid + "_b%d" % j,"type":"AdvanceBonus","payload":{}}, rng)
+						var bonus := Economy.dispatch(draft, {"id":cid + "_b%d" % j,"type":"AdvanceBonus","payload":{}}, rng, cfg)
 						if not bonus.ok:
 							push_error("Bonus reducer failed: " + str(bonus))
 							quit(4)
@@ -67,7 +74,7 @@ func _run() -> void:
 						round_award += int(bonus.display_summary.gross)
 				var initial_tickets: Array = draft.machines._jackpot_tickets.duplicate()
 				for ticket in initial_tickets:
-					var settled := Economy.dispatch(draft, {"id":str(ticket.id) + "_claim","type":"ResolveJackpot","payload":{"ticket_id":ticket.id}}, rng)
+					var settled := Economy.dispatch(draft, {"id":str(ticket.id) + "_claim","type":"ResolveJackpot","payload":{"ticket_id":ticket.id}}, rng, cfg)
 					if not settled.ok:
 						push_error("Jackpot settlement failed: " + str(settled))
 						quit(5)
@@ -79,6 +86,8 @@ func _run() -> void:
 				totals.max_single_round_liability = maxi(int(totals.max_single_round_liability), round_award)
 				# Ignore combat and inventory outside this isolated economy simulation.
 				draft.action_queue.clear()
+			if machine_filter != "":
+				printerr("CHECKPOINT %s seed %d/%d %d paid spins cumulative" % [machine_id, run_seed + 1, seeds, totals.spins])
 		var intervals: Dictionary = {}
 		for tier in cfg.jackpots:
 			var hits := int(totals.jackpots.get(tier.tier, 0))
