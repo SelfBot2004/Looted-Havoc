@@ -120,9 +120,29 @@ func _world(ui: Control, page: String, state: Dictionary) -> bool:
 		return true
 	var view: Dictionary = domain.call("world_view", state, selection)
 	var world := _box(ui, str(view.get("name", selection)), "Level %s · XP %s" % [progression.get("level", 1), progression.get("xp", 0)])
+	var board_path := "res://src/presentation/settlement_board.gd"
+	if ResourceLoader.exists(board_path):
+		var script: Script = load(board_path)
+		var board: Control = script.new()
+		if board != null:
+			var settings: Dictionary = ui.get("store_node").call("settings_snapshot")
+			var recent: Dictionary = {}
+			var last: Dictionary = ui.get("last_result")
+			for event: Variant in last.get("events", []):
+				if event is Dictionary and str(event.get("type", "")) in ["BuildingUpgraded", "BuildingRepaired", "BuildingDamaged", "WorldCompleted"]:
+					recent = event
+			world.add_child(board)
+			board.call("configure", view, recent, bool((settings.get("motion", {}) as Dictionary).get("reduced", false)))
 	_action(ui, world, "Unlock world", "UnlockWorld", {"world_id": selection}, bool(view.get("can_unlock", false)))
 	if view.get("completed_once", false) and not view.get("completion_claimed", false):
 		_action(ui, world, "Claim completion reward", "ClaimWorldCompletion", {"world_id": selection})
+	var chest: Dictionary = progression.get("milestone_chests", {})
+	if bool(chest.get("available", false)):
+		_action(ui, world, "Claim milestone chest", "ClaimProgressMilestone", {"level": chest.get("next_level", 0)})
+	var prestige: Dictionary = progression.get("prestige", {})
+	if bool(prestige.get("available", false)):
+		var detail := "Keeps %s. Resets %s." % [", ".join(PackedStringArray(prestige.get("retains", []))), ", ".join(PackedStringArray(prestige.get("resets", [])))]
+		world.add_child(ui.call("_button", "Preview prestige", Callable(ui, "_confirm").bind("Prestige", detail, Callable(ui, "_submit").bind("Prestige", {"confirmed": true}))))
 	for building: Variant in view.get("buildings", []):
 		if building is Dictionary:
 			var payload := {"world_id": selection, "building_id": str(building["id"])}
@@ -218,6 +238,9 @@ func _content(ui: Control, page: String, state: Dictionary) -> bool:
 		card.add_child(find)
 		card.add_child(ui.call("_button", "Apply filter", _set_filter.bind(ui, find)))
 		card.add_child(ui.call("_button", "Clear filter", _clear_filter.bind(ui)))
+		for sort: String in ["name", "rarity", "world", "owned"]:
+			card.add_child(ui.call("_button", "Sort by " + sort, _sort_filter.bind(ui, sort)))
+		card.add_child(ui.call("_button", "Toggle owned only", _toggle_owned.bind(ui)))
 	if page == "Missions":
 		_action(ui, card, "Start treasure hunt", "StartTreasure")
 	if view.is_empty():
@@ -284,7 +307,21 @@ func _content(ui: Control, page: String, state: Dictionary) -> bool:
 	return true
 
 func _set_filter(ui: Control, input: LineEdit) -> void:
-	ui.set_meta("collection_filter", {"query": input.text.strip_edges()})
+	var filter: Dictionary = ui.get_meta("collection_filter", {}).duplicate()
+	filter["query"] = input.text.strip_edges()
+	ui.set_meta("collection_filter", filter)
+	ui.call("_draw")
+
+func _sort_filter(ui: Control, sort: String) -> void:
+	var filter: Dictionary = ui.get_meta("collection_filter", {}).duplicate()
+	filter["sort"] = sort
+	ui.set_meta("collection_filter", filter)
+	ui.call("_draw")
+
+func _toggle_owned(ui: Control) -> void:
+	var filter: Dictionary = ui.get_meta("collection_filter", {}).duplicate()
+	filter["owned_only"] = not bool(filter.get("owned_only", false))
+	ui.set_meta("collection_filter", filter)
 	ui.call("_draw")
 
 func _clear_filter(ui: Control) -> void:
