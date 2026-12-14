@@ -200,6 +200,11 @@ func _world(ui: Control, page: String, state: Dictionary) -> bool:
 	_action(ui, world, "Unlock world", "UnlockWorld", {"world_id": selection}, bool(view.get("can_unlock", false)))
 	if view.get("completed_once", false) and not view.get("completion_claimed", false):
 		_action(ui, world, "Claim completion reward", "ClaimWorldCompletion", {"world_id": selection})
+	if scripts.has("rivals"):
+		var protection: Dictionary = scripts["rivals"].call("shield_view", state)
+		world.add_child(ui.call("_label", "Shields %s / %s" % [protection.get("charges", 0), protection.get("capacity", 1)], 16, Color("#fff5df")))
+		_action(ui, world, "Replenish shield · 2 materials", "ReplenishShield", {}, int(protection.get("charges", 0)) < int(protection.get("capacity", 1)))
+		_action(ui, world, "Upgrade shield capacity", "UpgradeShield", {}, int(protection.get("purchased_capacity", 1)) < 5)
 	var chest: Dictionary = progression.get("milestone_chests", {})
 	if bool(chest.get("available", false)):
 		_action(ui, world, "Claim milestone chest", "ClaimProgressMilestone", {"level": chest.get("next_level", 0)})
@@ -261,7 +266,7 @@ func _rivals(ui: Control, page: String, state: Dictionary) -> bool:
 			var map_script: Script = load(map_path)
 			var map: Control = map_script.new()
 			map_header.add_child(map)
-			map.call("configure", factions)
+			map.call("configure", factions.get("territory_by_world", {}))
 		for faction: Variant in factions.get("factions", rivals.get("factions", [])):
 			if not faction is Dictionary:
 				continue
@@ -600,7 +605,7 @@ func _filter_rivals(ui: Control, key: String, value: Variant) -> void:
 func _rival_history(ui: Control, rival: Dictionary) -> void:
 	var history: Array = rival.get("history", [])
 	var lines: Array[String] = []
-	for row: Variant in history.slice(maxi(0, history.size()-5)):
+	for row: Variant in history.slice(0, 5):
 		if row is Dictionary:
 			lines.append(str(row.get("type", row.get("action", "Local AI action"))).capitalize())
 	var info := "\n".join(PackedStringArray(lines)) if not lines.is_empty() else "No recent actions."
