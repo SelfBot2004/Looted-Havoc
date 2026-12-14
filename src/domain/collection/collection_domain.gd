@@ -126,8 +126,6 @@ static func _world_accessible(state: Dictionary, world_id: String) -> bool:
 static func _trade(state: Dictionary, inv: Dictionary, id: String, tick: int) -> Dictionary:
 	var bot_world: Dictionary = state.get("bot_world", {})
 	var offer: Dictionary = bot_world.get("trade_offers", {}).get(id, {})
-	if offer.is_empty() or offer.get("accepted", false) or (offer.has("expiry_tick") and tick >= int(offer["expiry_tick"])):
-		return fail("INVALID_TARGET")
 	var bot_id: String = str(offer.get("bot_id", ""))
 	var bot: Dictionary = bot_world.get("profiles", {}).get(bot_id, {})
 	var other: Dictionary = bot.get("inventory", {})
@@ -135,24 +133,38 @@ static func _trade(state: Dictionary, inv: Dictionary, id: String, tick: int) ->
 	var requested: String = str(offer.get("requested_item", ""))
 	var receive: int = int(offer.get("offered_quantity", 0))
 	var give: int = int(offer.get("requested_quantity", 0))
-	var offer_item: Dictionary = Catalog.item(offered)
-	var want_item: Dictionary = Catalog.item(requested)
-	if offered == requested or bot.is_empty() or not offer_item.get("type", "") == "card" or not want_item.get("type", "") == "card":
-		return fail("INVALID_TARGET")
-	if receive < 1 or receive > 10 or give < 1 or give > 10:
-		return fail("INVALID_TARGET")
-	if int(offer_item["trade_value"]) * receive != int(want_item["trade_value"]) * give:
-		return fail("INVALID_TARGET")
-	if _count(inv, requested) < give or _count(other, offered) < receive:
-		return fail("INSUFFICIENT_RESOURCES")
-	if _count(inv, offered) + receive > int(offer_item["stack_cap"]) or _count(other, requested) + give > int(want_item["stack_cap"]):
-		return fail("INVALID_TARGET")
+	var error := _trade_error(offer, bot, inv, tick)
+	if not error.is_empty():
+		return fail(error)
 	_subtract(inv, requested, give)
 	_subtract(other, offered, receive)
 	inv[offered] = _count(inv, offered) + receive
 	other[requested] = _count(other, requested) + give
 	offer["accepted"] = true
 	return ok("CardTraded", {"offer_id": id, "bot_id": bot_id, "received": offered, "received_quantity": receive, "given": requested, "given_quantity": give})
+
+## Keep quote availability and settlement rules identical; execution rechecks at its own tick.
+static func _trade_error(offer: Dictionary, bot: Dictionary, inv: Dictionary, tick: int) -> String:
+	if offer.is_empty() or offer.get("accepted", false) or (offer.has("expiry_tick") and tick >= int(offer["expiry_tick"])):
+		return "INVALID_TARGET"
+	var offered := str(offer.get("offered_item", ""))
+	var requested := str(offer.get("requested_item", ""))
+	var receive := int(offer.get("offered_quantity", 0))
+	var give := int(offer.get("requested_quantity", 0))
+	var offer_item := Catalog.item(offered)
+	var want_item := Catalog.item(requested)
+	var other: Dictionary = bot.get("inventory", {})
+	if offered == requested or bot.is_empty() or offer_item.get("type", "") != "card" or want_item.get("type", "") != "card":
+		return "INVALID_TARGET"
+	if receive < 1 or receive > 10 or give < 1 or give > 10:
+		return "INVALID_TARGET"
+	if int(offer_item["trade_value"]) * receive != int(want_item["trade_value"]) * give:
+		return "INVALID_TARGET"
+	if _count(inv, requested) < give or _count(other, offered) < receive:
+		return "INSUFFICIENT_RESOURCES"
+	if _count(inv, offered) + receive > int(offer_item["stack_cap"]) or _count(other, requested) + give > int(want_item["stack_cap"]):
+		return "INVALID_TARGET"
+	return ""
 
 static func effects(state: Dictionary) -> Dictionary:
 	var out: Dictionary = {}
@@ -222,6 +234,7 @@ static func view(state: Dictionary, filter: Dictionary = {}) -> Dictionary:
 		market.append(listing)
 	var bot_world: Dictionary = state.get("bot_world", {})
 	var trade_rows: Dictionary = {}
+	var last_known_tick := int(state.get("clock_watermarks", {}).get("last_tick", 0))
 	for offer_id in bot_world.get("trade_offers", {}):
 		var trade: Dictionary = bot_world["trade_offers"][offer_id].duplicate(true)
 		if trade.get("accepted", false): continue
@@ -235,6 +248,6 @@ static func view(state: Dictionary, filter: Dictionary = {}) -> Dictionary:
 		trade["id"] = offer_id
 		trade["name"] = "%s · AI trade" % bot.get("name", trade.get("bot_id", "Rival"))
 		trade["exchange"] = "Give %d × %s · Receive %d × %s" % [give, give_card.get("name", requested), receive, receive_card.get("name", offered)]
-		trade["can_accept"] = not bot.is_empty() and give > 0 and receive > 0 and _count(owned, requested) >= give and _count(owned, offered) + receive <= int(receive_card.get("stack_cap", 0)) and _count(bot.get("inventory", {}), offered) >= receive
+		trade["can_accept"] = _trade_error(trade, bot, owned, last_known_tick).is_empty()
 		trade_rows[offer_id] = trade
 	return {"items": rows, "sets": set_rows, "market": market, "companions": state.get("companions", {}).duplicate(true), "equipped": state.get("collections", {}).get("equipped", {}).duplicate(true), "effects": effects(state), "trade_offers": trade_rows}

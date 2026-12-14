@@ -42,10 +42,23 @@ func _terrain()->TextureRect:
 	return _find(app,func(n:Node)->bool:return n is TextureRect and n.get_meta("calibration_key","")=="world_01/terrain.png") as TextureRect
 func _board()->Control:
 	return _terrain().get_parent() as Control
-func _art_ratio()->float:
-	var s:ScrollContainer=app.get("scroll")
-	var art:=s.get_global_rect().intersection(_board().get_global_rect())
-	return art.get_area()/(app.size.x*app.size.y)
+func _check_rendered_background(background: TextureRect) -> void:
+	# Compare actual captured pixels with the same controls and only the backdrop hidden.
+	await RenderingServer.frame_post_draw
+	var with_art: Image = root.get_texture().get_image()
+	background.hide()
+	await RenderingServer.frame_post_draw
+	var without_art: Image = root.get_texture().get_image()
+	background.show()
+	var w := with_art.get_width()
+	var h := with_art.get_height()
+	var points := [Vector2i(1, 1), Vector2i(w-2, 1), Vector2i(1, h-2), Vector2i(w-2, h-2),
+		Vector2i(1, h/2), Vector2i(w-2, h/2), Vector2i(1, h/8), Vector2i(w-2, 7*h/8)]
+	for point: Vector2i in points:
+		var art_pixel := with_art.get_pixelv(point)
+		var solid := without_art.get_pixelv(point)
+		var delta := absf(art_pixel.r-solid.r) + absf(art_pixel.g-solid.g) + absf(art_pixel.b-solid.b)
+		_check(delta > 0.08, "Visible scenic pixels reach screen edge at %s" % [point])
 func _fund(state:Dictionary,_payload:Dictionary,_ctx:Dictionary)->Dictionary:
 	state["wallet"]["gold"]=1000000
 	state["wallet"]["materials"]=10000
@@ -89,24 +102,35 @@ func _run()->void:
 		_check(claim.get_theme_font("font").base_font.resource_path.contains("/figtree/"), "Branded body Figtree")
 		_check(app.get("heading").get_theme_font("font").base_font.resource_path.contains("/nunito/"), "Branded title Nunito")
 		var scroll := app.get("scroll") as ScrollContainer
-		_check(scroll.get_global_rect().encloses(claim.get_global_rect()), "Whole CTA within the initial scroll viewport")
+		if size_scale < 1.45:
+			_check(scroll.get_global_rect().encloses(claim.get_global_rect()), "Whole floating CTA within the initial scroll viewport")
+		else:
+			# At large text on shorter aspect ratios the non-overlay action can require scroll.
+			scroll.ensure_control_visible(claim)
+			await _frames()
+			_check(scroll.get_global_rect().encloses(claim.get_global_rect()), "Whole large-text CTA reachable in its scroll viewport")
 		var claim_physical := claim.get_global_rect().size * root.get_stretch_transform().get_scale()
 		_check(minf(claim_physical.x, claim_physical.y)>=47.5, "Claim control >=48px")
-		if size_scale < 1.5:
-			_check(_art_ratio() > .5, "Normal text preserves majority art area")
-			var terrain := _terrain()
-			var art := scroll.get_global_rect().intersection(_board().get_global_rect())
-			var plaque := _find(_board(),func(n:Node)->bool:return n.get_meta("settlement_title_overlay",false)) as Control
-			var area := (art.get_area() - art.intersection(plaque.get_global_rect()).get_area() - art.intersection(claim.get_global_rect()).get_area() - art.intersection(details.get_global_rect()).get_area()) / (app.size.x*app.size.y)
-			print("VISIBLE_SCENIC ",_art_ratio()," UNCOVERED ",area," BOARD ",_board().size," SCROLL ",scroll.size)
-			_check(area>.5, "Scenic art occupies majority without overlay rectangles")
-			for plot: Control in terrain.get_children():
-				_check(not plot.get_global_rect().intersects(claim.get_global_rect()) and not plot.get_global_rect().intersects(details.get_global_rect()), "No tap pocket over a building")
+		var terrain := _terrain()
+		var board := _board()
+		var hero := board.get_parent().get_parent() as PanelContainer
+		_check(hero.get_theme_stylebox("panel") is StyleBoxEmpty, "Settlement panel has no opaque frame or fill")
+		_check(not _find(board, func(n:Node)->bool:return n is Panel), "No separate framed background remains on the board")
+		var plaque := _find(board,func(n:Node)->bool:return n.get_meta("settlement_title_overlay",false)) as Control
+		if size_scale < 1.45:
+			_check(plaque != null and claim.get_parent().get_parent() == board, "Normal text uses a short title scrim and floating actions")
+		else:
+			_check(plaque == null and claim.get_parent() == board.get_parent(), "Large text moves actions below the illustrated board")
+			_check(claim.get_global_rect().position.y >= board.get_global_rect().end.y, "Large-text actions do not obscure the terrain")
+		for plot: Control in terrain.get_children():
+			_check(not plot.get_global_rect().intersects(claim.get_global_rect()) and not plot.get_global_rect().intersects(details.get_global_rect()), "No tap pocket over a building")
 		await _shot("claim")
 		await _tap("Claim reward")
 		_check(_button("Claim reward") == null, "Actual tap claimed once")
 	var background := app.get("world_backdrop") as TextureRect
 	_check(background.visible and background.size.is_equal_approx(app.size) and background.mouse_filter==Control.MOUSE_FILTER_IGNORE, "World reviewed art fills root and does not consume input")
+	_check(background.get_meta("calibration_key","") == "world_01/bg.webp" and background.stretch_mode == TextureRect.STRETCH_KEEP_ASPECT_COVERED, "Exact reviewed World artwork covers the viewport")
+	await _check_rendered_background(background)
 	app.call("_go","Home")
 	await _frames()
 	_check(not background.visible and background.texture==null, "Non-World route clears edge-to-edge scene")

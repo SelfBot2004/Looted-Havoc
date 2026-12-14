@@ -81,6 +81,7 @@ func _slots(ui: Control, state: Dictionary) -> bool:
 			next_free.tooltip_text = "Continue free spins"
 		else:
 			_action(ui, spin, "Spin", "Spin")
+	var reel_rows := PackedStringArray()
 	var result: Dictionary = ui.get("last_result")
 	for event: Variant in result.get("events", []):
 		if event is Dictionary and str(event.get("type", "")) in ["SpinResolved", "BonusAdvanced", "JackpotResolved"]:
@@ -88,13 +89,16 @@ func _slots(ui: Control, state: Dictionary) -> bool:
 			_result_summary(ui, spin, item, decorative)
 			var grid: Variant = item.get("grid", [])
 			if grid is Array and not grid.is_empty():
-				_reels(ui, spin, grid, str(event.get("id", "")))
+				reel_rows.append_array(_reels(ui, spin, grid, str(event.get("id", ""))))
 	if decorative or spinning or not bonus.is_empty():
 		_action(ui, spin, "Spin", "Spin", {}, bonus.is_empty() and not spinning)
 	if decorative or not spinning:
 		spin.add_child(ui.call("_button", "Stop auto-spin" if spinning else "Auto-spin (up to 10 turns)", Callable(ui, "_player_stop") if spinning else Callable(ui, "_auto_spin") if bonus.is_empty() else Callable()))
 	if decorative and not bonus.is_empty():
 		_action(ui, spin, "Continue free spins", "AdvanceBonus")
+	# Keep the full readable transcript, but don't put it ahead of the next action.
+	for caption: String in reel_rows:
+		spin.add_child(ui.call("_label", caption, 13, Color("#fff5df")))
 	var controls := _box(ui, "Machine options", "Change your virtual stake or recover resources.")
 	_action(ui, controls, "Recover gold", "RedeemRecovery")
 	_action(ui, controls, "Recover materials", "RedeemRecovery", {"resource": "materials"})
@@ -116,10 +120,7 @@ func _slots(ui: Control, state: Dictionary) -> bool:
 				_action(ui, earned, "Skip and collect" if not puzzle.is_empty() and not bool(puzzle.get("ready", false)) else "Collect jackpot", "ResolveJackpot", {"ticket_id": ticket_id})
 	var options: Variant = config.get("machines", []) if config is Dictionary else config
 	var disclosure: Dictionary = scripts["slots"].call("disclose", machine)
-	var odds_card := _box(ui, "Fixed odds and paylines", "These settings do not change based on how you play.")
-	if not disclosure.is_empty():
-		for topic: String in ["multipliers", "paylines", "strip_order", "bonus_trigger", "bonus_table", "bonus_weight_total", "jackpot_table", "jackpots_eligible"]:
-			odds_card.add_child(ui.call("_label", "%s: %s" % [topic.capitalize(), str(disclosure.get(topic, ""))], 16, Color("#fff5df")))
+	_machine_rules(ui, disclosure, machine)
 	var details := _box(ui, "Machines", "The result is committed independently of its presentation.")
 	if options is Dictionary:
 		var world_id := str((state.get("progression", {}) as Dictionary).get("world_id", "world_01"))
@@ -132,6 +133,36 @@ func _slots(ui: Control, state: Dictionary) -> bool:
 				label += " · unlocks in world %d" % gate
 			_action(ui, details, label, "SelectMachine", {"machine_id": id}, not spinning and bonus.is_empty() and gate <= world_num)
 	return true
+
+func _machine_rules(ui: Control, disclosure: Dictionary, machine: String) -> void:
+	var card := _box(ui, tr("Fixed odds and paylines"), tr("Read this machine’s virtual payout rules, bonus chances, and reel order. These do not change based on how you play."))
+	var sections: Array = disclosure.get("readable_help", [])
+	if sections.is_empty():
+		card.add_child(ui.call("_label", tr("Rules are unavailable for this machine."), 16, Color("#fff5df")))
+		return
+	var title_open := tr("Hide rules and odds")
+	var title_closed := tr("Show rules and odds")
+	var expanded := str(ui.get_meta("open_machine_rules", "")) == machine
+	var toggle: Button = ui.call("_button", title_open if expanded else title_closed, Callable())
+	toggle.custom_minimum_size.y = _settings_target(ui)
+	card.add_child(toggle)
+	var listing := VBoxContainer.new()
+	listing.visible = expanded
+	listing.add_theme_constant_override("separation", 12)
+	card.add_child(listing)
+	for section: Dictionary in sections:
+		var heading: Label = ui.call("_label", tr(str(section.get("title", ""))), 19, Color("#fff5df"))
+		var display := ui.get("_title_face") as Font
+		if display != null:
+			heading.add_theme_font_override("font", display)
+		listing.add_child(heading)
+		for line: String in section.get("lines", PackedStringArray()):
+			listing.add_child(ui.call("_label", tr(line), 15, Color("#d5e8df")))
+	toggle.pressed.connect(func() -> void:
+		listing.visible = not listing.visible
+		ui.set_meta("open_machine_rules", machine if listing.visible else "")
+		toggle.text = title_open if listing.visible else title_closed
+		toggle.accessibility_name = toggle.text)
 
 func _result_summary(ui: Control, card: VBoxContainer, item: Dictionary, compact_art: bool) -> void:
 	var stake: Variant = item.get("stake", "—")
@@ -167,13 +198,13 @@ func _result_summary(ui: Control, card: VBoxContainer, item: Dictionary, compact
 		contents.add_child(label)
 		line.add_child(chip)
 
-func _reels(ui: Control, card: VBoxContainer, columns: Array, event_id: String) -> void:
+func _reels(ui: Control, card: VBoxContainer, columns: Array, event_id: String) -> PackedStringArray:
 	var grid := GridContainer.new()
 	grid.columns = clampi(columns.size(), 1, 5)
 	grid.add_theme_constant_override("h_separation", 5)
 	grid.add_theme_constant_override("v_separation", 5)
 	card.add_child(grid)
-	var spoken: Array[String] = []
+	var spoken := PackedStringArray()
 	var tints := {"wild":Color("#e6c576"), "scatter":Color("#b5b3eb"), "raid":Color("#eca79d"), "attack":Color("#eca79d"), "meter":Color("#a7e4cc")}
 	for row: int in range(3):
 		var names: Array[String] = []
@@ -209,8 +240,6 @@ func _reels(ui: Control, card: VBoxContainer, columns: Array, event_id: String) 
 			contents.add_child(label)
 			_fit_reel_caption.call_deferred(label, captions)
 		spoken.append("Row %d: %s" % [row+1,", ".join(PackedStringArray(names))])
-	for caption: String in spoken:
-		card.add_child(ui.call("_label", caption, 13, Color("#fff5df")))
 	var settings: Dictionary = ui.get("store_node").call("settings_snapshot")
 	var motion: Dictionary = settings.get("motion", {})
 	if not event_id.is_empty() and ui.get_meta("shown_reels", "") != event_id:
@@ -218,6 +247,7 @@ func _reels(ui: Control, card: VBoxContainer, columns: Array, event_id: String) 
 		if not bool(settings.get("quick_spin", false)) and not bool(motion.get("reduced", false)):
 			grid.modulate.a = 0.42
 			grid.create_tween().tween_property(grid, "modulate:a", 1.0, 0.22)
+	return spoken
 
 
 func _reel_captions(symbol: String) -> PackedStringArray:
@@ -272,9 +302,10 @@ func _world(ui: Control, page: String, state: Dictionary) -> bool:
 				var unlocked := bool(row.get("unlocked", false))
 				var done := bool(row.get("completed", false))
 				var current := id == world_id
-				var state_label := tr("Current world · Complete") if current and done else tr("Current world") if current else tr("Complete") if done else tr("Unlocked") if unlocked else tr(str(row.get("unlock_reason", "Locked")))
-				var title := tr(str(row.get("name", id)))
 				var is_campaign := row_index < campaign_count
+				var ready_to_unlock := is_campaign and not unlocked and bool(row.get("can_unlock", false))
+				var state_label := tr("Current world · Complete") if current and done else tr("Current world") if current else tr("Complete") if done else tr("Unlocked") if unlocked else tr("Ready to unlock") if ready_to_unlock else tr(str(row.get("unlock_reason", "Locked")))
+				var title := tr(str(row.get("name", id)))
 				if not is_campaign:
 					state_label = tr("Seasonal · %s") % state_label
 				var panel := PanelContainer.new()
@@ -311,7 +342,7 @@ func _world(ui: Control, page: String, state: Dictionary) -> bool:
 				var live := HBoxContainer.new()
 				live.add_theme_constant_override("separation", 8)
 				words.add_child(live)
-				var icon_name := "map_pin_current" if current else "map_world_complete" if done else "map_pin_unselected" if unlocked else "map_pin_locked"
+				var icon_name := "map_pin_current" if current else "map_world_complete" if done else "map_pin_unselected" if unlocked or ready_to_unlock else "map_pin_locked"
 				var state_pin := Kit.marker("world-map/" + icon_name, 32.0, icon_name)
 				if state_pin != null:
 					state_pin.size_flags_vertical = Control.SIZE_SHRINK_CENTER
@@ -506,7 +537,21 @@ func _world(ui: Control, page: String, state: Dictionary) -> bool:
 			card.get_parent().set_meta("settlement_building", true)
 			if not illustrated_board and str(view.get("secret_world_id", "")).is_empty() and stage > 0:
 				ArtQA.add_id(card, "%s/stage_%d" % [building["id"], stage], 114.0, str(building["name"]))
-			_action(ui, card, "Upgrade · %s gold / %s materials" % [building.get("next_gold", 0), building.get("next_materials", 0)], "UpgradeBuilding", payload, stage < 5 and bool(view.get("unlocked", false)))
+			if stage >= 5:
+				card.add_child(ui.call("_label", tr("Fully upgraded"), 16, Color("#b6efd3")))
+			elif damage > 0:
+				card.add_child(ui.call("_label", tr("Repair before upgrading"), 16, Color("#ffd29b")))
+			else:
+				var next_stage := stage + 1
+				var material_count := int(building.get("next_materials", 0))
+				var material_cost := tr_n("%d material", "%d materials", material_count) % material_count
+				var cost := tr("%s gold · %s") % [building.get("next_gold", 0), material_cost]
+				card.add_child(ui.call("_label", tr("Next upgrade: %s") % cost, 16, Color("#fff5df")))
+				var callback := Callable(ui, "_submit").bind("UpgradeBuilding", payload) if bool(view.get("unlocked", false)) else Callable()
+				var upgrade: Button = ui.call("_button", tr("Upgrade · Stage %d") % next_stage, callback)
+				upgrade.accessibility_name = tr("Upgrade %s to stage %d: %s") % [tr(str(building["name"])), next_stage, cost]
+				upgrade.tooltip_text = upgrade.accessibility_name
+				card.add_child(upgrade)
 			if damage > 0:
 				_action(ui, card, "Repair · %s gold" % building.get("repair_gold", 0), "RepairBuilding", payload)
 	return true
@@ -630,14 +675,21 @@ func _rivals(ui: Control, page: String, state: Dictionary) -> bool:
 		var phases: Array = spec.get("phases", [])
 		var phase := clampi(int(status.get("phase_index", 0)), 0, phases.size())
 		var eligible := bool(world.get("completed_once", false)) and not bool(status.get("cleared", false)) and phase < phases.size()
-		var caption := "Cleared" if bool(status.get("cleared", false)) else "Complete all buildings to unlock" if not eligible else "Phase %d · %s remaining" % [phase + 1, status.get("remaining", phases[phase].get("health", 0))]
+		var phase_data: Dictionary = phases[phase] if eligible else {}
+		var caption := "Cleared" if bool(status.get("cleared", false)) else "Complete all buildings to unlock" if not eligible else "Phase %d of %d · %s · Defence: %d" % [phase + 1, phases.size(), str(phase_data.get("kind", "")).replace("_", " ").capitalize(), int(status.get("remaining", phase_data.get("health", 0)))]
 		var boss_name := tr(str(spec.get("name", "Chapter boss")))
 		var card := _box(ui, boss_name, tr(caption))
 		ArtQA.add_id(card, str(spec.get("id", "")) + "/full_body", 278.0, boss_name)
 		if eligible:
-			_action(ui, card, "Prepare for boss", "PrepareBoss", {"world_id": id})
-			for move: String in phases[phase].get("allowed", []):
-				_action(ui, card, move.capitalize(), "ResolveBossPhase", {"world_id": id, "move": move})
+			var prepared := int(rivals.get("boss_ready", {}).get(id, 0)) > 0
+			var counters := PackedStringArray()
+			for move: String in phase_data.get("allowed", []):
+				counters.append("%s: %d damage" % [move.capitalize(), int(phase_data.get("damage", {}).get(move, 0))])
+			card.add_child(ui.call("_label", "Counters: " + " · ".join(counters), 16, Color("#fff5df")))
+			card.add_child(ui.call("_label", "Ready. Choose one counter." if prepared else "Prepare before choosing a counter.", 15, Color("#fff5df")))
+			_action(ui, card, "Prepare for boss", "PrepareBoss", {"world_id": id}, not prepared)
+			for move: String in phase_data.get("allowed", []):
+				_action(ui, card, move.capitalize(), "ResolveBossPhase", {"world_id": id, "move": move}, prepared)
 		return true
 	if page == "Clans":
 		for row: Variant in _rival_factions(state).get("clans", []):
@@ -675,6 +727,8 @@ func _rivals(ui: Control, page: String, state: Dictionary) -> bool:
 		return true
 	var world: String = ui.get_meta("world_id", str((state.get("progression", {}) as Dictionary).get("world_id", "world_01")))
 	var vault: Dictionary = scripts["rivals"].call("vault_view", state)
+	var raid_busy := int(vault.get("remaining", 0)) > 0
+	var tokens := _rival_action_tokens(state.get("action_queue", []), world)
 	if not vault.is_empty():
 		var vault_card := _box(ui, "Raid vault", "Remaining digs: %s. No additional stake." % vault.get("remaining", vault.get("remaining_digs", "—")))
 		for spot: int in range(6):
@@ -722,16 +776,15 @@ func _rivals(ui: Control, page: String, state: Dictionary) -> bool:
 		card.add_child(ui.call("_label", "Level %s · %s · Faction %s" % [row.get("level", 1), str(row.get("personality", "")).capitalize(), row.get("faction_id", "None")], 14, Color("#fff5df")))
 		card.add_child(ui.call("_button", "View recent activity", _rival_history.bind(ui, row)))
 		_action(ui, card, "Offer alliance", "AcceptAlliance", {"bot_id": str(id)}, bool(row.get("alliance_eligible", true)))
-		for token: Variant in state.get("action_queue", []):
-			if not token is Dictionary or bool(token.get("claimed", false)):
+		for action: String in ["raid", "sabotage", "attack"]:
+			if not tokens.has(action):
 				continue
-			var action := str(token.get("type", "")).to_lower()
-			var payload := {"token_id": str(token.get("id", "")), "world_id": world, "bot_id": str(id)}
-			if action == "raid" and bool(row.get("raid_eligible", true)):
+			var payload := {"token_id": tokens[action], "world_id": world, "bot_id": id}
+			if action == "raid" and not raid_busy and bool(row.get("raid_eligible", false)):
 				_action(ui, card, "Open raid vault", "RaidDig", payload)
-			elif action == "sabotage" and bool(row.get("sabotage_eligible", true)):
+			elif action == "sabotage" and bool(row.get("sabotage_eligible", false)):
 				_action(ui, card, "Sabotage shield", "Sabotage", payload)
-			elif action == "attack" and bool(row.get("attack_eligible", true)):
+			elif action == "attack" and bool(row.get("attack_eligible", false)):
 				var buildings: Variant = row.get("buildings", [])
 				var options: Array = buildings.keys() if buildings is Dictionary else buildings if buildings is Array else []
 				for building: Variant in options:
@@ -743,13 +796,27 @@ func _rivals(ui: Control, page: String, state: Dictionary) -> bool:
 					if bool(row.get("revenge_available", false)):
 						_action(ui, card, "Revenge · %s" % target["building_id"], "Revenge", target)
 					var chain: Dictionary = rivals.get("chain", {})
-					if chain.get("bot_id", "") == id and int(chain.get("count", 3)) < 3:
+					if chain.get("bot_id", "") == id and chain.get("world_id", "") == world and int(chain.get("count", 3)) < 3:
 						var chain_payload := target.duplicate()
 						chain_payload.merge({"chain_id": chain.get("id", ""), "confirm_chain": true})
 						card.add_child(ui.call("_button", "Confirm next chain action", Callable(ui, "_confirm").bind("Use another attack token", "Only one action will be committed.", Callable(ui, "_submit").bind("Attack", chain_payload))))
-			if action in ["attack", "raid", "sabotage"]:
-				break
 	return true
+
+# Keep the earliest spendable token of each kind. A token may be unbound, but
+# a token earned in another world must stay in the queue for that world.
+static func _rival_action_tokens(queue: Array, world: String) -> Dictionary:
+	var available := {}
+	for token: Variant in queue:
+		if not token is Dictionary or bool(token.get("claimed", false)):
+			continue
+		var kind := str(token.get("type", ""))
+		if kind not in ["attack", "raid", "sabotage"] or available.has(kind):
+			continue
+		var id := str(token.get("id", ""))
+		var token_world := str(token.get("world_id", ""))
+		if not id.is_empty() and (token_world.is_empty() or token_world == world):
+			available[kind] = id
+	return available
 
 func _rival_page(ui: Control, offset: int) -> void:
 	ui.set_meta("rival_offset", offset)

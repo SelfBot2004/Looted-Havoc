@@ -6,12 +6,55 @@ const Store = preload("res://src/core/game_store.gd")
 const Saves = preload("res://src/core/save_repository.gd")
 const Settings = preload("res://src/core/local_settings.gd")
 const Combat = preload("res://src/domain/combat/rival_combat.gd")
+const Binding = preload("res://src/ui/domain_bindings.gd")
 
 var store: Node
 var directory: String
 var sequence: int = 0
 var failures: Array[String] = []
 var rival_id: String = ""
+
+# Binding-level harness: render the production Rivals screen and drive its
+# actual Button callbacks into the isolated live GameStore.
+class RivalControls:
+	extends Control
+	var send_command: Callable
+	var last_reply := {}
+	func _card(title: String, _description: String = "") -> VBoxContainer:
+		var card := VBoxContainer.new()
+		card.add_child(_label(title, 18, Color.WHITE))
+		add_child(card)
+		return card
+	func _label(title: String, _size: int, _color: Color) -> Label:
+		var label := Label.new()
+		label.text = title
+		return label
+	func _button(title: String, callback: Callable = Callable()) -> Button:
+		var button := Button.new()
+		button.text = title
+		button.disabled = not callback.is_valid()
+		if callback.is_valid():
+			button.pressed.connect(callback)
+		return button
+	func _submit(kind: String, args: Dictionary) -> void:
+		last_reply = send_command.call(kind, args)
+	func find_button(prefix: String) -> Button:
+		for card: Node in get_children():
+			for item: Node in card.get_children():
+				if item is Button and item.text.begins_with(prefix):
+					return item
+		return null
+
+func _rival_controls(snapshot: Dictionary) -> RivalControls:
+	var screen := RivalControls.new()
+	root.add_child(screen)
+	screen.set_meta("rival_filter", {"key":"bot_id","value":rival_id})
+	screen.set_meta("world_id", "world_01")
+	screen.send_command = _issue
+	var binding := Binding.new()
+	binding.install({"rivals":Combat})
+	_expect(binding.render(screen, "Rivals", snapshot), "Rivals control tree rendered")
+	return screen
 
 func _initialize() -> void:
 	_run.call_deferred()
@@ -49,7 +92,7 @@ func _fixture(candidate: Dictionary, _payload: Dictionary, _ctx: Dictionary) -> 
 	var target: Dictionary = candidate["bot_world"]["profiles"][rival_id]
 	target["shields"] = 1
 	candidate["bot_world"]["revenge"][rival_id] = {"tick":100, "world_id":"world_01"}
-	var kinds := {"a1":"attack","a2":"attack","a3":"attack","a4":"attack","a5":"attack","wrong":"attack","r1":"raid"}
+	var kinds := {"wrong":"attack","a1":"attack","a2":"attack","a3":"attack","a4":"attack","a5":"attack","r1":"raid"}
 	for id: String in kinds:
 		candidate["action_queue"].append({"id":id,"type":kinds[id],"source":"fixture","world_id":"world_02" if id == "wrong" else "world_01","claimed":false})
 	return {"ok":true}
@@ -74,6 +117,19 @@ func _checks() -> void:
 	if not bool(_must("FixtureA4").get("ok", false)):
 		return
 	var state: Dictionary = store.snapshot()
+	var visible_tokens := Binding._rival_action_tokens(state["action_queue"], "world_01")
+	_expect(visible_tokens == {"attack":"a1", "raid":"r1"}, "foreign-world head does not hide valid attack or raid")
+	_expect(Binding._rival_action_tokens(state["action_queue"], "world_02") == {"attack":"wrong"}, "foreign-world token remains available where valid")
+	var mixed: Array = [
+		{"id":"spent","type":"attack","world_id":"world_01","claimed":true},
+		{"id":"other","type":"raid","world_id":"world_03"},
+		{"id":"global-a","type":"attack","world_id":""},
+		{"id":"valid-r","type":"raid","world_id":"world_01"},
+		{"id":"later-a","type":"attack","world_id":"world_01"},
+		{"id":"valid-s","type":"sabotage","world_id":"world_01"},
+		{"id":"","type":"sabotage","world_id":"world_01"},
+	]
+	_expect(Binding._rival_action_tokens(mixed, "world_01") == {"attack":"global-a","raid":"valid-r","sabotage":"valid-s"}, "eligible kinds available concurrently, earliest valid once per kind")
 	var view := Combat.faction_view(state)
 	_expect(view["territory_by_world"].size() == 40, "all 40 territories visible")
 	var labelled := 0
@@ -99,6 +155,7 @@ func _checks() -> void:
 	if not first.get("ok", false):
 		return
 	var chain_id: String = first["display_summary"]["chain"]["id"]
+	_expect(Binding._rival_action_tokens(store.snapshot()["action_queue"], "world_01").get("attack", "") == "a2", "committed attack exposes the next valid token")
 	detail = Combat.rival_profiles(store.snapshot(), {"bot_id":rival_id})
 	_expect(detail[0]["shields"] == 0 and detail[0]["buildings"][0]["damage"] == 0, "shield intercepted the first attack")
 	var child := _payload("a2", building)
@@ -116,9 +173,18 @@ func _checks() -> void:
 	_must("Revenge", _payload("a4", building_two))
 	state = store.snapshot()
 	_expect(not _issue("Revenge", _payload("a5", building_two))["ok"] and store.snapshot() == state, "revenge consumed once")
-	var raid := _must("RaidDig", _payload("r1"))
-	if not raid.get("ok", false):
+	var screen := _rival_controls(store.snapshot())
+	var open_raid := screen.find_button("Open raid vault")
+	_expect(open_raid != null and not open_raid.disabled, "later legal raid is visible despite queued attack tokens")
+	if open_raid == null:
+		screen.free()
 		return
+	open_raid.pressed.emit()
+	_expect(bool(screen.last_reply.get("ok", false)), "visible raid action invokes the legal production command")
+	screen.free()
+	screen = _rival_controls(store.snapshot())
+	_expect(screen.find_button("Open raid vault") == null and screen.find_button("Dig spot 1") != null, "active vault offers digs instead of busy raid launch")
+	screen.free()
 	_expect(not Combat.vault_view(store.snapshot()).has("cells"), "unrevealed vault stays private")
 	_must("RaidDig", {"spot":0})
 	var saved: Dictionary = store.snapshot()

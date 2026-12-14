@@ -22,6 +22,7 @@ var _initializers: Dictionary = {}
 var _offline: Dictionary = {}
 var _event_consumers: Dictionary = {}
 var _busy: bool = false
+var _catching_up: bool = false
 var _status: String = "NOT_BOOTED"
 var _diagnostics: Array[Dictionary] = []
 
@@ -189,11 +190,19 @@ func import_save(json_text: String, confirmed: bool) -> Dictionary:
 	return receipt
 
 func catch_up() -> Dictionary:
+	# The internal submits emit committed synchronously after freeing _busy.
+	# Keep the enclosing catch-up guarded until it has returned one chunk.
+	if _busy or _catching_up:
+		return _fail("", "ACTION_BUSY")
+	_catching_up = true
+	var result: Dictionary = _catch_up_one_chunk()
+	_catching_up = false
+	return result
+
+func _catch_up_one_chunk() -> Dictionary:
 	# One zero-to-one-hour chunk per call. UI may resume/stop between calls.
 	if _state.is_empty():
 		return _fail("", "SAVE_CORRUPT")
-	if _busy:
-		return _fail("", "ACTION_BUSY")
 	if _offline.is_empty():
 		return _control_result("ApplyOfflineInterval", {"remaining_seconds":0,"status":"NO_CONSUMERS"})
 	var water: Dictionary = _state["clock_watermarks"]

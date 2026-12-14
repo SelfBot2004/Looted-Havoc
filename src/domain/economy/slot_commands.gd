@@ -1,6 +1,7 @@
 extends RefCounted
 ## Pure candidate-state command reducer. Core persists candidate and RNG atomically.
 const SlotEngine = preload("res://src/domain/slots/slot_engine.gd")
+const MachineHelp = preload("res://src/domain/slots/machine_help.gd")
 const CAP := 1000000000000
 const CHOICES := [1, 2, 5, 10]
 const Income = preload("res://src/domain/economy/offline_income.gd")
@@ -272,7 +273,7 @@ static func disclose(machine_id: String) -> Dictionary:
 	var tiers: Array = []
 	for def in cfg.jackpots:
 		tiers.append({"tier":def.tier,"numerator":def.weight,"denominator":cfg.jackpot_denominator,"multiplier":def.multiplier})
-	return {"machine_id":machine_id,"version":cfg.version,"provisional":cfg.provisional,"strip_order":machine.strips,"paylines":machine.lines,"multipliers":machine.paytable,"virtual_stakes":machine.stake_multipliers,"bonus_table":choices,"bonus_weight_total":total,"bonus_trigger":"Three scatters, or fill the collection meter on Havoc Royale.","jackpot_table":tiers,"jackpots_eligible":"Paid spins and Jackpot Hunt bonus spins","progressive_pool_percent":cfg.jackpot_contribution_percent,"progressive_pool_cap":cfg.jackpot_pool_cap,"jackpot_reveal":"The exact virtual award is fixed when earned. Match the displayed sigil order or skip and collect the same award without a cost or timer."}
+	return {"machine_id":machine_id,"version":cfg.version,"provisional":cfg.provisional,"strip_order":machine.strips,"paylines":machine.lines,"multipliers":machine.paytable,"virtual_stakes":machine.stake_multipliers,"bonus_table":choices,"bonus_weight_total":total,"bonus_trigger":"Three scatters, or fill the collection meter on Havoc Royale.","jackpot_table":tiers,"jackpots_eligible":"Paid spins and Jackpot Hunt bonus spins","progressive_pool_percent":cfg.jackpot_contribution_percent,"progressive_pool_cap":cfg.jackpot_pool_cap,"jackpot_reveal":"The exact virtual award is fixed when earned. Match the displayed sigil order or skip and collect the same award without a cost or timer.","readable_help":MachineHelp.sections(cfg, machine)}
 
 static func _offline_income(state: Dictionary, payload: Dictionary, ctx: Dictionary) -> Dictionary:
 	var progress: Dictionary = state.get("progression", {})

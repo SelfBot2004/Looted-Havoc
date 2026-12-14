@@ -228,9 +228,21 @@ static func execute(type: String, state: Dictionary, payload: Dictionary, ctx: D
 			if definition.is_empty() or progress.is_empty() or int(progress["progress"]) < int(progress["target"]):
 				return Collections.fail("LOCKED_CONTENT")
 			if ledger.has("mission:" + key): return Collections.fail("DUPLICATE_CLAIM")
+			var raw_reward: Dictionary = definition["reward"]
+			var reward: Dictionary = _limited_reward(state, raw_reward)
+			var deferred: Dictionary = {}
+			for item_id in raw_reward.get("items", {}):
+				# Already-owned unique unlocks are satisfied; bank only stackable overflow.
+				if int(Catalog.item(str(item_id)).get("stack_cap", 0)) <= 1:
+					continue
+				var left := int(raw_reward["items"][item_id]) - int(reward.get("items", {}).get(item_id, 0))
+				if left > 0:
+					deferred[item_id] = left
+			if not deferred.is_empty():
+				_record_grant(archive, "mission_remainder:" + key, str(definition["name"]) + " · Remaining reward", {"items": deferred})
 			ledger["mission:" + key] = true
 			progress["claimed"] = true
-			return Collections.ok("MissionClaimed", {"id": id, "cycle_id": cycle}, _limited_reward(state, definition["reward"]))
+			return Collections.ok("MissionClaimed", {"id": id, "cycle_id": cycle, "deferred_items": deferred}, reward)
 		"ClaimReward":
 			var inbox: Dictionary = _ensure(archive, "inbox")
 			var requested: String = str(payload.get("id", ""))
@@ -344,6 +356,18 @@ static func view(state: Dictionary, supplied_tick: int) -> Dictionary:
 			var prior: Dictionary = definition.duplicate(true)
 			prior.merge(mission_state[match_key], true)
 			history.append(prior)
+	# The narrow mission feed caps visible rows. Surface older claimable rewards
+	# before completed/unfinished history so an expired window never hides earnings.
+	history.sort_custom(func(a: Dictionary, b: Dictionary) -> bool:
+		var a_ready := mini(int(a.get("progress", 0)), int(a["target"])) == int(a["target"]) and not bool(a.get("claimed", false))
+		var b_ready := mini(int(b.get("progress", 0)), int(b["target"])) == int(b["target"]) and not bool(b.get("claimed", false))
+		if a_ready != b_ready: return a_ready
+		var a_cycle := str(a.get("cycle_id", "")).get_slice("_", 1).to_int()
+		var b_cycle := str(b.get("cycle_id", "")).get_slice("_", 1).to_int()
+		if str(a.get("rotation", "")) == "weekly": a_cycle = 7 * a_cycle - 3
+		if str(b.get("rotation", "")) == "weekly": b_cycle = 7 * b_cycle - 3
+		if a_cycle != b_cycle: return a_cycle > b_cycle
+		return str(a.get("id", "")) < str(b.get("id", "")))
 	var definitions: Dictionary = Catalog.events()
 	var seasons: Array = definitions.get("seasons", [])
 	var tournament_cycle: String = _cycle(current_tick, "weekly")
@@ -391,6 +415,8 @@ static func view(state: Dictionary, supplied_tick: int) -> Dictionary:
 			attempt_rows[id] = saved
 	var inbox: Dictionary = archive.get("inbox", {})
 	var inbox_rows: Array[Dictionary] = []
+	var blocked_inbox: Array[Dictionary] = []
+	var claimed_inbox: Array[Dictionary] = []
 	for entry in inbox.values():
 		var row: Dictionary = entry.duplicate(true)
 		row["name"] = row["label"]
@@ -402,7 +428,15 @@ static func view(state: Dictionary, supplied_tick: int) -> Dictionary:
 		row["claimable"] = not row["claimed"] and has_room and fits_wallet
 		if not row["claimed"] and not row["claimable"]:
 			row["blocked_reason"] = "Make room in your inventory. This reward will stay here." if not has_room else "Make room in your virtual balance. This reward will stay here."
-		inbox_rows.append(row)
+		if row["claimable"]:
+			inbox_rows.append(row)
+		elif not row["claimed"]:
+			blocked_inbox.append(row)
+		else:
+			claimed_inbox.append(row)
+	# Put earned work ahead of history, including overflow waiting for room.
+	inbox_rows.append_array(blocked_inbox)
+	inbox_rows.append_array(claimed_inbox)
 	var hunts: Array[Dictionary] = []
 	for cycle in archive.get("treasure_runs", {}):
 		var run: Dictionary = archive["treasure_runs"][cycle]
