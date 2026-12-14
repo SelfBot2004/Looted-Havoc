@@ -1,0 +1,135 @@
+# Implementation status
+
+Development started from `cf43026436cb50dc190058613c282597fca0773d`. This register records the single accountable lane for each of the 114 approved feature IDs. Other lanes may implement supporting UI, storage or content. Do not treat a lane marked ACTIVE as proof that its features work.
+
+| Lane | Working branch | Status | Feature IDs owned |
+| --- | --- | --- | ---: |
+| A1 | `agent/01-core` | ACTIVE | 9 |
+| A2 | `agent/02-slots` | ACTIVE | 26 |
+| A3 | `agent/03-world` | ACTIVE | 22 |
+| A4 | `agent/04-ai-combat` | ACTIVE | 25 |
+| A5 | `agent/05-content` | ACTIVE | 22 |
+| A6 | `agent/06-ui-app` | ACTIVE | 10 |
+
+Feature statuses: READY, ACTIVE, BLOCKED, IMPLEMENTED_UNVERIFIED, VERIFIED. A feature only moves to IMPLEMENTED_UNVERIFIED when its actual path is present and the evidence column names a commit and relevant source/API. Integrated I3 requires a real app or tool entry point for each feature, not merely a config or a button. VERIFIED requires executed I4 evidence.
+
+| ID | Feature | Owner | Status | Implementation evidence | QA |
+| ---: | --- | --- | --- | --- | --- |
+| 1 | three reels | A2 | READY | — | NOT_RUN |
+| 2 | five reels | A2 | READY | — | NOT_RUN |
+| 3 | themed machines | A2 | READY | — | NOT_RUN |
+| 4 | virtual stake multipliers | A2 | READY | — | NOT_RUN |
+| 5 | auto-spin with stop | A2 | READY | — | NOT_RUN |
+| 6 | free spins/bonuses | A2 | READY | — | NOT_RUN |
+| 7 | wilds | A2 | READY | — | NOT_RUN |
+| 8 | scatters | A2 | READY | — | NOT_RUN |
+| 9 | jackpot mini-games | A2 | READY | — | NOT_RUN |
+| 10 | machine upgrades | A2 | READY | — | NOT_RUN |
+| 11 | personal settlements | A3 | READY | — | NOT_RUN |
+| 14 | themed worlds | A3 | READY | — | NOT_RUN |
+| 18 | repairable damage | A3 | READY | — | NOT_RUN |
+| 20 | permanent world map | A3 | READY | — | NOT_RUN |
+| 21 | settlement attacks | A4 | READY | — | NOT_RUN |
+| 22 | building targeting | A4 | READY | — | NOT_RUN |
+| 23 | vault raids | A4 | READY | — | NOT_RUN |
+| 24 | digging | A4 | READY | — | NOT_RUN |
+| 26 | revenge | A4 | READY | — | NOT_RUN |
+| 27 | chain attacks | A4 | READY | — | NOT_RUN |
+| 28 | sabotage | A4 | READY | — | NOT_RUN |
+| 29 | boss raids | A4 | READY | — | NOT_RUN |
+| 31 | hundreds of AI players | A4 | READY | — | NOT_RUN |
+| 32 | names/avatars | A4 | READY | — | NOT_RUN |
+| 33 | personalities | A4 | READY | — | NOT_RUN |
+| 34 | independent upgrades | A4 | READY | — | NOT_RUN |
+| 35 | offline attacks | A4 | READY | — | NOT_RUN |
+| 37 | friendly allies | A4 | READY | — | NOT_RUN |
+| 38 | clans/alliances | A4 | READY | — | NOT_RUN |
+| 39 | offline leaderboards | A4 | READY | — | NOT_RUN |
+| 41 | gold | A2 | READY | — | NOT_RUN |
+| 42 | gems | A2 | READY | — | NOT_RUN |
+| 43 | materials | A2 | READY | — | NOT_RUN |
+| 44 | offline income | A2 | READY | — | NOT_RUN |
+| 45 | XP/levels | A3 | READY | — | NOT_RUN |
+| 46 | permanent skills | A3 | READY | — | NOT_RUN |
+| 47 | prestige | A3 | READY | — | NOT_RUN |
+| 49 | marketplace | A5 | READY | — | NOT_RUN |
+| 50 | post-campaign progression | A3 | READY | — | NOT_RUN |
+| 51 | daily missions | A5 | READY | — | NOT_RUN |
+| 52 | weekly challenges | A5 | READY | — | NOT_RUN |
+| 53 | seasonal campaigns | A5 | READY | — | NOT_RUN |
+| 54 | treasure hunts | A5 | READY | — | NOT_RUN |
+| 55 | bot tournaments | A5 | READY | — | NOT_RUN |
+| 56 | limited-time themed worlds | A5 | READY | — | NOT_RUN |
+| 57 | world bosses | A3 | READY | — | NOT_RUN |
+| 61 | card sets | A5 | READY | — | NOT_RUN |
+| 62 | rarity | A5 | READY | — | NOT_RUN |
+| 63 | bot trading | A5 | READY | — | NOT_RUN |
+| 64 | duplicate recycling | A5 | READY | — | NOT_RUN |
+| 65 | upgradeable pets | A5 | READY | — | NOT_RUN |
+| 66 | pet abilities | A5 | READY | — | NOT_RUN |
+| 67 | heroes | A5 | READY | — | NOT_RUN |
+| 68 | avatars | A5 | READY | — | NOT_RUN |
+| 69 | decorations | A5 | READY | — | NOT_RUN |
+| 70 | trophy cabinet | A5 | READY | — | NOT_RUN |
+| 72 | upgradeable shields/defence | A3 | READY | — | NOT_RUN |
+| 75 | random events | A5 | READY | — | NOT_RUN |
+| 76 | technology tree | A3 | READY | — | NOT_RUN |
+| 78 | settlement automation | A3 | READY | — | NOT_RUN |
+| 79 | rival factions | A4 | READY | — | NOT_RUN |
+| 81 | colourful cartoon visuals | A6 | READY | — | NOT_RUN |
+| 83 | destruction animation | A6 | READY | — | NOT_RUN |
+| 85 | smooth reels | A6 | READY | — | NOT_RUN |
+| 88 | machine skins | A6 | READY | — | NOT_RUN |
+| 89 | world music | A6 | READY | — | NOT_RUN |
+| 90 | audio/vibration settings | A6 | READY | — | NOT_RUN |
+| 91 | offline | A1 | READY | — | NOT_RUN |
+| 92 | no mandatory account | A1 | READY | — | NOT_RUN |
+| 93 | no ads | A1 | READY | — | NOT_RUN |
+| 94 | no real purchases | A1 | READY | — | NOT_RUN |
+| 95 | no mandatory waits | A2 | READY | — | NOT_RUN |
+| 97 | performance modes | A6 | READY | — | NOT_RUN |
+| 98 | backups/recovery | A1 | READY | — | NOT_RUN |
+| 99 | stats/history | A6 | READY | — | NOT_RUN |
+| 100 | diagnostics/QA | A6 | READY | — | NOT_RUN |
+| 101 | sticky wilds | A2 | READY | — | NOT_RUN |
+| 102 | expanding wilds | A2 | READY | — | NOT_RUN |
+| 103 | walking wilds | A2 | READY | — | NOT_RUN |
+| 104 | cascades | A2 | READY | — | NOT_RUN |
+| 105 | paylines | A2 | READY | — | NOT_RUN |
+| 106 | collection meters | A2 | READY | — | NOT_RUN |
+| 107 | retriggers | A2 | READY | — | NOT_RUN |
+| 109 | four jackpot tiers | A2 | READY | — | NOT_RUN |
+| 110 | progressive virtual jackpots | A2 | READY | — | NOT_RUN |
+| 111 | unlimited levels | A3 | READY | — | NOT_RUN |
+| 112 | milestone chests | A5 | READY | — | NOT_RUN |
+| 113 | titles | A5 | READY | — | NOT_RUN |
+| 114 | world completion rewards | A3 | READY | — | NOT_RUN |
+| 115 | branching paths | A3 | READY | — | NOT_RUN |
+| 116 | collection rewards | A5 | READY | — | NOT_RUN |
+| 117 | permanent prestige bonuses | A3 | READY | — | NOT_RUN |
+| 118 | non-expiring achievements | A5 | READY | — | NOT_RUN |
+| 119 | research priorities | A3 | READY | — | NOT_RUN |
+| 121 | persistent AI profiles | A4 | READY | — | NOT_RUN |
+| 122 | AI histories | A4 | READY | — | NOT_RUN |
+| 123 | generated settlement names | A4 | READY | — | NOT_RUN |
+| 124 | varied AI progression speed | A4 | READY | — | NOT_RUN |
+| 126 | bot vs bot attacks | A4 | READY | — | NOT_RUN |
+| 128 | trading offers | A4 | READY | — | NOT_RUN |
+| 129 | faction territory maps | A4 | READY | — | NOT_RUN |
+| 131 | five buildings per settlement | A3 | READY | — | NOT_RUN |
+| 133 | visual upgrade stages | A3 | READY | — | NOT_RUN |
+| 134 | completion animation | A6 | READY | — | NOT_RUN |
+| 135 | world-specific enemies | A3 | READY | — | NOT_RUN |
+| 136 | world-specific symbols | A3 | READY | — | NOT_RUN |
+| 137 | secret worlds | A3 | READY | — | NOT_RUN |
+| 141 | save each completed action | A1 | READY | — | NOT_RUN |
+| 142 | deterministic QA | A1 | READY | — | NOT_RUN |
+| 143 | million-spin simulator | A2 | READY | — | NOT_RUN |
+| 144 | AI QA | A4 | READY | — | NOT_RUN |
+| 147 | quick spins | A2 | READY | — | NOT_RUN |
+| 149 | corruption recovery | A1 | READY | — | NOT_RUN |
+| 150 | export progress/stats | A1 | READY | — | NOT_RUN |
+
+## Visual scope
+
+Use the in-app shapes, labels, contrast, animations and procedural presentation needed to make game state readable. Bespoke final artwork and a separate art pass are not prerequisites for this playable candidate. Do not generate final assets. Keep world/symbol/upgrade IDs stable so replacements can be added later.
