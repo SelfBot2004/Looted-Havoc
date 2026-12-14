@@ -1,5 +1,5 @@
 {
-  "revision": "world-01-b02",
+  "revision": "world-01-b03",
   "base": "c26b748939bc7f5e575a8db40daaf15675dac238",
   "date": "2026-12-14",
   "source": "Original OpenAI image generation for Looted Havoc under applicable service terms. No external assets. Crops and alpha normalization derived from masters.",
@@ -1242,7 +1242,1317 @@
         "bytes": 399255,
         "sha256": "2bbd31a6809af4a4e0ec329edefeca5ac859ac4675dae195bba23cec0dcda2ae"
       }
+    },
+    {
+      "id": "b_01_03/stage_1",
+      "type": "building",
+      "path": "world_01/b_01_03/s01.png",
+      "status": "REVIEWED",
+      "key": "placeholder/b_01_03/stage_1",
+      "stage": 1,
+      "pivot": [
+        0.5,
+        1
+      ],
+      "pixels": [
+        384,
+        384
+      ],
+      "master": "masters/camp.png",
+      "source_box": [
+        70,
+        108,
+        440,
+        439
+      ],
+      "reference": "masters/huts.png",
+      "prompt_id": "camp",
+      "prompt_path": "review/world01/prompts.json",
+      "attempts": 1,
+      "alpha": true,
+      "score": [
+        5,
+        5,
+        4,
+        5,
+        4
+      ],
+      "evidence": "review/world01/phone.png",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 81676,
+        "sha256": "64a2fb218c38f8b76cd98fcb6da89c6ea9930285d99a6ee26bacd90edd8ba81b"
+      },
+      "1080p": {
+        "px": [
+          512,
+          512
+        ],
+        "bytes": 193693,
+        "sha256": "ca8bbe88753cdbe036ff5440cfba2b2c6742f90dcde19938df72c57df74b47eb"
+      }
+    },
+    {
+      "id": "b_01_03/stage_2",
+      "type": "building",
+      "path": "world_01/b_01_03/s02.png",
+      "status": "REVIEWED",
+      "key": "placeholder/b_01_03/stage_2",
+      "stage": 2,
+      "pivot": [
+        0.5,
+        1
+      ],
+      "pixels": [
+        384,
+        384
+      ],
+      "master": "masters/camp.png",
+      "source_box": [
+        558,
+        95,
+        952,
+        444
+      ],
+      "reference": "masters/huts.png",
+      "prompt_id": "camp",
+      "prompt_path": "review/world01/prompts.json",
+      "attempts": 1,
+      "alpha": true,
+      "score": [
+        5,
+        5,
+        4,
+        5,
+        4
+      ],
+      "evidence": "review/world01/phone.png",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 102396,
+        "sha256": "d739d6537df561091aa9e4054dbeecff9f91d1f1ef66195d6088cc0734a824f0"
+      },
+      "1080p": {
+        "px": [
+          512,
+          512
+        ],
+        "bytes": 226912,
+        "sha256": "e369092f4e7a353ade87c17cd4826b29c7515c95fae19e7cc2c4b05086685d1d"
+      }
+    },
+    {
+      "id": "b_01_03/stage_3",
+      "type": "building",
+      "path": "world_01/b_01_03/s03.png",
+      "status": "REVIEWED",
+      "key": "placeholder/b_01_03/stage_3",
+      "stage": 3,
+      "pivot": [
+        0.5,
+        1
+      ],
+      "pixels": [
+        384,
+        384
+      ],
+      "master": "masters/camp.png",
+      "source_box": [
+        1028,
+        84,
+        1516,
+        445
+      ],
+      "reference": "masters/huts.png",
+      "prompt_id": "camp",
+      "prompt_path": "review/world01/prompts.json",
+      "attempts": 1,
+      "alpha": true,
+      "score": [
+        5,
+        5,
+        4,
+        5,
+        4
+      ],
+      "evidence": "review/world01/phone.png",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 134139,
+        "sha256": "a54a8c8ae6bc2823e3b502851ea63635fae6e20dc2209eccf1985dc6f8626095"
+      },
+      "1080p": {
+        "px": [
+          512,
+          512
+        ],
+        "bytes": 287734,
+        "sha256": "7a381deb623bba4f00f21caec24bc5cef6e72d6d42b2331da8133104c91624c4"
+      }
+    },
+    {
+      "id": "b_01_03/stage_4",
+      "type": "building",
+      "path": "world_01/b_01_03/s04.png",
+      "status": "REVIEWED",
+      "key": "placeholder/b_01_03/stage_4",
+      "stage": 4,
+      "pivot": [
+        0.5,
+        1
+      ],
+      "pixels": [
+        384,
+        384
+      ],
+      "master": "masters/camp.png",
+      "source_box": [
+        18,
+        574,
+        492,
+        970
+      ],
+      "reference": "masters/huts.png",
+      "prompt_id": "camp",
+      "prompt_path": "review/world01/prompts.json",
+      "attempts": 1,
+      "alpha": true,
+      "score": [
+        5,
+        5,
+        4,
+        5,
+        4
+      ],
+      "evidence": "review/world01/phone.png",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 147371,
+        "sha256": "80c17dc7027516972944e9322f9a85f95a5b8d3a90a8bdbe800527a34cca41cb"
+      },
+      "1080p": {
+        "px": [
+          512,
+          512
+        ],
+        "bytes": 311541,
+        "sha256": "6fc1227a6ee2528a1466cbd0914b6a0fabe8f2801bf5242e684090f8a1d4fcc5"
+      }
+    },
+    {
+      "id": "b_01_03/stage_5",
+      "type": "building",
+      "path": "world_01/b_01_03/s05.png",
+      "status": "REVIEWED",
+      "key": "placeholder/b_01_03/stage_5",
+      "stage": 5,
+      "pivot": [
+        0.5,
+        1
+      ],
+      "pixels": [
+        384,
+        384
+      ],
+      "master": "masters/camp.png",
+      "source_box": [
+        521,
+        523,
+        1008,
+        974
+      ],
+      "reference": "masters/huts.png",
+      "prompt_id": "camp",
+      "prompt_path": "review/world01/prompts.json",
+      "attempts": 1,
+      "alpha": true,
+      "score": [
+        5,
+        5,
+        4,
+        5,
+        4
+      ],
+      "evidence": "review/world01/phone.png",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 173641,
+        "sha256": "2781214020ee5685ed0b9addd4c58a82542e7dca53ee69ed7af0398c08d4cb56"
+      },
+      "1080p": {
+        "px": [
+          512,
+          512
+        ],
+        "bytes": 367614,
+        "sha256": "98586a3fa6dbdeb1636ac613f89ad97b39fd1daaf2e96be2e314cde332dd0ec7"
+      }
+    },
+    {
+      "id": "b_01_04/stage_1",
+      "type": "building",
+      "path": "world_01/b_01_04/s01.png",
+      "status": "REVIEWED",
+      "key": "placeholder/b_01_04/stage_1",
+      "stage": 1,
+      "pivot": [
+        0.5,
+        1
+      ],
+      "pixels": [
+        384,
+        384
+      ],
+      "master": "masters/cave.png",
+      "source_box": [
+        76,
+        80,
+        478,
+        436
+      ],
+      "reference": "masters/huts.png",
+      "prompt_id": "cave",
+      "prompt_path": "review/world01/prompts.json",
+      "attempts": 1,
+      "alpha": true,
+      "score": [
+        5,
+        5,
+        4,
+        5,
+        4
+      ],
+      "evidence": "review/world01/phone.png",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 108053,
+        "sha256": "0958f0933206d364aecb9ffbe38d67e953e147eb2d9b93fdf4f894a82f3abcbd"
+      },
+      "1080p": {
+        "px": [
+          512,
+          512
+        ],
+        "bytes": 221347,
+        "sha256": "2bdb44056443d09dfdaa7aef92cd12b9ec502d09d8ca5603f9e674c9d588172f"
+      }
+    },
+    {
+      "id": "b_01_04/stage_2",
+      "type": "building",
+      "path": "world_01/b_01_04/s02.png",
+      "status": "REVIEWED",
+      "key": "placeholder/b_01_04/stage_2",
+      "stage": 2,
+      "pivot": [
+        0.5,
+        1
+      ],
+      "pixels": [
+        384,
+        384
+      ],
+      "master": "masters/cave.png",
+      "source_box": [
+        552,
+        76,
+        969,
+        435
+      ],
+      "reference": "masters/huts.png",
+      "prompt_id": "cave",
+      "prompt_path": "review/world01/prompts.json",
+      "attempts": 1,
+      "alpha": true,
+      "score": [
+        5,
+        5,
+        4,
+        5,
+        4
+      ],
+      "evidence": "review/world01/phone.png",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 119005,
+        "sha256": "7351f4a61b8cc6a1fdd48577fb044c8b11446ba9b91eec72dc95a337118989ab"
+      },
+      "1080p": {
+        "px": [
+          512,
+          512
+        ],
+        "bytes": 239406,
+        "sha256": "8dfdb6d21a6fcc20f6a6633a18c0c014ab166b365d0917cf30f302fbe9264891"
+      }
+    },
+    {
+      "id": "b_01_04/stage_3",
+      "type": "building",
+      "path": "world_01/b_01_04/s03.png",
+      "status": "REVIEWED",
+      "key": "placeholder/b_01_04/stage_3",
+      "stage": 3,
+      "pivot": [
+        0.5,
+        1
+      ],
+      "pixels": [
+        384,
+        384
+      ],
+      "master": "masters/cave.png",
+      "source_box": [
+        1048,
+        73,
+        1474,
+        469
+      ],
+      "reference": "masters/huts.png",
+      "prompt_id": "cave",
+      "prompt_path": "review/world01/prompts.json",
+      "attempts": 1,
+      "alpha": true,
+      "score": [
+        5,
+        5,
+        4,
+        5,
+        4
+      ],
+      "evidence": "review/world01/phone.png",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 140670,
+        "sha256": "978fe83f552a86809f4f9e36f859b8f308b67b7cb74ee176431c7527a43f09c4"
+      },
+      "1080p": {
+        "px": [
+          512,
+          512
+        ],
+        "bytes": 276189,
+        "sha256": "4bb7e2d9736efe2109867a6c922d7e5bbeb25380ef1c1fdb9575347f4824fc65"
+      }
+    },
+    {
+      "id": "b_01_04/stage_4",
+      "type": "building",
+      "path": "world_01/b_01_04/s04.png",
+      "status": "REVIEWED",
+      "key": "placeholder/b_01_04/stage_4",
+      "stage": 4,
+      "pivot": [
+        0.5,
+        1
+      ],
+      "pixels": [
+        384,
+        384
+      ],
+      "master": "masters/cave.png",
+      "source_box": [
+        38,
+        555,
+        500,
+        982
+      ],
+      "reference": "masters/huts.png",
+      "prompt_id": "cave",
+      "prompt_path": "review/world01/prompts.json",
+      "attempts": 1,
+      "alpha": true,
+      "score": [
+        5,
+        5,
+        4,
+        5,
+        4
+      ],
+      "evidence": "review/world01/phone.png",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 165473,
+        "sha256": "294f22266044415b7accabc111f459c91856d96715796eb59b27308a723f242b"
+      },
+      "1080p": {
+        "px": [
+          512,
+          512
+        ],
+        "bytes": 322932,
+        "sha256": "362b899fabfc9bb268530f5e7cf0821806166f45ba08e9848df7af046900cc75"
+      }
+    },
+    {
+      "id": "b_01_04/stage_5",
+      "type": "building",
+      "path": "world_01/b_01_04/s05.png",
+      "status": "REVIEWED",
+      "key": "placeholder/b_01_04/stage_5",
+      "stage": 5,
+      "pivot": [
+        0.5,
+        1
+      ],
+      "pixels": [
+        384,
+        384
+      ],
+      "master": "masters/cave.png",
+      "source_box": [
+        522,
+        523,
+        1020,
+        1000
+      ],
+      "reference": "masters/huts.png",
+      "prompt_id": "cave",
+      "prompt_path": "review/world01/prompts.json",
+      "attempts": 1,
+      "alpha": true,
+      "score": [
+        5,
+        5,
+        4,
+        5,
+        4
+      ],
+      "evidence": "review/world01/phone.png",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 201415,
+        "sha256": "7af49f7c66ea032024b248750e221baf18084a1a0eb6b8b80f3c29f8cf10e654"
+      },
+      "1080p": {
+        "px": [
+          512,
+          512
+        ],
+        "bytes": 392058,
+        "sha256": "71eb2853ad55d821fc3f22b66cfa92c0a06bce35b7ba90b0664d2fbebf49e70a"
+      }
+    },
+    {
+      "id": "b_01_05/stage_1",
+      "type": "building",
+      "path": "world_01/b_01_05/s01.png",
+      "status": "REVIEWED",
+      "key": "placeholder/b_01_05/stage_1",
+      "stage": 1,
+      "pivot": [
+        0.5,
+        1
+      ],
+      "pixels": [
+        384,
+        384
+      ],
+      "master": "masters/stones.png",
+      "source_box": [
+        168,
+        105,
+        372,
+        436
+      ],
+      "reference": "masters/huts.png",
+      "prompt_id": "stones",
+      "prompt_path": "review/world01/prompts.json",
+      "attempts": 1,
+      "alpha": true,
+      "score": [
+        5,
+        5,
+        4,
+        5,
+        4
+      ],
+      "evidence": "review/world01/phone.png",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 66614,
+        "sha256": "887f05830455a7f029192383e8bb397492faf31c343454caad211a073d5a9d3e"
+      },
+      "1080p": {
+        "px": [
+          512,
+          512
+        ],
+        "bytes": 124592,
+        "sha256": "c08a5c151bca095c2a758a35e6a219fc5bfe51ca72051830a4d2d8d85dd7020d"
+      }
+    },
+    {
+      "id": "b_01_05/stage_2",
+      "type": "building",
+      "path": "world_01/b_01_05/s02.png",
+      "status": "REVIEWED",
+      "key": "placeholder/b_01_05/stage_2",
+      "stage": 2,
+      "pivot": [
+        0.5,
+        1
+      ],
+      "pixels": [
+        384,
+        384
+      ],
+      "master": "masters/stones.png",
+      "source_box": [
+        595,
+        87,
+        919,
+        440
+      ],
+      "reference": "masters/huts.png",
+      "prompt_id": "stones",
+      "prompt_path": "review/world01/prompts.json",
+      "attempts": 1,
+      "alpha": true,
+      "score": [
+        5,
+        5,
+        4,
+        5,
+        4
+      ],
+      "evidence": "review/world01/phone.png",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 104346,
+        "sha256": "b4b3bcafdbd265f00bc6a58bf530b73d08eb66bc2ec263af9fc04ab4bfdbb196"
+      },
+      "1080p": {
+        "px": [
+          512,
+          512
+        ],
+        "bytes": 200777,
+        "sha256": "d006fdbbfed94360b6ee346813a7cc985c5c8577b5b25f071efd0c47d5574816"
+      }
+    },
+    {
+      "id": "b_01_05/stage_3",
+      "type": "building",
+      "path": "world_01/b_01_05/s03.png",
+      "status": "REVIEWED",
+      "key": "placeholder/b_01_05/stage_3",
+      "stage": 3,
+      "pivot": [
+        0.5,
+        1
+      ],
+      "pixels": [
+        384,
+        384
+      ],
+      "master": "masters/stones.png",
+      "source_box": [
+        1078,
+        53,
+        1459,
+        446
+      ],
+      "reference": "masters/huts.png",
+      "prompt_id": "stones",
+      "prompt_path": "review/world01/prompts.json",
+      "attempts": 1,
+      "alpha": true,
+      "score": [
+        5,
+        5,
+        4,
+        5,
+        4
+      ],
+      "evidence": "review/world01/phone.png",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 128962,
+        "sha256": "7ef9190a27c04f53f540794da373d7aa7b210481847bd2e53db0abf0ebe43e88"
+      },
+      "1080p": {
+        "px": [
+          512,
+          512
+        ],
+        "bytes": 251060,
+        "sha256": "4e5d8aa62bc81f11cab063f549873e8178d4ad2b5dde19355ac636a2c1c3f983"
+      }
+    },
+    {
+      "id": "b_01_05/stage_4",
+      "type": "building",
+      "path": "world_01/b_01_05/s04.png",
+      "status": "REVIEWED",
+      "key": "placeholder/b_01_05/stage_4",
+      "stage": 4,
+      "pivot": [
+        0.5,
+        1
+      ],
+      "pixels": [
+        384,
+        384
+      ],
+      "master": "masters/stones.png",
+      "source_box": [
+        41,
+        588,
+        487,
+        979
+      ],
+      "reference": "masters/huts.png",
+      "prompt_id": "stones",
+      "prompt_path": "review/world01/prompts.json",
+      "attempts": 1,
+      "alpha": true,
+      "score": [
+        5,
+        5,
+        4,
+        5,
+        4
+      ],
+      "evidence": "review/world01/phone.png",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 146560,
+        "sha256": "63947a65f415763090f036ab4c17d94f901d8de63bcfd9bd7e6f34a698a12880"
+      },
+      "1080p": {
+        "px": [
+          512,
+          512
+        ],
+        "bytes": 291429,
+        "sha256": "7331e3630628e99a8db09c751f5f083ba6e11a6572236c2ad85ce7d4bf344630"
+      }
+    },
+    {
+      "id": "b_01_05/stage_5",
+      "type": "building",
+      "path": "world_01/b_01_05/s05.png",
+      "status": "REVIEWED",
+      "key": "placeholder/b_01_05/stage_5",
+      "stage": 5,
+      "pivot": [
+        0.5,
+        1
+      ],
+      "pixels": [
+        384,
+        384
+      ],
+      "master": "masters/stones.png",
+      "source_box": [
+        531,
+        519,
+        1011,
+        994
+      ],
+      "reference": "masters/huts.png",
+      "prompt_id": "stones",
+      "prompt_path": "review/world01/prompts.json",
+      "attempts": 1,
+      "alpha": true,
+      "score": [
+        5,
+        5,
+        4,
+        5,
+        4
+      ],
+      "evidence": "review/world01/phone.png",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 196480,
+        "sha256": "5c1f0d0b9fb8ee498dd64a88fd7758c8f4cbee870c525aa7ae90dad33259f61e"
+      },
+      "1080p": {
+        "px": [
+          512,
+          512
+        ],
+        "bytes": 389625,
+        "sha256": "0352d812da22220e92d507db96f1f803d08ea35a4a60e535bbb128655666e2c0"
+      }
+    },
+    {
+      "id": "symbol_01_flint",
+      "type": "themed_symbol",
+      "path": "world_01/symbol_01_flint.png",
+      "status": "REVIEWED",
+      "usage": "decorative skin; functional role mapping reviewed separately",
+      "master": "masters/loot.png",
+      "source_box": [
+        84,
+        67,
+        561,
+        572
+      ],
+      "reference": "masters/pip.png",
+      "prompt_id": "loot",
+      "prompt_path": "review/world01/prompts.json",
+      "attempts": 1,
+      "alpha": true,
+      "score": [
+        5,
+        5,
+        4,
+        5,
+        4
+      ],
+      "evidence": "review/world01/phone.png",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "runtime": {
+        "px": [
+          128,
+          128
+        ],
+        "bytes": 22790,
+        "sha256": "0af1449ee571b8240d6921fe5ef3eb021d8e1158614ce490f3cc728902481dfe"
+      },
+      "1080p": {
+        "px": [
+          192,
+          192
+        ],
+        "bytes": 45651,
+        "sha256": "6d2970c60ab28fcb8cfe09b22622e4044d69da490b2368c3e7e5782f0011c050"
+      }
+    },
+    {
+      "id": "symbol_01_bone",
+      "type": "themed_symbol",
+      "path": "world_01/symbol_01_bone.png",
+      "status": "REVIEWED",
+      "usage": "decorative skin; functional role mapping reviewed separately",
+      "master": "masters/loot.png",
+      "source_box": [
+        670,
+        62,
+        1185,
+        570
+      ],
+      "reference": "masters/pip.png",
+      "prompt_id": "loot",
+      "prompt_path": "review/world01/prompts.json",
+      "attempts": 1,
+      "alpha": true,
+      "score": [
+        5,
+        5,
+        4,
+        5,
+        4
+      ],
+      "evidence": "review/world01/phone.png",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "runtime": {
+        "px": [
+          128,
+          128
+        ],
+        "bytes": 19044,
+        "sha256": "4d3996c1a513c7db6e152cb5e2584e3d3cae8d137afb4fe36edcd5891c79de7b"
+      },
+      "1080p": {
+        "px": [
+          192,
+          192
+        ],
+        "bytes": 36502,
+        "sha256": "ebe82a96ae65d419c325bd28791398ae20be982687c2658657cd729ca357c719"
+      }
+    },
+    {
+      "id": "symbol_01_amber",
+      "type": "themed_symbol",
+      "path": "world_01/symbol_01_amber.png",
+      "status": "REVIEWED",
+      "usage": "decorative skin; functional role mapping reviewed separately",
+      "master": "masters/loot.png",
+      "source_box": [
+        52,
+        667,
+        547,
+        1188
+      ],
+      "reference": "masters/pip.png",
+      "prompt_id": "loot",
+      "prompt_path": "review/world01/prompts.json",
+      "attempts": 1,
+      "alpha": true,
+      "score": [
+        5,
+        5,
+        4,
+        5,
+        4
+      ],
+      "evidence": "review/world01/phone.png",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "runtime": {
+        "px": [
+          128,
+          128
+        ],
+        "bytes": 25103,
+        "sha256": "6a6b31446550f5ffe758a26c4ddd74f7c3f4aadae821f7ca75825e452a7d634d"
+      },
+      "1080p": {
+        "px": [
+          192,
+          192
+        ],
+        "bytes": 50314,
+        "sha256": "1ef6c5f0936ed0901c5b49aeeb49760cc06b12818cf99abcc8673a0cfe8cb401"
+      }
+    },
+    {
+      "id": "enemy_01_mammoth_clan",
+      "type": "enemy",
+      "path": "world_01/enemy.png",
+      "status": "REVIEWED",
+      "aliases": [
+        "enemy_01"
+      ],
+      "master": "masters/loot.png",
+      "source_box": [
+        599,
+        611,
+        1217,
+        1226
+      ],
+      "reference": "masters/pip.png",
+      "prompt_id": "loot",
+      "prompt_path": "review/world01/prompts.json",
+      "attempts": 1,
+      "alpha": true,
+      "score": [
+        5,
+        5,
+        4,
+        5,
+        4
+      ],
+      "evidence": "review/world01/phone.png",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 213401,
+        "sha256": "54de2d093b48b2e4de15f649449c39ebb76d0e9a449d909dbd72e12af05c3aee"
+      },
+      "1080p": {
+        "px": [
+          576,
+          576
+        ],
+        "bytes": 442451,
+        "sha256": "4e6a6263d74cacad5229b408f44abfc5c54506750146c076d7ace66d0d415c40"
+      }
+    },
+    {
+      "id": "card_01_01",
+      "type": "card",
+      "path": "items/card_01_01.png",
+      "status": "REVIEWED",
+      "key": "item.card_01_01",
+      "name": "Flint",
+      "template_allowed": false,
+      "master": "masters/cards.png",
+      "source_box": [
+        3,
+        4,
+        415,
+        622
+      ],
+      "reference": "loot, huts, camp, stones",
+      "prompt_id": "cards",
+      "prompt_path": "review/world01/prompts.json",
+      "attempts": 1,
+      "alpha": false,
+      "score": [
+        5,
+        5,
+        4,
+        5,
+        4
+      ],
+      "evidence": "review/world01/phone.png",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "runtime": {
+        "px": [
+          256,
+          384
+        ],
+        "bytes": 217013,
+        "sha256": "cf7aff334187fde3f911cc95ef0fed96013ebc1a89762630586625a4fca84008"
+      },
+      "1080p": {
+        "px": [
+          384,
+          576
+        ],
+        "bytes": 451607,
+        "sha256": "b2c5cacd546bd87d19c5b1b2eeeb5d68e8ec410fedc4e4d494ccb600b3aeee29"
+      }
+    },
+    {
+      "id": "card_01_02",
+      "type": "card",
+      "path": "items/card_01_02.png",
+      "status": "REVIEWED",
+      "key": "item.card_01_02",
+      "name": "Bone",
+      "template_allowed": false,
+      "master": "masters/cards.png",
+      "source_box": [
+        421,
+        4,
+        833,
+        622
+      ],
+      "reference": "loot, huts, camp, stones",
+      "prompt_id": "cards",
+      "prompt_path": "review/world01/prompts.json",
+      "attempts": 1,
+      "alpha": false,
+      "score": [
+        5,
+        5,
+        4,
+        5,
+        4
+      ],
+      "evidence": "review/world01/phone.png",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "runtime": {
+        "px": [
+          256,
+          384
+        ],
+        "bytes": 197916,
+        "sha256": "daa9308618952d13fb3e6bbd9cbc96ad1a5e08d08f81611bda16211c77b85a2e"
+      },
+      "1080p": {
+        "px": [
+          384,
+          576
+        ],
+        "bytes": 407914,
+        "sha256": "d228bcd043fa81145a6b0a143030a954482dddfe22ba8851478d60ab065a6cc9"
+      }
+    },
+    {
+      "id": "card_01_03",
+      "type": "card",
+      "path": "items/card_01_03.png",
+      "status": "REVIEWED",
+      "key": "item.card_01_03",
+      "name": "Amber",
+      "template_allowed": false,
+      "master": "masters/cards.png",
+      "source_box": [
+        839,
+        4,
+        1251,
+        622
+      ],
+      "reference": "loot, huts, camp, stones",
+      "prompt_id": "cards",
+      "prompt_path": "review/world01/prompts.json",
+      "attempts": 1,
+      "alpha": false,
+      "score": [
+        5,
+        5,
+        4,
+        5,
+        4
+      ],
+      "evidence": "review/world01/phone.png",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "runtime": {
+        "px": [
+          256,
+          384
+        ],
+        "bytes": 215314,
+        "sha256": "358826f0666b2763197366fb9c1656938a6129c4378568d8cff2f1df93fa349d"
+      },
+      "1080p": {
+        "px": [
+          384,
+          576
+        ],
+        "bytes": 448190,
+        "sha256": "592f0ac36bc0e7181bd1588d4a4be5ab924bf02349dd81aeecd7d79fe6888903"
+      }
+    },
+    {
+      "id": "card_01_04",
+      "type": "card",
+      "path": "items/card_01_04.png",
+      "status": "REVIEWED",
+      "key": "item.card_01_04",
+      "name": "Tribal hut",
+      "template_allowed": false,
+      "master": "masters/cards.png",
+      "source_box": [
+        3,
+        631,
+        415,
+        1249
+      ],
+      "reference": "loot, huts, camp, stones",
+      "prompt_id": "cards",
+      "prompt_path": "review/world01/prompts.json",
+      "attempts": 1,
+      "alpha": false,
+      "score": [
+        5,
+        5,
+        4,
+        5,
+        4
+      ],
+      "evidence": "review/world01/phone.png",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "runtime": {
+        "px": [
+          256,
+          384
+        ],
+        "bytes": 220903,
+        "sha256": "6c8bab2da2bee84c9af06a2bccc3b18d13b8899f7e34bb895fd54858ae4ae31a"
+      },
+      "1080p": {
+        "px": [
+          384,
+          576
+        ],
+        "bytes": 462713,
+        "sha256": "f40a807164fa2ee7a5c0341fa6dc027444aefcdb5e8ef14ab87a73ceb76f33c7"
+      }
+    },
+    {
+      "id": "world_01/map",
+      "type": "map",
+      "path": "world_01/map.png",
+      "status": "REVIEWED",
+      "master": "masters/cards.png",
+      "source_box": [
+        3,
+        631,
+        415,
+        1249
+      ],
+      "reference": "card_01_04 circular crop with gold rim",
+      "prompt_id": "cards",
+      "prompt_path": "review/world01/prompts.json",
+      "attempts": 0,
+      "alpha": true,
+      "score": [
+        5,
+        5,
+        4,
+        5,
+        4
+      ],
+      "evidence": "review/world01/phone.png",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "runtime": {
+        "px": [
+          128,
+          128
+        ],
+        "bytes": 34052,
+        "sha256": "4c8c42ba5d1918debc3da83a18c116180c9d2a6ff1304e8ee572f6402b898d25"
+      },
+      "1080p": {
+        "px": [
+          192,
+          192
+        ],
+        "bytes": 70298,
+        "sha256": "0262ff5254025e159de7c24eba08e63e7d30d1b14195e33a4ac1efd4c37fc2eb"
+      }
+    },
+    {
+      "id": "card_01_05",
+      "type": "card",
+      "path": "items/card_01_05.png",
+      "status": "REVIEWED",
+      "key": "item.card_01_05",
+      "name": "Hunting camp",
+      "template_allowed": false,
+      "master": "masters/cards.png",
+      "source_box": [
+        421,
+        631,
+        833,
+        1249
+      ],
+      "reference": "loot, huts, camp, stones",
+      "prompt_id": "cards",
+      "prompt_path": "review/world01/prompts.json",
+      "attempts": 1,
+      "alpha": false,
+      "score": [
+        5,
+        5,
+        4,
+        5,
+        4
+      ],
+      "evidence": "review/world01/phone.png",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "runtime": {
+        "px": [
+          256,
+          384
+        ],
+        "bytes": 223605,
+        "sha256": "8ae9836e402326b53c890e2d8229fc45a62c7db026a6897be0f0a3772a186565"
+      },
+      "1080p": {
+        "px": [
+          384,
+          576
+        ],
+        "bytes": 466842,
+        "sha256": "fce35fcd3ab3a52e5bebb9cc583ea8ae88f58905484051c9cbc4d49ad55c335b"
+      }
+    },
+    {
+      "id": "card_01_06",
+      "type": "card",
+      "path": "items/card_01_06.png",
+      "status": "REVIEWED",
+      "key": "item.card_01_06",
+      "name": "Stone monument",
+      "template_allowed": false,
+      "master": "masters/cards.png",
+      "source_box": [
+        839,
+        631,
+        1251,
+        1249
+      ],
+      "reference": "loot, huts, camp, stones",
+      "prompt_id": "cards",
+      "prompt_path": "review/world01/prompts.json",
+      "attempts": 1,
+      "alpha": false,
+      "score": [
+        5,
+        5,
+        4,
+        5,
+        4
+      ],
+      "evidence": "review/world01/phone.png",
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "runtime": {
+        "px": [
+          256,
+          384
+        ],
+        "bytes": 210461,
+        "sha256": "70f0f2a9fd87e33f3d32747c4664a48fd58648b5e5547dcf99a3aa5ac21dc8fa"
+      },
+      "1080p": {
+        "px": [
+          384,
+          576
+        ],
+        "bytes": 446045,
+        "sha256": "112759020728d6330ae97165c74accd54c978ccf5897bc90c98432fd2e5081ca"
+      }
     }
   ],
-  "latest_review": "review/b02/QA.md"
+  "latest_review": "review/world01/QA.md"
 }
