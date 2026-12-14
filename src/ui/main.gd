@@ -587,3 +587,14 @@ func _offline_card() -> void:
 func _dismiss_offline() -> void:
 	offline_changes.clear()
 	_draw()
+
+func _export_statistics() -> void:
+	var picker_path := "res://src/core/document_picker.gd"
+	if not ResourceLoader.exists(picker_path) or not store_node.has_method("stats_export_json"):
+		_status("Statistics export is unavailable on this device.")
+		return
+	var picker: Script = load(picker_path)
+	picker_pending = true
+	if int(picker.call("pick_export", store_node.call("stats_export_json"), "looted-havoc-statistics.json", _export_finished)) != OK:
+		picker_pending = false
+		_status("Could not open the statistics file picker.")
