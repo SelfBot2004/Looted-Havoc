@@ -356,8 +356,19 @@ func _content(ui: Control, page: String, state: Dictionary) -> bool:
 		for sort: String in ["name", "rarity", "world", "owned"]:
 			card.add_child(ui.call("_button", "Sort by " + sort, _sort_filter.bind(ui, sort)))
 		card.add_child(ui.call("_button", "Toggle owned only", _toggle_owned.bind(ui)))
+		for type: String in ["", "card", "pet", "hero", "avatar", "decoration", "machine_skin", "title", "trophy"]:
+			card.add_child(ui.call("_button", "All categories" if type.is_empty() else type.capitalize(), _type_filter.bind(ui, type)))
 	if page == "Missions":
 		_action(ui, card, "Start treasure hunt", "StartTreasure")
+		var bulk: Dictionary = view.get("inbox_bulk", {})
+		if bool(bulk.get("claimable", false)):
+			var grant := _box(ui, "Banked rewards", "%s ready · total %s" % [bulk.get("count", 0), bulk.get("reward", {})])
+			_action(ui, grant, "Claim all deterministic grants", "ClaimReward", {"all": true})
+		var tournament: Dictionary = view.get("tournament_board", {})
+		if not tournament.is_empty():
+			var board := _box(ui, "Weekly local tournament", "Objective score %s · window %s" % [tournament.get("score", 0), tournament.get("cycle_id", "")])
+			for row: Dictionary in (tournament.get("rankings", []) as Array).slice(0, 12):
+				board.add_child(ui.call("_label", "%s%s · %s" % [row.get("id", ""), " · AI" if row.get("ai", false) else "", row.get("score", 0)], 15, Color("#fff5df")))
 	if view.is_empty():
 		card.add_child(ui.call("_label", "Nothing to show yet.", 17, Color("#fff5df")))
 	for key: Variant in view:
@@ -367,6 +378,13 @@ func _content(ui: Control, page: String, state: Dictionary) -> bool:
 			continue
 		var group: Variant = view[key]
 		var rows: Array = group.values() if group is Dictionary else group if group is Array else []
+		if page == "Collection" and key == "items":
+			var offset := clampi(int(ui.get_meta("item_offset", 0)), 0, maxi(0, rows.size() - 1))
+			if rows.size() > 24:
+				var pager := _box(ui, "Items", "%d–%d of %d" % [offset + 1, mini(offset + 24, rows.size()), rows.size()])
+				pager.add_child(ui.call("_button", "Previous items", _items_page.bind(ui, maxi(0, offset - 24)) if offset > 0 else Callable()))
+				pager.add_child(ui.call("_button", "Next items", _items_page.bind(ui, offset + 24) if offset+24 < rows.size() else Callable()))
+			rows = rows.slice(offset, offset + 24)
 		var visible_rows := 0
 		for row: Variant in rows:
 			if not row is Dictionary:
@@ -389,9 +407,9 @@ func _content(ui: Control, page: String, state: Dictionary) -> bool:
 						if row.has("cycle_id") and not bool(row.get("claimed", false)) and int(row.get("progress", 0)) >= int(row.get("target", 1)):
 							_action(ui, item, "Claim", "ClaimMission", {"id": id, "cycle_id": row["cycle_id"]})
 					"inbox":
-						_action(ui, item, "Claim reward", "ClaimReward", {"id": id})
+						_action(ui, item, "Claim reward", "ClaimReward", {"id": id}, not bool(row.get("claimed", false)))
 					"seasons":
-						_action(ui, item, "Begin seasonal challenge", "StartSeason", {"id": id})
+						_action(ui, item, "Begin seasonal challenge", "StartSeason", {"id": id}, bool(row.get("can_start", false)))
 					"season_attempts":
 						_action(ui, item, "Claim seasonal reward", "ClaimSeason", {"id": row.get("season_id", id), "attempt_id": row.get("attempt_id", id)})
 					"tournament_history":
@@ -399,7 +417,7 @@ func _content(ui: Control, page: String, state: Dictionary) -> bool:
 					"treasure_hunts":
 						for spot in range(6):
 							_action(ui, item, "Dig spot %d" % (spot + 1), "DigTreasure", {"cycle_id": row.get("cycle_id", ""), "spot": spot}, int(row.get("remaining", 0)) > 0 and not (row.get("dug", []) as Array).has(spot))
-						_action(ui, item, "Claim treasure", "ClaimTreasure", {}, bool(row.get("completed", false)))
+						_action(ui, item, "Claim treasure", "ClaimTreasure", {"cycle_id": row.get("cycle_id", "")}, bool(row.get("completed", false)))
 			elif page == "Market" and row.has("cost"):
 				_action(ui, item, "Buy · %s %s" % [row["cost"], row.get("currency", "gold")], "BuyVirtualItem", {"item_id": id}, bool(row.get("affordable", false)))
 			elif page == "Collection":
@@ -412,7 +430,7 @@ func _content(ui: Control, page: String, state: Dictionary) -> bool:
 						_action(ui, item, "Upgrade hero", "UpgradeHero", {"item_id": id}, owned > 0)
 					"card", "cards":
 						_action(ui, item, "Recycle one duplicate", "RecycleCard", {"item_id": id, "quantity": 1}, owned > 1)
-					"avatar", "decoration", "skin", "title", "trophy", "cosmetics":
+					"avatar", "decoration", "machine_skin", "title", "cosmetics":
 						_action(ui, item, "Equip", "EquipCosmetic", {"item_id": id}, owned > 0)
 					"sets", "card_sets":
 						_action(ui, item, "Claim set reward", "ClaimCollection", {"set_id": id}, not bool(row.get("claimed", false)) and int(row.get("owned", 0)) == (row.get("cards", []) as Array).size())
@@ -425,6 +443,7 @@ func _set_filter(ui: Control, input: LineEdit) -> void:
 	var filter: Dictionary = ui.get_meta("collection_filter", {}).duplicate()
 	filter["query"] = input.text.strip_edges()
 	ui.set_meta("collection_filter", filter)
+	ui.set_meta("item_offset", 0)
 	ui.call("_draw")
 
 func _sort_filter(ui: Control, sort: String) -> void:
@@ -441,6 +460,7 @@ func _toggle_owned(ui: Control) -> void:
 
 func _clear_filter(ui: Control) -> void:
 	ui.set_meta("collection_filter", {})
+	ui.set_meta("item_offset", 0)
 	ui.call("_draw")
 
 func _app(ui: Control, page: String, state: Dictionary) -> bool:
@@ -552,3 +572,14 @@ func _rival_history(ui: Control, rival: Dictionary) -> void:
 			lines.append(str(row.get("type", row.get("action", "Local AI action"))).capitalize())
 	var info := "\n".join(PackedStringArray(lines)) if not lines.is_empty() else "No recent actions."
 	ui.call("_confirm", "%s · AI activity" % rival.get("name", "Rival"), info, func() -> void: pass)
+
+func _type_filter(ui: Control, type: String) -> void:
+	var filter: Dictionary = ui.get_meta("collection_filter", {}).duplicate()
+	filter["type"] = type
+	ui.set_meta("collection_filter", filter)
+	ui.set_meta("item_offset", 0)
+	ui.call("_draw")
+
+func _items_page(ui: Control, offset: int) -> void:
+	ui.set_meta("item_offset", offset)
+	ui.call("_draw")
