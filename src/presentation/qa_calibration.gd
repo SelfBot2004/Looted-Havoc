@@ -96,7 +96,10 @@ static func opening(body: Control) -> void:
 		if t != null:
 			body.add_child(t)
 
-static func world(body: Control, world_view: Dictionary, art_first: bool = false, scenic_overlay: bool = false) -> bool:
+static func world_backdrop(id: String) -> Texture2D:
+	return image(_path(id + "/background"))
+
+static func world(body: Control, world_view: Dictionary, art_first: bool = false, scenic_overlay: bool = false, full_bleed: bool = false) -> bool:
 	var id := str(world_view.get("world_id", ""))
 	if not str(world_view.get("secret_world_id", "")).is_empty():
 		return false
@@ -128,7 +131,10 @@ static func world(body: Control, world_view: Dictionary, art_first: bool = false
 	var band: Vector2 = layout["backdrop_band"]
 	if band.y > 0.0:
 		_crop_vertically(backdrop, band.x, band.y)
-	_place(board, backdrop, Rect2(0.0, 0.0, 1.0, 1.0), TextureRect.STRETCH_KEEP_ASPECT_COVERED)
+	if full_bleed:
+		backdrop.free()
+	else:
+		_place(board, backdrop, Rect2(0.0, 0.0, 1.0, 1.0), TextureRect.STRETCH_KEEP_ASPECT_COVERED)
 	var terrain_rect := Rect2(0.025, 0.20, 0.95, 0.57) if scenic_overlay else Rect2(0.025, 0.19, 0.95, 0.77) if art_first else Rect2(0.045, 0.24, 0.91, 0.71)
 	_place(board, terrain, terrain_rect, TextureRect.STRETCH_KEEP_ASPECT_CENTERED)
 	var slots: Array[Vector3] = layout["slots"]
@@ -144,6 +150,8 @@ static func world(body: Control, world_view: Dictionary, art_first: bool = false
 				if t != null:
 					_on_plot(terrain, t, slots[index])
 			break
+	if full_bleed:
+		return true
 	# A quiet picture frame closes off the sharp image-to-panel seam.
 	var frame := Panel.new()
 	frame.mouse_filter = Control.MOUSE_FILTER_IGNORE

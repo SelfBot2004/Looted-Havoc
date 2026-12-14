@@ -385,11 +385,30 @@ func _world(ui: Control, page: String, state: Dictionary) -> bool:
 	var progress_label: Label = ui.call("_label", progress, 14, Color("#c4dbd0"))
 	world.add_child(progress_label)
 	var overlay_wanted := selection == active_id and float(ui.call("_font_scale")) < 1.45
-	var illustrated_board := ArtQA.world(world, view, true, overlay_wanted)
+	var backdrop := ArtQA.world_backdrop(selection) if selection == active_id else null
+	var illustrated_board := ArtQA.world(world, view, true, overlay_wanted, backdrop != null)
+	if illustrated_board and backdrop != null:
+		ui.call("_set_world_backdrop", backdrop)
+		var panel := world.get_parent() as PanelContainer
+		var old_style := panel.get_theme_stylebox("panel")
+		var clear := StyleBoxEmpty.new()
+		for side: int in [SIDE_LEFT, SIDE_TOP, SIDE_RIGHT, SIDE_BOTTOM]:
+			clear.set_content_margin(side, old_style.get_margin(side))
+		panel.add_theme_stylebox_override("panel", clear)
+		if not overlay_wanted:
+			for label: Label in [headline, progress_label]:
+				label.add_theme_color_override("font_outline_color", Color("#101b2b"))
+				label.add_theme_constant_override("outline_size", 9)
 	var actions: Container = world
 	var scenic := overlay_wanted and illustrated_board
 	if scenic:
 		var canvas: Control = world.get_child(world.get_child_count() - 1)
+		# Keep the scenic bottom action pocket visible on shorter portrait ratios.
+		# Use the laid-out scroll height in logical units and reserve panel breathing room.
+		var scroll: ScrollContainer = ui.get("scroll")
+		var available := floorf(scroll.size.y) - 24.0
+		if available >= 780.0 and available < canvas.custom_minimum_size.y:
+			canvas.custom_minimum_size.y = available
 		actions = _settlement_overlay(canvas, world, headline, progress_label)
 	var board_path := "res://src/presentation/settlement_board.gd"
 	if not illustrated_board and ResourceLoader.exists(board_path):

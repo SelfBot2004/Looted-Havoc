@@ -25,6 +25,8 @@ const NAV_TEXT_GUTTER := 20.0
 var store_node: Node
 var domain_bindings: RefCounted
 var viewport_shell: MarginContainer
+var world_backdrop: TextureRect
+var shell_divider: ColorRect
 var body: VBoxContainer
 var scroll: ScrollContainer
 var nav: GridContainer
@@ -162,6 +164,13 @@ func _construct() -> void:
 	bg.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	add_child(bg)
+	world_backdrop = TextureRect.new()
+	world_backdrop.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+	world_backdrop.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+	world_backdrop.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	world_backdrop.visible = false
+	add_child(world_backdrop)
+	world_backdrop.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	viewport_shell = MarginContainer.new()
 	viewport_shell.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	add_child(viewport_shell)
@@ -195,11 +204,11 @@ func _construct() -> void:
 	notice.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	notice.visible = false
 	notice_row.add_child(notice)
-	var divider := ColorRect.new()
-	divider.color = SHELL_RULE
-	divider.custom_minimum_size.y = 2
-	divider.mouse_filter = Control.MOUSE_FILTER_IGNORE
-	layout.add_child(divider)
+	shell_divider = ColorRect.new()
+	shell_divider.color = SHELL_RULE
+	shell_divider.custom_minimum_size.y = 2
+	shell_divider.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	layout.add_child(shell_divider)
 	scroll = ScrollContainer.new()
 	scroll.horizontal_scroll_mode = ScrollContainer.SCROLL_MODE_DISABLED
 	scroll.size_flags_vertical = Control.SIZE_EXPAND_FILL
@@ -263,6 +272,23 @@ func _fit_nav_caption(button: Button) -> void:
 			size_px -= 1
 			width = font.get_string_size(button.text, HORIZONTAL_ALIGNMENT_LEFT, -1, size_px).x
 	button.add_theme_font_size_override("font_size", size_px)
+
+func _set_world_backdrop(texture: Texture2D) -> void:
+	var illustrated := texture != null
+	world_backdrop.texture = texture
+	world_backdrop.visible = illustrated
+	if illustrated:
+		world_backdrop.set_meta("calibration_key", texture.resource_path.trim_prefix(ArtQA.BASE))
+	else:
+		world_backdrop.remove_meta("calibration_key")
+	shell_divider.modulate.a = 0.0 if illustrated else 1.0
+	for label: Label in [brand, heading, notice]:
+		if illustrated:
+			label.add_theme_color_override("font_outline_color", Color("#101b2b"))
+			label.add_theme_constant_override("outline_size", 12 if label == heading else 8)
+		else:
+			label.remove_theme_color_override("font_outline_color")
+			label.remove_theme_constant_override("outline_size")
 
 func _refresh_shell() -> void:
 	var scale := _font_scale()
@@ -483,6 +509,7 @@ func _draw() -> void:
 		body.remove_child(node)
 		node.queue_free()
 	heading.text = page
+	_set_world_backdrop(null)
 	_refresh_shell()
 	nav.visible = ready_to_play and page not in ["Welcome", "Tutorial", "Checking local progress"]
 	balance.text = "%s gold  ·  %s gems  ·  %s materials" % [
