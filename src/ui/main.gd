@@ -154,7 +154,7 @@ func _label(value: String, font_size: int, tint: Color) -> Label:
 	var label := Label.new()
 	label.text = value
 	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	label.add_theme_font_size_override("font_size", font_size)
+	label.add_theme_font_size_override("font_size", roundi(float(font_size) * _font_scale()))
 	label.add_theme_color_override("font_color", tint)
 	return label
 
@@ -163,7 +163,7 @@ func _button(title: String, handler: Callable = Callable()) -> Button:
 	button.text = title
 	button.custom_minimum_size.y = 50.0
 	button.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
-	button.add_theme_font_size_override("font_size", 17)
+	button.add_theme_font_size_override("font_size", roundi(17.0 * _font_scale()))
 	for style: String in ["normal", "hover", "pressed", "focus", "disabled"]:
 		var frame := StyleBoxFlat.new()
 		frame.bg_color = CARD.lightened(0.13) if style in ["focus", "hover"] else CARD
@@ -192,6 +192,12 @@ func _card(title: String, content: String = "") -> VBoxContainer:
 	if not content.is_empty():
 		inside.add_child(_label(content, 16, MINT))
 	return inside
+
+func _font_scale() -> float:
+	if store_node == null or not store_node.has_method("settings_snapshot"):
+		return 1.0
+	var configured: Dictionary = store_node.call("settings_snapshot")
+	return clampf(float(configured.get("font_scale", 1.0)), 1.0, 1.45)
 
 func _status(message: String) -> void:
 	notice.text = message
@@ -249,6 +255,9 @@ func _draw() -> void:
 		body.remove_child(node)
 		node.queue_free()
 	heading.text = page
+	heading.add_theme_font_size_override("font_size", roundi(32.0 * _font_scale()))
+	for button: Node in nav.get_children():
+		button.add_theme_font_size_override("font_size", roundi(17.0 * _font_scale()))
 	nav.visible = ready_to_play and page not in ["Welcome", "Checking local progress"]
 	balance.text = "%s gold  ·  %s gems  ·  %s materials" % [
 		wallet.get("gold", 0), wallet.get("gems", 0), wallet.get("materials", 0)]
@@ -352,7 +361,7 @@ func _submit(command_type: String, payload: Dictionary = {}) -> Dictionary:
 		return {"ok": false, "error_code": "NOT_READY"}
 	sequence += 1
 	var result: Dictionary = store_node.call("submit", {"id": "ui-%s-%d" % [session_nonce, sequence],
-		"type": command_type, "expected_revision": int(_snapshot().get("revision", 0)), "payload": payload})
+		"type": command_type, "expected_revision": int(store_node.call("revision")), "payload": payload})
 	if bool(result.get("ok", false)):
 		last_result = result.duplicate(true)
 		var summary: Variant = result.get("display_summary", "")
