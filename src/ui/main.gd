@@ -35,6 +35,7 @@ var automation_pending := false
 var app_foreground := true
 var catchup_in_progress := false
 var picker_pending := false
+var tutorial_step := 0
 var music: AudioStreamPlayer
 const WorldMotif = preload("res://src/ui/world_motif.gd")
 
@@ -69,7 +70,8 @@ func _ready() -> void:
 		page = "Checking local progress"
 		_draw()
 		await _catch_up()
-		page = "Home"
+		var settings: Dictionary = store_node.call("settings_snapshot")
+		page = "Home" if bool(_section(settings, "tutorial").get("completed", false)) else "Welcome"
 	_draw()
 	started = true
 	if store_node.has_signal("committed"):
@@ -291,7 +293,7 @@ func _draw() -> void:
 	heading.add_theme_font_size_override("font_size", roundi(64.0 * _font_scale()))
 	for button: Node in nav.get_children():
 		button.add_theme_font_size_override("font_size", roundi(17.0 * _font_scale()))
-	nav.visible = ready_to_play and page not in ["Welcome", "Checking local progress"]
+	nav.visible = ready_to_play and page not in ["Welcome", "Tutorial", "Checking local progress"]
 	balance.text = "%s gold  ·  %s gems  ·  %s materials" % [
 		wallet.get("gold", 0), wallet.get("gems", 0), wallet.get("materials", 0)]
 	balance.visible = ready_to_play
@@ -300,6 +302,8 @@ func _draw() -> void:
 		body.add_child(_button("Continue without the rest", _pause_catch_up))
 	elif page == "Welcome":
 		_welcome()
+	elif page == "Tutorial":
+		_tutorial()
 	elif page == "Save and recovery":
 		_recovery()
 	elif not ready_to_play:
@@ -326,8 +330,30 @@ func _sync_music(state: Dictionary) -> void:
 
 func _welcome() -> void:
 	_card("Build your village. Bother the neighbours.", "Gold, gems and materials are earned in-game. Rival players are simulated AI. No accounts, purchases or cash prizes.")
-	body.add_child(_button("How to play", _go.bind("Help")))
-	body.add_child(_button("Start playing", _start_playing))
+	body.add_child(_button("Begin tutorial", _open_tutorial))
+	body.add_child(_button("Skip tutorial and play", _start_playing))
+
+func _open_tutorial() -> void:
+	tutorial_step = 0
+	_go("Tutorial")
+
+func _tutorial() -> void:
+	var steps := [
+		["1 / 3 · Virtual turns", "Select a machine and a stake. The paytable shows fixed weights, and each result lists the stake, gross return and net change separately."],
+		["2 / 3 · Build and repair", "Spend earned gold and materials in World. A prank can damage a building, but it never removes a purchased upgrade. Gold or material recovery is available when eligible."],
+		["3 / 3 · Rivals and saves", "Use banked tokens to choose optional actions against clearly labelled AI rivals. Progress is saved locally. Back up from Save and recovery at any time."]
+	]
+	var row: Array = steps[tutorial_step]
+	_card(row[0], row[1])
+	body.add_child(_button("Finish tutorial" if tutorial_step == 2 else "Next", _tutorial_next))
+	body.add_child(_button("Skip and play", _start_playing))
+
+func _tutorial_next() -> void:
+	if tutorial_step >= 2:
+		_start_playing()
+	else:
+		tutorial_step += 1
+		_draw()
 
 func _start_playing() -> void:
 	var result := _submit("UpdateSettings", {"tutorial": {"completed": true}})
@@ -469,6 +495,8 @@ func _submit(command_type: String, payload: Dictionary = {}) -> Dictionary:
 		last_result = result.duplicate(true)
 		var summary: Variant = result.get("display_summary", "")
 		_status(summary if summary is String else "")
+		if not automation_pending and auto_remaining == 0:
+			_notify_feedback(command_type)
 	else:
 		_stop_auto()
 		var code := str(result.get("error_code", "INVALID_COMMAND"))
@@ -508,3 +536,24 @@ func _auto_spin() -> void:
 func _player_stop() -> void:
 	_stop_auto()
 	_draw()
+
+func _notify_feedback(command_type: String) -> void:
+	# Non-gameplay acknowledgement. No different sound for wins or losses.
+	if command_type not in ["UpgradeBuilding", "RepairBuilding", "TradeCard", "EquipPet", "EquipHero"]:
+		return
+	var settings: Dictionary = store_node.call("settings_snapshot")
+	if bool(settings.get("haptics", false)) and OS.has_feature("android"):
+		Input.vibrate_handheld(20)
+	if bool(_section(settings, "audio").get("sound", true)) and music != null:
+		music.call("click")
+
+func _export_diagnostics() -> void:
+	var picker_path := "res://src/core/document_picker.gd"
+	if not ResourceLoader.exists(picker_path):
+		_status("File picker unavailable. Select and copy the diagnostic text.")
+		return
+	var picker: Script = load(picker_path)
+	picker_pending = true
+	if int(picker.call("pick_export", store_node.call("diagnostics_json"), "looted-havoc-diagnostics.json", _export_finished)) != OK:
+		picker_pending = false
+		_status("File picker unavailable. Select and copy the diagnostic text.")
