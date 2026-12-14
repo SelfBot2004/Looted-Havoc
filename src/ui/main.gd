@@ -30,6 +30,7 @@ var last_result: Dictionary = {}
 var auto_remaining := 0
 var auto_generation := 0
 var started := false
+var catchup_cancelled := false
 
 func _ready() -> void:
 	session_nonce = "%d-%d" % [Time.get_ticks_usec(), randi()]
@@ -42,18 +43,48 @@ func _ready() -> void:
 		_draw()
 		return
 	_register_domains()
+	var bootstrap_path := "res://src/game_bootstrap.gd"
+	if ResourceLoader.exists(bootstrap_path):
+		var bootstrap: Script = load(bootstrap_path)
+		bootstrap.call("register_all", store_node)
 	boot_status = store_node.call("boot")
 	ready_to_play = bool(boot_status.get("ok", false)) and str(boot_status.get("status", "")) != "CORRUPT"
 	if not ready_to_play:
 		page = "Save and recovery"
 	elif str(boot_status.get("status", "")) == "NEW":
-		page = "Welcome"
+		var creation: Dictionary = store_node.call("new_game")
+		ready_to_play = bool(creation.get("ok", false))
+		page = "Welcome" if ready_to_play else "Save and recovery"
 	elif store_node.has_method("catch_up"):
-		var catch_result: Variant = store_node.call("catch_up")
-		if catch_result is Dictionary and not (catch_result as Dictionary).is_empty():
-			last_result = catch_result
+		page = "Checking local progress"
+		_draw()
+		await _catch_up()
+		page = "Home"
 	_draw()
 	started = true
+
+func _catch_up() -> void:
+	var previous_remaining := -1
+	for chunk in range(24):
+		if catchup_cancelled:
+			_status("Offline catch-up paused. Your latest completed interval is saved.")
+			return
+		await get_tree().process_frame
+		if catchup_cancelled:
+			continue
+		var result: Dictionary = store_node.call("catch_up")
+		if not bool(result.get("ok", false)):
+			_status("Could not finish offline catch-up. Saved progress is still available.")
+			return
+		var summary: Variant = result.get("display_summary", {})
+		var remaining := int(summary.get("remaining_seconds", 0)) if summary is Dictionary else 0
+		if remaining <= 0 or remaining == previous_remaining:
+			return
+		previous_remaining = remaining
+		_status("Checking local progress: %d hours remaining" % ceili(remaining / 3600.0))
+
+func _pause_catch_up() -> void:
+	catchup_cancelled = true
 
 func _register_domains() -> void:
 	var bridge: String = "res://src/ui/domain_bindings.gd"
@@ -217,11 +248,14 @@ func _draw() -> void:
 		body.remove_child(node)
 		node.queue_free()
 	heading.text = page
-	nav.visible = ready_to_play and page != "Welcome"
+	nav.visible = ready_to_play and page not in ["Welcome", "Checking local progress"]
 	balance.text = "%s gold  ·  %s gems  ·  %s materials" % [
 		wallet.get("gold", 0), wallet.get("gems", 0), wallet.get("materials", 0)]
 	balance.visible = ready_to_play
-	if page == "Welcome":
+	if page == "Checking local progress":
+		_card("Checking local progress", "Completed intervals are saved as they finish.")
+		body.add_child(_button("Continue without the rest", _pause_catch_up))
+	elif page == "Welcome":
 		_welcome()
 	elif page == "Save and recovery":
 		_recovery()
