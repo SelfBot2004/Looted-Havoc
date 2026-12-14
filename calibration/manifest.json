@@ -1,5 +1,5 @@
 {
-  "revision": "chapter01-aztec-preview",
+  "revision": "world-06-integrated",
   "base": "c26b748939bc7f5e575a8db40daaf15675dac238",
   "date": "2026-12-14",
   "source": "Original OpenAI image generation for Looted Havoc under applicable service terms. No external assets. Crops and alpha normalization derived from masters.",
@@ -9122,6 +9122,1010 @@
         "sha256": "9ff92cbe5eb7d752d47c0be080b29b7216ebab03878da207e5b6d22382e1330f",
         "bytes": 105562
       }
+    },
+    {
+      "id": "b_06_01/stage_1",
+      "type": "building",
+      "path": "world_06/b_06_01/s01.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1
+      ],
+      "source": "Original reference-guided art used for Imperial China game presentation; WORLD_06_ART.md.",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 38477,
+        "sha256": "19b88cf4d63845728adb2e9e961d4852bb5ea8d5a352dc0c9b612252bebc5f0e"
+      },
+      "master_sha256": "a69668d27fd7cb978c985516a2d85e6654c2c317db5eaa90081f97f40bea4dfb",
+      "key": "placeholder/b_06_01/stage_1",
+      "stage": 1
+    },
+    {
+      "id": "b_06_01/stage_2",
+      "type": "building",
+      "path": "world_06/b_06_01/s02.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1
+      ],
+      "source": "Original reference-guided art used for Imperial China game presentation; WORLD_06_ART.md.",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 53037,
+        "sha256": "2de6eb85fe31ba06cb4717d4b53b7c895bd7abc44b3f710781c4ea409ac77df8"
+      },
+      "master_sha256": "a69668d27fd7cb978c985516a2d85e6654c2c317db5eaa90081f97f40bea4dfb",
+      "key": "placeholder/b_06_01/stage_2",
+      "stage": 2
+    },
+    {
+      "id": "b_06_01/stage_3",
+      "type": "building",
+      "path": "world_06/b_06_01/s03.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1
+      ],
+      "source": "Original reference-guided art used for Imperial China game presentation; WORLD_06_ART.md.",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 65855,
+        "sha256": "89c4ce0a55d0ff150972a9bcaebf4a8bb609347d42489ed52f78ada728a72c55"
+      },
+      "master_sha256": "a69668d27fd7cb978c985516a2d85e6654c2c317db5eaa90081f97f40bea4dfb",
+      "key": "placeholder/b_06_01/stage_3",
+      "stage": 3
+    },
+    {
+      "id": "b_06_01/stage_4",
+      "type": "building",
+      "path": "world_06/b_06_01/s04.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1
+      ],
+      "source": "Original reference-guided art used for Imperial China game presentation; WORLD_06_ART.md.",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 80955,
+        "sha256": "f92eaa27262d74a4f771b108a815ff1da653c964a8f52f47910a7afc961cb52a"
+      },
+      "master_sha256": "a69668d27fd7cb978c985516a2d85e6654c2c317db5eaa90081f97f40bea4dfb",
+      "key": "placeholder/b_06_01/stage_4",
+      "stage": 4
+    },
+    {
+      "id": "b_06_01/stage_5",
+      "type": "building",
+      "path": "world_06/b_06_01/s05.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1
+      ],
+      "source": "Original reference-guided art used for Imperial China game presentation; WORLD_06_ART.md.",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 98129,
+        "sha256": "9a6db9fdfce529e45174f93046cecb105a7695fefffd164dc7a476e985146009"
+      },
+      "master_sha256": "a69668d27fd7cb978c985516a2d85e6654c2c317db5eaa90081f97f40bea4dfb",
+      "key": "placeholder/b_06_01/stage_5",
+      "stage": 5
+    },
+    {
+      "id": "b_06_02/stage_1",
+      "type": "building",
+      "path": "world_06/b_06_02/s01.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1
+      ],
+      "source": "Original reference-guided art used for Imperial China game presentation; WORLD_06_ART.md.",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 43919,
+        "sha256": "ef0c49142cdc069eeb416641d99e2de5d53286c6175f96389a85e10585c86f3b"
+      },
+      "master_sha256": "a69668d27fd7cb978c985516a2d85e6654c2c317db5eaa90081f97f40bea4dfb",
+      "key": "placeholder/b_06_02/stage_1",
+      "stage": 1
+    },
+    {
+      "id": "b_06_02/stage_2",
+      "type": "building",
+      "path": "world_06/b_06_02/s02.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1
+      ],
+      "source": "Original reference-guided art used for Imperial China game presentation; WORLD_06_ART.md.",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 64176,
+        "sha256": "623d4f036a322a285ad8ebeeca1c909329309ab947eecda99b04c75292cb17d6"
+      },
+      "master_sha256": "a69668d27fd7cb978c985516a2d85e6654c2c317db5eaa90081f97f40bea4dfb",
+      "key": "placeholder/b_06_02/stage_2",
+      "stage": 2
+    },
+    {
+      "id": "b_06_02/stage_3",
+      "type": "building",
+      "path": "world_06/b_06_02/s03.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1
+      ],
+      "source": "Original reference-guided art used for Imperial China game presentation; WORLD_06_ART.md.",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 77128,
+        "sha256": "f64df2788eda3389d714240f69d3f9ada90a1894e64a3581c652cf365cd35864"
+      },
+      "master_sha256": "a69668d27fd7cb978c985516a2d85e6654c2c317db5eaa90081f97f40bea4dfb",
+      "key": "placeholder/b_06_02/stage_3",
+      "stage": 3
+    },
+    {
+      "id": "b_06_02/stage_4",
+      "type": "building",
+      "path": "world_06/b_06_02/s04.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1
+      ],
+      "source": "Original reference-guided art used for Imperial China game presentation; WORLD_06_ART.md.",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 92270,
+        "sha256": "ab08be489e6dc0dd09ad111e38656dd31093e8bc4eb4760b94f57f674183b7b2"
+      },
+      "master_sha256": "a69668d27fd7cb978c985516a2d85e6654c2c317db5eaa90081f97f40bea4dfb",
+      "key": "placeholder/b_06_02/stage_4",
+      "stage": 4
+    },
+    {
+      "id": "b_06_02/stage_5",
+      "type": "building",
+      "path": "world_06/b_06_02/s05.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1
+      ],
+      "source": "Original reference-guided art used for Imperial China game presentation; WORLD_06_ART.md.",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 106454,
+        "sha256": "4c4e3303dbf6c56d6e376b40ba543ee794a8f8bf60ab83be8dbaae5ba9447c6e"
+      },
+      "master_sha256": "a69668d27fd7cb978c985516a2d85e6654c2c317db5eaa90081f97f40bea4dfb",
+      "key": "placeholder/b_06_02/stage_5",
+      "stage": 5
+    },
+    {
+      "id": "b_06_03/stage_1",
+      "type": "building",
+      "path": "world_06/b_06_03/s01.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1
+      ],
+      "source": "Original reference-guided art used for Imperial China game presentation; WORLD_06_ART.md.",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 56780,
+        "sha256": "83a7b1c5914b7f61c34d5b0064d95dc9ed6e3bb54f78bc096e86bc64301c83ad"
+      },
+      "master_sha256": "fe8ff7df09ebdcdcf718b4ad8514a4403df183ed811b47864e0e750814d7a657",
+      "key": "placeholder/b_06_03/stage_1",
+      "stage": 1
+    },
+    {
+      "id": "b_06_03/stage_2",
+      "type": "building",
+      "path": "world_06/b_06_03/s02.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1
+      ],
+      "source": "Original reference-guided art used for Imperial China game presentation; WORLD_06_ART.md.",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 70982,
+        "sha256": "258fb6d84006732b1cf91f4271175e527334276d2b8473e7247b310b97ca804d"
+      },
+      "master_sha256": "fe8ff7df09ebdcdcf718b4ad8514a4403df183ed811b47864e0e750814d7a657",
+      "key": "placeholder/b_06_03/stage_2",
+      "stage": 2
+    },
+    {
+      "id": "b_06_03/stage_3",
+      "type": "building",
+      "path": "world_06/b_06_03/s03.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1
+      ],
+      "source": "Original reference-guided art used for Imperial China game presentation; WORLD_06_ART.md.",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 109033,
+        "sha256": "eca975a8358b8c441ab741ccf6c11bdebb50b7dda4c2073accd0fd633af22b59"
+      },
+      "master_sha256": "fe8ff7df09ebdcdcf718b4ad8514a4403df183ed811b47864e0e750814d7a657",
+      "key": "placeholder/b_06_03/stage_3",
+      "stage": 3
+    },
+    {
+      "id": "b_06_03/stage_4",
+      "type": "building",
+      "path": "world_06/b_06_03/s04.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1
+      ],
+      "source": "Original reference-guided art used for Imperial China game presentation; WORLD_06_ART.md.",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 129476,
+        "sha256": "00d284dddaa03ceb6297e794e8d462e3f58e47f4a58a71daa3940e1e7c4bb9a4"
+      },
+      "master_sha256": "fe8ff7df09ebdcdcf718b4ad8514a4403df183ed811b47864e0e750814d7a657",
+      "key": "placeholder/b_06_03/stage_4",
+      "stage": 4
+    },
+    {
+      "id": "b_06_03/stage_5",
+      "type": "building",
+      "path": "world_06/b_06_03/s05.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1
+      ],
+      "source": "Original reference-guided art used for Imperial China game presentation; WORLD_06_ART.md.",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 164816,
+        "sha256": "80689ba214541abf79a6252d53f281f914814bf636d6f3aaa03da22255fbf38a"
+      },
+      "master_sha256": "fe8ff7df09ebdcdcf718b4ad8514a4403df183ed811b47864e0e750814d7a657",
+      "key": "placeholder/b_06_03/stage_5",
+      "stage": 5
+    },
+    {
+      "id": "b_06_04/stage_1",
+      "type": "building",
+      "path": "world_06/b_06_04/s01.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1
+      ],
+      "source": "Original reference-guided art used for Imperial China game presentation; WORLD_06_ART.md.",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 72588,
+        "sha256": "fd41e3df288502b7608d575fdec9d141528c07e3f425c59e697af86e8941404a"
+      },
+      "master_sha256": "fe8ff7df09ebdcdcf718b4ad8514a4403df183ed811b47864e0e750814d7a657",
+      "key": "placeholder/b_06_04/stage_1",
+      "stage": 1
+    },
+    {
+      "id": "b_06_04/stage_2",
+      "type": "building",
+      "path": "world_06/b_06_04/s02.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1
+      ],
+      "source": "Original reference-guided art used for Imperial China game presentation; WORLD_06_ART.md.",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 111469,
+        "sha256": "659cd5647e0f774e3ea260e1e486e9ca228da7c60326ba13f52d7f4205738fde"
+      },
+      "master_sha256": "fe8ff7df09ebdcdcf718b4ad8514a4403df183ed811b47864e0e750814d7a657",
+      "key": "placeholder/b_06_04/stage_2",
+      "stage": 2
+    },
+    {
+      "id": "b_06_04/stage_3",
+      "type": "building",
+      "path": "world_06/b_06_04/s03.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1
+      ],
+      "source": "Original reference-guided art used for Imperial China game presentation; WORLD_06_ART.md.",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 123668,
+        "sha256": "f0f9fc913b017b555cac0342109f3195328c9b580c8f364ff9b6e74c728fa376"
+      },
+      "master_sha256": "fe8ff7df09ebdcdcf718b4ad8514a4403df183ed811b47864e0e750814d7a657",
+      "key": "placeholder/b_06_04/stage_3",
+      "stage": 3
+    },
+    {
+      "id": "b_06_04/stage_4",
+      "type": "building",
+      "path": "world_06/b_06_04/s04.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1
+      ],
+      "source": "Original reference-guided art used for Imperial China game presentation; WORLD_06_ART.md.",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 159518,
+        "sha256": "48bc3dc497218d57e4bd78b259234a7692b8ea8e6962dd03c5dcf29010ec8ab3"
+      },
+      "master_sha256": "fe8ff7df09ebdcdcf718b4ad8514a4403df183ed811b47864e0e750814d7a657",
+      "key": "placeholder/b_06_04/stage_4",
+      "stage": 4
+    },
+    {
+      "id": "b_06_04/stage_5",
+      "type": "building",
+      "path": "world_06/b_06_04/s05.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1
+      ],
+      "source": "Original reference-guided art used for Imperial China game presentation; WORLD_06_ART.md.",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 195253,
+        "sha256": "273d19e0f80c9199ece0eb92e318b6dee03de28e6f364caaa548c63bc0ff00b2"
+      },
+      "master_sha256": "fe8ff7df09ebdcdcf718b4ad8514a4403df183ed811b47864e0e750814d7a657",
+      "key": "placeholder/b_06_04/stage_5",
+      "stage": 5
+    },
+    {
+      "id": "b_06_05/stage_1",
+      "type": "building",
+      "path": "world_06/b_06_05/s01.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1
+      ],
+      "source": "Original reference-guided art used for Imperial China game presentation; WORLD_06_ART.md.",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 125102,
+        "sha256": "cd30b4aa8baae94c8eb9f4c374c41b094f1599be807a129ac70b2823132092d8"
+      },
+      "master_sha256": "ec8340735843bb11aa2c75eef47eabd555fec6ef542fab01799e8512ec69577a",
+      "key": "placeholder/b_06_05/stage_1",
+      "stage": 1,
+      "1080p": {
+        "px": [
+          512,
+          512
+        ],
+        "bytes": 213243,
+        "sha256": "a68acd1e800279621ead457df20ce29816f49e654a77bd0759ab1a60f6518045",
+        "archival_not_in_runtime": true
+      }
+    },
+    {
+      "id": "b_06_05/stage_2",
+      "type": "building",
+      "path": "world_06/b_06_05/s02.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1
+      ],
+      "source": "Original reference-guided art used for Imperial China game presentation; WORLD_06_ART.md.",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 154178,
+        "sha256": "fda437e2dfe0ab826711eda60d487420144cad8c8802cab119555ef3091b4828"
+      },
+      "master_sha256": "ec8340735843bb11aa2c75eef47eabd555fec6ef542fab01799e8512ec69577a",
+      "key": "placeholder/b_06_05/stage_2",
+      "stage": 2,
+      "1080p": {
+        "px": [
+          512,
+          512
+        ],
+        "bytes": 261353,
+        "sha256": "324185f1650e470802538a00897bd92841093102ecf82a8ee8c50ca5cd8aa3f2",
+        "archival_not_in_runtime": true
+      }
+    },
+    {
+      "id": "b_06_05/stage_3",
+      "type": "building",
+      "path": "world_06/b_06_05/s03.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1
+      ],
+      "source": "Original reference-guided art used for Imperial China game presentation; WORLD_06_ART.md.",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 178225,
+        "sha256": "73de01d94417eba16209e563dfec79846b48454ba3909fd715d73c110073e20e"
+      },
+      "master_sha256": "ec8340735843bb11aa2c75eef47eabd555fec6ef542fab01799e8512ec69577a",
+      "key": "placeholder/b_06_05/stage_3",
+      "stage": 3,
+      "1080p": {
+        "px": [
+          512,
+          512
+        ],
+        "bytes": 303292,
+        "sha256": "e0c28bf45df6b72dc27b0a4d170bbff5bf3df1d87dbe37eb2aadd70aac6dc4ad",
+        "archival_not_in_runtime": true
+      }
+    },
+    {
+      "id": "b_06_05/stage_4",
+      "type": "building",
+      "path": "world_06/b_06_05/s04.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1
+      ],
+      "source": "Original reference-guided art used for Imperial China game presentation; WORLD_06_ART.md.",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 215555,
+        "sha256": "14a1fa9cfec4f1a9dc21c3599a26d44f5c3be48ca8dc2176f01893ae2b49231f"
+      },
+      "master_sha256": "ec8340735843bb11aa2c75eef47eabd555fec6ef542fab01799e8512ec69577a",
+      "key": "placeholder/b_06_05/stage_4",
+      "stage": 4,
+      "1080p": {
+        "px": [
+          512,
+          512
+        ],
+        "bytes": 366679,
+        "sha256": "c18d6077045cc00e739921f5adb209f3194334988120895e5653b8a97d99cc19",
+        "archival_not_in_runtime": true
+      }
+    },
+    {
+      "id": "b_06_05/stage_5",
+      "type": "building",
+      "path": "world_06/b_06_05/s05.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1
+      ],
+      "source": "Original reference-guided art used for Imperial China game presentation; WORLD_06_ART.md.",
+      "runtime": {
+        "px": [
+          384,
+          384
+        ],
+        "bytes": 248101,
+        "sha256": "701af4936e5c5683c9a351597eebc27cc6f2c4c31e1a230432edd1ecd8ebb262"
+      },
+      "master_sha256": "ec8340735843bb11aa2c75eef47eabd555fec6ef542fab01799e8512ec69577a",
+      "key": "placeholder/b_06_05/stage_5",
+      "stage": 5,
+      "1080p": {
+        "px": [
+          512,
+          512
+        ],
+        "bytes": 424324,
+        "sha256": "4824d6a28661b50d3478641dc1c2f8eb2ad1f23392d32647b1fdee1a2f220dc1",
+        "archival_not_in_runtime": true
+      }
+    },
+    {
+      "id": "world_06/terrain",
+      "type": "terrain",
+      "path": "world_06/terrain.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1
+      ],
+      "source": "Original reference-guided art used for Imperial China game presentation; WORLD_06_ART.md.",
+      "runtime": {
+        "px": [
+          720,
+          412
+        ],
+        "bytes": 548775,
+        "sha256": "3cc6455e5f6cda040f885f5bc258eadaddaaa02b1120dac71133848d8c883115"
+      },
+      "master_sha256": "f2b192dddf29cc0143599ea3cf54074c2a3e757a13e8e44255b890424aba7982",
+      "1080p": {
+        "px": [
+          1080,
+          618
+        ],
+        "bytes": 1211133,
+        "sha256": "6cfbcc20efe20a2dac4ac86437ff9018d8b5b2f1cc28c5b0ea9af06e6c93558c",
+        "archival_not_in_runtime": true
+      }
+    },
+    {
+      "id": "world_06/background",
+      "type": "background",
+      "path": "world_06/bg.webp",
+      "status": "REVIEWED",
+      "alpha": false,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "source": "Original reference-guided art used for Imperial China game presentation; WORLD_06_ART.md.",
+      "runtime": {
+        "px": [
+          720,
+          1280
+        ],
+        "bytes": 208478,
+        "sha256": "31f47a659f2f9fa8fd441f6c4cfa4c10121028f9b4c7c5d1f9c3f9de525f4201"
+      },
+      "master_sha256": "48bb575cc0b0e6ca79250a6896cce9124b986296b1141f9b1a7397287505364b",
+      "1080p": {
+        "px": [
+          1080,
+          1920
+        ],
+        "bytes": 347958,
+        "sha256": "75f389cff71bbfceaa3287bafbfc9304cb8692ad10e9f96550a13fbd82cd2213",
+        "archival_not_in_runtime": true
+      }
+    },
+    {
+      "id": "symbol_06_lantern",
+      "type": "themed_symbol",
+      "path": "world_06/symbol_06_lantern.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "source": "Original reference-guided art used for Imperial China game presentation; WORLD_06_ART.md.",
+      "runtime": {
+        "px": [
+          128,
+          128
+        ],
+        "bytes": 14954,
+        "sha256": "a35d11b332d7b9507186213f25a841559ffb34a7c9e03f6e22afc85a3474808c"
+      },
+      "master_sha256": "12f95c3ef404c3b8e8b0cd2aabfd0da88bde887b939aa762132ec6dc334a63f6",
+      "1080p": {
+        "px": [
+          192,
+          192
+        ],
+        "bytes": 32295,
+        "sha256": "76f4e39a42b93e31a9bd152874132cd1c9aecc125e8397d8f6ad396aadaeaf23",
+        "archival_not_in_runtime": true
+      }
+    },
+    {
+      "id": "symbol_06_silk",
+      "type": "themed_symbol",
+      "path": "world_06/symbol_06_silk.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "source": "Original reference-guided art used for Imperial China game presentation; WORLD_06_ART.md.",
+      "runtime": {
+        "px": [
+          128,
+          128
+        ],
+        "bytes": 26968,
+        "sha256": "793c8f2269a185b1601e679c409a8a16bf836bc2287bb011dca528a81c6a990b"
+      },
+      "master_sha256": "12f95c3ef404c3b8e8b0cd2aabfd0da88bde887b939aa762132ec6dc334a63f6",
+      "1080p": {
+        "px": [
+          192,
+          192
+        ],
+        "bytes": 57531,
+        "sha256": "695918b3a308cb991da20780797adf30122b413add74ccdecb2c701c05448d7d",
+        "archival_not_in_runtime": true
+      }
+    },
+    {
+      "id": "symbol_06_porcelain",
+      "type": "themed_symbol",
+      "path": "world_06/symbol_06_porcelain.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "source": "Original reference-guided art used for Imperial China game presentation; WORLD_06_ART.md.",
+      "runtime": {
+        "px": [
+          128,
+          128
+        ],
+        "bytes": 20447,
+        "sha256": "fc4ed67df113d01e212c3fb291012c0170ea3032d2444b4a5740c7e246fcf604"
+      },
+      "master_sha256": "12f95c3ef404c3b8e8b0cd2aabfd0da88bde887b939aa762132ec6dc334a63f6",
+      "1080p": {
+        "px": [
+          192,
+          192
+        ],
+        "bytes": 44205,
+        "sha256": "be1e4c99ceb2653641d07782d2a47c4251750f0bfeedd96294b63ec7a27adb20",
+        "archival_not_in_runtime": true
+      }
+    },
+    {
+      "id": "enemy_06_jade_sentinels",
+      "type": "enemy",
+      "path": "world_06/enemy.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "source": "Original reference-guided art used for Imperial China game presentation; WORLD_06_ART.md.",
+      "runtime": {
+        "px": [
+          320,
+          320
+        ],
+        "bytes": 142028,
+        "sha256": "4c35ba591c14cc41f2b3634b5e249b492c2bae93ec3b084df46bad3fcaed5b62"
+      },
+      "master_sha256": "12f95c3ef404c3b8e8b0cd2aabfd0da88bde887b939aa762132ec6dc334a63f6",
+      "aliases": [
+        "enemy_06"
+      ],
+      "1080p": {
+        "px": [
+          480,
+          480
+        ],
+        "bytes": 304596,
+        "sha256": "395a94bb6b4e40881680604e6608177811f856be64d6346c6bce5071566b7589",
+        "archival_not_in_runtime": true
+      }
+    },
+    {
+      "id": "card_06_01",
+      "type": "card",
+      "path": "items/card_06_01.png",
+      "status": "REVIEWED",
+      "alpha": false,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "source": "Original reference-guided art used for Imperial China game presentation; WORLD_06_ART.md.",
+      "runtime": {
+        "px": [
+          256,
+          384
+        ],
+        "bytes": 167365,
+        "sha256": "db14553fb895a968f9bd91e9c6e61c2ddaf4b4a3cb85dcba0de32dc01814f810"
+      },
+      "master_sha256": "37e57e1bc586a2d922d61fac73bfa16473d43f8c7a8c8a3497c915ce7782d2b4",
+      "1080p": {
+        "px": [
+          384,
+          576
+        ],
+        "bytes": 349035,
+        "sha256": "679b9f0e26a18da213225970ac65b28ec86d1c734817ae5724d5622badcc8136",
+        "archival_not_in_runtime": true
+      }
+    },
+    {
+      "id": "card_06_02",
+      "type": "card",
+      "path": "items/card_06_02.png",
+      "status": "REVIEWED",
+      "alpha": false,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "source": "Original reference-guided art used for Imperial China game presentation; WORLD_06_ART.md.",
+      "runtime": {
+        "px": [
+          256,
+          384
+        ],
+        "bytes": 199428,
+        "sha256": "78659df755fda819226c61867a994e9fdedd12ae22ddb8545dcdc3a6278ac02e"
+      },
+      "master_sha256": "37e57e1bc586a2d922d61fac73bfa16473d43f8c7a8c8a3497c915ce7782d2b4",
+      "1080p": {
+        "px": [
+          384,
+          576
+        ],
+        "bytes": 423997,
+        "sha256": "61ac9eda394eca8092196243be9755f7de4cce6b063fed350b1cd516ce92c72e",
+        "archival_not_in_runtime": true
+      }
+    },
+    {
+      "id": "card_06_03",
+      "type": "card",
+      "path": "items/card_06_03.png",
+      "status": "REVIEWED",
+      "alpha": false,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "source": "Original reference-guided art used for Imperial China game presentation; WORLD_06_ART.md.",
+      "runtime": {
+        "px": [
+          256,
+          384
+        ],
+        "bytes": 173420,
+        "sha256": "9ab9417bfcba4c126a94d8e2edc062696ca25753854d318df1df7467257377c6"
+      },
+      "master_sha256": "37e57e1bc586a2d922d61fac73bfa16473d43f8c7a8c8a3497c915ce7782d2b4",
+      "1080p": {
+        "px": [
+          384,
+          576
+        ],
+        "bytes": 367004,
+        "sha256": "b7f179fffa51c0e6f726ceeb1b702b886394faa7093fd7eba385bed2d3cabb69",
+        "archival_not_in_runtime": true
+      }
+    },
+    {
+      "id": "card_06_04",
+      "type": "card",
+      "path": "items/card_06_04.png",
+      "status": "REVIEWED",
+      "alpha": false,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "source": "Original reference-guided art used for Imperial China game presentation; WORLD_06_ART.md.",
+      "runtime": {
+        "px": [
+          256,
+          384
+        ],
+        "bytes": 190981,
+        "sha256": "11245300abee9a360888690e52fc714723f06aa741aabd2033094c3a892e5976"
+      },
+      "master_sha256": "37e57e1bc586a2d922d61fac73bfa16473d43f8c7a8c8a3497c915ce7782d2b4",
+      "1080p": {
+        "px": [
+          384,
+          576
+        ],
+        "bytes": 400242,
+        "sha256": "73b92cc0ad7b70008375a62d7a6e92c0abcadb6cc8cbb91b9efb66ccb9092170",
+        "archival_not_in_runtime": true
+      }
+    },
+    {
+      "id": "card_06_05",
+      "type": "card",
+      "path": "items/card_06_05.png",
+      "status": "REVIEWED",
+      "alpha": false,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "source": "Original reference-guided art used for Imperial China game presentation; WORLD_06_ART.md.",
+      "runtime": {
+        "px": [
+          256,
+          384
+        ],
+        "bytes": 203686,
+        "sha256": "c860462943f4b036204ea9476d5c1706e59d50697aec5df191fb541e9e843636"
+      },
+      "master_sha256": "37e57e1bc586a2d922d61fac73bfa16473d43f8c7a8c8a3497c915ce7782d2b4",
+      "1080p": {
+        "px": [
+          384,
+          576
+        ],
+        "bytes": 430525,
+        "sha256": "306b4eb14807c4914c6d4746519a8fcd7d33793f5c7e58902640c633c9034f64",
+        "archival_not_in_runtime": true
+      }
+    },
+    {
+      "id": "card_06_06",
+      "type": "card",
+      "path": "items/card_06_06.png",
+      "status": "REVIEWED",
+      "alpha": false,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "source": "Original reference-guided art used for Imperial China game presentation; WORLD_06_ART.md.",
+      "runtime": {
+        "px": [
+          256,
+          384
+        ],
+        "bytes": 217930,
+        "sha256": "372278617a2476660fa4a771a8ababd42626dda98f905c172c3b228f8bf2e909"
+      },
+      "master_sha256": "37e57e1bc586a2d922d61fac73bfa16473d43f8c7a8c8a3497c915ce7782d2b4",
+      "1080p": {
+        "px": [
+          384,
+          576
+        ],
+        "bytes": 458266,
+        "sha256": "f1d973a8ddae8b0ea8d256201850ac06a2c00148b63ac938fe5f713e3c9645c1",
+        "archival_not_in_runtime": true
+      }
+    },
+    {
+      "id": "world_06/map",
+      "type": "map",
+      "path": "world_06/map.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "source": "Original reference-guided art used for Imperial China game presentation; WORLD_06_ART.md.",
+      "runtime": {
+        "px": [
+          96,
+          96
+        ],
+        "bytes": 19256,
+        "sha256": "f1b0a3cab74d9ddf5a6f766d2c0921ee005598629ef7c3d48b19f82f35b9b930"
+      },
+      "master_sha256": "4ec95c65dd8d4578af6e5f6544545fdb760cd42d90ec04571fb752d90e8cdc5c"
     }
   ],
   "latest_review": "review/chapter01/QA.md"
