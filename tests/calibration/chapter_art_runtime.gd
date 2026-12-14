@@ -50,7 +50,7 @@ func _run() -> void:
 	var args := OS.get_cmdline_user_args()
 	if not args.is_empty():
 		shot_dir = args[0]
-	root.size = Vector2i(360, 780)
+	root.size = Vector2i(int(args[1]), int(args[2])) if args.size() >= 3 else Vector2i(360, 780)
 	app = (load("res://src/ui/main.tscn") as PackedScene).instantiate()
 	root.add_child(app)
 	await process_frame
@@ -101,6 +101,15 @@ func _run() -> void:
 			else:
 				_check(false, "Stage 5 terrain")
 			await _capture("world-01")
+		if number == 2:
+			var terrain := _texture(app, "world_02/terrain.png")
+			_check(terrain != null and _texture(app, "world_02/bg.webp") != null, "Egypt backdrop and terrain present")
+			if terrain != null:
+				var clip: Control = terrain.get_parent()
+				for i: int in range(1, 6):
+					var asset := _texture(app, "world_02/b_02_%02d/s05.png" % i)
+					_check(asset != null and asset.get_parent() == terrain and clip.get_global_rect().grow(1.0).encloses(asset.get_global_rect()), "Egypt stage 5 anchored and within board %d" % i)
+			await _capture("world-02")
 		_command("ClaimWorldCompletion", {"world_id":world_id})
 	app.set_meta("collection_filter", {"type":"card","query":"Flint"})
 	_go("Collection")

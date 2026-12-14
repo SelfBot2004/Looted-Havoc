@@ -97,9 +97,9 @@ static func world(body: Control, world_view: Dictionary) -> bool:
 	if not str(world_view.get("secret_world_id", "")).is_empty():
 		return false
 	add_id(body, str(world_view.get("enemy_id", "")), 104.0, str(world_view.get("enemy_label", "Local AI rivals")).capitalize())
-	if id != "world_01":
+	if id not in ["world_01", "world_02"]:
 		return false
-	var backdrop := tile(_path(id + "/background"), 0.0, "Prehistoric Wilderness")
+	var backdrop := tile(_path(id + "/background"), 0.0, str(world_view.get("name", "World")))
 	var terrain := tile(_path(id + "/terrain"), 0.0, "Settlement terrain")
 	if backdrop == null or terrain == null:
 		if backdrop != null:
@@ -123,8 +123,13 @@ static func world(body: Control, world_view: Dictionary) -> bool:
 	var slots := [Vector3(0.321, 0.355, 0.259), Vector3(0.660, 0.355, 0.259),
 		Vector3(69.0/360.0, 139.0/206.0, 78.0/360.0), Vector3(178.0/360.0, 139.0/206.0, 78.0/360.0),
 		Vector3(290.0/360.0, 139.0/206.0, 78.0/360.0)]
-	for index: int in range(slots.size()):
-		var building_id := "b_01_%02d" % (index + 1)
+	var draw_order := [0, 1, 2, 3, 4]
+	if id == "world_02":
+		slots = [Vector3(0.322, 0.319, 0.248), Vector3(0.651, 0.319, 0.255),
+			Vector3(0.493, 0.638, 0.219), Vector3(0.792, 0.637, 0.222), Vector3(0.203, 0.638, 0.209)]
+		draw_order = [0, 1, 4, 2, 3] # Harbour beside the river, back row before front.
+	for index: int in draw_order:
+		var building_id := "b_%s_%02d" % [id.get_slice("_", 1), index + 1]
 		for row: Dictionary in world_view.get("buildings", []):
 			if row.get("id") != building_id:
 				continue

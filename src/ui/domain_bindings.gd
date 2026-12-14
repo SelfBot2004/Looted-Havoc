@@ -266,7 +266,7 @@ func _world(ui: Control, page: String, state: Dictionary) -> bool:
 			var stage := int(building.get("purchased_stage", 0))
 			var damage := int(building.get("damage", 0))
 			var card := _box(ui, str(building["name"]), "%s · Stage %d/5 · Damage %d/2" % ["■".repeat(stage) + "□".repeat(5-stage), stage, damage])
-			if selection != "world_01" and str(view.get("secret_world_id", "")).is_empty() and stage > 0:
+			if not illustrated_board and str(view.get("secret_world_id", "")).is_empty() and stage > 0:
 				ArtQA.add_id(card, "%s/stage_%d" % [building["id"], stage], 114.0, str(building["name"]))
 			_action(ui, card, "Upgrade · %s gold / %s materials" % [building.get("next_gold", 0), building.get("next_materials", 0)], "UpgradeBuilding", payload, stage < 5 and bool(view.get("unlocked", false)))
 			if damage > 0:

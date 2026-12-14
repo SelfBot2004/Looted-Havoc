@@ -1,5 +1,5 @@
 {
-  "revision": "chapter-01-collectibles",
+  "revision": "chapter-01-egypt-scenery",
   "base": "c26b748939bc7f5e575a8db40daaf15675dac238",
   "date": "2026-12-14",
   "source": "Original OpenAI image generation for Looted Havoc under applicable service terms. No external assets. Crops and alpha normalization derived from masters.",
@@ -6196,6 +6196,78 @@
         ],
         "bytes": 65293,
         "sha256": "51f4f78622ca55b4dfb24b63b6e2e1de9ecf7b688b5063d3ba04dddd65e3b5ad"
+      }
+    },
+    {
+      "id": "world_02/background",
+      "type": "background",
+      "path": "world_02/bg.webp",
+      "status": "REVIEWED",
+      "alpha": false,
+      "pivot": [
+        0.5,
+        0.5
+      ],
+      "source": "Original reference-guided art, 1 generation. See docs/qa/WORLD_02_ART.md.",
+      "master_receipt": {
+        "px": [
+          941,
+          1672
+        ],
+        "bytes": 2125633,
+        "sha256": "57a93ed233d51039e4576b9d2809035462da956a27417b9fa6d959ac54db1189"
+      },
+      "runtime": {
+        "px": [
+          720,
+          1280
+        ],
+        "bytes": 148324,
+        "sha256": "b54809b3e158eebf19f98bf825e239cfa4673748668b8d8430d0fdf9c2e52d5e"
+      },
+      "1080p": {
+        "px": [
+          1080,
+          1920
+        ],
+        "bytes": 263320,
+        "sha256": "464e70f136a02dc59405a9eeb819399305b209ce5965dc8e99139d92cdaf9e07"
+      }
+    },
+    {
+      "id": "world_02/terrain",
+      "type": "terrain",
+      "path": "world_02/terrain.png",
+      "status": "REVIEWED",
+      "alpha": true,
+      "pivot": [
+        0.5,
+        1
+      ],
+      "source": "Original reference-guided art, 1 generation. See docs/qa/WORLD_02_ART.md.",
+      "master_receipt": {
+        "px": [
+          1661,
+          947
+        ],
+        "bytes": 2442786,
+        "sha256": "017dd7c203379c20cc196a44f4d726002636ab3387bdfa5ebf86cff7cde5842b"
+      },
+      "runtime": {
+        "px": [
+          720,
+          416
+        ],
+        "bytes": 475200,
+        "sha256": "3a2adb1417c8e85b0d6ef9f7f98ae2c788cd043c03162de3d26fb4dfeeae945c"
+      },
+      "1080p": {
+        "px": [
+          1080,
+          621
+        ],
+        "bytes": 1049092,
+        "sha256": "76def8f5e9dc401dc644251f1450b3df6f2e91df958588ea6d610d24ae663715"
       }
     }
   ],
