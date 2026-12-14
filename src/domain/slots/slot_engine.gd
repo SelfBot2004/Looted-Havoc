@@ -6,15 +6,17 @@ static func read_config() -> Dictionary:
 	var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(DEFINITIONS))
 	return parsed if parsed is Dictionary else {}
 
-static func bounded(rng: RandomNumberGenerator, bound: int) -> int:
+static func bounded(rng: Object, bound: int) -> int:
 	assert(bound > 0 and bound <= 4294967296)
+	if rng.has_method("range_int"):
+		return int(rng.call("range_int", 0, bound - 1, "slots"))
 	var limit: int = 4294967296 - 4294967296 % bound
-	var roll: int = rng.randi()
+	var roll: int = int(rng.call("randi"))
 	while roll >= limit:
-		roll = rng.randi()
+		roll = int(rng.call("randi"))
 	return roll % bound
 
-static func spin(machine: Dictionary, stake: int, rng: RandomNumberGenerator, wild_mode: String = "", held: Array = []) -> Dictionary:
+static func spin(machine: Dictionary, stake: int, rng: Object, wild_mode: String = "", held: Array = []) -> Dictionary:
 	var cells: Array = []
 	var reels := int(machine.reels)
 	for c in range(reels):
